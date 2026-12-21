@@ -153,4 +153,4 @@ def main():
             pass
 
     cache = {}
-    today_kst = datetime.now(KST
+    today_kst = datetime.now(KST).strftime("%Y-%m-%d")
