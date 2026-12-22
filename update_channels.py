@@ -6,6 +6,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 API_KEY = os.environ.get("YT_API_KEY", "").strip()
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
@@ -121,20 +122,31 @@ GENERIC_HASHTAGS = {
 NOISE_LINE_RE = re.compile(
     r"(구독|좋아요|알림\s*설정|댓글|후원|멤버십|광고\s*문의|제보\s*[:：]|홈페이지|다운로드|재생목록|인스타그램|페이스북|트위터|카카오톡?|톡채널|"
     r"저작권|무단\s*전재|재배포|copyright|http://|https://|www\.|mailto:|@|"
+    r"출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|본\s*영상의\s*출처|인용\s*시\s*출처|"
     r"문자\s*(?:참여|번호|상담|사연|접수)|단문\s*\d+원|장문\s*\d+원|짧은\s*글\s*\d+원|긴\s*글\s*\d+원|유료\s*문자|정보\s*이용료|샵\s*\d+|#\d{4}|"
     r"유튜브\s*검색|팟빵|애플\s*팟캐스트|스포티파이|공식\s*계정|협찬|제작\s*지원|시청해\s*주셔서|함께해\s*주셔서|많은\s*(?:시청|청취|관심|참여)|"
-    r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|"
+    r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|[♬♪♫🎵🎶]|"
     r"표준\s*FM\s*\d|러브\s*FM\s*\d|FM\s*\d{2,3}\.\d|\d{2,3}\.\d\s*MHz|미니\s*앱|레인보우\s*앱|고릴라\s*앱|콩\s*앱|보이는\s*라디오\s*안내|"
     r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|저녁)\s*\d{1,2}시|"
     r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|제작\s*[:：]|연출\s*[:：]|작가\s*[:：]|기술\s*[:：]|진행\s*[:：]|MC\s*[:：])",
     re.IGNORECASE,
 )
 
-LEADING_DECOR_RE = re.compile(r"^[\ufe0e\ufe0f\u200b\ufeff☑✅✔■▪▫▶▷●•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺\-\*\s]+")
-PART_HEADER_RE = re.compile(r"^(?:[\[\(【<]?\s*(\d+\s*부(?:\s*\([^)]*\))?)\s*[\]\)】>]?)\s*[:：\-–|]?\s*(.*)$")
+LEADING_DECOR_RE = re.compile(r"^[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺\-\*\s]+")
+PART_HEADER_RE = re.compile(
+    r"^(?:[\[\(【<〈]?\s*(?:제\s*)?(\d+(?:\s*[-~·]\s*\d+)?\s*부)(?:\s*\([^)]*\))?\s*[\]\)】>〉]?)\s*[:：\-–|]?\s*(.*)$"
+)
 TIME_PREFIX_RE = re.compile(r"^(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–|/:]?\s*(.*)$")
 FILLER_CHAPTER_RE = re.compile(
-    r"^(?:오프닝|클로징|엔딩|인사|인사말|광고|노래|음악|오프닝\s*토크|마무리|예고|대기|대기화면|방송\s*시작|방송\s*종료|인트로|아웃트로|쉬는\s*시간|중간\s*광고|1부\s*끝|2부\s*끝|3부\s*끝|4부\s*끝|하이라이트)$",
+    r"^(?:오프닝|클로징|엔딩|인사|인사말|광고|노래|음악|오프닝\s*토크|마무리|예고|대기|대기화면|방송\s*시작|방송\s*종료|인트로|아웃트로|쉬는\s*시간|중간\s*광고|\d+부\s*끝|하이라이트|생방송|다시보기)$",
+    re.IGNORECASE,
+)
+BARE_CORNER_LINE_RE = re.compile(
+    r"^(?:[\[\(【<]?\s*(?:뉴스\s*연구소|뉴스\s*브리핑|한판\s*브리핑|거침없이\s*브리핑|뉴스왔당|겸손\s*pick(?:\s*하이라이트)?|김어준\s*생각|민티\s*Q|민티\s*GO!?|여의도\s*외전|여의도\s*숙려캠프|해장\s*토론|법률\s*위원회|데이터\s*천국|천국의\s*서재|여야\s*어때|사회\s*어때|언론\s*어때|스포츠\s*공장|겸손\s*NSC|퍼니포|백세\s*위원회|트렌드를\s*읽어주마|사이다\s*헤드라인|뉴스\s*원샷|직격\s*인터뷰|전격\s*인터뷰|정치\s*토론|팩트\s*천국|악마의\s*대변인들)\s*[\]\)】>]?)$",
+    re.IGNORECASE,
+)
+STATION_INTRO_LINE_RE = re.compile(
+    r"^(?:(?:MBC|KBS|SBS|CBS|YTN|BBS|CPBC)\s*(?:표준\s*FM|러브\s*FM|1?\s*라디오)?\s*[〈<\[「]?(?:[가-힣A-Za-z0-9#\s·]{2,25})[〉>\]」]?\s*(?:생방송|라이브|LIVE|풀영상|\d{4}년?\s*\d{1,2}월\s*\d{1,2}일.*방송)?)$",
     re.IGNORECASE,
 )
 
@@ -382,12 +394,18 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
             continue
 
         s = re.sub(r"^[:：\-–|]\s*", "", s).strip()
-        if not s or s in seen:
+        if not s or len(s) < 3:
+            continue
+        if STATION_INTRO_LINE_RE.fullmatch(s):
+            continue
+        if BARE_CORNER_LINE_RE.fullmatch(s):
+            continue
+        if s in seen:
             continue
         seen.add(s)
         cleaned.append(s)
 
-    # 1부/2부/3부/4부 구조는 각 부 아래 모든 줄을 누락 없이 묶기
+    # 1부/2부/3부/4부 구조는 각 부 아래 실질적인 주제 줄만 묶기 (빈 부수 헤더는 제외)
     topics = []
     i = 0
     while i < len(cleaned):
@@ -396,14 +414,17 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
         if pm:
             part_label = re.sub(r"\s*\([^)]*\)", "", pm.group(1)).strip()
             rest = pm.group(2).strip()
-            part_lines = [rest] if rest else []
+            part_lines = []
+            if rest and not BARE_CORNER_LINE_RE.fullmatch(rest) and not re.fullmatch(r"\([^)]{1,20}\)", rest):
+                part_lines.append(rest)
             j = i + 1
             while j < len(cleaned) and not PART_HEADER_RE.match(cleaned[j]):
                 part_lines.append(cleaned[j])
                 j += 1
 
             if not part_lines:
-                topics.append(f"[{part_label}]")
+                i = j
+                continue
             elif len(part_lines) <= 3 and sum(len(x) for x in part_lines) <= 220:
                 topics.append(f"[{part_label}] " + " — ".join(part_lines))
             else:
@@ -1062,7 +1083,89 @@ def discover_rising_channels(existing_channels, vid_cache):
     return results[:6]
 
 
-def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at=""):
+
+def clean_desc_for_briefing(raw_desc, channel_name=""):
+    out = []
+    seen = set()
+    for line in (raw_desc or "").splitlines():
+        s = re.sub(r"#[가-힣A-Za-z0-9_]+", "", line).strip()
+        if not s or NOISE_LINE_RE.search(s):
+            continue
+        s = LEADING_DECOR_RE.sub("", s).strip()
+        s = TIME_PREFIX_RE.sub(r"\2", s).strip()
+        if not s or len(s) < 4:
+            continue
+        if PART_HEADER_RE.fullmatch(s) and not PART_HEADER_RE.match(s).group(2).strip():
+            continue
+        if STATION_INTRO_LINE_RE.fullmatch(s) or BARE_CORNER_LINE_RE.fullmatch(s) or FILLER_CHAPTER_RE.fullmatch(s):
+            continue
+        if s not in seen:
+            seen.add(s)
+            out.append(s)
+    return "\n".join(out)[:750]
+
+
+def generate_server_ai_briefing(channels, now_dt):
+    if not GEMINI_API_KEY:
+        return None
+    weekday_kr = ["월", "화", "수", "목", "금", "토", "일"][now_dt.weekday()]
+    now_stamp = f"{now_dt.strftime('%Y.%m.%d')}({weekday_kr}) {now_dt.strftime('%H:%M')} KST 기준"
+
+    digest = []
+    for c in channels[:20]:
+        desc_clean = clean_desc_for_briefing(c.get("rawDescription") or "", c.get("name") or "")
+        topics_clean = [t for t in (c.get("topics") or []) if t and not NOISE_LINE_RE.search(t) and not BARE_CORNER_LINE_RE.fullmatch(t)][:8]
+        digest.append({
+            "program": c.get("name") or "",
+            "date": c.get("broadcastDate") or "",
+            "status": "LIVE 방송중" if c.get("isLiveNow") else "방송 완료",
+            "title": c.get("title") or "",
+            "panels": (c.get("panels") or [])[:10],
+            "summaryLines": topics_clean,
+            "description": desc_clean,
+        })
+
+    sys_prompt = (
+        f"당신은 한국 주요 시사 라디오·유튜브 방송을 매일 아침 정리하는 베테랑 뉴스룸 데스크 편집장입니다. "
+        f"제공된 방송 데이터를 종합해 읽기 편하고 핵심이 살아 있는 한국어 마크다운 브리핑을 작성하세요.\n\n"
+        f"[작성 원칙]\n"
+        f"1. 맨 첫 줄에만 기준 시각을 적으세요:\n> 🕒 {now_stamp} · {len(digest)}개 프로그램 분석\n"
+        f"2. 출처 표기([출처: ...], URL, 저작권 안내문)와 단순 코너명·부수(◎ 1부, 뉴스왔당 등)는 절대 넣지 마세요.\n"
+        f"3. 채널을 '진보/보수/중립/여권/야권' 같은 정치 성향 그룹으로 묶지 말고, 의제 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.\n"
+        f"4. 반드시 아래 3개 섹션으로 작성하세요:\n"
+        f"## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름\n"
+        f"- 가장 비중 있게 다뤄진 핵심 이슈 3가지를 뽑아, 각 이슈가 왜 쟁점인지와 방송가 전반의 논조·시각 차이를 2~3문장으로 명쾌하게 정리하세요.\n"
+        f"## 2. 프로그램별 주요 내용 · 출연진 정리\n"
+        f"- 주요 프로그램별로 **누가 나와서 어떤 핵심 이야기를 했는지** 실질적인 논의 내용 중심으로 1~2문장씩 정리하세요.\n"
+        f"## 3. 주목할 패널 · 핵심 발언 포인트\n"
+        f"- 특정 패널이 어느 프로그램에서 어떤 주목할 주장·발언을 했는지 4~6개 구체적으로 뽑아 정리하세요. (형식: - **패널명 (프로그램명):** 핵심 발언·논지 요약)"
+    )
+
+    payload = json.dumps({
+        "systemInstruction": {"parts": [{"text": sys_prompt}]},
+        "contents": [{"parts": [{"text": json.dumps(digest, ensure_ascii=False)}]}],
+    }).encode("utf-8")
+
+    for model in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-3-flash-preview"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                data = json.loads(res.read().decode("utf-8"))
+                txt = ((((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0]).get("text") or ""
+                if txt.strip():
+                    return {
+                        "text": txt.strip(),
+                        "generatedAt": now_dt.isoformat(),
+                        "model": model,
+                        "channelCount": len(digest),
+                    }
+        except Exception:
+            continue
+    return None
+
+
+def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", ai_briefing=None):
     now_dt = datetime.now(KST)
     d_today = today_kst
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -1345,6 +1448,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             "channelTagSamples": channel_tag_samples[:8],
             "risingChannels": rising_channels or [],
         },
+        "aiBriefing": ai_briefing,
         "archive": kept,
     }
 
@@ -1371,6 +1475,7 @@ def main():
     last_discovery_at = ""
     last_backfill_date = ""
     last_clip_scan_at = ""
+    prev_ai_briefing = None
     if os.path.exists(ANALYTICS_PATH):
         try:
             with open(ANALYTICS_PATH, "r", encoding="utf-8") as af:
@@ -1382,6 +1487,7 @@ def main():
                     last_discovery_at = prev_analytics.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev_analytics.get("lastBackfillDate") or ""
                     last_clip_scan_at = prev_analytics.get("lastClipScanAt") or ""
+                    prev_ai_briefing = prev_analytics.get("aiBriefing")
         except Exception:
             archive_map = {}
 
@@ -1635,6 +1741,22 @@ def main():
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(safe_channels, f, ensure_ascii=False, indent=2)
 
+    # 6단계: (선택) GitHub Secret에 GEMINI_API_KEY가 있으면 45분마다 서버측 AI 브리핑 자동 갱신
+    ai_briefing_obj = prev_ai_briefing
+    if GEMINI_API_KEY:
+        need_brief = not isinstance(prev_ai_briefing, dict) or not prev_ai_briefing.get("text")
+        if not need_brief and prev_ai_briefing.get("generatedAt"):
+            try:
+                last_b_dt = datetime.fromisoformat(prev_ai_briefing["generatedAt"].replace("Z", "+00:00"))
+                if (now_dt - last_b_dt).total_seconds() >= 45 * 60:
+                    need_brief = True
+            except Exception:
+                need_brief = True
+        if need_brief:
+            gen_b = generate_server_ai_briefing(channels, now_dt)
+            if gen_b:
+                ai_briefing_obj = gen_b
+
     analytics_data = sanitize_utf8(
         build_analytics(
             archive_map,
@@ -1645,6 +1767,7 @@ def main():
             last_discovery_at=last_discovery_at,
             last_backfill_date=last_backfill_date,
             last_clip_scan_at=last_clip_scan_at,
+            ai_briefing=ai_briefing_obj,
         )
     )
     with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:
