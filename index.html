@@ -175,33 +175,16 @@
   <!-- ==================== MAIN ==================== -->
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-4">
 
-    <!-- Intelligence Strip: Issue Heatbar + Panelist Radar -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- 오늘의 핵심 이슈 히트바 -->
-      <div class="lg:col-span-7 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-2.5">
-          <div class="flex items-center gap-2">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">오늘의 핵심 이슈 히트바</h2>
-            <span class="text-[11px] text-slate-400">클릭 시 필터링 & 본문 하이라이트</span>
-          </div>
-          <span id="lastCheckedLabel" class="text-[11px] font-mono text-slate-400 tabular-nums">최근 확인 --:--</span>
+    <!-- Intelligence Strip: Issue Heatbar (Full Width) -->
+    <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">오늘의 핵심 이슈 히트바</h2>
+          <span class="text-[11px] text-slate-400">클릭 시 필터링 & 본문 하이라이트</span>
         </div>
-        <div id="issueHeatbar" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2"></div>
+        <span id="lastCheckedLabel" class="text-[11px] font-mono text-slate-400 tabular-nums">최근 확인 --:--</span>
       </div>
-
-      <!-- 다출연 패널 레이더 -->
-      <div class="lg:col-span-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">다출연 패널 레이더</h2>
-            <span class="text-[11px] text-slate-400">2개 이상 방송 출연</span>
-          </div>
-          <div id="panelistRadar" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <p class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400">
-          패널 이름을 클릭하면 해당 패널이 출연한 방송만 모아 비교할 수 있습니다.
-        </p>
-      </div>
+      <div id="issueHeatbar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2"></div>
     </section>
 
     <!-- Filter & View Switcher Bar -->
@@ -384,6 +367,12 @@
         <div>
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">핵심 논의 주제</h4>
           <ul id="detailTopics" class="space-y-1.5 text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></ul>
+        </div>
+
+        <!-- Hashtags from YouTube Description -->
+        <div id="detailHashtagsWrap" class="hidden">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">설명글 해시태그</h4>
+          <div id="detailHashtags" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- Previous Broadcast Archive -->
@@ -1641,7 +1630,8 @@
       const hay = [
         ch.title || '',
         ...(ch.topics || []),
-        ...(ch.panels || [])
+        ...(ch.panels || []),
+        ...(ch.hashtags || [])
       ].join(' ').toLowerCase();
       return issueObj.keywords.some(kw => hay.includes(kw.toLowerCase()));
     }
@@ -1675,6 +1665,28 @@
       }
       out += escapeHtml(raw.slice(lastIndex));
       return out;
+    }
+
+    function formatTopicLineHtml(line) {
+      const raw = String(line || '');
+      const m = raw.match(/^\[([^\]]{1,16})\]\s*(.*)$/);
+      if (m) {
+        return `<span class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-700 dark:text-slate-200 align-middle">${escapeHtml(m[1])}</span><span>${highlightText(m[2])}</span>`;
+      }
+      return `<span>${highlightText(raw)}</span>`;
+    }
+
+    function toggleHashtag(tag) {
+      const clean = String(tag || '').replace(/^#+/, '').trim();
+      if (!clean) return;
+      const input = document.getElementById('searchInput');
+      if (searchQuery === clean) {
+        if (input) input.value = '';
+        handleSearch('');
+      } else {
+        if (input) input.value = clean;
+        handleSearch(clean);
+      }
     }
 
     function sortChannels(list) {
@@ -2014,7 +2026,10 @@
             const previousLiveState = Boolean(ch.isLiveNow);
             const videoPublishedAt = matched.liveStreamingDetails?.actualStartTime || matched.snippet?.publishedAt || '';
 
-            // 같은 영상 ID라도 방송 상태는 계속 변하므로 매번 LIVE 상태를 갱신합니다.
+            const rawDesc = matched.snippet?.description || '';
+            const parsedDesc = parseDescriptionLocally(matched.snippet?.title, rawDesc, ch.host || '', ch.name || '', matched.snippet?.tags || []);
+
+            // 같은 영상 ID라도 방송 상태와 설명글(출연진·주제·해시태그)을 최신 파서로 갱신합니다.
             if (matched.id === ch.videoId) {
               if (videoPublishedAt && ch.videoPublishedAt !== videoPublishedAt) { ch.videoPublishedAt = videoPublishedAt; stateChanged = true; }
               if (previousLiveState !== isLiveNow) stateChanged = true;
@@ -2022,13 +2037,20 @@
               ch.lastSyncSource = matchedSource;
               ch.duration = formatSecToDuration(sec, isLiveNow);
               if (isLiveNow) ch.broadcastDate = getTodayKstDate();
+              if (rawDesc.trim().length >= 15) {
+                if (parsedDesc.panels.length) ch.panels = parsedDesc.panels;
+                if (parsedDesc.topics.length) ch.topics = parsedDesc.topics;
+                stateChanged = true;
+              }
+              if (parsedDesc.hashtags.length) {
+                ch.hashtags = parsedDesc.hashtags;
+                stateChanged = true;
+              }
               ch.liveNote = '';
             } else if (candidateDate >= currentDate) {
               ch.isLiveNow = isLiveNow;
               ch.lastSyncSource = matchedSource;
               stateChanged = true;
-              // Prevent downgrading to an older episode
-              const parsed = parseDescriptionLocally(matched.snippet?.title, matched.snippet?.description);
               ch.liveNote = '';
               applyEpisodeUpdate(ch, {
                 videoId: matched.id,
@@ -2037,8 +2059,9 @@
                 isLiveNow,
                 videoPublishedAt,
                 title: matched.snippet?.title || ch.title,
-                panels: parsed.panels.length ? parsed.panels : ch.panels,
-                topics: parsed.topics.length ? parsed.topics : ch.topics
+                panels: parsedDesc.panels.length ? parsedDesc.panels : ch.panels,
+                topics: parsedDesc.topics.length ? parsedDesc.topics : ch.topics,
+                hashtags: parsedDesc.hashtags
               });
               updatedCount++;
             }
@@ -2084,7 +2107,8 @@
         duration: ch.duration,
         title: ch.title,
         panels: [...(ch.panels || [])],
-        topics: [...(ch.topics || [])]
+        topics: [...(ch.topics || [])],
+        hashtags: [...(ch.hashtags || [])]
       };
       ch.videoId = next.videoId || ch.videoId;
       ch.videoPublishedAt = next.videoPublishedAt || '';
@@ -2094,6 +2118,7 @@
       ch.title = next.title || ch.title;
       ch.panels = next.panels?.length ? next.panels : ch.panels;
       ch.topics = next.topics?.length ? next.topics : ch.topics;
+      if (Array.isArray(next.hashtags)) ch.hashtags = next.hashtags;
       ch.updatedAt = new Date().toISOString();
       justUpdatedIds.add(ch.id);
       cachedBriefingText = '';
@@ -2115,7 +2140,7 @@
 
         if (searchQuery) {
           const q = searchQuery.toLowerCase();
-          const hay = [ch.name, ch.broadcaster, ch.host, ch.title, ...(ch.panels || []), ...(ch.topics || [])].join(' ').toLowerCase();
+          const hay = [ch.name, ch.broadcaster, ch.host, ch.title, ...(ch.panels || []), ...(ch.topics || []), ...(ch.hashtags || [])].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2185,6 +2210,8 @@
     }
 
     function renderPanelistRadar() {
+      const radarEl = document.getElementById('panelistRadar');
+      if (!radarEl) return;
       const counts = new Map();
       channels.forEach(ch => {
         (ch.panels || []).forEach(raw => {
@@ -2382,31 +2409,51 @@
             </h3>
 
             <!-- Panelist Chips -->
-            <div class="flex flex-wrap gap-1 mb-3">
-              ${(ch.panels || []).map(raw => {
-                const name = stripRole(raw);
-                const active = activePanelist === name;
-                return `
-                  <button onclick="togglePanelist('${escapeJsSingle(name)}')" title="${escapeHtml(raw)}" class="px-1.5 py-0.5 rounded text-[11px] font-medium transition ${
-                    active
-                      ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  }">
-                    ${escapeHtml(name)}
-                  </button>
-                `;
-              }).join('')}
-            </div>
+            ${(ch.panels || []).length ? `
+              <div class="flex flex-wrap items-center gap-1 mb-2.5">
+                <span class="text-[10px] font-bold text-slate-400 mr-0.5">출연</span>
+                ${(ch.panels || []).map(raw => {
+                  const name = stripRole(raw);
+                  const active = activePanelist === name;
+                  return `
+                    <button onclick="togglePanelist('${escapeJsSingle(name)}')" title="${escapeHtml(raw)}" class="px-1.5 py-0.5 rounded text-[11px] font-medium transition ${
+                      active
+                        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }">
+                      ${escapeHtml(name)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
 
             <!-- Topics -->
             <ul onclick="openDetailModal('${ch.id}')" class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed flex-1 cursor-pointer">
               ${(ch.topics || []).slice(0, 6).map(t => `
                 <li class="flex items-start gap-1.5">
-                  <span class="text-slate-400 mt-0.5">▪</span>
-                  <span>${highlightText(t)}</span>
+                  <span class="text-slate-400 mt-0.5 shrink-0">▪</span>
+                  <div class="min-w-0">${formatTopicLineHtml(t)}</div>
                 </li>
               `).join('')}
+              ${(ch.topics || []).length > 6 ? `
+                <li class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 pl-3">+ ${(ch.topics || []).length - 6}개 주제 더보기 (상세)</li>
+              ` : ''}
             </ul>
+
+            <!-- Hashtags scraped from YouTube description -->
+            ${(ch.hashtags || []).length ? `
+              <div class="mt-2.5 flex flex-wrap gap-1">
+                ${(ch.hashtags || []).slice(0, 6).map(tag => {
+                  const active = searchQuery === tag;
+                  return `<button onclick="toggleHashtag('${escapeJsSingle(tag)}')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold transition ${
+                    active
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50'
+                  }">#${escapeHtml(tag)}</button>`;
+                }).join('')}
+              </div>
+            ` : ''}
 
             <!-- Card Footer -->
             <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
@@ -2448,9 +2495,14 @@
             </td>
             <td class="py-3 px-4 align-top">
               <div onclick="openDetailModal('${ch.id}')" class="font-bold text-slate-900 dark:text-white mb-1 cursor-pointer hover:underline">${highlightText(ch.title)}</div>
-              <ul class="space-y-0.5 text-slate-600 dark:text-slate-300">
-                ${(ch.topics || []).slice(0, 6).map(t => `<li>▪ ${highlightText(t)}</li>`).join('')}
+              <ul class="space-y-1 text-slate-600 dark:text-slate-300">
+                ${(ch.topics || []).slice(0, 6).map(t => `<li class="flex items-start gap-1"><span class="text-slate-400 shrink-0">▪</span><div>${formatTopicLineHtml(t)}</div></li>`).join('')}
               </ul>
+              ${(ch.hashtags || []).length ? `
+                <div class="mt-1.5 flex flex-wrap gap-1">
+                  ${(ch.hashtags || []).slice(0, 6).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}')" class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-[10px] font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100">#${escapeHtml(tag)}</button>`).join('')}
+                </div>
+              ` : ''}
             </td>
             <td class="py-3 px-3 align-top text-center">
               <div class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1.5">FULL · ${escapeHtml(ch.duration)}</div>
@@ -2612,49 +2664,167 @@
       return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
     }
 
-    function parseDescriptionLocally(title, desc) {
-      const noiseRe = /(구독|좋아요|알림|댓글|후원|멤버십|광고|문의|제보|홈페이지|다운로드|재생목록|인스타그램|페이스북|트위터|카카오|톡채널|저작권|무단|재배포|copyright|http:\/\/|https:\/\/|www\.|mailto:|@)/i;
-      const partOnlyRe = /^\d+\s*부\s*(\([^)]*\))?$/;
-      const rawLines = (desc || '').split('\n').map(l => l.trim()).filter(Boolean);
-      const cleaned = [];
-      const seen = new Set();
+    function parseDescriptionLocally(title, desc, host = '', channelName = '', apiTags = []) {
+      const surnames = new Set('김이박최정강조윤장임한오서신권황안송전홍류유고문양손배백허남심노하곽성차주우구민진나지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육인맹제모탁국어은편용예경봉사부가복태목형계피두감음빈동온호범좌팽승간상시갈단견당화창'.split(''));
+      const stopwords = new Set([
+        '더불어','민주당','더불어민주당','국민의','국민의힘','국민','조국혁신당','혁신당','개혁신당','진보당','정의당',
+        '여당','야당','범여권','보수','진보','중도','정치','경제','사회','문화','외교','안보','국방','법조','언론','시사','뉴스',
+        '특집','라이브','풀영상','풀버전','전체','생방송','본방','오늘','내일','어제','이번','지난','최근','현재','오프닝','클로징',
+        '엔딩','브리핑','인터뷰','토론','대담','초대석','전화연결','전화','현장','단독','속보','긴급','집중','분석','전망','평가',
+        '논란','파장','의혹','공방','충돌','갈등','반발','확산','개최','발표','출범','예고','검찰','경찰','법원','헌재','대법원',
+        '국회','정부','대통령','대통령실','청와대','용산','행정부','사법부','한국은행','한은','고려대','연세대','서울대','경남대',
+        '대학가','대학생','학생총회','시국선언','청년','우리','모두','한국','미국','중국','일본','북한','트럼프','최고','원내',
+        '당대표','수석','상임','공동','법률','대변인','비서관','보좌관','비대위','총학','노조','구성','라디오','유튜브','방송',
+        '채널','프로그램','코너','진행','진행자','출연','출연진','패널','게스트','뉴스쇼','시선집중','정치쇼','뉴스명당','전격시사',
+        '아침저널','매불쇼','바사삭','한판승부','하이킥','정면승부','헬마장','정치인싸','시사본부','시사천국','뉴스공장','겸손',
+        '민티','여론조사','뉴스연구소','해장토론','법률위원회','데이터천국','여의도외전','한판브리핑','뉴스브리핑','직격인터뷰',
+        '월요일','화요일','수요일','목요일','금요일','토요일','일요일','속내','압박','핵심','쟁점','이슈','요약'
+      ]);
+      const nonNameSuffixes = ['당','대','부','청','원','위','국','실','회','단','팀','처','소','관','일보','신문','방송','뉴스','저널','시사','정치','경제','사회','토론','브리핑','연구소','위원회','총회','선언','공장'];
+      const knownNicknames = new Set(['거의없다','라이너','헬마우스','MC장원','기추자','슈카']);
+      const roleWords = '국회의원|의원|교수|변호사|기자|평론가|시사평론가|정치평론가|소장|부소장|위원장|부위원장|비대위원장|위원|대변인|수석대변인|당대표|대표|원장|부원장|박사|작가|앵커|피디|PD|특파원|사무총장|장관|차관|지사|도지사|시장|구청장|총장|논설위원|편집장|국장|부장|팀장|연구원|연구위원|칼럼니스트|유튜버|방송인|아나운서|감독|강사|의사|판사|검사|총리|대사|사령관|최고위원|원내대표|비서관|보좌관|역사학자|서양사학자';
+      const nameRoleRe = new RegExp(`(?<![가-힣])([가-힣]{2,4})(?:\\s+(?:전|현|신임|前|現))?(?:\\s+[가-힣A-Za-z0-9·]+){0,3}?\\s+(?:${roleWords})(?![가-힣])`, 'g');
+      const nameDirectRoleRe = new RegExp(`(?<![가-힣])([가-힣]{2,4})\\s*(?:전\\s*|현\\s*)?(?:${roleWords})(?![가-힣])`, 'g');
+      const leadingDecorRe = /^[\ufe0e\ufe0f\u200b\ufeff☑✅✔■▪▫▶▷●•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺\-\*\s]+/;
+      const noiseRe = /(구독|좋아요|알림|댓글|후원|멤버십|광고|문의|제보|홈페이지|다운로드|재생목록|인스타그램|페이스북|트위터|카카오|톡채널|저작권|무단|재배포|copyright|http:\/\/|https:\/\/|www\.|mailto:|@|문자\s*참여|단문\s*\d+원|장문\s*\d+원|샵\s*\d+|#\d{4}|유튜브\s*검색|팟빵|공식\s*계정|협찬|제작\s*지원|시청해\s*주셔서|함께해\s*주셔서)/i;
+      const genericTags = new Set(['구독','좋아요','알림설정','풀영상','풀버전','라이브','생방송','다시보기','하이라이트','유튜브','라디오','시사','뉴스','정치','오늘의뉴스','실시간','본방','full','live','shorts','쇼츠']);
 
-      for (const line of rawLines) {
-        let s = line.replace(/^[☑✅✔■▪▶▷●•\-\*\s]+/, '').trim();
+      const hostNames = new Set();
+      if (host) {
+        const chHost = String(host).replace(/\([^)]*\)/g, '').trim();
+        if (chHost) hostNames.add(chHost);
+      }
+      const chOwner = String(channelName || '').match(/^([가-힣]{2,4})의\s+/);
+      if (chOwner) hostNames.add(chOwner[1]);
+
+      const isValidName = (tok, allowTwo = true) => {
+        const t = String(tok || '').trim();
+        if (!t || hostNames.has(t)) return false;
+        if (knownNicknames.has(t)) return true;
+        if (!/^[가-힣]{2,4}$/.test(t)) return false;
+        if (t.length === 2 && !allowTwo) return false;
+        if (stopwords.has(t)) return false;
+        if (t.length >= 3 && nonNameSuffixes.some(s => t.endsWith(s))) return false;
+        if (!surnames.has(t[0])) return false;
+        return true;
+      };
+
+      const extractChunkNames = (chunk) => {
+        const out = [];
+        const parts = String(chunk || '').split(/[·•ㆍ,&/+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])/);
+        for (const rawPart of parts) {
+          const p = rawPart.replace(leadingDecorRe, '').replace(/^[:：\-–|]+\s*/, '').trim();
+          if (!p) continue;
+          const mPlain = p.match(/^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2})(?:\s*\([^)]{1,15}\))?$/);
+          if (mPlain && isValidName(mPlain[1], true)) { out.push(mPlain[1]); continue; }
+          nameRoleRe.lastIndex = 0;
+          const mRole = nameRoleRe.exec(p);
+          if (mRole && isValidName(mRole[1], false)) { out.push(mRole[1]); continue; }
+          nameDirectRoleRe.lastIndex = 0;
+          const mDRole = nameDirectRoleRe.exec(p);
+          if (mDRole && isValidName(mDRole[1], true)) { out.push(mDRole[1]); continue; }
+        }
+        return out;
+      };
+
+      const fullText = `${title || ''}\n${desc || ''}`;
+      const panelSet = new Set();
+      const addPanel = (n, allowTwo = true) => { if (isValidName(n, allowTwo)) panelSet.add(n); };
+
+      // 1) Parenthesized/bracketed groups
+      for (const gm of fullText.matchAll(/[\(\[]([^()\[\]]{2,80})[\)\]]/g)) {
+        const grp = gm[1];
+        if (/\d{1,2}:\d{2}/.test(grp) || grp.length <= 2) continue;
+        extractChunkNames(grp).forEach(n => addPanel(n, true));
+      }
+      // 2) Explicit Name + Affiliation + Role
+      nameRoleRe.lastIndex = 0;
+      let mr;
+      while ((mr = nameRoleRe.exec(fullText)) !== null) addPanel(mr[1], false);
+      nameDirectRoleRe.lastIndex = 0;
+      while ((mr = nameDirectRoleRe.exec(fullText)) !== null) addPanel(mr[1], true);
+      // 3) Line-level cast lists
+      for (const rawLine of fullText.split('\n')) {
+        const l = rawLine.replace(leadingDecorRe, '').replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
+        if (!l || l.startsWith('#') || noiseRe.test(l)) continue;
+        const mLabel = l.match(/(?:출연진?|패널|게스트|인터뷰|초대석|대담)\s*[:：\-](.+)$/);
+        if (mLabel) extractChunkNames(mLabel[1]).forEach(n => addPanel(n, true));
+        else if (/[·X×&]/.test(l) && l.length <= 100) extractChunkNames(l).forEach(n => addPanel(n, true));
+      }
+
+      // Hashtags (description/title first, apiTags fallback)
+      const chCompact = String(channelName || '').replace(/\s+/g, '').toLowerCase();
+      const hashtags = [];
+      const seenTags = new Set();
+      const addTag = (raw) => {
+        const t = String(raw || '').replace(/^#+/, '').replace(/[^\w가-힣A-Za-z0-9_]/g, '').trim();
+        if (!t || t.length < 2 || t.length > 20 || /^\d+$/.test(t)) return;
+        const tl = t.toLowerCase();
+        if (genericTags.has(tl) || tl === chCompact || seenTags.has(tl)) return;
+        seenTags.add(tl);
+        hashtags.push(t);
+      };
+      for (const hm of `${desc || ''}\n${title || ''}`.matchAll(/#([가-힣A-Za-z0-9_]{2,20})/g)) addTag(hm[1]);
+      if (hashtags.length < 3 && Array.isArray(apiTags)) {
+        for (const t of apiTags) {
+          const clean = String(t || '').replace(/\s+/g, '');
+          if (clean.length <= 14) addTag(clean);
+          if (hashtags.length >= 8) break;
+        }
+      }
+
+      // Clean core topics + smart 1부/2부/3부 grouping
+      const partHeaderRe = /^(?:[\[\(【<]?\s*(\d+\s*부(?:\s*\([^)]*\))?)\s*[\]\)】>]?)\s*[:：\-–|]?\s*(.*)$/;
+      const cleaned = [];
+      const seenLines = new Set();
+      for (const rawLine of (desc || '').split('\n')) {
+        const noHash = rawLine.replace(/#[가-힣A-Za-z0-9_]+/g, '').trim();
+        if (!noHash || noiseRe.test(noHash)) continue;
+        let s = noHash.replace(leadingDecorRe, '').trim();
         if (!s || s.length < 3) continue;
-        if (s.startsWith('#') || noiseRe.test(s)) continue;
-        if (/^\d{4}년?\s*\d{1,2}월\s*\d{1,2}일/.test(s) && s.length < 35) continue;
-        if (/^\d{1,2}월\s*\d{1,2}일\s*[월화수목금토일]요일/.test(s) && s.length < 35) continue;
+        if (/^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*[월화수목금토일]요일)?/.test(s) && s.length < 45) continue;
+        if (/^\d{1,2}\/\d{1,2}\s*\([월화수목금토일]\)/.test(s) && s.length < 35) continue;
+        if (channelName && s.replace(/\s+/g, '') === String(channelName).replace(/\s+/g, '')) continue;
+        if (/^(?:출연진?|패널|게스트|진행자?)\s*[:：]/.test(s)) continue;
         s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
-        if (!s || seen.has(s)) continue;
-        seen.add(s);
+        if (!s || s.length < 3 || /^(?:오프닝|클로징|엔딩|인사|광고|노래|음악|오프닝\s*토크|마무리|예고)$/.test(s)) continue;
+        s = s.replace(/^[:：\-–|]\s*/, '').trim();
+        if (!s || seenLines.has(s)) continue;
+        seenLines.add(s);
         cleaned.push(s);
       }
 
       const topics = [];
       for (let i = 0; i < cleaned.length; i++) {
-        const curr = cleaned[i];
-        if (partOnlyRe.test(curr) && i + 1 < cleaned.length && !partOnlyRe.test(cleaned[i + 1])) {
-          topics.push(`[${curr}] ${cleaned[i + 1]}`);
-          i++;
+        const pm = cleaned[i].match(partHeaderRe);
+        if (pm) {
+          const partLabel = pm[1].replace(/\s*\([^)]*\)/g, '').trim();
+          const rest = pm[2].trim();
+          const chunks = rest ? [rest] : [];
+          let j = i + 1;
+          while (j < cleaned.length && chunks.length < 2 && !partHeaderRe.test(cleaned[j])) {
+            chunks.push(cleaned[j]);
+            j++;
+          }
+          topics.push(chunks.length ? `[${partLabel}] ${chunks.join(' — ')}` : `[${partLabel}]`);
+          i = j - 1;
         } else {
-          topics.push(curr);
+          topics.push(cleaned[i]);
         }
       }
 
-      const finalTopics = topics.slice(0, 12).map(t => t.slice(0, 140));
-      const panelRegex = /([가-힣]{2,4})\s*(?:전\s*)?(?:의원|교수|변호사|기자|평론가|소장|위원장|위원|대변인|대표|원장|박사|작가|앵커|피디|PD|특파원)/g;
-      const panelSet = new Set();
-      let pm;
-      const fullText = `${title || ''}\n${desc || ''}`;
-      while ((pm = panelRegex.exec(fullText)) !== null) {
-        if (pm[1] && pm[1].length >= 2) panelSet.add(pm[1]);
+      let finalTopics = topics.slice(0, 12).map(t => t.slice(0, 160));
+      if (!finalTopics.length && title) {
+        const tc = String(title).replace(/^\[[^\]]+\]\s*/, '').trim();
+        const splitParts = tc.split(/\s*[/|ㅣ]\s*/).map(p => p.trim()).filter(p => p.length >= 4);
+        finalTopics = splitParts.length >= 2 ? splitParts.slice(0, 6) : [String(title).slice(0, 140)];
       }
 
       return {
         title: (title || finalTopics[0] || '오늘의 시사 방송').slice(0, 120),
         panels: [...panelSet].slice(0, 15),
-        topics: finalTopics.length ? finalTopics : [title || '주요 시사 현안 점검']
+        topics: finalTopics.length ? finalTopics : [title || '주요 시사 현안 점검'],
+        hashtags: hashtags.slice(0, 8)
       };
     }
 
@@ -3182,7 +3352,18 @@
         return `<button onclick="togglePanelist('${escapeJsSingle(name)}'); closeDetailModal();" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">${escapeHtml(raw)}</button>`;
       }).join('');
 
-      document.getElementById('detailTopics').innerHTML = (ch.topics || []).map(t => `<li class="flex items-start gap-2"><span class="text-slate-400">▪</span><span>${escapeHtml(t)}</span></li>`).join('');
+      document.getElementById('detailTopics').innerHTML = (ch.topics || []).map(t => `<li class="flex items-start gap-2"><span class="text-slate-400 shrink-0">▪</span><div>${formatTopicLineHtml(t)}</div></li>`).join('');
+
+      const hashWrap = document.getElementById('detailHashtagsWrap');
+      const hashList = document.getElementById('detailHashtags');
+      if (hashWrap && hashList) {
+        if ((ch.hashtags || []).length) {
+          hashWrap.classList.remove('hidden');
+          hashList.innerHTML = (ch.hashtags || []).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}'); closeDetailModal();" class="px-2 py-1 rounded-md bg-blue-50 dark:bg-blue-950/40 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">#${escapeHtml(tag)}</button>`).join('');
+        } else {
+          hashWrap.classList.add('hidden');
+        }
+      }
 
       const prevWrap = document.getElementById('detailPrevWrap');
       const prevBody = document.getElementById('detailPrevBody');
