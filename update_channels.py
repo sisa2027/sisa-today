@@ -39,6 +39,7 @@ STOPWORDS = {
     "사회어때", "언론어때", "스포츠공장", "트렌드", "백세위원회", "퍼니포", "겸손NSC", "사이다", "헤드라인", "시네마",
     "인사말", "문자", "참여", "유료", "무료", "단문", "장문", "구독", "좋아요", "알림", "후원", "광고", "제보", "직격인터뷰",
     "월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일", "속내", "압박", "핵심", "쟁점", "이슈", "요약",
+    "연장방송", "다시보기", "다시듣기", "보이는라디오", "실시간", "생중계", "제작진", "연출", "구성작가", "방송안내",
 }
 
 BAD_TWO_CHAR = {
@@ -67,7 +68,7 @@ BAD_TWO_CHAR = {
     "조선", "원전", "핵잠", "미군", "철수", "전작", "계엄", "내란", "특검", "청문", "국감", "국조", "예산",
     "추경", "세금", "감세", "증세", "복지", "연금", "배당", "의료", "교육", "노동", "환경", "기후", "인공",
     "코딩", "복고", "치매", "건강", "영화", "리뷰", "추천", "인물", "역사", "세계", "국제", "구성", "진행",
-    "출연", "참여", "연결", "코너", "방영", "편성", "시간", "오프", "클로", "엔딩"
+    "출연", "참여", "연결", "코너", "방영", "편성", "시간", "오프", "클로", "엔딩", "연장", "방송", "유료",
 }
 
 NON_NAME_SUFFIXES = (
@@ -79,11 +80,11 @@ NON_NAME_SUFFIXES = (
 KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카"}
 
 ROLE_WORDS = (
-    r"국회의원|의원|교수|변호사|기자|평론가|시사평론가|정치평론가|소장|부소장|위원장|부위원장|비대위원장|위원|대변인|수석대변인|"
-    r"당대표|대표|원장|부원장|박사|작가|앵커|피디|PD|특파원|사무총장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|"
-    r"논설실장|편집장|편집국장|보도국장|국장|부장|차장|팀장|연구원|선임연구원|연구위원|칼럼니스트|유튜버|방송인|아나운서|"
-    r"감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|원내대표|"
-    r"정책위의장|수석|비서관|보좌관|역사학자|서양사학자|철학자|사회학자|경제학자|군사전문가|외교전문가|변리사|애널리스트"
+    r"국회의원|의원|교수|변호사|기자|(?:[가-힣]{0,3})평론가|(?:[가-힣]{0,3})전문가|(?:[가-힣]{0,3})학자|소장|부소장|"
+    r"(?:[가-힣]{0,3})위원장|부위원장|위원|수석대변인|대변인|당대표|원내대표|대표|원장|부원장|박사|작가|앵커|피디|PD|"
+    r"특파원|사무총장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|"
+    r"차장|팀장|선임연구원|연구원|연구위원|칼럼니스트|유튜버|방송인|아나운서|감독|강사|의사|약사|회계사|세무사|노무사|"
+    r"판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트"
 )
 
 NAME_ROLE_RE = re.compile(
@@ -95,17 +96,29 @@ NAME_DIRECT_ROLE_RE = re.compile(
 
 GENERIC_HASHTAGS = {
     "구독", "좋아요", "알림설정", "풀영상", "풀버전", "라이브", "생방송", "다시보기", "하이라이트",
-    "유튜브", "라디오", "시사", "뉴스", "정치", "오늘의뉴스", "실시간", "본방", "full", "live", "shorts", "쇼츠"
+    "유튜브", "라디오", "시사", "뉴스", "정치", "오늘의뉴스", "실시간", "본방", "full", "live", "shorts", "쇼츠",
+    "mbc", "kbs", "sbs", "cbs", "ytn", "bbs", "cpbc", "표준fm", "러브fm", "보이는라디오"
 }
 
 NOISE_LINE_RE = re.compile(
-    r"(구독|좋아요|알림|댓글|후원|멤버십|광고|문의|제보|홈페이지|다운로드|재생목록|인스타그램|페이스북|트위터|카카오|톡채널|저작권|무단|재배포|copyright|http://|https://|www\.|mailto:|@|문자\s*참여|단문\s*\d+원|장문\s*\d+원|샵\s*\d+|#\d{4}|유튜브\s*검색|팟빵|애플\s*팟캐스트|스포티파이|공식\s*계정|협찬|제작\s*지원|시청해\s*주셔서|함께해\s*주셔서|오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내)",
+    r"(구독|좋아요|알림\s*설정|댓글|후원|멤버십|광고\s*문의|제보\s*[:：]|홈페이지|다운로드|재생목록|인스타그램|페이스북|트위터|카카오톡?|톡채널|"
+    r"저작권|무단\s*전재|재배포|copyright|http://|https://|www\.|mailto:|@|"
+    r"문자\s*(?:참여|번호|상담|사연|접수)|단문\s*\d+원|장문\s*\d+원|짧은\s*글\s*\d+원|긴\s*글\s*\d+원|유료\s*문자|정보\s*이용료|샵\s*\d+|#\d{4}|"
+    r"유튜브\s*검색|팟빵|애플\s*팟캐스트|스포티파이|공식\s*계정|협찬|제작\s*지원|시청해\s*주셔서|함께해\s*주셔서|많은\s*(?:시청|청취|관심|참여)|"
+    r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|"
+    r"표준\s*FM\s*\d|러브\s*FM\s*\d|FM\s*\d{2,3}\.\d|\d{2,3}\.\d\s*MHz|미니\s*앱|레인보우\s*앱|고릴라\s*앱|콩\s*앱|보이는\s*라디오\s*안내|"
+    r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|저녁)\s*\d{1,2}시|"
+    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|제작\s*[:：]|연출\s*[:：]|작가\s*[:：]|기술\s*[:：]|진행\s*[:：]|MC\s*[:：])",
     re.IGNORECASE,
 )
 
 LEADING_DECOR_RE = re.compile(r"^[\ufe0e\ufe0f\u200b\ufeff☑✅✔■▪▫▶▷●•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺\-\*\s]+")
 PART_HEADER_RE = re.compile(r"^(?:[\[\(【<]?\s*(\d+\s*부(?:\s*\([^)]*\))?)\s*[\]\)】>]?)\s*[:：\-–|]?\s*(.*)$")
 TIME_PREFIX_RE = re.compile(r"^(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–|/:]?\s*(.*)$")
+FILLER_CHAPTER_RE = re.compile(
+    r"^(?:오프닝|클로징|엔딩|인사|인사말|광고|노래|음악|오프닝\s*토크|마무리|예고|대기|대기화면|방송\s*시작|방송\s*종료|인트로|아웃트로|쉬는\s*시간|중간\s*광고|1부\s*끝|2부\s*끝|3부\s*끝|4부\s*끝|하이라이트)$",
+    re.IGNORECASE,
+)
 
 
 def api_get(url):
@@ -132,9 +145,18 @@ def format_duration(sec, is_live=False):
 
 
 def is_live_video(v):
-    state = (v.get("snippet") or {}).get("liveBroadcastContent")
+    state = (v.get("snippet") or {}).get("liveBroadcastContent") or "none"
     details = v.get("liveStreamingDetails") or {}
-    return state == "live" or (bool(details.get("actualStartTime")) and not details.get("actualEndTime"))
+    if details.get("actualEndTime"):
+        return False
+    if state == "live":
+        return True
+    if state == "upcoming":
+        return False
+    sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+    if sec > 0:
+        return False
+    return bool(details.get("actualStartTime")) and not details.get("actualEndTime")
 
 
 def get_video_ts(v):
@@ -243,7 +265,7 @@ def extract_panels(title, desc, host="", channel_name=""):
             for n in extract_names_from_chunk(l, host_names):
                 add_name(n)
 
-    return panels[:15]
+    return panels[:18]
 
 
 def extract_hashtags(title, desc, api_tags=None, channel_name=""):
@@ -269,7 +291,7 @@ def extract_hashtags(title, desc, api_tags=None, channel_name=""):
     for m in re.findall(r"#([가-힣A-Za-z0-9_]{2,20})", f"{desc or ''}\n{title or ''}"):
         add_tag(m)
 
-    # 2순위: 설명글 해시태그가 부족할 때 유튜브 영상 태그(snippet.tags) 보조 활용
+    # 2순위: 설명글 해시태그가 적을 때 유튜브 영상 태그(snippet.tags) 보조 활용
     if len(tags) < 3 and api_tags:
         for t in api_tags:
             clean = re.sub(r"\s+", "", str(t))
@@ -292,6 +314,8 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
     for line in raw_lines:
         if not line:
             continue
+        if re.fullmatch(r"[\-=*_~·•━─═\s]{3,}", line):
+            continue
         line_no_hash = re.sub(r"#[가-힣A-Za-z0-9_]+", "", line).strip()
         if not line_no_hash or NOISE_LINE_RE.search(line_no_hash):
             continue
@@ -300,11 +324,13 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
         if not s or len(s) < 3:
             continue
 
-        if re.match(r"^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*[월화수목금토일]요일)?", s) and len(s) < 45:
+        if re.match(r"^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*[월화수목금토일]요일)?", s) and len(s) < 48:
             continue
-        if re.match(r"^\d{1,2}/\d{1,2}\s*\([월화수목금토일]\)", s) and len(s) < 35:
+        if re.match(r"^\d{1,2}/\d{1,2}\s*\([월화수목금토일]\)", s) and len(s) < 40:
             continue
         if channel_name and re.sub(r"\s+", "", s) == re.sub(r"\s+", "", channel_name):
+            continue
+        if title and re.sub(r"\s+", "", s) == re.sub(r"\s+", "", title):
             continue
         if re.match(r"^(?:출연진?|패널|게스트|진행자?)\s*[:：]", s):
             continue
@@ -314,7 +340,7 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
             s = tm.group(2).strip()
         if not s or len(s) < 3:
             continue
-        if re.fullmatch(r"(오프닝|클로징|엔딩|인사|광고|노래|음악|오프닝\s*토크|마무리|예고)", s):
+        if FILLER_CHAPTER_RE.fullmatch(s):
             continue
 
         s = re.sub(r"^[:：\-–|]\s*", "", s).strip()
@@ -323,6 +349,7 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
         seen.add(s)
         cleaned.append(s)
 
+    # 1부/2부/3부/4부 구조는 각 부 아래 모든 줄을 누락 없이 묶기
     topics = []
     i = 0
     while i < len(cleaned):
@@ -331,37 +358,57 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
         if pm:
             part_label = re.sub(r"\s*\([^)]*\)", "", pm.group(1)).strip()
             rest = pm.group(2).strip()
-            chunks = [rest] if rest else []
+            part_lines = [rest] if rest else []
             j = i + 1
-            while j < len(cleaned) and len(chunks) < 2:
-                nxt = cleaned[j]
-                if PART_HEADER_RE.match(nxt):
-                    break
-                chunks.append(nxt)
+            while j < len(cleaned) and not PART_HEADER_RE.match(cleaned[j]):
+                part_lines.append(cleaned[j])
                 j += 1
-            if chunks:
-                topics.append(f"[{part_label}] " + " — ".join(chunks))
-            else:
+
+            if not part_lines:
                 topics.append(f"[{part_label}]")
+            elif len(part_lines) <= 3 and sum(len(x) for x in part_lines) <= 220:
+                topics.append(f"[{part_label}] " + " — ".join(part_lines))
+            else:
+                for pl in part_lines:
+                    topics.append(f"[{part_label}] {pl}")
             i = j
             continue
         topics.append(curr)
         i += 1
 
-    topics = [t[:160] for t in topics[:12]]
+    # 최대 40줄, 줄당 280자까지 보존 (하단 잘림 방지)
+    topics = [t[:280] for t in topics[:40]]
     if not topics and title:
         title_clean = re.sub(r"^\[[^\]]+\]\s*", "", title).strip()
         parts = [p.strip() for p in re.split(r"\s*[/|ㅣ]\s*", title_clean) if len(p.strip()) >= 4]
-        topics = parts[:6] if len(parts) >= 2 else [title[:140]]
+        topics = parts[:10] if len(parts) >= 2 else [title[:200]]
 
     return panels, topics, hashtags
 
 
-def fetch_playlist_videos(playlist_id, max_results, cache):
+def fetch_videos_by_ids(video_ids, cache_by_id):
+    need = [vid for vid in dict.fromkeys(video_ids) if vid and vid not in cache_by_id]
+    for start in range(0, len(need), 50):
+        batch = need[start:start + 50]
+        vq = urllib.parse.urlencode({
+            "part": "snippet,contentDetails,liveStreamingDetails",
+            "id": ",".join(batch),
+            "key": API_KEY,
+        })
+        try:
+            v_data = api_get(f"https://www.googleapis.com/youtube/v3/videos?{vq}")
+            for item in v_data.get("items") or []:
+                cache_by_id[item["id"]] = item
+        except Exception:
+            pass
+    return {vid: cache_by_id[vid] for vid in video_ids if vid in cache_by_id}
+
+
+def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache):
     if not playlist_id:
         return []
-    if playlist_id in cache:
-        return cache[playlist_id]
+    if playlist_id in pl_cache:
+        return pl_cache[playlist_id]
 
     q = urllib.parse.urlencode({
         "part": "snippet,contentDetails",
@@ -372,7 +419,7 @@ def fetch_playlist_videos(playlist_id, max_results, cache):
     try:
         pl_data = api_get(f"https://www.googleapis.com/youtube/v3/playlistItems?{q}")
     except Exception:
-        cache[playlist_id] = []
+        pl_cache[playlist_id] = []
         return []
 
     vids = []
@@ -382,22 +429,12 @@ def fetch_playlist_videos(playlist_id, max_results, cache):
             vids.append(vid)
 
     if not vids:
-        cache[playlist_id] = []
+        pl_cache[playlist_id] = []
         return []
 
-    vq = urllib.parse.urlencode({
-        "part": "snippet,contentDetails,liveStreamingDetails",
-        "id": ",".join(vids),
-        "key": API_KEY,
-    })
-    try:
-        v_data = api_get(f"https://www.googleapis.com/youtube/v3/videos?{vq}")
-    except Exception:
-        cache[playlist_id] = []
-        return []
-
-    items = sorted(v_data.get("items") or [], key=get_video_ts, reverse=True)
-    cache[playlist_id] = items
+    vmap = fetch_videos_by_ids(vids, vid_cache)
+    items = sorted(vmap.values(), key=get_video_ts, reverse=True)
+    pl_cache[playlist_id] = items
     return items
 
 
@@ -407,7 +444,10 @@ def find_match(videos, ch, tier):
     skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False)
 
     for v in videos:
-        title = (v.get("snippet") or {}).get("title") or ""
+        snippet = v.get("snippet") or {}
+        if snippet.get("liveBroadcastContent") == "upcoming":
+            continue
+        title = snippet.get("title") or ""
         if EXCLUDE_TITLE_RE.search(title):
             continue
         if any(ek and ek in title for ek in exclude_kws):
@@ -428,6 +468,65 @@ def find_match(videos, ch, tier):
     return None
 
 
+def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_episode=False):
+    snippet = v.get("snippet") or {}
+    title = snippet.get("title") or ch.get("title") or ""
+    desc = snippet.get("description") or ""
+    api_tags = snippet.get("tags") or []
+    panels, topics, hashtags = parse_description(
+        title,
+        desc,
+        host=ch.get("host") or "",
+        channel_name=ch.get("name") or "",
+        api_tags=api_tags,
+    )
+
+    live = is_live_video(v)
+    sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+    pub_at = (v.get("liveStreamingDetails") or {}).get("actualStartTime") or snippet.get("publishedAt") or ""
+    cand_date = get_video_kst_date(v)
+
+    if is_new_episode:
+        ch["previousBroadcast"] = {
+            "broadcastDate": ch.get("broadcastDate"),
+            "videoId": ch.get("videoId"),
+            "duration": ch.get("duration"),
+            "title": ch.get("title"),
+            "panels": list(ch.get("panels") or []),
+            "topics": list(ch.get("topics") or []),
+            "hashtags": list(ch.get("hashtags") or []),
+        }
+        ch["videoId"] = v["id"]
+        ch["broadcastDate"] = cand_date
+        ch["updatedAt"] = now_iso
+
+    # 같은 영상이어도 제목·라이브 종료 상태·재생시간·설명글은 항상 최신화
+    ch["title"] = title
+    ch["isLiveNow"] = live
+    ch["duration"] = format_duration(sec, live)
+    if source:
+        ch["lastSyncSource"] = source
+    if pub_at:
+        ch["videoPublishedAt"] = pub_at
+    if live:
+        ch["broadcastDate"] = today_kst
+    if len(desc.strip()) >= 10:
+        ch["rawDescription"] = desc.strip()[:2500]
+        if panels:
+            ch["panels"] = panels
+        if topics:
+            ch["topics"] = topics
+    elif is_new_episode:
+        ch["rawDescription"] = desc.strip()[:2500]
+        if panels:
+            ch["panels"] = panels
+        if topics:
+            ch["topics"] = topics
+    if hashtags:
+        ch["hashtags"] = hashtags
+    ch["liveNote"] = ""
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("YT_API_KEY 환경변수가 설정되지 않았습니다.")
@@ -435,24 +534,24 @@ def main():
     with open(CHANNELS_PATH, "r", encoding="utf-8") as f:
         channels = json.load(f)
 
-    missing = [c for c in channels if not str(c.get("channelId") or "").startswith("UC") and c.get("videoId")]
-    if missing:
-        ids = list(dict.fromkeys(c["videoId"] for c in missing))[:50]
-        q = urllib.parse.urlencode({"part": "snippet", "id": ",".join(ids), "key": API_KEY})
-        try:
-            data = api_get(f"https://www.googleapis.com/youtube/v3/videos?{q}")
-            vmap = {v["id"]: (v.get("snippet") or {}).get("channelId") for v in data.get("items") or []}
-            for c in missing:
-                cid = vmap.get(c["videoId"])
-                if cid and cid.startswith("UC"):
-                    c["channelId"] = cid
-        except Exception:
-            pass
-
-    cache = {}
+    vid_cache = {}
+    pl_cache = {}
     today_kst = datetime.now(KST).strftime("%Y-%m-%d")
     now_iso = datetime.now(KST).isoformat()
 
+    # 1단계: 현재 등록된 모든 videoId를 1회 배치 호출로 최신화 (제목 수정·라이브 종료·설명글 갱신)
+    existing_vids = [c.get("videoId") for c in channels if c.get("videoId")]
+    current_vmap = fetch_videos_by_ids(existing_vids, vid_cache)
+    for ch in channels:
+        vid = ch.get("videoId")
+        if vid and vid in current_vmap:
+            v = current_vmap[vid]
+            cid = (v.get("snippet") or {}).get("channelId")
+            if cid and cid.startswith("UC") and not str(ch.get("channelId") or "").startswith("UC"):
+                ch["channelId"] = cid
+            apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False)
+
+    # 2단계: 재생목록 -> 실시간 탭 -> 업로드 순으로 새 회차 탐색
     for ch in channels:
         mode = ch.get("syncMode") or "auto"
         tiers = []
@@ -467,7 +566,7 @@ def main():
         matched = None
         source = ""
         for tier, pid, max_r, label in tiers:
-            items = fetch_playlist_videos(pid, max_r, cache)
+            items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache)
             found = find_match(items, ch, tier)
             if found:
                 matched = found
@@ -477,64 +576,20 @@ def main():
         if not matched:
             continue
 
-        snippet = matched.get("snippet") or {}
-        title = snippet.get("title") or ch.get("title")
-        desc = snippet.get("description") or ""
-        api_tags = snippet.get("tags") or []
-        panels, topics, hashtags = parse_description(
-            title,
-            desc,
-            host=ch.get("host") or "",
-            channel_name=ch.get("name") or "",
-            api_tags=api_tags,
-        )
-
-        live = is_live_video(matched)
-        sec = parse_iso_duration_sec((matched.get("contentDetails") or {}).get("duration"))
-        pub_at = (matched.get("liveStreamingDetails") or {}).get("actualStartTime") or snippet.get("publishedAt") or ""
         cand_date = get_video_kst_date(matched)
         curr_date = ch.get("broadcastDate") or "1970-01-01"
+        cand_ts = get_video_ts(matched)
+        curr_ts = 0
+        if ch.get("videoPublishedAt"):
+            try:
+                curr_ts = datetime.fromisoformat(ch["videoPublishedAt"].replace("Z", "+00:00")).timestamp()
+            except Exception:
+                curr_ts = 0
 
         if matched["id"] == ch.get("videoId"):
-            ch["isLiveNow"] = live
-            ch["lastSyncSource"] = source
-            ch["duration"] = format_duration(sec, live)
-            if pub_at:
-                ch["videoPublishedAt"] = pub_at
-            if live:
-                ch["broadcastDate"] = today_kst
-            if len(desc.strip()) >= 15:
-                if panels:
-                    ch["panels"] = panels
-                if topics:
-                    ch["topics"] = topics
-            if hashtags:
-                ch["hashtags"] = hashtags
-            ch["liveNote"] = ""
-        elif cand_date >= curr_date:
-            ch["previousBroadcast"] = {
-                "broadcastDate": ch.get("broadcastDate"),
-                "videoId": ch.get("videoId"),
-                "duration": ch.get("duration"),
-                "title": ch.get("title"),
-                "panels": list(ch.get("panels") or []),
-                "topics": list(ch.get("topics") or []),
-                "hashtags": list(ch.get("hashtags") or []),
-            }
-            ch["videoId"] = matched["id"]
-            ch["broadcastDate"] = cand_date
-            ch["duration"] = format_duration(sec, live)
-            ch["isLiveNow"] = live
-            ch["videoPublishedAt"] = pub_at
-            ch["lastSyncSource"] = source
-            ch["title"] = title
-            if panels:
-                ch["panels"] = panels
-            if topics:
-                ch["topics"] = topics
-            ch["hashtags"] = hashtags
-            ch["liveNote"] = ""
-            ch["updatedAt"] = now_iso
+            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False)
+        elif cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
+            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=True)
 
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(channels, f, ensure_ascii=False, indent=2)
