@@ -481,37 +481,45 @@ def fetch_top_comments(video_id, cache_comments, max_comments=3):
     return results
 
 
-def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache):
+def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache, max_pages=1):
     if not playlist_id:
         return []
-    if playlist_id in pl_cache:
-        return pl_cache[playlist_id]
-
-    q = urllib.parse.urlencode({
-        "part": "snippet,contentDetails",
-        "maxResults": max_results,
-        "playlistId": playlist_id,
-        "key": API_KEY,
-    })
-    try:
-        pl_data = api_get(f"https://www.googleapis.com/youtube/v3/playlistItems?{q}")
-    except Exception:
-        pl_cache[playlist_id] = []
-        return []
+    cache_key = (playlist_id, max_pages)
+    if cache_key in pl_cache:
+        return pl_cache[cache_key]
 
     vids = []
-    for it in pl_data.get("items") or []:
-        vid = (it.get("contentDetails") or {}).get("videoId") or ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId")
-        if vid and vid not in vids:
-            vids.append(vid)
+    page_token = ""
+    per_page = min(max(int(max_results or 50), 1), 50)
+    for _ in range(max_pages):
+        params = {
+            "part": "snippet,contentDetails",
+            "maxResults": per_page,
+            "playlistId": playlist_id,
+            "key": API_KEY,
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        q = urllib.parse.urlencode(params)
+        try:
+            pl_data = api_get(f"https://www.googleapis.com/youtube/v3/playlistItems?{q}")
+        except Exception:
+            break
+        for it in pl_data.get("items") or []:
+            vid = (it.get("contentDetails") or {}).get("videoId") or ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId")
+            if vid and vid not in vids:
+                vids.append(vid)
+        page_token = pl_data.get("nextPageToken") or ""
+        if not page_token:
+            break
 
     if not vids:
-        pl_cache[playlist_id] = []
+        pl_cache[cache_key] = []
         return []
 
     vmap = fetch_videos_by_ids(vids, vid_cache)
     items = sorted(vmap.values(), key=get_video_ts, reverse=True)
-    pl_cache[playlist_id] = items
+    pl_cache[cache_key] = items
     return items
 
 
@@ -644,10 +652,31 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
             ch["viewCount"] = int(stats["viewCount"])
         except Exception:
             pass
+    live_details = v.get("liveStreamingDetails") or {}
+    if live:
+        try:
+            ch["concurrentViewers"] = int(live_details.get("concurrentViewers") or 0)
+        except Exception:
+            ch["concurrentViewers"] = 0
+    else:
+        ch["concurrentViewers"] = 0
+
+    # 댓글은 할당량 절약을 위해 새 회차이거나 댓글이 비어 있거나 2시간 경과 시에만 갱신
     if comments_cache is not None and v.get("id"):
-        top_c = fetch_top_comments(v["id"], comments_cache, max_comments=3)
-        if top_c:
-            ch["topComments"] = top_c
+        need_comments = is_new_episode or not ch.get("topComments")
+        if not need_comments:
+            last_c_iso = ch.get("commentsUpdatedAt") or ""
+            try:
+                last_c_dt = datetime.fromisoformat(last_c_iso.replace("Z", "+00:00"))
+                if (datetime.now(KST) - last_c_dt).total_seconds() >= 7200:
+                    need_comments = True
+            except Exception:
+                need_comments = True
+        if need_comments:
+            top_c = fetch_top_comments(v["id"], comments_cache, max_comments=3)
+            if top_c:
+                ch["topComments"] = top_c
+            ch["commentsUpdatedAt"] = now_iso
     ch["liveNote"] = ""
 
 
@@ -760,7 +789,134 @@ def is_full_archive_video(v, ch, tier):
     return False
 
 
-def build_analytics(archive_map, channels, today_kst, now_iso):
+def discover_rising_channels(existing_channels, vid_cache):
+    """Discover high-performing or rising Korean current-affairs YouTube channels not yet registered.
+    Costs ~202 units total (2 search.list + 1 videos.list + 1 channels.list). Called at most once every 12h.
+    """
+    existing_cids = {c.get("channelId") for c in existing_channels if c.get("channelId")}
+    existing_names = {re.sub(r"\s+", "", c.get("name") or "").lower() for c in existing_channels}
+    published_after = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    queries = [
+        "시사 정치 풀영상 OR 라이브",
+        "정치 시사 토론 분석",
+    ]
+    cand_vids = []
+    seen_vids = set()
+    for q_text in queries:
+        q = urllib.parse.urlencode({
+            "part": "snippet",
+            "type": "video",
+            "q": q_text,
+            "order": "viewCount",
+            "publishedAfter": published_after,
+            "videoDuration": "long",
+            "regionCode": "KR",
+            "relevanceLanguage": "ko",
+            "maxResults": 25,
+            "key": API_KEY,
+        })
+        try:
+            res = api_get(f"https://www.googleapis.com/youtube/v3/search?{q}")
+            for it in res.get("items") or []:
+                vid = (it.get("id") or {}).get("videoId")
+                sn = it.get("snippet") or {}
+                cid = sn.get("channelId") or ""
+                ctitle = re.sub(r"\s+", "", sn.get("channelTitle") or "").lower()
+                if not vid or not cid or vid in seen_vids:
+                    continue
+                if cid in existing_cids or ctitle in existing_names:
+                    continue
+                seen_vids.add(vid)
+                cand_vids.append(vid)
+        except Exception:
+            continue
+
+    if not cand_vids:
+        return []
+
+    vmap = fetch_videos_by_ids(cand_vids[:50], vid_cache)
+    by_channel = {}
+    for vid, v in vmap.items():
+        sn = v.get("snippet") or {}
+        cid = sn.get("channelId") or ""
+        if not cid or cid in existing_cids:
+            continue
+        title = sn.get("title") or ""
+        if EXCLUDE_TITLE_RE.search(title):
+            continue
+        sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        live = is_live_video(v)
+        if not live and sec < 900:
+            continue
+        vc = int((v.get("statistics") or {}).get("viewCount") or 0)
+        cv = int((v.get("liveStreamingDetails") or {}).get("concurrentViewers") or 0) if live else 0
+        score = max(vc, cv * 20)
+        prev = by_channel.get(cid)
+        if not prev or score > prev["score"]:
+            by_channel[cid] = {
+                "channelId": cid,
+                "channelName": sn.get("channelTitle") or "",
+                "recentVideoId": vid,
+                "recentVideoTitle": title[:120],
+                "recentVideoViews": vc,
+                "isLiveNow": live,
+                "concurrentViewers": cv,
+                "duration": format_duration(sec, live),
+                "publishedDate": get_video_kst_date(v),
+                "score": score,
+            }
+
+    if not by_channel:
+        return []
+
+    cids = list(by_channel.keys())[:50]
+    cq = urllib.parse.urlencode({
+        "part": "snippet,statistics",
+        "id": ",".join(cids),
+        "key": API_KEY,
+    })
+    ch_meta = {}
+    try:
+        cdata = api_get(f"https://www.googleapis.com/youtube/v3/channels?{cq}")
+        for item in cdata.get("items") or []:
+            ch_meta[item["id"]] = item
+    except Exception:
+        pass
+
+    results = []
+    for cid, info in by_channel.items():
+        meta = ch_meta.get(cid) or {}
+        msn = meta.get("snippet") or {}
+        mst = meta.get("statistics") or {}
+        subs = int(mst.get("subscriberCount") or 0)
+        hidden_subs = bool(mst.get("hiddenSubscriberCount"))
+        thumb = ((msn.get("thumbnails") or {}).get("medium") or (msn.get("thumbnails") or {}).get("default") or {}).get("url") or ""
+        breakout = info["score"] / max(subs, 15000) if subs > 0 else 1.0
+        rank_score = info["score"] * (1.0 + min(breakout, 3.0) * 0.35)
+        results.append({
+            "channelId": cid,
+            "channelName": msn.get("title") or info["channelName"],
+            "thumbnail": thumb,
+            "subscriberCount": 0 if hidden_subs else subs,
+            "recentVideoId": info["recentVideoId"],
+            "recentVideoTitle": info["recentVideoTitle"],
+            "recentVideoViews": info["recentVideoViews"],
+            "isLiveNow": info["isLiveNow"],
+            "concurrentViewers": info["concurrentViewers"],
+            "duration": info["duration"],
+            "publishedDate": info["publishedDate"],
+            "isBreakout": breakout >= 0.45 and subs > 0,
+            "_rankScore": rank_score,
+        })
+
+    results.sort(key=lambda x: x["_rankScore"], reverse=True)
+    for r in results:
+        r.pop("_rankScore", None)
+    return results[:6]
+
+
+def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date=""):
     now_dt = datetime.now(KST)
     d_today = today_kst
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -776,7 +932,11 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
     all_recs = list(kept.values())
 
     def make_top10(recs):
-        sorted_r = sorted(recs, key=lambda x: int(x.get("viewCount") or 0), reverse=True)
+        sorted_r = sorted(
+            recs,
+            key=lambda x: (int(x.get("viewCount") or 0), int(x.get("concurrentViewers") or 0)),
+            reverse=True,
+        )
         return [{
             "videoId": r.get("videoId"),
             "channelId": r.get("channelKey"),
@@ -787,6 +947,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
             "duration": r.get("duration"),
             "isLiveNow": bool(r.get("isLiveNow")),
             "viewCount": int(r.get("viewCount") or 0),
+            "concurrentViewers": int(r.get("concurrentViewers") or 0),
         } for r in sorted_r[:10]]
 
     daily_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_today]
@@ -798,6 +959,15 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
     weekly_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_week]
     monthly_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_month]
 
+    dates_month = sorted([r.get("broadcastDate") for r in monthly_recs if r.get("broadcastDate")])
+    archive_stats = {
+        "dailyCount": len(daily_recs),
+        "weeklyCount": len(weekly_recs),
+        "monthlyCount": len(monthly_recs),
+        "oldestDate": dates_month[0] if dates_month else "",
+        "newestDate": dates_month[-1] if dates_month else "",
+    }
+
     panel_name_set = set()
     for ch in channels:
         if ch.get("host"):
@@ -805,10 +975,26 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
         for p in (ch.get("panels") or []):
             panel_name_set.add(re.sub(r"\([^)]*\)", "", p).strip())
 
-    def aggregate_field(recs, field_name, min_videos=1, filter_panels=True):
+    # 채널별 평소 평균 조회수 기준선 (라이브 제외, 30일 기준) -> 공정한 주제별 조회수 성과 비교
+    ch_views_pool = {}
+    all_vod_views = []
+    for r in monthly_recs:
+        vc = int(r.get("viewCount") or 0)
+        if vc > 0 and not r.get("isLiveNow"):
+            ck = r.get("channelKey") or r.get("channelName") or ""
+            ch_views_pool.setdefault(ck, []).append(vc)
+            all_vod_views.append(vc)
+
+    overall_avg_views = (sum(all_vod_views) / len(all_vod_views)) if all_vod_views else 0
+    ch_baseline = {
+        ck: (sum(vs) / len(vs)) for ck, vs in ch_views_pool.items() if len(vs) >= 2
+    }
+
+    def aggregate_field(recs, field_name, min_videos=1, filter_panels=True, exclude_live_for_views=False):
         buckets = {}
         for r in recs:
             vc = int(r.get("viewCount") or 0)
+            is_live_rec = bool(r.get("isLiveNow"))
             ch_key = r.get("channelKey") or r.get("channelName") or ""
             vid_id = r.get("videoId") or ""
             seen_in_rec = set()
@@ -823,11 +1009,14 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
                     continue
                 seen_in_rec.add(il)
                 if il not in buckets:
-                    buckets[il] = {"label": item, "channels": set(), "videos": set(), "views": []}
+                    buckets[il] = {"label": item, "channels": set(), "videos": set(), "views": [], "ratios": []}
                 buckets[il]["channels"].add(ch_key)
                 buckets[il]["videos"].add(vid_id)
-                if vc > 0:
+                if vc > 0 and not (exclude_live_for_views and is_live_rec):
                     buckets[il]["views"].append(vc)
+                    base = ch_baseline.get(ch_key) or overall_avg_views
+                    if base and base > 0:
+                        buckets[il]["ratios"].append(vc / base)
         rows = []
         for b in buckets.values():
             vcnt = len(b["videos"])
@@ -835,12 +1024,14 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
             if vcnt < min_videos:
                 continue
             avg_v = int(sum(b["views"]) / len(b["views"])) if b["views"] else 0
+            perf_pct = int(round(((sum(b["ratios"]) / len(b["ratios"])) - 1.0) * 100)) if b["ratios"] else 0
             rows.append({
                 "label": b["label"],
                 "channelCount": ccnt,
                 "videoCount": vcnt,
                 "avgViews": avg_v,
                 "totalViews": sum(b["views"]),
+                "perfPct": perf_pct,
             })
         return rows
 
@@ -853,11 +1044,24 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
         reverse=True,
     )[:12]
 
-    high_view_keywords = sorted(
-        aggregate_field(weekly_recs or all_recs, "keywords", min_videos=2, filter_panels=True),
-        key=lambda x: (x["avgViews"], x["channelCount"]),
-        reverse=True,
-    )[:10]
+    # 주제별 조회수 잘 나오는 주제 vs 유독 안 나오는 주제 (라이브 제외, 채널 평균 대비 증감률 기준)
+    perf_pool = weekly_recs if len(weekly_recs) >= 20 else (monthly_recs or all_recs)
+    kw_perf = aggregate_field(perf_pool, "keywords", min_videos=2, filter_panels=True, exclude_live_for_views=True)
+    kw_with_views = [x for x in kw_perf if x["avgViews"] > 0]
+
+    pos_kws = [x for x in kw_with_views if x["perfPct"] > 0]
+    neg_kws = [x for x in kw_with_views if x["perfPct"] < 0]
+
+    if pos_kws and neg_kws:
+        high_view_keywords = sorted(pos_kws, key=lambda x: (x["perfPct"], x["avgViews"]), reverse=True)[:6]
+        low_view_keywords = sorted(neg_kws, key=lambda x: (x["perfPct"], x["avgViews"]))[:6]
+    else:
+        ordered = sorted(kw_with_views, key=lambda x: (x["perfPct"], x["avgViews"]), reverse=True)
+        mid = max(1, len(ordered) // 2)
+        high_view_keywords = ordered[:min(6, mid)]
+        high_labels = {x["label"] for x in high_view_keywords}
+        low_candidates = [x for x in ordered if x["label"] not in high_labels]
+        low_view_keywords = sorted(low_candidates, key=lambda x: (x["perfPct"], x["avgViews"]))[:6]
 
     top_hashtags = sorted(
         aggregate_field(weekly_recs or all_recs, "hashtags", min_videos=1, filter_panels=False),
@@ -885,6 +1089,9 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
     return {
         "updatedAt": now_iso,
         "dailyScope": daily_scope,
+        "lastDiscoveryAt": last_discovery_at,
+        "lastBackfillDate": last_backfill_date,
+        "archiveStats": archive_stats,
         "top10": {
             "daily": make_top10(daily_recs),
             "weekly": make_top10(weekly_recs),
@@ -893,9 +1100,11 @@ def build_analytics(archive_map, channels, today_kst, now_iso):
         "trends": {
             "hotYamas": hot_yamas,
             "highViewKeywords": high_view_keywords,
+            "lowViewKeywords": low_view_keywords,
             "topHashtags": top_hashtags,
             "topYtTags": top_yt_tags,
             "channelTagSamples": channel_tag_samples[:8],
+            "risingChannels": rising_channels or [],
         },
         "archive": kept,
     }
@@ -919,20 +1128,32 @@ def main():
         channels = json.load(f)
 
     archive_map = {}
+    prev_rising = []
+    last_discovery_at = ""
+    last_backfill_date = ""
     if os.path.exists(ANALYTICS_PATH):
         try:
             with open(ANALYTICS_PATH, "r", encoding="utf-8") as af:
                 prev_analytics = json.load(af)
-                if isinstance(prev_analytics, dict) and isinstance(prev_analytics.get("archive"), dict):
-                    archive_map = prev_analytics["archive"]
+                if isinstance(prev_analytics, dict):
+                    if isinstance(prev_analytics.get("archive"), dict):
+                        archive_map = prev_analytics["archive"]
+                    prev_rising = ((prev_analytics.get("trends") or {}).get("risingChannels")) or []
+                    last_discovery_at = prev_analytics.get("lastDiscoveryAt") or ""
+                    last_backfill_date = prev_analytics.get("lastBackfillDate") or ""
         except Exception:
             archive_map = {}
 
     vid_cache = {}
     pl_cache = {}
     comments_cache = {}
-    today_kst = datetime.now(KST).strftime("%Y-%m-%d")
-    now_iso = datetime.now(KST).isoformat()
+    now_dt = datetime.now(KST)
+    today_kst = now_dt.strftime("%Y-%m-%d")
+    now_iso = now_dt.isoformat()
+
+    # 하루 1회(또는 아카이브 영상이 100개 미만일 때) 2페이지(100개)까지 훑어 월간 TOP 10 30일치 확보
+    need_deep_backfill = (last_backfill_date != today_kst) or (len(archive_map) < 100)
+    pages_per_tier = 2 if need_deep_backfill else 1
 
     def record_video_in_archive(ch, v):
         vid_id = v.get("id")
@@ -940,6 +1161,7 @@ def main():
             return
         sn = v.get("snippet") or {}
         st = v.get("statistics") or {}
+        ld = v.get("liveStreamingDetails") or {}
         v_title = sn.get("title") or ""
         v_desc = sn.get("description") or ""
         v_api_tags = sn.get("tags") or []
@@ -955,6 +1177,10 @@ def main():
             vc = int(st.get("viewCount") or 0)
         except Exception:
             vc = 0
+        try:
+            cv = int(ld.get("concurrentViewers") or 0) if v_live else 0
+        except Exception:
+            cv = 0
         archive_map[vid_id] = {
             "videoId": vid_id,
             "channelKey": ch.get("id") or "",
@@ -966,12 +1192,13 @@ def main():
             "duration": format_duration(v_sec, v_live),
             "isLiveNow": v_live,
             "viewCount": vc,
+            "concurrentViewers": cv,
             "hashtags": v_hashes[:8],
             "ytTags": v_yt_tags[:12],
             "keywords": v_kws[:14],
         }
 
-    # 1단계: 현재 등록된 모든 videoId를 1회 배치 호출로 최신화 (제목 수정·라이브 종료·설명글 갱신)
+    # 1단계: 현재 등록된 모든 videoId를 1회 배치 호출로 최신화 (제목·라이브 종료·동접자·조회수·설명글)
     existing_vids = [c.get("videoId") for c in channels if c.get("videoId")]
     current_vmap = fetch_videos_by_ids(existing_vids, vid_cache)
     for ch in channels:
@@ -984,23 +1211,24 @@ def main():
             apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
             record_video_in_archive(ch, v)
 
-    # 2단계: 재생목록 -> 실시간 탭 -> 업로드 순으로 새 회차 탐색
+    # 2단계: 재생목록 -> 실시간 탭 -> 업로드 순으로 새 회차 탐색 (maxResults=50, 1유닛 동일!)
     for ch in channels:
         mode = ch.get("syncMode") or "auto"
         tiers = []
         if mode in ("auto", "playlist") and ch.get("playlistId"):
-            tiers.append(("playlist", ch["playlistId"], 25, "재생목록"))
+            tiers.append(("playlist", ch["playlistId"], 50, "재생목록"))
         cid = ch.get("channelId") or ""
         if mode in ("auto", "streams") and cid.startswith("UC"):
-            tiers.append(("streams", "UULV" + cid[2:], 25, "실시간 탭"))
+            tiers.append(("streams", "UULV" + cid[2:], 50, "실시간 탭"))
         if mode in ("auto", "uploads") and cid.startswith("UC"):
-            tiers.append(("uploads", "UU" + cid[2:], 30, "업로드"))
+            tiers.append(("uploads", "UU" + cid[2:], 50, "업로드"))
 
         matched = None
         source = ""
         is_empty_channel = not bool(ch.get("videoId"))
         for tier, pid, max_r, label in tiers:
-            items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache)
+            tier_pages = pages_per_tier if tier in ("playlist", "streams") else 1
+            items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=tier_pages)
             for item_v in items:
                 if is_full_archive_video(item_v, ch, tier):
                     record_video_in_archive(ch, item_v)
@@ -1010,10 +1238,9 @@ def main():
                 source = label
                 break
 
-        # 신규 추가된 채널에 20분 이상 영상이 없으면 최신 일반 영상이라도 채움
         if not matched and is_empty_channel:
             for tier, pid, max_r, label in tiers:
-                items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache)
+                items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=1)
                 found = find_match(items, ch, tier, allow_short_fallback=True)
                 if found:
                     matched = found
@@ -1042,11 +1269,62 @@ def main():
                 ch["broadcastDate"] = cand_date
                 ch["updatedAt"] = now_iso
 
+    # 3단계: 하루 1회 기존 30일 아카이브 영상들의 조회수 일괄 갱신 (50개당 1유닛)
+    if need_deep_backfill and archive_map:
+        d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
+        stale_ids = [
+            vid for vid, rec in archive_map.items()
+            if (rec.get("broadcastDate") or "") >= d_month and vid not in vid_cache
+        ][:200]
+        if stale_ids:
+            refreshed = fetch_videos_by_ids(stale_ids, vid_cache)
+            for vid, v in refreshed.items():
+                if vid in archive_map:
+                    st = v.get("statistics") or {}
+                    ld = v.get("liveStreamingDetails") or {}
+                    live_now = is_live_video(v)
+                    archive_map[vid]["isLiveNow"] = live_now
+                    try:
+                        archive_map[vid]["viewCount"] = int(st.get("viewCount") or archive_map[vid].get("viewCount") or 0)
+                    except Exception:
+                        pass
+                    archive_map[vid]["concurrentViewers"] = int(ld.get("concurrentViewers") or 0) if live_now else 0
+        last_backfill_date = today_kst
+
+    # 4단계: 놓친/요즘 뜨는 시사 채널 탐색 (12시간 쿨다운, 하루 최대 2회 = ~404유닛)
+    need_discovery = not prev_rising
+    if not need_discovery and last_discovery_at:
+        try:
+            last_d_dt = datetime.fromisoformat(last_discovery_at.replace("Z", "+00:00"))
+            if (now_dt - last_d_dt).total_seconds() >= 12 * 3600:
+                need_discovery = True
+        except Exception:
+            need_discovery = True
+    elif not last_discovery_at:
+        need_discovery = True
+
+    rising_channels = prev_rising
+    if need_discovery:
+        discovered = discover_rising_channels(channels, vid_cache)
+        if discovered:
+            rising_channels = discovered
+        last_discovery_at = now_iso
+
     safe_channels = sanitize_utf8(channels)
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(safe_channels, f, ensure_ascii=False, indent=2)
 
-    analytics_data = sanitize_utf8(build_analytics(archive_map, channels, today_kst, now_iso))
+    analytics_data = sanitize_utf8(
+        build_analytics(
+            archive_map,
+            channels,
+            today_kst,
+            now_iso,
+            rising_channels=rising_channels,
+            last_discovery_at=last_discovery_at,
+            last_backfill_date=last_backfill_date,
+        )
+    )
     with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:
         json.dump(analytics_data, af, ensure_ascii=False, indent=2)
 
