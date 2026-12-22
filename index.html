@@ -315,20 +315,20 @@
       <div id="trendsBody" class="p-4 space-y-4">
         <div id="trendsSummaryBanner" class="px-3.5 py-2.5 rounded-lg bg-gradient-to-r from-amber-50 via-orange-50/60 to-blue-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-blue-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
 
-        <!-- Row 1: 잘 나오는 주제 vs 유독 안 나오는 주제 -->
+        <!-- Row 1: 잘 나오는 주제 vs 예전보다 조회수 떨어지는 주제 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-3.5 rounded-xl bg-rose-50/40 dark:bg-rose-950/15 border border-rose-200/70 dark:border-rose-900/40 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-bold text-slate-900 dark:text-white">🔥 조회수 잘 나오는 주제</h3>
-              <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">채널 평균 대비 상승</span>
+              <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">영상당 대표 1주제 · 다채널 기준</span>
             </div>
             <div id="trendHighViewKeywords" class="space-y-2"></div>
           </div>
 
           <div class="p-3.5 rounded-xl bg-sky-50/40 dark:bg-sky-950/15 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-slate-900 dark:text-white">🧊 조회수 유독 안 나오는 주제</h3>
-              <span class="text-[10px] text-sky-600 dark:text-sky-400 font-medium">채널 평균 대비 저조</span>
+              <h3 class="text-xs font-bold text-slate-900 dark:text-white">📉 예전보다 조회수 떨어지는 주제</h3>
+              <span class="text-[10px] text-sky-600 dark:text-sky-400 font-medium">이전 대비 하락 트렌드</span>
             </div>
             <div id="trendLowViewKeywords" class="space-y-2"></div>
           </div>
@@ -654,7 +654,7 @@
       <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
         <div>
           <h2 class="text-sm font-bold">오늘의 시동 · AI 브리핑</h2>
-          <p class="text-[11px] text-slate-300">현재 표시된 방송들의 핵심 의제 Top 3와 매체별 논조를 요약합니다.</p>
+          <p class="text-[11px] text-slate-300">기준 시각과 함께 핵심 의제 · 채널별 주요 내용 · 패널 발언을 출처와 함께 정리합니다.</p>
         </div>
         <button onclick="closeAiBriefingModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
@@ -1723,7 +1723,7 @@
     function formatAudienceMetric(ch) {
       if (ch && ch.isLiveNow) {
         const cv = formatConcurrentViewers(ch.concurrentViewers);
-        return cv || 'LIVE 시청중';
+        return cv || '동접 집계중';
       }
       return formatViewCount(ch?.viewCount);
     }
@@ -2181,6 +2181,36 @@
       return null;
     }
 
+    async function fetchBrowserTopComments(videoId, ytKey) {
+      if (!videoId || !ytKey) return [];
+      try {
+        const res = await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${encodeURIComponent(videoId)}&order=relevance&maxResults=10&textFormat=plainText&key=${encodeURIComponent(ytKey)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const out = [];
+        const seen = new Set();
+        for (const item of (data.items || [])) {
+          const top = item?.snippet?.topLevelComment?.snippet;
+          const raw = String(top?.textDisplay || '').trim();
+          if (!raw || /(https?:\/\/|www\.|카톡|오픈채팅|리딩방)/i.test(raw)) continue;
+          const clean = raw.replace(/\s+/g, ' ').trim();
+          if (clean.length < 10) continue;
+          const key = clean.slice(0, 30);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push({
+            author: String(top?.authorDisplayName || '시청자').replace(/^@/, '').trim().slice(0, 18),
+            text: clean.length > 110 ? clean.slice(0, 110) + '…' : clean,
+            likes: Number(top?.likeCount || 0)
+          });
+          if (out.length >= 3) break;
+        }
+        return out;
+      } catch {
+        return [];
+      }
+    }
+
     async function checkUpdates(isManual, targetIds = null) {
       const spinner = document.getElementById('checkSpinner');
       spinner.classList.add('animate-spin');
@@ -2233,11 +2263,18 @@
                 const rawDescNow = cv.snippet?.description || '';
                 const parsedNow = parseDescriptionLocally(latestTitle, rawDescNow, ch.host || '', ch.name || '', cv.snippet?.tags || []);
                 if (latestTitle && ch.title !== latestTitle) { ch.title = latestTitle; stateChanged = true; }
-                if (Boolean(ch.isLiveNow) !== liveNow) { ch.isLiveNow = liveNow; stateChanged = true; }
+                const wasLiveStep1 = Boolean(ch.isLiveNow);
+                if (wasLiveStep1 !== liveNow) { ch.isLiveNow = liveNow; stateChanged = true; }
                 if (ch.duration !== durStr) { ch.duration = durStr; stateChanged = true; }
                 if (cv.statistics?.viewCount) { ch.viewCount = Number(cv.statistics.viewCount); stateChanged = true; }
                 const liveCv = liveNow ? Number(cv.liveStreamingDetails?.concurrentViewers || 0) : 0;
                 if (Number(ch.concurrentViewers || 0) !== liveCv) { ch.concurrentViewers = liveCv; stateChanged = true; }
+                if (liveNow) {
+                  if ((ch.topComments || []).length) { ch.topComments = []; stateChanged = true; }
+                } else if (wasLiveStep1) {
+                  ch.topComments = await fetchBrowserTopComments(ch.videoId, ytKey);
+                  stateChanged = true;
+                }
                 if (rawDescNow.trim().length >= 10) {
                   ch.rawDescription = rawDescNow.trim().slice(0, 2500);
                   if (parsedNow.panels.length) ch.panels = parsedNow.panels;
@@ -2301,16 +2338,27 @@
             const rawDesc = matched.snippet?.description || '';
             const parsedDesc = parseDescriptionLocally(matched.snippet?.title, rawDesc, ch.host || '', ch.name || '', matched.snippet?.tags || []);
 
-            // 같은 영상 ID라도 제목·라이브 종료 상태·재생시간·설명글을 항상 최신화합니다.
+            const matchedViewCount = Number(matched.statistics?.viewCount || 0);
+            const matchedConcurrent = isLiveNow ? Number(matched.liveStreamingDetails?.concurrentViewers || 0) : 0;
+
+            // 같은 영상 ID라도 제목·라이브 종료 상태·동접자·조회수·재생시간·설명글을 항상 최신화합니다.
             if (matched.id === ch.videoId) {
               const latestTitle = matched.snippet?.title || ch.title;
               if (latestTitle && ch.title !== latestTitle) { ch.title = latestTitle; stateChanged = true; }
               if (videoPublishedAt && ch.videoPublishedAt !== videoPublishedAt) { ch.videoPublishedAt = videoPublishedAt; stateChanged = true; }
               if (previousLiveState !== isLiveNow) stateChanged = true;
+              if (matchedViewCount && Number(ch.viewCount || 0) !== matchedViewCount) { ch.viewCount = matchedViewCount; stateChanged = true; }
+              if (Number(ch.concurrentViewers || 0) !== matchedConcurrent) { ch.concurrentViewers = matchedConcurrent; stateChanged = true; }
               ch.isLiveNow = isLiveNow;
               ch.lastSyncSource = matchedSource;
               ch.duration = formatSecToDuration(sec, isLiveNow);
-              if (isLiveNow) ch.broadcastDate = getTodayKstDate();
+              if (isLiveNow) {
+                ch.broadcastDate = getTodayKstDate();
+                if ((ch.topComments || []).length) { ch.topComments = []; stateChanged = true; }
+              } else if (previousLiveState) {
+                ch.topComments = await fetchBrowserTopComments(ch.videoId, ytKey);
+                stateChanged = true;
+              }
               if (rawDesc.trim().length >= 10) {
                 ch.rawDescription = rawDesc.trim().slice(0, 2500);
                 if (parsedDesc.panels.length) ch.panels = parsedDesc.panels;
@@ -2332,6 +2380,9 @@
                 ch.videoId = matched.id;
                 ch.broadcastDate = candidateDate;
                 ch.duration = formatSecToDuration(sec, isLiveNow);
+                ch.viewCount = matchedViewCount;
+                ch.concurrentViewers = matchedConcurrent;
+                ch.topComments = isLiveNow ? [] : await fetchBrowserTopComments(matched.id, ytKey);
                 ch.videoPublishedAt = videoPublishedAt;
                 ch.title = matched.snippet?.title || ch.title;
                 if (parsedDesc.panels.length) ch.panels = parsedDesc.panels;
@@ -2341,11 +2392,15 @@
                 ch.updatedAt = new Date().toISOString();
                 justUpdatedIds.add(ch.id);
               } else {
+                const freshComments = isLiveNow ? [] : await fetchBrowserTopComments(matched.id, ytKey);
                 applyEpisodeUpdate(ch, {
                   videoId: matched.id,
                   broadcastDate: candidateDate,
                   duration: formatSecToDuration(sec, isLiveNow),
                   isLiveNow,
+                  viewCount: matchedViewCount,
+                  concurrentViewers: matchedConcurrent,
+                  topComments: freshComments,
                   videoPublishedAt,
                   title: matched.snippet?.title || ch.title,
                   panels: parsedDesc.panels.length ? parsedDesc.panels : ch.panels,
@@ -2404,6 +2459,9 @@
       ch.videoId = next.videoId || ch.videoId;
       ch.videoPublishedAt = next.videoPublishedAt || '';
       ch.isLiveNow = typeof next.isLiveNow === 'boolean' ? next.isLiveNow : false;
+      ch.viewCount = typeof next.viewCount === 'number' ? next.viewCount : 0;
+      ch.concurrentViewers = ch.isLiveNow ? Number(next.concurrentViewers || 0) : 0;
+      ch.topComments = ch.isLiveNow ? [] : (Array.isArray(next.topComments) ? next.topComments : []);
       ch.broadcastDate = next.broadcastDate || getTodayKstDate();
       ch.duration = next.duration || ch.duration;
       ch.title = next.title || ch.title;
@@ -2479,11 +2537,14 @@
     }
 
     const YAMA_IGNORE_SET = new Set([
-      '민주당','더불어민주당','더민주','국민의힘','국힘','조국혁신당','혁신당','개혁신당','진보당','정의당','시사라디오',
+      '민주당','더불어민주당','더민주','국민의힘','국힘','조국혁신당','혁신당','개혁신당','진보당','정의당','시사라디오','라디오시사',
+      'am','fm','radio','mbcradio','kbsradio','kbs1radio','cbsradio','sbsradio','ytnradio','마봉춘','1라디오',
+      '959','95.9','97.3','98.1','103.5','94.5','91.9','89.1','정치인','국회의사당','장르만여의도','정영진',
       '여당','야당','여야','범여권','보수','진보','중도','정치','경제','사회','문화','외교','안보','국방','법조','언론','시사','뉴스',
       '정치뉴스','시사뉴스','시사토크','정치토크','뉴스분석','시사평론','정치평론','국회','정부','청와대','용산','대한민국','한국',
       '뉴스쇼','시선집중','정치쇼','뉴스명당','전격시사','아침저널','매불쇼','바사삭','한판승부','하이킥','정면승부','헬마장',
-      '정치인싸','시사본부','시사천국','뉴스공장','겸손','겸손은힘들다','겸손방송국','민티07','민주당tv','질문하는기자',
+      '정치인싸','시사본부','시사천국','뉴스공장','겸손','겸손은힘들다','겸손방송국','겸손브리핑','겸손nsc','nsc','명랑사회','pick','생각',
+      '민티07','민주당tv','질문하는기자','댓꿀쇼','박성태앵커','오늘아침1라디오','성공예감이대호입니다','성공예감','신성원의오늘세계','오늘세계','세상의모든정보','라디오전국일주',
       '박성태의뉴스쇼','김종배의시선집중','김태현의정치쇼','장성철의뉴스명당','정혜승의아침저널','최욱의매불쇼','박재홍의한판승부',
       '이정민의뉴스하이킥','김준일의시사천국','정관용의시사본부','kbs전격시사','mbc라디오','kbs라디오','cbs라디오','sbs라디오',
       'ytn라디오','bbs라디오','cpbc라디오','표준fm','러브fm','보이는라디오','라디오','유튜브','방송','채널','프로그램','코너',
@@ -2492,9 +2553,20 @@
       '토요일','일요일','오전','오후','아침','저녁','주말','평일','영상','클립','전체','부분','내용','총정리','핵심','쟁점','이슈',
       '논란','파장','의혹','공방','충돌','갈등','반발','확산','전망','평가','분석','진단','점검','대통령','미국','중국','일본','북한',
       '의원','교수','기자','변호사','평론가','위원장','대변인','장관','대표','소장','원장','박사','작가','앵커','출연','패널','게스트',
-      '1부','2부','3부','4부','뉴스연구소','해장토론','법률위원회','데이터천국','여의도외전','한판브리핑','뉴스브리핑','겸손nsc','퍼니포',
+      '1부','2부','3부','4부','뉴스연구소','해장토론','법률위원회','데이터천국','여의도외전','한판브리핑','뉴스브리핑','퍼니포','백세위원회','트렌드를읽어주마','천국의서재','여의도숙려캠프',
       '김어준','박성태','김종배','김태현','장성철','정창준','박영식','정혜승','최욱','성지영','이정주','김준일','이정민','박재홍','이동형','임경빈','이선영','정관용'
     ]);
+
+    const CORNER_OR_STATION_RE = /(라디오|radio|표준fm|러브fm|방송국|입니다$|브리핑$|위원회$|연구소$|토론$|앵커$|클립$|풀영상$|풀버전$|뉴스쇼$|시선집중$|정치쇼$|뉴스명당$|아침저널$|한판승부$|하이킥$|정면승부$|매불쇼$|뉴스공장$|겸손)/i;
+
+    function isNoiseTagOrCorner(raw) {
+      const compact = String(raw || '').replace(/\s+/g, '').toLowerCase();
+      if (!compact || compact.length < 2) return true;
+      if (/^[\d.]+(?:mhz|khz|fm|am)?$/.test(compact)) return true;
+      if (YAMA_IGNORE_SET.has(compact) || YAMA_IGNORE_SET.has(String(raw || '').trim())) return true;
+      if (CORNER_OR_STATION_RE.test(compact)) return true;
+      return false;
+    }
 
     function togglePanelCollapse(key) {
       panelCollapsed[key] = !panelCollapsed[key];
@@ -2566,7 +2638,7 @@
           if (st.length >= 2) w = st;
         }
         const wl = w.toLowerCase();
-        if (YAMA_IGNORE_SET.has(wl) || YAMA_IGNORE_SET.has(w) || panelSet.has(w) || wl === chCompact) return;
+        if (isNoiseTagOrCorner(w) || panelSet.has(w) || wl === chCompact) return;
         if (chCompact && wl.length >= 3 && chCompact.includes(wl)) return;
         if (!seen.has(wl)) { seen.add(wl); out.push(w); }
       };
@@ -2817,51 +2889,82 @@
 
     function computeLocalTrendFallback() {
       const panelSet = getPanelAndHostSet();
-      const vodViews = channels.filter(c => !c.isLiveNow && Number(c.viewCount || 0) > 0).map(c => Number(c.viewCount));
-      const overallAvg = vodViews.length ? vodViews.reduce((s, x) => s + x, 0) / vodViews.length : 0;
+      const vodChannels = channels.filter(c => !c.isLiveNow && Number(c.viewCount || 0) > 0);
+      const overallAvg = vodChannels.length ? vodChannels.reduce((s, c) => s + Number(c.viewCount), 0) / vodChannels.length : 0;
 
-      const agg = (getArr, filterPanels) => {
+      // 영상 하나당 대표 주제 1개만 선정 (다채널 공통 이슈 우선)
+      const chFreq = new Map();
+      vodChannels.forEach(ch => {
+        const seen = new Set();
+        extractLocalYamasFromChannel(ch, panelSet).forEach(w => {
+          const wl = w.toLowerCase();
+          if (seen.has(wl)) return;
+          seen.add(wl);
+          if (!chFreq.has(wl)) chFreq.set(wl, new Set());
+          chFreq.get(wl).add(ch.id);
+        });
+      });
+
+      const primaryBuckets = new Map();
+      vodChannels.forEach(ch => {
+        const cleanTitle = String(ch.title || '').replace(/\([^)]{1,45}\)/g, ' ').replace(/\[[^\]]{1,35}\]/g, ' ');
+        const cands = extractLocalYamasFromChannel(ch, panelSet).filter(w => !isNoiseTagOrCorner(w) && !panelSet.has(w));
+        if (!cands.length) return;
+        cands.sort((a, b) => {
+          const aT = cleanTitle.includes(a) ? 1 : 0;
+          const bT = cleanTitle.includes(b) ? 1 : 0;
+          if (aT !== bT) return bT - aT;
+          const aF = (chFreq.get(a.toLowerCase())?.size || 0);
+          const bF = (chFreq.get(b.toLowerCase())?.size || 0);
+          return bF - aF;
+        });
+        const best = cands[0];
+        const key = best.toLowerCase();
+        if (!primaryBuckets.has(key)) primaryBuckets.set(key, { label: best, channels: new Set(), views: [] });
+        primaryBuckets.get(key).channels.add(ch.id);
+        primaryBuckets.get(key).views.push(Number(ch.viewCount || 0));
+      });
+
+      const primaryRows = [...primaryBuckets.values()].map(b => {
+        const avgV = Math.round(b.views.reduce((s, x) => s + x, 0) / b.views.length);
+        const perfPct = overallAvg > 0 ? Math.round(((avgV / overallAvg) - 1) * 100) : 0;
+        return { label: b.label, channelCount: b.channels.size, videoCount: b.views.length, avgViews: avgV, perfPct, prevAvgViews: 0, mode: 'below_avg' };
+      });
+
+      const highViewKeywords = [...primaryRows]
+        .filter(x => x.perfPct >= 0)
+        .sort((a, b) => (b.channelCount >= 2) - (a.channelCount >= 2) || b.perfPct - a.perfPct || b.avgViews - a.avgViews)
+        .slice(0, 6);
+
+      const highSet = new Set(highViewKeywords.map(x => x.label));
+      const lowViewKeywords = [...primaryRows]
+        .filter(x => !highSet.has(x.label) && x.perfPct < 0)
+        .sort((a, b) => (b.channelCount >= 2) - (a.channelCount >= 2) || a.perfPct - b.perfPct)
+        .slice(0, 6);
+
+      const aggTag = (getArr) => {
         const m = new Map();
         channels.forEach(ch => {
-          const vc = ch.isLiveNow ? 0 : Number(ch.viewCount || 0);
           const seen = new Set();
           (getArr(ch) || []).forEach(raw => {
             const label = String(raw || '').trim();
             const key = label.replace(/\s+/g, '').toLowerCase();
-            if (!label || key.length < 2 || YAMA_IGNORE_SET.has(key) || YAMA_IGNORE_SET.has(label)) return;
-            if (filterPanels && panelSet.has(label)) return;
-            if (seen.has(key)) return;
+            if (!label || isNoiseTagOrCorner(label) || seen.has(key)) return;
             seen.add(key);
-            if (!m.has(key)) m.set(key, { label, channels: new Set(), views: [] });
+            if (!m.has(key)) m.set(key, { label, channels: new Set() });
             m.get(key).channels.add(ch.id);
-            if (vc > 0) m.get(key).views.push(vc);
           });
         });
-        return [...m.values()].map(b => {
-          const avgV = b.views.length ? Math.round(b.views.reduce((s, x) => s + x, 0) / b.views.length) : 0;
-          const perfPct = (avgV > 0 && overallAvg > 0) ? Math.round(((avgV / overallAvg) - 1) * 100) : 0;
-          return { label: b.label, channelCount: b.channels.size, videoCount: b.channels.size, avgViews: avgV, perfPct };
-        });
+        return [...m.values()].map(b => ({ label: b.label, channelCount: b.channels.size, videoCount: b.channels.size }));
       };
 
-      const kws = agg(ch => extractLocalYamasFromChannel(ch, panelSet), true).filter(x => x.avgViews > 0);
-      const sortedKws = [...kws].sort((a, b) => b.perfPct - a.perfPct || b.avgViews - a.avgViews);
-      const mid = Math.max(1, Math.floor(sortedKws.length / 2));
-      const highViewKeywords = sortedKws.slice(0, Math.min(6, mid));
-      const highSet = new Set(highViewKeywords.map(x => x.label));
-      const lowViewKeywords = sortedKws.filter(x => !highSet.has(x.label)).sort((a, b) => a.perfPct - b.perfPct || a.avgViews - b.avgViews).slice(0, 6);
-
-      const topHashtags = agg(ch => ch.hashtags || [], false)
-        .sort((a, b) => b.channelCount - a.channelCount || b.avgViews - a.avgViews)
-        .slice(0, 12);
-      const topYtTags = agg(ch => ch.ytTags || [], false)
-        .sort((a, b) => b.channelCount - a.channelCount || b.avgViews - a.avgViews)
-        .slice(0, 15);
+      const topHashtags = aggTag(ch => ch.hashtags || []).sort((a, b) => b.channelCount - a.channelCount).slice(0, 12);
+      const topYtTags = aggTag(ch => ch.ytTags || []).sort((a, b) => b.channelCount - a.channelCount).slice(0, 15);
       const channelTagSamples = channels
-        .filter(c => (c.ytTags || []).length)
-        .sort((a, b) => Number(b.viewCount || 0) - Number(a.viewCount || 0))
-        .slice(0, 5)
-        .map(c => ({ channelName: c.name, viewCount: Number(c.viewCount || 0), ytTags: c.ytTags.slice(0, 6) }));
+        .map(c => ({ channelName: c.name, viewCount: Number(c.viewCount || 0), ytTags: (c.ytTags || []).filter(t => !isNoiseTagOrCorner(t)).slice(0, 6) }))
+        .filter(c => c.ytTags.length)
+        .sort((a, b) => b.viewCount - a.viewCount)
+        .slice(0, 5);
 
       return { highViewKeywords, lowViewKeywords, topHashtags, topYtTags, channelTagSamples, risingChannels: [] };
     }
@@ -2881,11 +2984,20 @@
     function renderTrendAnalysis() {
       const serverTrends = analyticsData?.trends;
       const localTrends = computeLocalTrendFallback();
-      const highViewKeywords = (serverTrends?.highViewKeywords?.length ? serverTrends.highViewKeywords : localTrends.highViewKeywords) || [];
-      const lowViewKeywords = (serverTrends?.lowViewKeywords?.length ? serverTrends.lowViewKeywords : localTrends.lowViewKeywords) || [];
-      const topHashtags = (serverTrends?.topHashtags?.length ? serverTrends.topHashtags : localTrends.topHashtags) || [];
-      const topYtTags = (serverTrends?.topYtTags?.length ? serverTrends.topYtTags : localTrends.topYtTags) || [];
-      const channelTagSamples = (serverTrends?.channelTagSamples?.length ? serverTrends.channelTagSamples : localTrends.channelTagSamples) || [];
+      const cleanList = (arr) => (arr || []).filter(x => x && !isNoiseTagOrCorner(x.label));
+
+      const sHigh = cleanList(serverTrends?.highViewKeywords);
+      const sLow = cleanList(serverTrends?.lowViewKeywords);
+      const sHash = cleanList(serverTrends?.topHashtags);
+      const sYt = cleanList(serverTrends?.topYtTags);
+
+      const highViewKeywords = sHigh.length ? sHigh : localTrends.highViewKeywords;
+      const lowViewKeywords = sLow.length ? sLow : localTrends.lowViewKeywords;
+      const topHashtags = sHash.length ? sHash : localTrends.topHashtags;
+      const topYtTags = sYt.length ? sYt : localTrends.topYtTags;
+      const channelTagSamples = ((serverTrends?.channelTagSamples?.length ? serverTrends.channelTagSamples : localTrends.channelTagSamples) || [])
+        .map(s => ({ ...s, ytTags: (s.ytTags || []).filter(t => !isNoiseTagOrCorner(t)) }))
+        .filter(s => s.ytTags.length);
       const risingChannels = (serverTrends?.risingChannels || []).filter(rc => !channels.some(c => c.channelId === rc.channelId));
 
       const previewEl = document.getElementById('trendsPreview');
@@ -2897,24 +3009,24 @@
       const bannerEl = document.getElementById('trendsSummaryBanner');
       if (bannerEl) {
         const bestKw = highViewKeywords[0];
-        const worstKw = lowViewKeywords[0];
+        const dropKw = lowViewKeywords[0];
         const bestHash = topHashtags.slice(0, 2).map(x => `#${x.label}`).join(', ');
         const parts = [];
         if (bestKw) {
           const pctStr = bestKw.perfPct > 0 ? ` (+${bestKw.perfPct}%)` : '';
-          parts.push(`강세 주제 <strong class="text-rose-600 dark:text-rose-400">‘${escapeHtml(bestKw.label)}’</strong>${bestKw.avgViews ? ` 평균 ${formatCompactNum(bestKw.avgViews)}회${pctStr}` : ''}`);
+          parts.push(`강세 주제 <strong class="text-rose-600 dark:text-rose-400">‘${escapeHtml(bestKw.label)}’</strong>${bestKw.avgViews ? ` (${bestKw.channelCount}개 채널 · 평균 ${formatCompactNum(bestKw.avgViews)}회${pctStr})` : ''}`);
         }
-        if (worstKw) {
-          const pctStr = worstKw.perfPct < 0 ? ` (${worstKw.perfPct}%)` : '';
-          parts.push(`저조 주제 <strong class="text-sky-700 dark:text-sky-400">‘${escapeHtml(worstKw.label)}’</strong>${worstKw.avgViews ? ` 평균 ${formatCompactNum(worstKw.avgViews)}회${pctStr}` : ''}`);
+        if (dropKw) {
+          const pctStr = dropKw.perfPct < 0 ? ` (${dropKw.perfPct}%)` : '';
+          parts.push(`하락 트렌드 <strong class="text-sky-700 dark:text-sky-400">‘${escapeHtml(dropKw.label)}’</strong>${pctStr}`);
         }
         if (bestHash) parts.push(`인기 태그 <strong class="text-blue-700 dark:text-blue-300">${escapeHtml(bestHash)}</strong>`);
         bannerEl.innerHTML = parts.length
           ? `💡 ${parts.join(' · ')}`
-          : '💡 GitHub Actions 싱크가 실행되면 강세·저조 주제, 태그, 뜨는 채널 분석이 자동으로 채워집니다.';
+          : '💡 GitHub Actions 싱크가 실행되면 강세·하락 트렌드 주제, 태그, 뜨는 채널 분석이 자동으로 채워집니다.';
       }
 
-      // 1) 조회수 잘 나오는 주제
+      // 1) 조회수 잘 나오는 주제 (영상당 대표 1주제, 다채널 우선)
       const kwHighEl = document.getElementById('trendHighViewKeywords');
       if (kwHighEl) {
         if (!highViewKeywords.length) {
@@ -2926,6 +3038,7 @@
             const deltaBadge = k.perfPct > 0
               ? `<span class="px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-[10px] font-bold">+${k.perfPct}%</span>`
               : '';
+            const metaText = `${k.channelCount > 1 ? `${k.channelCount}채널 · ` : ''}평균 ${formatCompactNum(k.avgViews)}회`;
             return `
               <button type="button" onclick="toggleHashtag('${escapeJsSingle(k.label)}')" class="w-full text-left group">
                 <div class="flex items-center justify-between gap-2 text-xs mb-0.5">
@@ -2933,7 +3046,7 @@
                     <span class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 truncate">${idx + 1}. ${escapeHtml(k.label)}</span>
                     ${deltaBadge}
                   </div>
-                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">${k.avgViews > 0 ? `평균 ${formatCompactNum(k.avgViews)}회` : `${k.videoCount}건`}</span>
+                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">${escapeHtml(metaText)}</span>
                 </div>
                 <div class="w-full h-1.5 bg-rose-100/80 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-500" style="width: ${wPct}%"></div>
@@ -2944,18 +3057,21 @@
         }
       }
 
-      // 2) 조회수 유독 안 나오는 주제
+      // 2) 예전보다 조회수 떨어지는 주제 (이전 대비 하락 트렌드)
       const kwLowEl = document.getElementById('trendLowViewKeywords');
       if (kwLowEl) {
         if (!lowViewKeywords.length) {
-          kwLowEl.innerHTML = '<p class="text-[11px] text-slate-400">비교 데이터가 충분히 쌓이면 자동 표시됩니다.</p>';
+          kwLowEl.innerHTML = '<p class="text-[11px] text-slate-400">기간별 비교 데이터가 쌓이면 이전 대비 하락 주제가 표시됩니다.</p>';
         } else {
-          const maxV = Math.max(...lowViewKeywords.map(k => k.avgViews || 0), 1);
+          const maxDrop = Math.max(...lowViewKeywords.map(k => Math.abs(k.perfPct || 0)), 1);
           kwLowEl.innerHTML = lowViewKeywords.slice(0, 6).map((k, idx) => {
-            const wPct = k.avgViews > 0 ? Math.max(12, Math.round((k.avgViews / maxV) * 100)) : 20;
+            const wPct = Math.max(15, Math.round((Math.abs(k.perfPct || 0) / maxDrop) * 100));
             const deltaBadge = k.perfPct < 0
               ? `<span class="px-1.5 py-0.2 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-[10px] font-bold">${k.perfPct}%</span>`
               : '';
+            const rightLabel = (k.mode === 'trend_drop' && k.prevAvgViews > 0)
+              ? `${formatCompactNum(k.prevAvgViews)} → ${formatCompactNum(k.avgViews)}회`
+              : `${k.channelCount > 1 ? `${k.channelCount}채널 · ` : ''}평균 ${formatCompactNum(k.avgViews)}회`;
             return `
               <button type="button" onclick="toggleHashtag('${escapeJsSingle(k.label)}')" class="w-full text-left group">
                 <div class="flex items-center justify-between gap-2 text-xs mb-0.5">
@@ -2963,7 +3079,7 @@
                     <span class="font-bold text-slate-700 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 truncate">${idx + 1}. ${escapeHtml(k.label)}</span>
                     ${deltaBadge}
                   </div>
-                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">${k.avgViews > 0 ? `평균 ${formatCompactNum(k.avgViews)}회` : `${k.videoCount}건`}</span>
+                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">${escapeHtml(rightLabel)}</span>
                 </div>
                 <div class="w-full h-1.5 bg-sky-100/80 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full rounded-full bg-sky-400/80 dark:bg-sky-600" style="width: ${wPct}%"></div>
@@ -3029,7 +3145,7 @@
           risingEl.innerHTML = risingChannels.map(rc => {
             const subsLabel = rc.subscriberCount ? `구독 ${formatCompactNum(rc.subscriberCount)}명` : '';
             const metric = rc.isLiveNow
-              ? (formatConcurrentViewers(rc.concurrentViewers) || 'LIVE')
+              ? (formatConcurrentViewers(rc.concurrentViewers) || '동접 집계중')
               : formatViewCount(rc.recentVideoViews);
             return `
               <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-2.5">
@@ -3292,8 +3408,8 @@
               </div>
             ` : ''}
 
-            <!-- Top 3 Viewer Comments Highlight -->
-            ${(ch.topComments || []).length ? `
+            <!-- Top 3 Viewer Comments Highlight (라이브 중 숨김, 방송 종료 후 표시) -->
+            ${(!ch.isLiveNow && (ch.topComments || []).length) ? `
               <div class="mt-2.5 p-2.5 rounded-lg bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-1.5">
                 <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">💬 시청자 반응 하이라이트</div>
                 <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
@@ -4323,7 +4439,7 @@
       const cmtWrap = document.getElementById('detailCommentsWrap');
       const cmtList = document.getElementById('detailComments');
       if (cmtWrap && cmtList) {
-        if ((ch.topComments || []).length) {
+        if (!ch.isLiveNow && (ch.topComments || []).length) {
           cmtWrap.classList.remove('hidden');
           cmtList.innerHTML = (ch.topComments || []).slice(0, 3).map(c => `<li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3"><div class="min-w-0"><span class="font-semibold text-slate-500 dark:text-slate-400 mr-1.5">${escapeHtml(c.author || '시청자')}</span><span>${escapeHtml(c.text)}</span></div>${c.likes ? `<span class="shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">👍 ${c.likes.toLocaleString('ko-KR')}</span>` : ''}</li>`).join('');
         } else {
@@ -4394,43 +4510,110 @@
       document.getElementById('aiBriefingModal').classList.add('hidden');
     }
 
+    function getCurrentKstTimestampLabel() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+      const g = (t) => (parts.find(p => p.type === t) || {}).value || '';
+      return `${g('year')}.${g('month')}.${g('day')}(${g('weekday')}) ${g('hour')}:${g('minute')} KST 기준`;
+    }
+
     async function generateAiBriefing() {
       const loading = document.getElementById('aiLoading');
       const content = document.getElementById('aiContent');
       loading.classList.remove('hidden');
       content.classList.add('hidden');
 
-      const visible = getFilteredChannels();
+      const visible = sortChannels(getFilteredChannels());
+      const nowStamp = getCurrentKstTimestampLabel();
       const digest = visible.map(c => ({
-        name: `${c.broadcaster} ${c.name}`,
-        date: formatBroadcastBadge(c.broadcastDate),
-        panels: c.panels,
-        topics: c.topics
+        channel: c.name,
+        broadcaster: c.broadcaster,
+        broadcastDate: formatShortDate(c.broadcastDate) || c.broadcastDate,
+        status: c.isLiveNow ? 'LIVE 방송중' : '방송 완료',
+        title: c.title,
+        videoUrl: c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '',
+        panels: (c.panels || []).slice(0, 10),
+        topics: (c.topics || []).slice(0, 6)
       }));
 
       try {
         const text = await callGemini({
           systemInstruction: {
-            parts: [{ text: '한국 뉴스룸 데스크 편집장으로서 제공된 시사 방송 데이터를 바탕으로 (1) 오늘의 핵심 의제 Top 3, (2) 매체·시간대별 논조 비교, (3) 주목할 패널·발언 포인트를 간결한 한국어 마크다운으로 요약하세요.' }]
+            parts: [{
+              text: `당신은 객관적인 시사 방송 모니터링 데스크입니다. 제공된 JSON 데이터만을 근거로 간결한 한국어 마크다운 브리핑을 작성하세요.
+
+[절대 준수 규칙]
+1. 맨 첫 줄에 반드시 인용문으로 기준 시각과 대상 채널 수를 적으세요:
+> 🕒 ${nowStamp} · 총 ${visible.length}개 채널 분석
+2. **절대 매체나 채널을 정치 성향(진보, 보수, 중립, 야권 성향, 여권 성향, 뉴스 중심 등)으로 분류하거나 묶지 마세요.** 오직 채널별 개별 이름으로만 정리하세요.
+3. 모든 내용의 출처는 문장 끝에 반드시 다음 형식으로 작게 붙이세요:
+{{출처: 채널명 · MM/DD(요일) 방송 · "영상 제목" | 영상URL}}
+(영상 제목은 30자 이내로 축약 가능, 반드시 제공된 JSON의 channel, broadcastDate, title, videoUrl을 그대로 사용)
+4. 구성은 정확히 아래 3개 섹션만 사용하세요:
+## 1. 오늘의 핵심 의제 Top 3
+- 각 의제별로 핵심 요점을 적고, 뒤에 근거가 된 방송 출처(1~2개)를 {{출처: ... | URL}} 형식으로 붙이세요.
+## 2. 채널별 주요 내용
+- 성향 분류 없이 각 채널마다 개별 불릿(- **채널명:** 핵심 요약 {{출처: MM/DD(요일) 방송 · "영상 제목" | URL}})으로 1~2문장씩 정리하세요.
+## 3. 주목할 패널 · 발언 포인트
+- 주요 패널과 발언/쟁점을 3~5개 뽑고, 매 항목 끝에 반드시 {{출처: 채널명 · MM/DD(요일) 방송 · "영상 제목" | URL}}을 명시하세요.`
+            }]
           },
           contents: [{ parts: [{ text: JSON.stringify(digest) }] }]
         });
-        cachedBriefingText = text;
-        content.innerHTML = renderSimpleMd(text);
+        const ensured = text.trim().startsWith('>') ? text.trim() : `> 🕒 ${nowStamp} · 총 ${visible.length}개 채널 분석\n\n${text.trim()}`;
+        cachedBriefingText = ensured;
+        content.innerHTML = renderSimpleMd(ensured);
       } catch {
-        const top3 = CORE_ISSUES
-          .map(i => ({ label: i.label, cnt: visible.filter(c => channelMatchesIssue(c, i)).length }))
-          .sort((a, b) => b.cnt - a.cnt)
-          .slice(0, 3);
+        const issues = computeDynamicIssues();
+        const top3 = issues.slice(0, 3).map(issueObj => {
+          const matched = visible.filter(c => channelMatchesIssue(c, issueObj));
+          const cites = matched.slice(0, 2).map(c => {
+            const shortT = String(c.title || '').slice(0, 32);
+            const url = c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '';
+            return `{{출처: ${c.name} · ${formatShortDate(c.broadcastDate)} 방송 · "${shortT}" | ${url}}}`;
+          }).join(' ');
+          const sampleTopic = matched[0]?.topics?.[0] || matched[0]?.title || '주요 방송에서 집중 논의 중';
+          return `- **${issueObj.label} (${matched.length}개 채널):** ${sampleTopic} ${cites}`;
+        });
 
-        const fallback = `## 1. 오늘의 핵심 의제 Top 3
-- **${top3[0]?.label || '조희대 탄핵'} (${top3[0]?.cnt || 0}개 매체):** 국회 탄핵 법률대리인단 구성, 대학가 시국선언 확산, 기각 시 여권 정치적 책임론이 집중 논의되고 있습니다.
-- **${top3[1]?.label || '한미정상회담'} (${top3[1]?.cnt || 0}개 매체):** 마러라고 회담에서의 주한미군·무역적자 압박 대응과 핵잠·방산 실용외교 성과를 두고 평가가 엇갈리고 있습니다.
-- **${top3[2]?.label || '장동혁·한동훈 당게'} (${top3[2]?.cnt || 0}개 매체):** 동일 IP 계정 추가 폭로, 만민공동회 출정식, 23일 제명 가처분 심리를 앞두고 보수 내홍이 격화되고 있습니다.
+        const channelBullets = visible.slice(0, 12).map(c => {
+          const shortT = String(c.title || '').slice(0, 34);
+          const url = c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '';
+          const summary = (c.topics || []).slice(0, 2).join(' / ') || c.title;
+          const statusTag = c.isLiveNow ? 'LIVE 방송중' : `${formatShortDate(c.broadcastDate)} 방송`;
+          return `- **${c.name}:** ${summary} {{출처: ${statusTag} · "${shortT}" | ${url}}}`;
+        });
 
-## 2. 시간대별 논조 흐름
-- **☀️ 아침 시사:** 12/21(월) 최신 방송들이 한미정상회담 평가와 고려대 학생총회·23일 국회 행진 예고를 집중 보도하고 있습니다.
-- **🌤️ 정오·🌆 저녁·📅 주말:** 당정 지지율 하락, 한국은행 지방 이전 반발, 여야 내부 권력투쟁을 심층 토론으로 풀어내고 있습니다.`;
+        const panelBullets = [];
+        visible.forEach(c => {
+          if (panelBullets.length >= 5) return;
+          if (!(c.panels || []).length) return;
+          const shortT = String(c.title || '').slice(0, 30);
+          const url = c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '';
+          const pNames = c.panels.slice(0, 3).join('·');
+          const pTopic = c.topics?.[0] || c.title;
+          panelBullets.push(`- **${pNames}:** ${pTopic} {{출처: ${c.name} · ${formatShortDate(c.broadcastDate)} 방송 · "${shortT}" | ${url}}}`);
+        });
+
+        const fallback = `> 🕒 ${nowStamp} · 총 ${visible.length}개 채널 분석
+
+## 1. 오늘의 핵심 의제 Top 3
+${top3.length ? top3.join('\n') : '- 현재 표시된 채널 데이터를 기반으로 핵심 의제를 집계 중입니다.'}
+
+## 2. 채널별 주요 내용
+${channelBullets.join('\n')}
+
+## 3. 주목할 패널 · 발언 포인트
+${panelBullets.length ? panelBullets.join('\n') : '- 출연 패널 정보가 수집된 방송이 없습니다.'}`;
 
         cachedBriefingText = fallback;
         content.innerHTML = renderSimpleMd(fallback);
@@ -4441,19 +4624,39 @@
     }
 
     function renderSimpleMd(md) {
-      return md
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/^## (.*$)/gim, '<h3 class="text-sm font-bold text-slate-900 dark:text-white mt-4 mb-1.5 pb-1 border-b border-slate-200 dark:border-slate-800">$1</h3>')
+      let safe = String(md || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      safe = safe.replace(/\{\{출처:\s*([^|{}]+?)\s*(?:\|\s*(https?:\/\/[^}\s]+))?\s*\}\}/g, (_, label, url) => {
+        const cleanLabel = label.trim();
+        if (url && /^https?:\/\//i.test(url)) {
+          return `<span class="block sm:inline sm:ml-1.5 mt-0.5 sm:mt-0 text-[11px] font-normal text-slate-400 dark:text-slate-500">[출처: <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 dark:decoration-slate-600 hover:text-blue-600 dark:hover:text-blue-400">${cleanLabel} ↗</a>]</span>`;
+        }
+        return `<span class="block sm:inline sm:ml-1.5 mt-0.5 sm:mt-0 text-[11px] font-normal text-slate-400 dark:text-slate-500">[출처: ${cleanLabel}]</span>`;
+      });
+
+      safe = safe.replace(/\[출처:\s*([^\]]+)\]/g, '<span class="block sm:inline sm:ml-1.5 mt-0.5 sm:mt-0 text-[11px] font-normal text-slate-400 dark:text-slate-500">[출처: $1]</span>');
+      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 underline hover:opacity-80">$1</a>');
+      safe = safe.replace(/^&gt;\s*(.*$)/gim, '<div class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 mb-3">$1</div>');
+      safe = safe
+        .replace(/^## (.*$)/gim, '<h3 class="text-sm font-bold text-slate-900 dark:text-white mt-4 mb-2 pb-1 border-b border-slate-200 dark:border-slate-800">$1</h3>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>')
-        .replace(/^- (.*$)/gim, '<li class="ml-4 list-disc mb-1">$1</li>')
-        .replace(/\n\n/g, '<div class="h-2"></div>')
+        .replace(/^- (.*$)/gim, '<li class="ml-4 list-disc mb-1.5 leading-relaxed">$1</li>')
+        .replace(/\n\n/g, '<div class="h-1.5"></div>')
         .replace(/\n/g, '<br/>');
+
+      return safe;
     }
 
     function copyAiBriefing() {
       if (!cachedBriefingText) return;
-      copyToClipboard(cachedBriefingText);
-      showToast('AI 브리핑이 복사되었습니다.');
+      const plain = cachedBriefingText.replace(/\{\{출처:\s*([^|{}]+?)\s*(?:\|\s*(https?:\/\/[^}\s]+))?\s*\}\}/g, (_, label, url) => (
+        url ? `(출처: ${label.trim()} · ${url})` : `(출처: ${label.trim()})`
+      ));
+      copyToClipboard(plain);
+      showToast('AI 브리핑이 출처와 함께 복사되었습니다.');
     }
 
     // =========================================================================

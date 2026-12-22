@@ -97,16 +97,21 @@ NAME_DIRECT_ROLE_RE = re.compile(
 
 GENERIC_HASHTAGS = {
     "구독", "좋아요", "알림설정", "풀영상", "풀버전", "라이브", "생방송", "다시보기", "하이라이트",
-    "유튜브", "라디오", "시사", "뉴스", "정치", "오늘의뉴스", "실시간", "본방", "full", "live", "shorts", "쇼츠",
-    "mbc", "kbs", "sbs", "cbs", "ytn", "bbs", "cpbc", "표준fm", "러브fm", "보이는라디오", "시사라디오",
+    "유튜브", "라디오", "시사", "뉴스", "정치", "사회", "경제", "문화", "이슈", "오늘의뉴스", "실시간", "본방", "full", "live", "shorts", "쇼츠",
+    "mbc", "kbs", "sbs", "cbs", "ytn", "bbs", "cpbc", "표준fm", "러브fm", "보이는라디오", "시사라디오", "라디오시사",
+    "am", "fm", "radio", "mbcradio", "kbsradio", "kbs1radio", "cbsradio", "sbsradio", "ytnradio", "마봉춘", "1라디오",
+    "959", "95.9", "97.3", "98.1", "103.5", "94.5", "91.9", "89.1",
     "민주당", "더불어민주당", "국민의힘", "국힘", "조국혁신당", "개혁신당", "진보당", "정의당", "더민주",
-    "여당", "야당", "여야", "정치뉴스", "시사뉴스", "시사토크", "정치토크", "뉴스분석", "시사평론", "정치평론",
+    "여당", "야당", "여야", "정치뉴스", "시사뉴스", "시사토크", "정치토크", "뉴스분석", "시사평론", "정치평론", "정치인", "국회의사당",
     "국회", "정부", "청와대", "용산", "대한민국", "한국", "오늘", "속보", "단독", "인터뷰", "토론", "브리핑",
-    "뉴스공장", "겸손은힘들다", "겸손방송국", "뉴스쇼", "박성태의뉴스쇼", "시선집중", "김종배의시선집중",
+    "뉴스공장", "겸손", "겸손은힘들다", "겸손방송국", "겸손브리핑", "겸손nsc", "nsc", "명랑사회", "pick", "생각", "퍼니포", "백세위원회", "트렌드를읽어주마",
+    "뉴스쇼", "박성태의뉴스쇼", "박성태앵커", "댓꿀쇼", "시선집중", "김종배의시선집중",
     "정치쇼", "김태현의정치쇼", "뉴스명당", "장성철의뉴스명당", "전격시사", "kbs전격시사", "민티07", "민주당tv",
     "아침저널", "정혜승의아침저널", "매불쇼", "최욱의매불쇼", "뉴스바사삭", "바사삭", "질문하는기자",
     "시사천국", "김준일의시사천국", "뉴스하이킥", "이정민의뉴스하이킥", "한판승부", "박재홍의한판승부",
-    "뉴스정면승부", "정면승부", "헬마장", "웰컴투헬마장", "정치인싸", "시사본부", "정관용의시사본부",
+    "뉴스정면승부", "정면승부", "헬마장", "웰컴투헬마장", "정치인싸", "시사본부", "정관용의시사본부", "장르만여의도", "정영진",
+    "오늘아침1라디오", "성공예감이대호입니다", "성공예감", "신성원의오늘세계", "오늘세계", "세상의모든정보", "라디오전국일주",
+    "홍사훈쑈", "더뷰티플", "여의도숙려캠프", "뉴스연구소", "해장토론", "법률위원회", "데이터천국", "여의도외전", "한판브리핑", "뉴스브리핑", "천국의서재",
     "mbc라디오", "kbs라디오", "cbs라디오", "sbs라디오", "ytn라디오", "bbs라디오", "cpbc라디오", "mbc표준fm", "cbs표준fm", "kbs1라디오",
     "김어준", "박성태", "김종배", "김태현", "장성철", "정창준", "박영식", "정혜승", "최욱", "성지영", "이정주", "김준일", "이정민", "박재홍", "이동형", "임경빈", "이선영", "정관용",
 }
@@ -617,6 +622,7 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
         ch["updatedAt"] = now_iso
 
     # 같은 영상이어도 제목·라이브 종료 상태·재생시간·설명글은 항상 최신화
+    was_live = bool(ch.get("isLiveNow"))
     ch["title"] = title
     ch["isLiveNow"] = live
     ch["duration"] = format_duration(sec, live)
@@ -661,9 +667,16 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
     else:
         ch["concurrentViewers"] = 0
 
-    # 댓글은 할당량 절약을 위해 새 회차이거나 댓글이 비어 있거나 2시간 경과 시에만 갱신
-    if comments_cache is not None and v.get("id"):
-        need_comments = is_new_episode or not ch.get("topComments")
+    # 라이브 중에는 전날 댓글이 남지 않도록 비우고 수집 건너뜀 -> 라이브 종료 직후 새로 수집
+    if is_new_episode:
+        ch["topComments"] = []
+        ch["commentsUpdatedAt"] = ""
+
+    if live:
+        ch["topComments"] = []
+        ch["commentsUpdatedAt"] = ""
+    elif comments_cache is not None and v.get("id"):
+        need_comments = is_new_episode or was_live or not ch.get("topComments")
         if not need_comments:
             last_c_iso = ch.get("commentsUpdatedAt") or ""
             try:
@@ -674,8 +687,7 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
                 need_comments = True
         if need_comments:
             top_c = fetch_top_comments(v["id"], comments_cache, max_comments=3)
-            if top_c:
-                ch["topComments"] = top_c
+            ch["topComments"] = top_c if top_c else []
             ch["commentsUpdatedAt"] = now_iso
     ch["liveNote"] = ""
 
@@ -705,6 +717,25 @@ YAMA_STOPWORDS = GENERIC_HASHTAGS | {
 PARTICLE_RE = re.compile(r"(으로|에서|에게|한테|까지|부터|보다|처럼|마저|조차|이나|이라|에는|에도|과는|와는|은|는|이|가|을|를|의|에|로|과|와|도|만)$")
 
 
+CORNER_OR_STATION_RE = re.compile(
+    r"(라디오|radio|표준fm|러브fm|방송국|입니다$|브리핑$|위원회$|연구소$|토론$|앵커$|클립$|풀영상$|풀버전$|뉴스쇼$|시선집중$|정치쇼$|뉴스명당$|아침저널$|한판승부$|하이킥$|정면승부$|매불쇼$|뉴스공장$|겸손)",
+    re.IGNORECASE,
+)
+
+
+def is_noise_tag_or_corner(raw):
+    compact = re.sub(r"\s+", "", str(raw or "")).lower()
+    if not compact or len(compact) < 2:
+        return True
+    if re.fullmatch(r"[\d.]+(?:mhz|khz|fm|am)?", compact):
+        return True
+    if compact in GENERIC_HASHTAGS or compact in YAMA_STOPWORDS:
+        return True
+    if CORNER_OR_STATION_RE.search(compact):
+        return True
+    return False
+
+
 def extract_yt_tags(api_tags, channel_name=""):
     out = []
     seen = set()
@@ -715,7 +746,7 @@ def extract_yt_tags(api_tags, channel_name=""):
         if not t or len(t) < 2 or len(t) > 24:
             continue
         compact = re.sub(r"\s+", "", t).lower()
-        if compact in GENERIC_HASHTAGS or compact == ch_compact or re.fullmatch(r"\d+", compact):
+        if compact == ch_compact or is_noise_tag_or_corner(t):
             continue
         if compact not in seen:
             seen.add(compact)
@@ -743,7 +774,7 @@ def extract_yama_keywords(title, topics, hashtags, yt_tags, panel_names=None, ch
             if len(w_stripped) >= 2:
                 w = w_stripped
         wl = w.lower()
-        if wl in YAMA_STOPWORDS or w in YAMA_STOPWORDS or w in exclude_set or wl == ch_compact:
+        if wl in exclude_set or w in exclude_set or wl == ch_compact or is_noise_tag_or_corner(w):
             return
         if ch_compact and len(wl) >= 3 and wl in ch_compact:
             return
@@ -751,19 +782,29 @@ def extract_yama_keywords(title, topics, hashtags, yt_tags, panel_names=None, ch
             seen.add(wl)
             found.append(w)
 
+    # 1순위: 방송 제목 핵심 야마 (괄호·대괄호 코너명/패널명 제거)
+    clean_title = re.sub(r"\([^)]{1,45}\)", " ", title or "")
+    clean_title = re.sub(r"\[[^\]]{1,35}\]", " ", clean_title)
+    for tok in re.findall(r"[가-힣]{2,10}|[A-Za-z]{2,8}\d*", clean_title):
+        add_kw(tok)
+
+    # 2순위: 설명글 #해시태그
     for t in (hashtags or []):
         add_kw(t)
+
+    # 3순위: 상위 3개 주제
+    clean_topics = " ".join((topics or [])[:3])
+    clean_topics = re.sub(r"\([^)]{1,45}\)", " ", clean_topics)
+    clean_topics = re.sub(r"\[[^\]]{1,35}\]", " ", clean_topics)
+    for tok in re.findall(r"[가-힣]{2,10}|[A-Za-z]{2,8}\d*", clean_topics):
+        add_kw(tok)
+
+    # 4순위: 유튜브 영상 태그
     for t in (yt_tags or []):
         if len(re.sub(r"\s+", "", str(t))) <= 12:
             add_kw(t)
 
-    text_pool = f"{title or ''} " + " ".join((topics or [])[:4])
-    text_pool = re.sub(r"\([^)]{1,45}\)", " ", text_pool)
-    text_pool = re.sub(r"\[[^\]]{1,20}\]", " ", text_pool)
-    for tok in re.findall(r"[가-힣]{2,10}|[A-Za-z]{2,8}\d*", text_pool):
-        add_kw(tok)
-
-    return found[:16]
+    return found[:14]
 
 
 def is_full_archive_video(v, ch, tier):
@@ -1001,7 +1042,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             for raw_item in (r.get(field_name) or []):
                 item = str(raw_item or "").strip()
                 il = re.sub(r"\s+", "", item).lower()
-                if not item or len(il) < 2 or il in YAMA_STOPWORDS or item in YAMA_STOPWORDS:
+                if not item or len(il) < 2 or is_noise_tag_or_corner(item):
                     continue
                 if filter_panels and item in panel_name_set:
                     continue
@@ -1044,24 +1085,194 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         reverse=True,
     )[:12]
 
-    # 주제별 조회수 잘 나오는 주제 vs 유독 안 나오는 주제 (라이브 제외, 채널 평균 대비 증감률 기준)
-    perf_pool = weekly_recs if len(weekly_recs) >= 20 else (monthly_recs or all_recs)
-    kw_perf = aggregate_field(perf_pool, "keywords", min_videos=2, filter_panels=True, exclude_live_for_views=True)
-    kw_with_views = [x for x in kw_perf if x["avgViews"] > 0]
+    # 영상 하나당 대표 주제 1개만 선정 (코너명·방송국명·패널명 완전 배제, 다채널 공통 이슈 우선)
+    vod_month = [r for r in monthly_recs if not r.get("isLiveNow") and int(r.get("viewCount") or 0) > 0]
+    kw_ch_freq = {}
+    for r in vod_month:
+        ck = r.get("channelKey") or r.get("channelName") or ""
+        seen_k = set()
+        for raw_k in (r.get("keywords") or []):
+            k = str(raw_k or "").strip()
+            kl = re.sub(r"\s+", "", k).lower()
+            if not k or is_noise_tag_or_corner(k) or k in panel_name_set or kl in seen_k:
+                continue
+            seen_k.add(kl)
+            kw_ch_freq.setdefault(kl, set()).add(ck)
 
-    pos_kws = [x for x in kw_with_views if x["perfPct"] > 0]
-    neg_kws = [x for x in kw_with_views if x["perfPct"] < 0]
+    def pick_primary_topic(r):
+        clean_title = re.sub(r"\([^)]{1,45}\)", " ", r.get("title") or "")
+        clean_title = re.sub(r"\[[^\]]{1,35}\]", " ", clean_title)
+        cands = []
+        seen_c = set()
+        for idx_k, raw_k in enumerate(r.get("keywords") or []):
+            k = str(raw_k or "").strip()
+            kl = re.sub(r"\s+", "", k).lower()
+            if not k or len(kl) < 2 or is_noise_tag_or_corner(k) or k in panel_name_set or kl in seen_c:
+                continue
+            seen_c.add(kl)
+            in_title = 1 if k in clean_title else 0
+            ch_cnt = len(kw_ch_freq.get(kl) or set())
+            cands.append((in_title, 1 if ch_cnt >= 2 else 0, ch_cnt, -idx_k, k))
+        if not cands:
+            return ""
+        cands.sort(reverse=True)
+        return cands[0][4]
 
-    if pos_kws and neg_kws:
-        high_view_keywords = sorted(pos_kws, key=lambda x: (x["perfPct"], x["avgViews"]), reverse=True)[:6]
-        low_view_keywords = sorted(neg_kws, key=lambda x: (x["perfPct"], x["avgViews"]))[:6]
-    else:
-        ordered = sorted(kw_with_views, key=lambda x: (x["perfPct"], x["avgViews"]), reverse=True)
-        mid = max(1, len(ordered) // 2)
-        high_view_keywords = ordered[:min(6, mid)]
-        high_labels = {x["label"] for x in high_view_keywords}
-        low_candidates = [x for x in ordered if x["label"] not in high_labels]
-        low_view_keywords = sorted(low_candidates, key=lambda x: (x["perfPct"], x["avgViews"]))[:6]
+    # 1) 조회수 잘 나오는 주제: 영상 1개 = 대표 주제 1개만 카운트, 다채널(>=2개 프로그램) & 평균 이상(>=0%) 우선
+    primary_buckets = {}
+    for r in vod_month:
+        pt = pick_primary_topic(r)
+        if not pt:
+            continue
+        pl = re.sub(r"\s+", "", pt).lower()
+        ck = r.get("channelKey") or r.get("channelName") or ""
+        vc = int(r.get("viewCount") or 0)
+        base = ch_baseline.get(ck) or overall_avg_views
+        ratio = (vc / base) if (base and base > 0) else 1.0
+        b = primary_buckets.setdefault(pl, {"label": pt, "channels": set(), "videos": [], "views": [], "ratios": [], "dates": []})
+        b["channels"].add(ck)
+        b["videos"].append(r.get("videoId"))
+        b["views"].append(vc)
+        b["ratios"].append(ratio)
+        b["dates"].append((r.get("broadcastDate") or "", vc, ratio))
+
+    primary_rows = []
+    for b in primary_buckets.values():
+        avg_v = int(sum(b["views"]) / len(b["views"])) if b["views"] else 0
+        perf_pct = int(round(((sum(b["ratios"]) / len(b["ratios"])) - 1.0) * 100)) if b["ratios"] else 0
+        primary_rows.append({
+            "label": b["label"],
+            "channelCount": len(b["channels"]),
+            "videoCount": len(b["videos"]),
+            "avgViews": avg_v,
+            "totalViews": sum(b["views"]),
+            "perfPct": perf_pct,
+            "_channels": b["channels"],
+            "_dates": b["dates"],
+        })
+
+    multi_ch_pos = [x for x in primary_rows if x["channelCount"] >= 2 and x["perfPct"] >= 0]
+    multi_ch_high = multi_ch_pos if multi_ch_pos else [x for x in primary_rows if x["channelCount"] >= 2]
+    multi_ch_high.sort(key=lambda x: (x["perfPct"], x["channelCount"], x["avgViews"]), reverse=True)
+    high_view_keywords = []
+    for x in multi_ch_high[:6]:
+        high_view_keywords.append({k: v for k, v in x.items() if not k.startswith("_")})
+
+    if len(high_view_keywords) < 6:
+        used_labels = {x["label"] for x in high_view_keywords}
+        used_single_ch = set()
+        single_cands = sorted(
+            [x for x in primary_rows if x["label"] not in used_labels and x["perfPct"] >= 0],
+            key=lambda x: (x["perfPct"], x["avgViews"]),
+            reverse=True,
+        )
+        for x in single_cands:
+            if len(high_view_keywords) >= 6:
+                break
+            ch_id = next(iter(x["_channels"]), "")
+            if ch_id and ch_id in used_single_ch:
+                continue
+            if ch_id:
+                used_single_ch.add(ch_id)
+            high_view_keywords.append({k: v for k, v in x.items() if not k.startswith("_")})
+
+    # 2) 예전보다 조회수 떨어지는 트렌드 주제 (최근 7일 vs 이전 8~30일, 또는 시간순 앞 절반 vs 뒤 절반 비교)
+    d_split = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    def calc_declining(rows_with_dates):
+        out = []
+        for x in rows_with_dates:
+            entries = sorted(x["_dates"], key=lambda t: t[0])
+            if len(entries) < 2:
+                continue
+            recent_e = [e for e in entries if e[0] >= d_split]
+            older_e = [e for e in entries if e[0] < d_split]
+            if not recent_e or not older_e:
+                if len({e[0] for e in entries}) < 2:
+                    continue
+                half = len(entries) // 2
+                older_e = entries[:half]
+                recent_e = entries[half:]
+            prev_ratio = sum(e[2] for e in older_e) / len(older_e)
+            rec_ratio = sum(e[2] for e in recent_e) / len(recent_e)
+            prev_views = int(sum(e[1] for e in older_e) / len(older_e))
+            rec_views = int(sum(e[1] for e in recent_e) / len(recent_e))
+            if prev_ratio <= 0:
+                continue
+            trend_pct = int(round(((rec_ratio - prev_ratio) / prev_ratio) * 100))
+            if trend_pct <= -10:
+                out.append({
+                    "label": x["label"],
+                    "channelCount": x["channelCount"],
+                    "videoCount": x["videoCount"],
+                    "avgViews": rec_views,
+                    "prevAvgViews": prev_views,
+                    "perfPct": trend_pct,
+                    "mode": "trend_drop",
+                })
+        out.sort(key=lambda r: (r["perfPct"], -r["channelCount"]))
+        return out
+
+    high_label_set = {x["label"] for x in high_view_keywords}
+    declining_rows = calc_declining([x for x in primary_rows if x["label"] not in high_label_set and x["channelCount"] >= 2] or [x for x in primary_rows if x["label"] not in high_label_set])
+
+    if len(declining_rows) < 6:
+        seen_dec = {x["label"] for x in declining_rows} | high_label_set
+        kw_time_buckets = {}
+        for r in vod_month:
+            ck = r.get("channelKey") or r.get("channelName") or ""
+            vc = int(r.get("viewCount") or 0)
+            base = ch_baseline.get(ck) or overall_avg_views
+            ratio = (vc / base) if (base and base > 0) else 1.0
+            seen_in_r = set()
+            for raw_k in (r.get("keywords") or [])[:5]:
+                k = str(raw_k or "").strip()
+                kl = re.sub(r"\s+", "", k).lower()
+                if not k or is_noise_tag_or_corner(k) or k in panel_name_set or kl in seen_in_r:
+                    continue
+                seen_in_r.add(kl)
+                b = kw_time_buckets.setdefault(kl, {"label": k, "channels": set(), "videos": [], "dates": []})
+                b["channels"].add(ck)
+                b["videos"].append(r.get("videoId"))
+                b["dates"].append((r.get("broadcastDate") or "", vc, ratio))
+        extra_rows = [{
+            "label": b["label"],
+            "channelCount": len(b["channels"]),
+            "videoCount": len(b["videos"]),
+            "_dates": b["dates"],
+        } for b in kw_time_buckets.values() if len(b["channels"]) >= 2 and b["label"] not in seen_dec]
+        for row in calc_declining(extra_rows):
+            if len(declining_rows) >= 6:
+                break
+            declining_rows.append(row)
+
+    if len(declining_rows) < 4:
+        used_all = {x["label"] for x in declining_rows} | high_label_set
+        used_ch_low = set()
+        low_cands = sorted(
+            [x for x in primary_rows if x["label"] not in used_all and x["perfPct"] < 0],
+            key=lambda x: (x["channelCount"] >= 2, -x["perfPct"]),
+            reverse=True,
+        )
+        for x in low_cands:
+            if len(declining_rows) >= 6:
+                break
+            ch_id = next(iter(x["_channels"]), "")
+            if x["channelCount"] == 1:
+                if ch_id in used_ch_low:
+                    continue
+                used_ch_low.add(ch_id)
+            declining_rows.append({
+                "label": x["label"],
+                "channelCount": x["channelCount"],
+                "videoCount": x["videoCount"],
+                "avgViews": x["avgViews"],
+                "prevAvgViews": 0,
+                "perfPct": x["perfPct"],
+                "mode": "below_avg",
+            })
+
+    low_view_keywords = declining_rows[:6]
 
     top_hashtags = sorted(
         aggregate_field(weekly_recs or all_recs, "hashtags", min_videos=1, filter_panels=False),
@@ -1077,7 +1288,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
 
     channel_tag_samples = []
     for ch in channels:
-        yt_t = ch.get("ytTags") or []
+        yt_t = [t for t in (ch.get("ytTags") or []) if not is_noise_tag_or_corner(t)]
         if yt_t:
             channel_tag_samples.append({
                 "channelName": ch.get("name"),
