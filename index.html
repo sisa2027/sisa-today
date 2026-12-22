@@ -99,6 +99,8 @@
     }
   @keyframes livePulse { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(239,68,68,.5); } 50% { opacity:.72; box-shadow:0 0 0 5px rgba(239,68,68,0); } }
     .live-pulse { animation: livePulse 1.15s ease-in-out infinite; }
+    .card-dragging { opacity: 0.45; transform: scale(0.98); }
+    .card-drag-over { box-shadow: 0 0 0 2px #3b82f6, 0 8px 20px -6px rgba(59, 130, 246, 0.35); border-color: #3b82f6 !important; }
   </style>
 </head>
 <body class="bg-[#F8F9FB] text-[#0F172A] dark:bg-[#0B0F19] dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -652,7 +654,7 @@
       <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
         <div>
           <h2 class="text-sm font-bold">오늘의 시동 · AI 브리핑</h2>
-          <p class="text-[11px] text-slate-300">기준 시각과 함께 핵심 의제 · 채널별 주요 내용 · 패널 발언을 출처와 함께 정리합니다.</p>
+          <p class="text-[11px] text-slate-300">핵심 의제 Top 3, 채널별 주요 내용, 주목할 패널 발언을 깔끔하게 요약합니다.</p>
         </div>
         <button onclick="closeAiBriefingModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
@@ -662,6 +664,13 @@
           <p class="text-xs font-medium text-slate-600 dark:text-slate-300">방송 데이터를 분석하고 있습니다...</p>
         </div>
         <div id="aiContent" class="hidden space-y-3 text-sm leading-relaxed text-slate-800 dark:text-slate-200"></div>
+        <div id="aiSourcesWrap" class="hidden mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+          <button type="button" onclick="toggleAiSourcesAccordion()" class="w-full flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 py-1 transition">
+            <span id="aiSourcesLabel">📎 참고 방송 목록 보기</span>
+            <span id="aiSourcesChevron">▼</span>
+          </button>
+          <div id="aiSourcesList" class="hidden mt-2 space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
         <div class="mt-5 pt-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <button onclick="generateAiBriefing()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             ↻ 다시 생성
@@ -1416,6 +1425,7 @@
     const STORE = {
       channels: 'sisa_radar_v7_channels',
       pins: 'sisa_radar_v7_pins',
+      order: 'sisa_radar_v7_custom_order',
       collapsed: 'sisa_radar_v7_collapsed',
       theme: 'sisa_radar_v7_theme',
       autoDetect: 'sisa_radar_v7_autodetect',
@@ -1425,6 +1435,7 @@
       ghRepo: 'sisa_today_ghrepo_v1'
     };
     const DEFAULT_GH_REPO = 'sisa2027/sisa-today';
+    const DEFAULT_MORNING_PRIORITY = ['cbs-newsshow', 'sbs-politics', 'mbc-focus'];
 
 
     let channels = [];
@@ -1432,6 +1443,9 @@
     let top10Period = 'daily';
     let panelCollapsed = { heatbar: false, top10: false, trends: false };
     let pinnedIds = new Set();
+    let customOrderMap = {}; // { morning: [...], noon: [...], evening: [...], weekend: [...], latest: [...] }
+    let draggedChannelId = null;
+    let draggedSourceContext = null;
     let collapsedSlots = new Set();
     let justUpdatedIds = new Set();
     let expandedTopicIds = new Set();
@@ -1516,6 +1530,15 @@
         if (Array.isArray(savedPins)) pinnedIds = new Set(savedPins);
       } catch {
         pinnedIds = new Set();
+      }
+
+      try {
+        const savedOrder = JSON.parse(localStorage.getItem(STORE.order) || '{}');
+        if (savedOrder && typeof savedOrder === 'object' && !Array.isArray(savedOrder)) {
+          customOrderMap = savedOrder;
+        }
+      } catch {
+        customOrderMap = {};
       }
 
       applyDefaultSlotCollapseByTime();
@@ -1872,17 +1895,154 @@
       }
     }
 
-    function sortChannels(list) {
+    function getMorningPriorityRank(ch) {
+      if (!ch || ch.slot !== 'morning') return 999;
+      const byId = DEFAULT_MORNING_PRIORITY.indexOf(ch.id);
+      if (byId !== -1) return byId;
+      const name = String(ch.name || '');
+      if (name.includes('뉴스쇼')) return 0;
+      if (name.includes('정치쇼')) return 1;
+      if (name.includes('시선집중')) return 2;
+      return 999;
+    }
+
+    function saveCustomOrderMap() {
+      try { localStorage.setItem(STORE.order, JSON.stringify(customOrderMap)); } catch {}
+    }
+
+    function resetCustomOrder(contextKey = null) {
+      if (contextKey) {
+        delete customOrderMap[contextKey];
+        if (contextKey !== 'latest') {
+          channels.forEach(c => { if (c.slot === contextKey) delete c.sortOrder; });
+          saveChannels();
+        }
+      } else {
+        customOrderMap = {};
+        channels.forEach(c => delete c.sortOrder);
+        saveChannels();
+      }
+      saveCustomOrderMap();
+      renderAll();
+      showToast('기본 순서(뉴스쇼·정치쇼·시선집중 우선)로 되돌렸습니다.');
+    }
+
+    function sortChannels(list, orderContext = null) {
+      const ctxOrder = orderContext && Array.isArray(customOrderMap[orderContext]) && customOrderMap[orderContext].length
+        ? customOrderMap[orderContext]
+        : null;
+
       return [...list].sort((a, b) => {
+        // 1) 사용자가 직접 드래그해 맞춘 순서 최우선
+        if (ctxOrder) {
+          const aIdx = ctxOrder.indexOf(a.id);
+          const bIdx = ctxOrder.indexOf(b.id);
+          if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+          if (aIdx !== -1) return -1;
+          if (bIdx !== -1) return 1;
+        }
+
+        // 2) 관리자가 팀 전체 반영으로 저장해 둔 채널별 sortOrder
+        const aSo = typeof a.sortOrder === 'number' ? a.sortOrder : null;
+        const bSo = typeof b.sortOrder === 'number' ? b.sortOrder : null;
+        if (orderContext !== 'latest' && (aSo !== null || bSo !== null)) {
+          if (aSo !== null && bSo !== null && aSo !== bSo) return aSo - bSo;
+          if (aSo !== null) return -1;
+          if (bSo !== null) return 1;
+        }
+
+        // 3) 즐겨찾기(★) 우선
         const aPin = pinnedIds.has(a.id) ? 1 : 0;
         const bPin = pinnedIds.has(b.id) ? 1 : 0;
         if (aPin !== bPin) return bPin - aPin;
 
+        // 4) 아침 시사 우선순위: 뉴스쇼 -> 정치쇼 -> 시선집중
+        if (orderContext !== 'latest') {
+          const aPrio = getMorningPriorityRank(a);
+          const bPrio = getMorningPriorityRank(b);
+          if (aPrio !== bPrio) return aPrio - bPrio;
+        }
+
+        // 5) 최신 업데이트 순
         const aTime = Date.parse(a.videoPublishedAt || a.updatedAt || a.broadcastDate || 0) || 0;
         const bTime = Date.parse(b.videoPublishedAt || b.updatedAt || b.broadcastDate || 0) || 0;
         if (aTime !== bTime) return bTime - aTime;
 
         return String(b.broadcastDate || '').localeCompare(String(a.broadcastDate || ''));
+      });
+    }
+
+    function handleCardDragStart(e, channelId, contextKey) {
+      draggedChannelId = channelId;
+      draggedSourceContext = contextKey;
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', channelId); } catch {}
+      }
+      const card = e.currentTarget;
+      if (card) requestAnimationFrame(() => card.classList.add('card-dragging'));
+    }
+
+    function handleCardDragOver(e, targetId, contextKey) {
+      if (!draggedChannelId || draggedChannelId === targetId) return;
+      if (draggedSourceContext !== contextKey) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      const card = e.currentTarget;
+      if (card && !card.classList.contains('card-drag-over')) {
+        card.classList.add('card-drag-over');
+      }
+    }
+
+    function handleCardDragLeave(e) {
+      const card = e.currentTarget;
+      if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+        card.classList.remove('card-drag-over');
+      }
+    }
+
+    function handleCardDrop(e, targetId, contextKey) {
+      e.preventDefault();
+      const card = e.currentTarget;
+      if (card) card.classList.remove('card-drag-over');
+      if (!draggedChannelId || draggedChannelId === targetId) return;
+      if (draggedSourceContext !== contextKey) return;
+
+      const baseList = contextKey === 'latest'
+        ? sortChannels(channels, 'latest')
+        : sortChannels(channels.filter(c => c.slot === contextKey), contextKey);
+
+      const ids = baseList.map(c => c.id);
+      const fromIdx = ids.indexOf(draggedChannelId);
+      const toIdx = ids.indexOf(targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+
+      ids.splice(fromIdx, 1);
+      ids.splice(toIdx, 0, draggedChannelId);
+
+      customOrderMap[contextKey] = ids;
+      saveCustomOrderMap();
+
+      // 시간대 슬롯 순서 변경 시 channels[].sortOrder도 함께 갱신 (관리자가 [☁️ 팀 전체 반영] 시 팀원에게도 적용)
+      if (contextKey !== 'latest') {
+        ids.forEach((cid, idx) => {
+          const item = channels.find(c => c.id === cid);
+          if (item) item.sortOrder = idx;
+        });
+        saveChannels();
+      }
+
+      draggedChannelId = null;
+      draggedSourceContext = null;
+      renderAll();
+      showToast('방송 순서를 변경했습니다.' + (isAdminMode && contextKey !== 'latest' ? ' (팀 전체 반영 시 공유됨)' : ''));
+    }
+
+    function handleCardDragEnd(e) {
+      draggedChannelId = null;
+      draggedSourceContext = null;
+      document.querySelectorAll('.card-dragging, .card-drag-over').forEach(el => {
+        el.classList.remove('card-dragging', 'card-drag-over');
       });
     }
 
@@ -2635,7 +2795,7 @@
         renderSlotsView(filtered);
       } else if (viewMode === 'latest') {
         vLatest.classList.remove('hidden');
-        vLatest.innerHTML = sortChannels(filtered).map(buildCardHtml).join('');
+        vLatest.innerHTML = sortChannels(filtered, 'latest').map(c => buildCardHtml(c, 'latest')).join('');
       } else {
         vTable.classList.remove('hidden');
         renderTableView(sortChannels(filtered));
@@ -3336,35 +3496,43 @@
         : TIME_SLOTS;
 
       container.innerHTML = slotsToShow.map(slot => {
-        const items = sortChannels(filtered.filter(c => c.slot === slot.id));
+        const items = sortChannels(filtered.filter(c => c.slot === slot.id), slot.id);
         if (!items.length) return '';
         const isCollapsed = !(searchQuery || activeIssue || activePanelist) && collapsedSlots.has(slot.id);
+        const hasCustomOrder = Boolean(customOrderMap[slot.id]?.length || items.some(c => typeof c.sortOrder === 'number'));
 
         return `
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 border-l-4 ${slot.accentBorder} rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             <!-- Section Header Bar -->
-            <button onclick="toggleSlotCollapse('${slot.id}')" class="w-full flex items-center justify-between px-4 sm:px-5 py-3 ${slot.headerBg} border-b border-slate-200/80 dark:border-slate-800 text-left transition hover:opacity-95">
+            <div onclick="toggleSlotCollapse('${slot.id}')" class="w-full flex items-center justify-between px-4 sm:px-5 py-3 ${slot.headerBg} border-b border-slate-200/80 dark:border-slate-800 text-left cursor-pointer transition hover:opacity-95">
               <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span class="text-base">${slot.icon}</span>
                 <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">${slot.label}</h2>
                 <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${slot.subtitle}</span>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${slot.badgeColor}">${items.length}개</span>
+                <span class="hidden sm:inline text-[10px] text-slate-400 font-medium">· 카드 끌어서 순서 변경</span>
               </div>
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 select-none">
-                ${isCollapsed ? '펼치기 ▼' : '접기 ▲'}
-              </span>
-            </button>
+              <div class="flex items-center gap-2.5 shrink-0">
+                ${hasCustomOrder ? `<button type="button" onclick="event.stopPropagation(); resetCustomOrder('${slot.id}')" class="px-2 py-0.5 rounded-md border border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition">↺ 순서 초기화</button>` : ''}
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 select-none">
+                  ${isCollapsed ? '펼치기 ▼' : '접기 ▲'}
+                </span>
+              </div>
+            </div>
 
             <!-- Cards Grid -->
             <div class="${isCollapsed ? 'hidden' : 'p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}">
-              ${items.map(buildCardHtml).join('')}
+              ${items.map(c => buildCardHtml(c, slot.id)).join('')}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function buildCardHtml(ch) {
+    function buildCardHtml(ch, orderContext = null) {
+      const ctx = orderContext || ch.slot || 'morning';
+      const idArg = escapeJsSingle(ch.id);
+      const ctxArg = escapeJsSingle(ctx);
       const isPinned = pinnedIds.has(ch.id);
       const isJustUpdated = justUpdatedIds.has(ch.id);
       const thumbUrl = ch.videoId ? `https://i.ytimg.com/vi/${ch.videoId}/hqdefault.jpg` : '';
@@ -3372,7 +3540,7 @@
       const playlistUrl = getPlaylistUrl(ch);
 
       return `
-        <article class="bg-white dark:bg-[#0F172A] rounded-xl border transition flex flex-col overflow-hidden ${
+        <article draggable="true" data-channel-id="${escapeHtml(ch.id)}" data-order-ctx="${escapeHtml(ctx)}" ondragstart="handleCardDragStart(event, '${idArg}', '${ctxArg}')" ondragover="handleCardDragOver(event, '${idArg}', '${ctxArg}')" ondragleave="handleCardDragLeave(event)" ondrop="handleCardDrop(event, '${idArg}', '${ctxArg}')" ondragend="handleCardDragEnd(event)" class="bg-white dark:bg-[#0F172A] rounded-xl border transition flex flex-col overflow-hidden ${
           isJustUpdated
             ? 'border-emerald-500 card-just-updated'
             : isPinned
@@ -3429,7 +3597,10 @@
           <div class="p-4 flex-1 flex flex-col">
             <!-- Program Name, Broadcaster & View Count -->
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span onclick="openDetailModal('${ch.id}')" class="text-sm font-extrabold text-slate-900 dark:text-white truncate cursor-pointer hover:underline">${escapeHtml(ch.name)}</span>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span title="카드를 끌어서 순서 변경" class="text-slate-300 dark:text-slate-600 hover:text-slate-500 dark:hover:text-slate-400 cursor-grab active:cursor-grabbing select-none text-xs leading-none shrink-0" aria-hidden="true">⋮⋮</span>
+                <span onclick="openDetailModal('${ch.id}')" class="text-sm font-extrabold text-slate-900 dark:text-white truncate cursor-pointer hover:underline">${escapeHtml(ch.name)}</span>
+              </div>
               <div class="flex items-center gap-1.5 shrink-0 text-[11px] text-slate-400 tabular-nums">
                 ${formatAudienceMetric(ch) ? `<span class="${isChannelLive(ch) ? 'font-bold text-red-600 dark:text-red-400' : 'font-medium text-slate-500 dark:text-slate-400'}">${escapeHtml(formatAudienceMetric(ch))}</span><span class="opacity-40">·</span>` : ''}
                 <span>${escapeHtml(ch.broadcaster || '')}</span>
@@ -4217,7 +4388,7 @@
     function renderManageList() {
       const container = document.getElementById('manageList');
       container.innerHTML = TIME_SLOTS.map(slot => {
-        const items = sortChannels(channels.filter(c => c.slot === slot.id));
+        const items = sortChannels(channels.filter(c => c.slot === slot.id), slot.id);
         return `
           <div>
             <div class="flex items-center gap-2 mb-2 pb-1 border-b border-slate-200 dark:border-slate-800">
@@ -4316,6 +4487,8 @@
       if (!requireAdmin()) return;
       if (!confirm('기본 18개 매체로 초기화/복원하시겠습니까? 추가한 채널과 재생목록 연동 설정이 초기화됩니다.')) return;
       channels = structuredClone(INITIAL_CHANNELS);
+      customOrderMap = {};
+      saveCustomOrderMap();
       justUpdatedIds.clear();
       cachedBriefingText = '';
       saveChannels();
@@ -4639,85 +4812,118 @@
       return `${g('year')}.${g('month')}.${g('day')}(${g('weekday')}) ${g('hour')}:${g('minute')} KST 기준`;
     }
 
+    function toggleAiSourcesAccordion() {
+      const list = document.getElementById('aiSourcesList');
+      const chv = document.getElementById('aiSourcesChevron');
+      if (!list) return;
+      const hidden = list.classList.toggle('hidden');
+      if (chv) chv.textContent = hidden ? '▼' : '▲';
+    }
+
+    function renderAiSourcesFooter(visibleList) {
+      const wrap = document.getElementById('aiSourcesWrap');
+      const label = document.getElementById('aiSourcesLabel');
+      const list = document.getElementById('aiSourcesList');
+      const chv = document.getElementById('aiSourcesChevron');
+      if (!wrap || !list) return;
+
+      const withVideo = (visibleList || []).filter(c => c.videoId);
+      if (!withVideo.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.classList.add('hidden');
+      if (chv) chv.textContent = '▼';
+      if (label) label.textContent = `📎 브리핑에 반영된 방송 목록 (${withVideo.length}개)`;
+
+      list.innerHTML = withVideo.map(c => {
+        const statusStr = isChannelLive(c) ? 'LIVE' : `${formatShortDate(c.broadcastDate)} 방송`;
+        return `
+          <a href="https://www.youtube.com/watch?v=${escapeHtml(c.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 text-[11px] transition">
+            <div class="min-w-0 truncate">
+              <span class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(c.name)}</span>
+              <span class="mx-1 text-slate-300 dark:text-slate-600">·</span>
+              <span class="text-slate-500 dark:text-slate-400">${escapeHtml(c.title)}</span>
+            </div>
+            <span class="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">${escapeHtml(statusStr)} ↗</span>
+          </a>
+        `;
+      }).join('');
+    }
+
     async function generateAiBriefing() {
       const loading = document.getElementById('aiLoading');
       const content = document.getElementById('aiContent');
+      const sourcesWrap = document.getElementById('aiSourcesWrap');
       loading.classList.remove('hidden');
       content.classList.add('hidden');
+      if (sourcesWrap) sourcesWrap.classList.add('hidden');
 
-      const visible = sortChannels(getFilteredChannels());
+      const visible = sortChannels(getFilteredChannels(), activeTab !== 'all' && activeTab !== 'favorites' ? activeTab : null);
       const nowStamp = getCurrentKstTimestampLabel();
       const digest = visible.map(c => ({
         channel: c.name,
-        broadcaster: c.broadcaster,
         broadcastDate: formatShortDate(c.broadcastDate) || c.broadcastDate,
-        status: c.isLiveNow ? 'LIVE 방송중' : '방송 완료',
+        status: isChannelLive(c) ? 'LIVE 방송중' : '방송 완료',
         title: c.title,
-        videoUrl: c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '',
-        panels: (c.panels || []).slice(0, 10),
-        topics: (c.topics || []).slice(0, 6)
+        panels: (c.panels || []).slice(0, 8),
+        topics: (c.topics || []).slice(0, 5)
       }));
 
       try {
         const text = await callGemini({
           systemInstruction: {
             parts: [{
-              text: `당신은 객관적인 시사 방송 모니터링 데스크입니다. 제공된 JSON 데이터만을 근거로 간결한 한국어 마크다운 브리핑을 작성하세요.
+              text: `당신은 간결하고 읽기 편한 시사 방송 브리핑 데스크입니다. 제공된 JSON 데이터만 바탕으로 가독성 높은 한국어 마크다운 요약을 작성하세요.
 
-[절대 준수 규칙]
-1. 맨 첫 줄에 반드시 인용문으로 기준 시각과 대상 채널 수를 적으세요:
-> 🕒 ${nowStamp} · 총 ${visible.length}개 채널 분석
-2. **절대 매체나 채널을 정치 성향(진보, 보수, 중립, 야권 성향, 여권 성향, 뉴스 중심 등)으로 분류하거나 묶지 마세요.** 오직 채널별 개별 이름으로만 정리하세요.
-3. 모든 내용의 출처는 문장 끝에 반드시 다음 형식으로 작게 붙이세요:
-{{출처: 채널명 · MM/DD(요일) 방송 · "영상 제목" | 영상URL}}
-(영상 제목은 30자 이내로 축약 가능, 반드시 제공된 JSON의 channel, broadcastDate, title, videoUrl을 그대로 사용)
-4. 구성은 정확히 아래 3개 섹션만 사용하세요:
+[작성 규칙]
+1. 맨 첫 줄에 기준 시각만 1줄 적으세요:
+> 🕒 ${nowStamp} · ${visible.length}개 채널 요약
+2. **절대 채널을 정치 성향(진보, 보수, 중립, 야권, 여권, 뉴스 중심 등)으로 나누지 마세요.** 채널별 개별 이름으로만 깔끔하게 정리하세요.
+3. **본문 안에 긴 출처 표기([출처: ...], URL, 영상 제목 전체 복붙)를 절대 넣지 마세요.** 참고 영상 목록은 화면 하단에 별도로 제공되므로 본문은 군더더기 없이 매끄럽게 읽히도록 쓰세요.
+4. 정확히 아래 3개 섹션으로 작성하세요:
 ## 1. 오늘의 핵심 의제 Top 3
-- 각 의제별로 핵심 요점을 적고, 뒤에 근거가 된 방송 출처(1~2개)를 {{출처: ... | URL}} 형식으로 붙이세요.
+- **의제명:** 1~2문장으로 핵심 흐름 요약 (필요 시 괄호 안에 주요 채널명 1~2개만 짧게 표기)
 ## 2. 채널별 주요 내용
-- 성향 분류 없이 각 채널마다 개별 불릿(- **채널명:** 핵심 요약 {{출처: MM/DD(요일) 방송 · "영상 제목" | URL}})으로 1~2문장씩 정리하세요.
+- **채널명:** 오늘 다룬 핵심 내용 1문장 요약
 ## 3. 주목할 패널 · 발언 포인트
-- 주요 패널과 발언/쟁점을 3~5개 뽑고, 매 항목 끝에 반드시 {{출처: 채널명 · MM/DD(요일) 방송 · "영상 제목" | URL}}을 명시하세요.`
+- **패널명 (채널명):** 주목할 발언이나 쟁점 1문장 요약 (3~5개)`
             }]
           },
           contents: [{ parts: [{ text: JSON.stringify(digest) }] }]
         });
-        const ensured = text.trim().startsWith('>') ? text.trim() : `> 🕒 ${nowStamp} · 총 ${visible.length}개 채널 분석\n\n${text.trim()}`;
+        const cleaned = text
+          .replace(/\{\{출처:[^}]*\}\}/g, '')
+          .replace(/\[출처:[^\]]*\]/g, '')
+          .trim();
+        const ensured = cleaned.startsWith('>') ? cleaned : `> 🕒 ${nowStamp} · ${visible.length}개 채널 요약\n\n${cleaned}`;
         cachedBriefingText = ensured;
         content.innerHTML = renderSimpleMd(ensured);
       } catch {
         const issues = computeDynamicIssues();
         const top3 = issues.slice(0, 3).map(issueObj => {
           const matched = visible.filter(c => channelMatchesIssue(c, issueObj));
-          const cites = matched.slice(0, 2).map(c => {
-            const shortT = String(c.title || '').slice(0, 32);
-            const url = c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '';
-            return `{{출처: ${c.name} · ${formatShortDate(c.broadcastDate)} 방송 · "${shortT}" | ${url}}}`;
-          }).join(' ');
+          const chNames = matched.slice(0, 3).map(c => c.name).join(', ');
           const sampleTopic = matched[0]?.topics?.[0] || matched[0]?.title || '주요 방송에서 집중 논의 중';
-          return `- **${issueObj.label} (${matched.length}개 채널):** ${sampleTopic} ${cites}`;
+          return `- **${issueObj.label} (${matched.length}개 채널):** ${sampleTopic}${chNames ? ` (${chNames})` : ''}`;
         });
 
         const channelBullets = visible.slice(0, 12).map(c => {
-          const shortT = String(c.title || '').slice(0, 34);
-          const url = c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '';
           const summary = (c.topics || []).slice(0, 2).join(' / ') || c.title;
-          const statusTag = c.isLiveNow ? 'LIVE 방송중' : `${formatShortDate(c.broadcastDate)} 방송`;
-          return `- **${c.name}:** ${summary} {{출처: ${statusTag} · "${shortT}" | ${url}}}`;
+          return `- **${c.name}:** ${summary}`;
         });
 
         const panelBullets = [];
         visible.forEach(c => {
           if (panelBullets.length >= 5) return;
           if (!(c.panels || []).length) return;
-          const shortT = String(c.title || '').slice(0, 30);
-          const url = c.videoId ? `https://www.youtube.com/watch?v=${c.videoId}` : '';
-          const pNames = c.panels.slice(0, 3).join('·');
+          const pNames = c.panels.slice(0, 2).join('·');
           const pTopic = c.topics?.[0] || c.title;
-          panelBullets.push(`- **${pNames}:** ${pTopic} {{출처: ${c.name} · ${formatShortDate(c.broadcastDate)} 방송 · "${shortT}" | ${url}}}`);
+          panelBullets.push(`- **${pNames} (${c.name}):** ${pTopic}`);
         });
 
-        const fallback = `> 🕒 ${nowStamp} · 총 ${visible.length}개 채널 분석
+        const fallback = `> 🕒 ${nowStamp} · ${visible.length}개 채널 요약
 
 ## 1. 오늘의 핵심 의제 Top 3
 ${top3.length ? top3.join('\n') : '- 현재 표시된 채널 데이터를 기반으로 핵심 의제를 집계 중입니다.'}
@@ -4731,6 +4937,7 @@ ${panelBullets.length ? panelBullets.join('\n') : '- 출연 패널 정보가 수
         cachedBriefingText = fallback;
         content.innerHTML = renderSimpleMd(fallback);
       } finally {
+        renderAiSourcesFooter(visible);
         loading.classList.add('hidden');
         content.classList.remove('hidden');
       }
@@ -4742,15 +4949,6 @@ ${panelBullets.length ? panelBullets.join('\n') : '- 출연 패널 정보가 수
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-      safe = safe.replace(/\{\{출처:\s*([^|{}]+?)\s*(?:\|\s*(https?:\/\/[^}\s]+))?\s*\}\}/g, (_, label, url) => {
-        const cleanLabel = label.trim();
-        if (url && /^https?:\/\//i.test(url)) {
-          return `<span class="block sm:inline sm:ml-1.5 mt-0.5 sm:mt-0 text-[11px] font-normal text-slate-400 dark:text-slate-500">[출처: <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 dark:decoration-slate-600 hover:text-blue-600 dark:hover:text-blue-400">${cleanLabel} ↗</a>]</span>`;
-        }
-        return `<span class="block sm:inline sm:ml-1.5 mt-0.5 sm:mt-0 text-[11px] font-normal text-slate-400 dark:text-slate-500">[출처: ${cleanLabel}]</span>`;
-      });
-
-      safe = safe.replace(/\[출처:\s*([^\]]+)\]/g, '<span class="block sm:inline sm:ml-1.5 mt-0.5 sm:mt-0 text-[11px] font-normal text-slate-400 dark:text-slate-500">[출처: $1]</span>');
       safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 underline hover:opacity-80">$1</a>');
       safe = safe.replace(/^&gt;\s*(.*$)/gim, '<div class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 mb-3">$1</div>');
       safe = safe
@@ -4765,11 +4963,8 @@ ${panelBullets.length ? panelBullets.join('\n') : '- 출연 패널 정보가 수
 
     function copyAiBriefing() {
       if (!cachedBriefingText) return;
-      const plain = cachedBriefingText.replace(/\{\{출처:\s*([^|{}]+?)\s*(?:\|\s*(https?:\/\/[^}\s]+))?\s*\}\}/g, (_, label, url) => (
-        url ? `(출처: ${label.trim()} · ${url})` : `(출처: ${label.trim()})`
-      ));
-      copyToClipboard(plain);
-      showToast('AI 브리핑이 출처와 함께 복사되었습니다.');
+      copyToClipboard(cachedBriefingText);
+      showToast('AI 브리핑이 복사되었습니다.');
     }
 
     // =========================================================================
@@ -4837,6 +5032,16 @@ ${panelBullets.length ? panelBullets.join('\n') : '- 출연 패널 정보가 수
           throw new Error(`조회 실패 (HTTP ${getRes.status})`);
         }
 
+        // 시간대별 사용자 지정 순서가 있으면 channels[].sortOrder에 동기화 후 저장
+        ['morning', 'noon', 'evening', 'weekend'].forEach(slotKey => {
+          const ord = customOrderMap[slotKey];
+          if (Array.isArray(ord) && ord.length) {
+            ord.forEach((cid, idx) => {
+              const target = channels.find(c => c.id === cid);
+              if (target) target.sortOrder = idx;
+            });
+          }
+        });
         const payload = {
           message: 'chore: update channels.json from dashboard',
           content: utf8ToBase64(JSON.stringify(channels, null, 2)),
