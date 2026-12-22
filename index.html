@@ -166,7 +166,10 @@
             <span id="apiDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           </button>
 
-          <button onclick="openFeedbackBoard()" class="px-2.5 py-1.5 rounded-lg border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 text-xs font-semibold">개선 의견</button>
+          <!-- 개선 의견 문자 안내 (클릭 시 번호 복사) -->
+          <button type="button" onclick="copyFeedbackPhone()" title="클릭하면 번호가 복사됩니다 (문자 제보)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-violet-200/90 dark:border-violet-800/70 bg-violet-50/80 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/50 text-[11px] font-medium transition tabular-nums">
+            <span>💬 개선 의견: 이예찬 <strong class="font-bold">010-4918-5181</strong></span>
+          </button>
           <button id="roleModeBtn" onclick="toggleAdminMode()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">관리자 모드</button>
           <!-- Desktop Dark Mode -->
           <button onclick="toggleTheme()" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="라이트/다크 모드 전환">
@@ -271,7 +274,7 @@
   <!-- Footer -->
   <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
     <p>오늘의 시사 동향 · 재생목록(PL) 및 실시간 탭(UULV) 우선 동기화 · 시간대별 틀 내부 최신 업데이트 순 자동 정렬</p>
-    <p>채널 추가·삭제·재생목록 연동 및 즐겨찾기는 브라우저에 자동 저장됩니다.</p>
+    <p class="tabular-nums">개선 의견(문자): <a href="sms:010-4918-5181" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline">이예찬 010-4918-5181</a> · <button type="button" onclick="copyFeedbackPhone()" class="text-violet-600 dark:text-violet-400 hover:underline font-medium">번호 복사</button></p>
   </footer>
 
   <!-- ==================== MODAL 1: 상세 보기 ==================== -->
@@ -683,32 +686,6 @@
   </div>
 
   <!-- Toast Container -->
-  <!-- 개선 의견 제보 모달 (Formspree/Webhook 전송 + GitHub Issues 지원) -->
-  <div id="feedbackModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60" onclick="if(event.target===this) closeFeedbackBoard()">
-    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h2 class="font-bold text-slate-900 dark:text-white">개선 의견 보내기</h2>
-          <p class="text-xs text-slate-500 mt-1">불편한 점이나 추가했으면 하는 채널·기능을 남겨주세요.</p>
-        </div>
-        <button onclick="closeFeedbackBoard()" class="text-slate-400 hover:text-slate-600 text-xl">×</button>
-      </div>
-      <div id="feedbackModeBanner" class="px-3 py-2 rounded-lg text-[11px] leading-relaxed"></div>
-      <input type="text" id="feedbackAuthor" maxlength="40" placeholder="이름 또는 닉네임 (선택)" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none" />
-      <textarea id="feedbackInput" rows="4" maxlength="1500" placeholder="예: OOO 채널도 추가해 주세요 / 화면에서 이 부분이 불편해요." class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 p-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none"></textarea>
-      <div class="flex flex-wrap justify-between items-center gap-2">
-        <button type="button" onclick="openFeedbackGitHubIssue()" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">GitHub으로 바로 제보 ↗</button>
-        <button id="feedbackSubmitBtn" type="button" onclick="submitFeedback()" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition">관리자에게 보내기</button>
-      </div>
-      <div class="border-t border-slate-200 dark:border-slate-700 pt-3">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-xs font-bold text-slate-500">내가 보낸 의견 기록 (이 브라우저)</h3>
-          <button onclick="copyFeedbacks()" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">목록 복사</button>
-        </div>
-        <div id="feedbackList" class="space-y-2"></div>
-      </div>
-    </div>
-  </div>
   <!-- Fullscreen Refresh Feedback -->
   <div id="refreshOverlay" class="hidden fixed inset-0 z-[80] pointer-events-none flex items-center justify-center bg-slate-950/30 dark:bg-black/45 backdrop-blur-[3px] transition-opacity duration-300 opacity-0">
     <div id="refreshOverlayCard" class="px-6 py-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-white shadow-2xl border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3 text-sm font-bold transform transition-all duration-300 scale-95">
@@ -1402,8 +1379,7 @@
       ghRepo: 'sisa_today_ghrepo_v1'
     };
     const DEFAULT_GH_REPO = 'lyc4918-del/sisa-today';
-    // 다른 사람(시크릿창 포함)이 쓴 개선 의견을 받으려면 Formspree(https://formspree.io/f/...) 또는 Discord/Slack/Apps Script URL을 여기에 넣으세요.
-    const FEEDBACK_ENDPOINT = '';
+
 
     let channels = [];
     let pinnedIds = new Set();
@@ -1439,7 +1415,7 @@
     }
 
     // 간이 관리자 잠금: 배포 전 아래 비밀번호를 반드시 변경하세요. 서버 보안 기능은 아닙니다.
-    const ADMIN_PASSWORD = 'change-this-password';
+    const ADMIN_PASSWORD = 'zzaca';
     let isAdminMode = sessionStorage.getItem('sisa_radar_admin_mode') === 'true';
 
     let currentDetailId = null;
@@ -1562,98 +1538,10 @@
       showToast('관리자 모드에서만 사용할 수 있습니다.');
       return false;
     }
-    function openFeedbackBoard() {
-      const banner = document.getElementById('feedbackModeBanner');
-      if (banner) {
-        if (FEEDBACK_ENDPOINT) {
-          banner.className = 'px-3 py-2 rounded-lg text-[11px] leading-relaxed bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300';
-          banner.textContent = '✓ 관리자에게 바로 전송되도록 연결되어 있습니다. 시크릿창·모바일에서도 로그인 없이 전송됩니다.';
-        } else {
-          banner.className = 'px-3 py-2 rounded-lg text-[11px] leading-relaxed bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300';
-          banner.innerHTML = '현재 전송 주소(<code>FEEDBACK_ENDPOINT</code>)가 비어 있습니다. 아래 <strong>[GitHub으로 바로 제보 ↗]</strong>를 쓰거나, 관리자가 <code>index.html</code>에 Formspree 주소를 1줄 넣으면 로그인 없이 바로 수신됩니다.';
-        }
-      }
-      renderFeedbacks();
-      document.getElementById('feedbackModal').classList.remove('hidden');
-    }
-    function closeFeedbackBoard() { document.getElementById('feedbackModal').classList.add('hidden'); }
-    function getFeedbacks() {
-      try { const v = JSON.parse(localStorage.getItem('sisa_radar_feedback_v1') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
-    }
-    function openFeedbackGitHubIssue() {
-      const author = (document.getElementById('feedbackAuthor')?.value || '').trim();
-      const message = (document.getElementById('feedbackInput')?.value || '').trim();
-      const repo = getGhRepo();
-      const title = `[개선의견] ${(message || '의견 제보').slice(0, 40)}`;
-      const body = `${author ? `작성자: ${author}
-
-` : ''}${message || '개선 의견을 작성해 주세요.'}
-
-페이지: ${location.href}`;
-      const url = `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-    async function submitFeedback() {
-      const input = document.getElementById('feedbackInput');
-      const authorEl = document.getElementById('feedbackAuthor');
-      const btn = document.getElementById('feedbackSubmitBtn');
-      const message = (input?.value || '').trim();
-      const author = (authorEl?.value || '').trim() || '익명';
-      if (!message) { showToast('의견 내용을 입력해 주세요.'); return; }
-
-      const nowStr = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
-      let delivered = false;
-
-      if (FEEDBACK_ENDPOINT) {
-        if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
-        try {
-          const isDiscord = /discord(?:app)?\.com\/api\/webhooks\//i.test(FEEDBACK_ENDPOINT);
-          const isSlack = /hooks\.slack\.com\//i.test(FEEDBACK_ENDPOINT);
-          const payload = isDiscord
-            ? { content: `**[오늘의 시사 동향 개선 의견]** (${author} · ${nowStr})
-${message}` }
-            : isSlack
-              ? { text: `*[오늘의 시사 동향 개선 의견]* (${author} · ${nowStr})
-${message}` }
-              : { author, message, submittedAt: nowStr, page: location.href };
-
-          const res = await fetch(FEEDBACK_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          delivered = true;
-        } catch (err) {
-          showToast('서버 전송에 실패했습니다. [GitHub으로 바로 제보]를 이용해 주세요.');
-          if (btn) { btn.disabled = false; btn.textContent = '관리자에게 보내기'; }
-          return;
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = '관리자에게 보내기'; }
-        }
-      }
-
-      const items = getFeedbacks();
-      items.unshift({ author, message, createdAt: nowStr, delivered });
-      localStorage.setItem('sisa_radar_feedback_v1', JSON.stringify(items.slice(0, 100)));
-      if (input) input.value = '';
-      renderFeedbacks();
-
-      if (delivered) {
-        showToast('관리자에게 개선 의견이 전송되었습니다!');
-      } else {
-        showToast('전송 주소가 미설정 상태라 임시 저장만 되었습니다. [GitHub으로 바로 제보]를 눌러 주세요.');
-      }
-    }
-    function renderFeedbacks() {
-      const el = document.getElementById('feedbackList');
-      const items = getFeedbacks();
-      el.innerHTML = items.length ? items.map(x => `<div class="rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">${escapeHtml(x.author || '익명')}</span><span class="text-[10px] font-semibold ${x.delivered ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${x.delivered ? '✓ 전송됨' : '임시 저장(미전송)'}</span></div><p class="text-sm whitespace-pre-wrap">${escapeHtml(x.message)}</p><p class="text-[10px] text-slate-400 mt-2">${escapeHtml(x.createdAt || '')}</p></div>`).join('') : '<p class="text-xs text-slate-400 py-3">아직 남긴 의견이 없습니다.</p>';
-    }
-    function copyFeedbacks() {
-      const text = getFeedbacks().map(x => `[${x.createdAt}]\n${x.message}`).join('\n\n');
-      if (!text) return showToast('복사할 의견이 없습니다.');
-      copyToClipboard(text); showToast('의견 목록을 복사했습니다.');
+    function closeFeedbackBoard() {}
+    function copyFeedbackPhone() {
+      copyToClipboard('010-4918-5181');
+      showToast('개선 의견 문자 번호(이예찬 010-4918-5181)가 복사되었습니다.');
     }
 
     function updateClock() {
