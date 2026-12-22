@@ -32,6 +32,7 @@ jobs:
       - name: Update channels.json & analytics.json
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update_channels.py
 
       - name: Commit and push if changed
