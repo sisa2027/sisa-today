@@ -544,6 +544,16 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
     ch["liveNote"] = ""
 
 
+def sanitize_utf8(obj):
+    if isinstance(obj, str):
+        return obj.encode("utf-8", "replace").decode("utf-8")
+    if isinstance(obj, list):
+        return [sanitize_utf8(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: sanitize_utf8(v) for k, v in obj.items()}
+    return obj
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("YT_API_KEY 환경변수가 설정되지 않았습니다.")
@@ -623,8 +633,9 @@ def main():
                 ch["broadcastDate"] = cand_date
                 ch["updatedAt"] = now_iso
 
+    safe_channels = sanitize_utf8(channels)
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
-        json.dump(channels, f, ensure_ascii=False, indent=2)
+        json.dump(safe_channels, f, ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":
