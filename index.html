@@ -359,7 +359,7 @@
 
   <!-- Footer -->
   <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-    <p>오늘의 시동 · 재생목록(PL) 및 실시간 탭(UULV) 우선 동기화 · 시간대별 틀 내부 최신 업데이트 순 자동 정렬</p>
+    <p>오늘의 시동 · 재생목록(PL) 및 실시간 탭(UULV) 우선 동기화 · 시간대별 LIVE 동접자·조회수 순 자동 정렬</p>
     <p class="tabular-nums text-[11px] text-slate-400/75 dark:text-slate-500">개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
   </footer>
 
@@ -1429,7 +1429,6 @@
       ghRepo: 'sisa_today_ghrepo_v1'
     };
     const DEFAULT_GH_REPO = 'sisa2027/sisa-today';
-    const DEFAULT_MORNING_PRIORITY = ['cbs-newsshow', 'sbs-politics', 'mbc-focus'];
 
 
     let channels = [];
@@ -1950,17 +1949,6 @@
       }
     }
 
-    function getMorningPriorityRank(ch) {
-      if (!ch || ch.slot !== 'morning') return 999;
-      const byId = DEFAULT_MORNING_PRIORITY.indexOf(ch.id);
-      if (byId !== -1) return byId;
-      const name = String(ch.name || '');
-      if (name.includes('뉴스쇼')) return 0;
-      if (name.includes('정치쇼')) return 1;
-      if (name.includes('시선집중')) return 2;
-      return 999;
-    }
-
     function saveCustomOrderMap() {
       try { localStorage.setItem(STORE.order, JSON.stringify(customOrderMap)); } catch {}
     }
@@ -1979,7 +1967,7 @@
       }
       saveCustomOrderMap();
       renderAll();
-      showToast('기본 순서(뉴스쇼·정치쇼·시선집중 우선)로 되돌렸습니다.');
+      showToast('기본 순서(LIVE 동접자·조회수 순)로 되돌렸습니다.');
     }
 
     function sortChannels(list, orderContext = null) {
@@ -2011,11 +1999,21 @@
         const bPin = pinnedIds.has(b.id) ? 1 : 0;
         if (aPin !== bPin) return bPin - aPin;
 
-        // 4) 아침 시사 우선순위: 뉴스쇼 -> 정치쇼 -> 시선집중
+        // 4) 동접자순 (LIVE 방송중 우선 -> 동접자 많은 순 -> 방송 완료는 조회수 많은 순)
         if (orderContext !== 'latest') {
-          const aPrio = getMorningPriorityRank(a);
-          const bPrio = getMorningPriorityRank(b);
-          if (aPrio !== bPrio) return aPrio - bPrio;
+          const aLive = isChannelLive(a) ? 1 : 0;
+          const bLive = isChannelLive(b) ? 1 : 0;
+          if (aLive !== bLive) return bLive - aLive;
+
+          if (aLive && bLive) {
+            const aCv = Number(a.concurrentViewers || 0);
+            const bCv = Number(b.concurrentViewers || 0);
+            if (aCv !== bCv) return bCv - aCv;
+          } else {
+            const aVc = Number(a.viewCount || 0);
+            const bVc = Number(b.viewCount || 0);
+            if (aVc !== bVc) return bVc - aVc;
+          }
         }
 
         // 5) 최신 업데이트 순
@@ -3565,7 +3563,7 @@
                 <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">${slot.label}</h2>
                 <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${slot.subtitle}</span>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${slot.badgeColor}">${items.length}개</span>
-                <span class="hidden sm:inline text-[10px] text-slate-400 font-medium">· 카드 끌어서 순서 변경</span>
+                <span class="hidden sm:inline text-[10px] text-slate-400 font-medium">· 동접자·조회수 순 (끌어서 변경 가능)</span>
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
                 ${hasCustomOrder ? `<button type="button" onclick="event.stopPropagation(); resetCustomOrder('${slot.id}')" class="px-2 py-0.5 rounded-md border border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition">↺ 순서 초기화</button>` : ''}
