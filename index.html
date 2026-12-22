@@ -1419,7 +1419,7 @@
     const STORE = {
       channels: 'sisa_radar_v7_channels',
       pins: 'sisa_radar_v7_pins',
-      order: 'sisa_radar_v7_custom_order',
+      order: 'sisa_radar_v8_custom_order',
       collapsed: 'sisa_radar_v7_collapsed',
       theme: 'sisa_radar_v7_theme',
       autoDetect: 'sisa_radar_v7_autodetect',
@@ -1956,18 +1956,12 @@
     function resetCustomOrder(contextKey = null) {
       if (contextKey) {
         delete customOrderMap[contextKey];
-        if (contextKey !== 'latest') {
-          channels.forEach(c => { if (c.slot === contextKey) delete c.sortOrder; });
-          saveChannels();
-        }
       } else {
         customOrderMap = {};
-        channels.forEach(c => delete c.sortOrder);
-        saveChannels();
       }
       saveCustomOrderMap();
       renderAll();
-      showToast('기본 순서(LIVE 동접자·조회수 순)로 되돌렸습니다.');
+      showToast('LIVE 동접자·조회수 순으로 되돌렸습니다.');
     }
 
     function sortChannels(list, orderContext = null) {
@@ -1976,7 +1970,7 @@
         : null;
 
       return [...list].sort((a, b) => {
-        // 1) 사용자가 직접 드래그해 맞춘 순서 최우선
+        // 1) 사용자가 직접 드래그해 맞춘 순서 (명시적 수동 정렬 시에만 적용)
         if (ctxOrder) {
           const aIdx = ctxOrder.indexOf(a.id);
           const bIdx = ctxOrder.indexOf(b.id);
@@ -1985,21 +1979,12 @@
           if (bIdx !== -1) return 1;
         }
 
-        // 2) 관리자가 팀 전체 반영으로 저장해 둔 채널별 sortOrder
-        const aSo = typeof a.sortOrder === 'number' ? a.sortOrder : null;
-        const bSo = typeof b.sortOrder === 'number' ? b.sortOrder : null;
-        if (orderContext !== 'latest' && (aSo !== null || bSo !== null)) {
-          if (aSo !== null && bSo !== null && aSo !== bSo) return aSo - bSo;
-          if (aSo !== null) return -1;
-          if (bSo !== null) return 1;
-        }
-
-        // 3) 즐겨찾기(★) 우선
+        // 2) 즐겨찾기(★) 우선
         const aPin = pinnedIds.has(a.id) ? 1 : 0;
         const bPin = pinnedIds.has(b.id) ? 1 : 0;
         if (aPin !== bPin) return bPin - aPin;
 
-        // 4) 동접자순 (LIVE 방송중 우선 -> 동접자 많은 순 -> 방송 완료는 조회수 많은 순)
+        // 3) 동접자순 (LIVE 방송중 우선 -> 동접자 많은 순 -> 방송 완료는 조회수 많은 순)
         if (orderContext !== 'latest') {
           const aLive = isChannelLive(a) ? 1 : 0;
           const bLive = isChannelLive(b) ? 1 : 0;
@@ -2009,14 +1994,13 @@
             const aCv = Number(a.concurrentViewers || 0);
             const bCv = Number(b.concurrentViewers || 0);
             if (aCv !== bCv) return bCv - aCv;
-          } else {
-            const aVc = Number(a.viewCount || 0);
-            const bVc = Number(b.viewCount || 0);
-            if (aVc !== bVc) return bVc - aVc;
           }
+          const aVc = Number(a.viewCount || 0);
+          const bVc = Number(b.viewCount || 0);
+          if (aVc !== bVc) return bVc - aVc;
         }
 
-        // 5) 최신 업데이트 순
+        // 4) 최신 업데이트 순
         const aTime = Date.parse(a.videoPublishedAt || a.updatedAt || a.broadcastDate || 0) || 0;
         const bTime = Date.parse(b.videoPublishedAt || b.updatedAt || b.broadcastDate || 0) || 0;
         if (aTime !== bTime) return bTime - aTime;
@@ -2076,19 +2060,10 @@
       customOrderMap[contextKey] = ids;
       saveCustomOrderMap();
 
-      // 시간대 슬롯 순서 변경 시 channels[].sortOrder도 함께 갱신 (관리자가 [☁️ 팀 전체 반영] 시 팀원에게도 적용)
-      if (contextKey !== 'latest') {
-        ids.forEach((cid, idx) => {
-          const item = channels.find(c => c.id === cid);
-          if (item) item.sortOrder = idx;
-        });
-        saveChannels();
-      }
-
       draggedChannelId = null;
       draggedSourceContext = null;
       renderAll();
-      showToast('방송 순서를 변경했습니다.' + (isAdminMode && contextKey !== 'latest' ? ' (팀 전체 반영 시 공유됨)' : ''));
+      showToast('방송 순서를 변경했습니다. (동접자순 복귀: 헤더 [↺ 동접자순으로])');
     }
 
     function handleCardDragEnd(e) {
@@ -3552,7 +3527,7 @@
         const items = sortChannels(filtered.filter(c => c.slot === slot.id), slot.id);
         if (!items.length) return '';
         const isCollapsed = !(searchQuery || activeIssue || activePanelist) && collapsedSlots.has(slot.id);
-        const hasCustomOrder = Boolean(customOrderMap[slot.id]?.length || items.some(c => typeof c.sortOrder === 'number'));
+        const hasCustomOrder = Boolean(customOrderMap[slot.id]?.length);
 
         return `
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 border-l-4 ${slot.accentBorder} rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -3566,7 +3541,7 @@
                 <span class="hidden sm:inline text-[10px] text-slate-400 font-medium">· 동접자·조회수 순 (끌어서 변경 가능)</span>
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
-                ${hasCustomOrder ? `<button type="button" onclick="event.stopPropagation(); resetCustomOrder('${slot.id}')" class="px-2 py-0.5 rounded-md border border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition">↺ 순서 초기화</button>` : ''}
+                ${hasCustomOrder ? `<button type="button" onclick="event.stopPropagation(); resetCustomOrder('${slot.id}')" class="px-2 py-0.5 rounded-md border border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition">↺ 동접자순으로</button>` : ''}
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 select-none">
                   ${isCollapsed ? '펼치기 ▼' : '접기 ▲'}
                 </span>
@@ -4978,13 +4953,18 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
       const nowStamp = getCurrentKstTimestampLabel();
       const hasBrowserKey = Boolean(getGeminiApiKey());
 
-      // 1) 브라우저에 Gemini 키가 없고 전체 뷰라면, 서버(GitHub Actions)가 생성해 둔 AI 브리핑 우선 사용
-      if (!forceLive && !hasBrowserKey && !isFilteredView && analyticsData?.aiBriefing?.text) {
-        cachedBriefingText = analyticsData.aiBriefing.text;
-        content.innerHTML = renderSimpleMd(cachedBriefingText);
-        loading.classList.add('hidden');
-        content.classList.remove('hidden');
-        return;
+      // 1) 브라우저에 Gemini 키가 없고 전체 뷰라면, 서버(GitHub Actions)가 생성해 둔 AI 브리핑 사용 (다시 생성 시 analytics.json 재조회)
+      if (!hasBrowserKey && !isFilteredView) {
+        if (forceLive || !analyticsData?.aiBriefing?.text) {
+          await loadRemoteAnalyticsJson();
+        }
+        if (analyticsData?.aiBriefing?.text) {
+          cachedBriefingText = analyticsData.aiBriefing.text;
+          content.innerHTML = renderSimpleMd(cachedBriefingText);
+          loading.classList.add('hidden');
+          content.classList.remove('hidden');
+          return;
+        }
       }
 
       // Gemini에 보낼 풍부한 데이터 구성 (깨끗하게 정제된 설명글 원문 + 실질 주제 + 패널 + 제목)
@@ -5152,16 +5132,7 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
           throw new Error(`조회 실패 (HTTP ${getRes.status})`);
         }
 
-        // 시간대별 사용자 지정 순서가 있으면 channels[].sortOrder에 동기화 후 저장
-        ['morning', 'noon', 'evening', 'weekend'].forEach(slotKey => {
-          const ord = customOrderMap[slotKey];
-          if (Array.isArray(ord) && ord.length) {
-            ord.forEach((cid, idx) => {
-              const target = channels.find(c => c.id === cid);
-              if (target) target.sortOrder = idx;
-            });
-          }
-        });
+        channels.forEach(c => { if (c && 'sortOrder' in c) delete c.sortOrder; });
         const payload = {
           message: 'chore: update channels.json from dashboard',
           content: utf8ToBase64(JSON.stringify(channels, null, 2)),
