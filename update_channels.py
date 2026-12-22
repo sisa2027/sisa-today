@@ -167,10 +167,25 @@ def get_video_ts(v):
 
 
 def get_video_kst_date(v):
-    iso = (v.get("liveStreamingDetails") or {}).get("actualStartTime") or (v.get("snippet") or {}).get("publishedAt") or ""
+    snippet = v.get("snippet") or {}
+    details = v.get("liveStreamingDetails") or {}
+    iso = details.get("actualStartTime") or snippet.get("publishedAt") or ""
     if not iso:
         return datetime.now(KST).strftime("%Y-%m-%d")
     dt = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(KST)
+    # 실시간 스트림이 아닌 일반 업로드 VOD가 자정 직후(00~04시)에 올라온 경우 제목의 (12.21) / 12/21 날짜 우선 반영
+    if not is_live_video(v) and not details.get("actualStartTime"):
+        title = snippet.get("title") or ""
+        m = re.search(r"(?:^|[^0-9])(1[0-2]|0?[1-9])[./월]\s*(3[01]|[12]\d|0?[1-9])(?:\s*일|\s*\(|[^0-9]|$)", title)
+        if m:
+            try:
+                tm, td = int(m.group(1)), int(m.group(2))
+                cand = dt.replace(month=tm, day=td)
+                # 업로드 시각과 3일 이내 차이일 때만 제목 날짜 채택 (오탐 방지)
+                if abs((dt - cand).days) <= 3:
+                    return cand.strftime("%Y-%m-%d")
+            except ValueError:
+                pass
     return dt.strftime("%Y-%m-%d")
 
 
@@ -391,7 +406,7 @@ def fetch_videos_by_ids(video_ids, cache_by_id):
     for start in range(0, len(need), 50):
         batch = need[start:start + 50]
         vq = urllib.parse.urlencode({
-            "part": "snippet,contentDetails,liveStreamingDetails",
+            "part": "snippet,contentDetails,liveStreamingDetails,statistics",
             "id": ",".join(batch),
             "key": API_KEY,
         })
@@ -402,6 +417,57 @@ def fetch_videos_by_ids(video_ids, cache_by_id):
         except Exception:
             pass
     return {vid: cache_by_id[vid] for vid in video_ids if vid in cache_by_id}
+
+
+
+def fetch_top_comments(video_id, cache_comments, max_comments=3):
+    if not video_id:
+        return []
+    if video_id in cache_comments:
+        return cache_comments[video_id]
+    q = urllib.parse.urlencode({
+        "part": "snippet",
+        "videoId": video_id,
+        "order": "relevance",
+        "maxResults": 12,
+        "textFormat": "plainText",
+        "key": API_KEY,
+    })
+    try:
+        data = api_get(f"https://www.googleapis.com/youtube/v3/commentThreads?{q}")
+    except Exception:
+        cache_comments[video_id] = []
+        return []
+
+    results = []
+    seen = set()
+    for item in data.get("items") or []:
+        top = ((item.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
+        raw_text = (top.get("textDisplay") or "").strip()
+        if not raw_text:
+            continue
+        # 링크/스팸/너무 짧은 댓글 제외
+        if re.search(r"(https?://|www\.|카톡|오픈채팅|리딩방|무료\s*상담)", raw_text, re.IGNORECASE):
+            continue
+        clean = re.sub(r"\s+", " ", raw_text).strip()
+        if len(clean) < 10:
+            continue
+        key = clean[:30]
+        if key in seen:
+            continue
+        seen.add(key)
+        author = (top.get("authorDisplayName") or "시청자").lstrip("@").strip()
+        likes = int(top.get("likeCount") or 0)
+        results.append({
+            "author": author[:18],
+            "text": clean[:110] + ("…" if len(clean) > 110 else ""),
+            "likes": likes,
+        })
+        if len(results) >= max_comments:
+            break
+
+    cache_comments[video_id] = results
+    return results
 
 
 def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache):
@@ -438,10 +504,14 @@ def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache):
     return items
 
 
+DEDICATED_CHANNEL_IDS = {"maebulshow", "cbs-newsshow", "bbs-morning", "cbs-hanpan"}
+
+
 def find_match(videos, ch, tier, allow_short_fallback=False):
     match_kws = ch.get("matchKeywords") or [ch.get("name", "").split()[-1]]
     exclude_kws = ch.get("excludeKeywords") or []
-    skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False)
+    is_dedicated = ch.get("id") in DEDICATED_CHANNEL_IDS
+    skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False) or is_dedicated
 
     candidates = []
     for v in videos:
@@ -462,19 +532,29 @@ def find_match(videos, ch, tier, allow_short_fallback=False):
         if is_live_video(v):
             return v
 
-    # 2순위: 가장 최근 풀영상 (당일 종료본 또는 전날/직전 방송)
+    # 2순위: 진짜 풀영상 우선 (50분 이상 또는 제목에 FULL/풀영상/풀버전 포함 + 30분 이상)
+    # -> 이정민의 뉴스하이킥 등 재생목록에 20~25분 클립이 섞여 있어도 풀영상을 먼저 잡음
     for v in candidates:
         title = (v.get("snippet") or {}).get("title") or ""
         sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
         just_finished = bool((v.get("liveStreamingDetails") or {}).get("actualStartTime")) and sec == 0
-        if just_finished or sec >= 1800:
+        if just_finished or sec >= 3000:
+            return v
+        if FULL_TITLE_RE.search(title) and sec >= 1800:
+            return v
+
+    # 3순위: 일반 장편 영상 (30분 이상, 또는 재생목록/실시간 탭 20분 이상)
+    for v in candidates:
+        title = (v.get("snippet") or {}).get("title") or ""
+        sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        if sec >= 1800:
             return v
         if tier in ("playlist", "streams") and sec >= 1200:
             return v
         if FULL_TITLE_RE.search(title) and sec >= 1200:
             return v
 
-    # 3순위: 신규 채널(videoId가 비어있을 때)은 최소 3분 이상 최신 일반 영상으로 폴백
+    # 4순위: 신규 채널(videoId가 비어있을 때)은 최소 3분 이상 최신 일반 영상으로 폴백
     if allow_short_fallback:
         for v in candidates:
             sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
@@ -485,7 +565,7 @@ def find_match(videos, ch, tier, allow_short_fallback=False):
     return None
 
 
-def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_episode=False):
+def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_episode=False, comments_cache=None):
     snippet = v.get("snippet") or {}
     title = snippet.get("title") or ch.get("title") or ""
     desc = snippet.get("description") or ""
@@ -541,6 +621,16 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
             ch["topics"] = topics
     if hashtags:
         ch["hashtags"] = hashtags
+    stats = v.get("statistics") or {}
+    if stats.get("viewCount") is not None:
+        try:
+            ch["viewCount"] = int(stats["viewCount"])
+        except Exception:
+            pass
+    if comments_cache is not None and v.get("id"):
+        top_c = fetch_top_comments(v["id"], comments_cache, max_comments=3)
+        if top_c:
+            ch["topComments"] = top_c
     ch["liveNote"] = ""
 
 
@@ -563,6 +653,7 @@ def main():
 
     vid_cache = {}
     pl_cache = {}
+    comments_cache = {}
     today_kst = datetime.now(KST).strftime("%Y-%m-%d")
     now_iso = datetime.now(KST).isoformat()
 
@@ -576,7 +667,7 @@ def main():
             cid = (v.get("snippet") or {}).get("channelId")
             if cid and cid.startswith("UC") and not str(ch.get("channelId") or "").startswith("UC"):
                 ch["channelId"] = cid
-            apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False)
+            apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
 
     # 2단계: 재생목록 -> 실시간 탭 -> 업로드 순으로 새 회차 탐색
     for ch in channels:
@@ -625,9 +716,9 @@ def main():
                 curr_ts = 0
 
         if matched["id"] == ch.get("videoId"):
-            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False)
+            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
         elif is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
-            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel)
+            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel, comments_cache=comments_cache)
             if is_empty_channel:
                 ch["videoId"] = matched["id"]
                 ch["broadcastDate"] = cand_date

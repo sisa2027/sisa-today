@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오늘의 시사 동향 | 팀 공유용</title>
+  <title>오늘의 시사 동향</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -383,6 +383,12 @@
           <div id="detailHashtags" class="flex flex-wrap gap-1.5"></div>
         </div>
 
+        <!-- Top Comments Highlight -->
+        <div id="detailCommentsWrap" class="hidden">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">💬 시청자 반응 하이라이트</h4>
+          <ul id="detailComments" class="space-y-2 text-xs text-slate-700 dark:text-slate-200"></ul>
+        </div>
+
         <!-- Raw Description Accordion -->
         <div id="detailRawDescWrap" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800">
           <button type="button" onclick="toggleRawDescAccordion()" class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white py-1">
@@ -658,7 +664,7 @@
           <div class="font-bold text-slate-900 dark:text-white">☁️ 팀 전체 즉시 반영 (GitHub 연동 · 선택)</div>
           <div>
             <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">GitHub 저장소 (소유자/저장소명)</label>
-            <input type="text" id="ghRepoInput" placeholder="sisa2027/sisa-today" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+            <input type="text" id="ghRepoInput" placeholder="lyc4918-del/sisa-today" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
           </div>
           <div>
             <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">GitHub 토큰 (Fine-grained PAT · Contents 쓰기 권한)</label>
@@ -1061,6 +1067,7 @@
         channelId: '',
         playlistId: '',
         syncMode: 'auto',
+        strictKeywordMatch: false,
         matchKeywords: ['매불쇼', '풀버전'],
         excludeKeywords: [],
         title: '주진우 폭발 "솔직히 김어준 문제 많잖아!" | 풀버전 (12.18)',
@@ -1378,7 +1385,7 @@
       ghToken: 'sisa_today_ghtoken_v1',
       ghRepo: 'sisa_today_ghrepo_v1'
     };
-    const DEFAULT_GH_REPO = 'sisa2027/sisa-today';
+    const DEFAULT_GH_REPO = 'lyc4918-del/sisa-today';
 
 
     let channels = [];
@@ -1469,12 +1476,7 @@
         pinnedIds = new Set();
       }
 
-      try {
-        const savedCollapsed = JSON.parse(localStorage.getItem(STORE.collapsed) || '[]');
-        if (Array.isArray(savedCollapsed)) collapsedSlots = new Set(savedCollapsed);
-      } catch {
-        collapsedSlots = new Set();
-      }
+      applyDefaultSlotCollapseByTime();
 
       const savedAuto = localStorage.getItem(STORE.autoDetect);
       autoDetectEnabled = savedAuto === null ? true : savedAuto === 'true';
@@ -1542,6 +1544,29 @@
     function copyFeedbackPhone() {
       copyToClipboard('010-4918-5181');
       showToast('개선 의견 문자 번호(이예찬 010-4918-5181)가 복사되었습니다.');
+    }
+
+    function getCurrentActiveSlotIdKst() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(now);
+      const v = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const wd = v.weekday || '';
+      const mins = Number(v.hour || 0) * 60 + Number(v.minute || 0);
+      if (wd === 'Sat' || wd === 'Sun') return 'weekend';
+      if (mins < 11 * 60 + 30) return 'morning';
+      if (mins < 17 * 60) return 'noon';
+      return 'evening';
+    }
+
+    function applyDefaultSlotCollapseByTime() {
+      const activeSlot = getCurrentActiveSlotIdKst();
+      collapsedSlots = new Set(TIME_SLOTS.map(s => s.id).filter(id => id !== activeSlot));
     }
 
     function updateClock() {
@@ -1623,12 +1648,31 @@
       return Boolean(details.actualStartTime) && !details.actualEndTime;
     }
 
+    function formatViewCount(cnt) {
+      const n = Number(cnt || 0);
+      if (!n || n <= 0) return '';
+      if (n >= 10000) {
+        const man = (n / 10000);
+        return `조회 ${man >= 100 ? Math.round(man) : man.toFixed(1).replace(/\.0$/, '')}만회`;
+      }
+      return `조회 ${n.toLocaleString('ko-KR')}회`;
+    }
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '';
+      const parts = String(dateStr).split('-');
+      if (parts.length !== 3) return dateStr;
+      const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+      const dow = ['일', '월', '화', '수', '목', '금', '토'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()] || '';
+      return `${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${dow})`;
+    }
+
     function broadcastBadgeHtml(ch) {
-      if (ch.isLiveNow) return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg live-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE</span>`;
-      const label = formatBroadcastBadge(ch.broadcastDate);
+      if (ch.isLiveNow) return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg live-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE 방송중</span>`;
       const isToday = ch.broadcastDate === getTodayKstDate();
-      if (isToday) return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shadow-sm tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>${escapeHtml(label)}</span>`;
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/85 dark:bg-slate-700/90 text-slate-100 text-[11px] font-semibold backdrop-blur-sm tabular-nums">${escapeHtml(label)}</span>`;
+      if (isToday) return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shadow-sm tabular-nums"><span>✓</span><span>오늘 방송 완료</span></span>`;
+      const shortDate = formatShortDate(ch.broadcastDate);
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800/85 dark:bg-slate-700/90 text-slate-100 text-[11px] font-semibold backdrop-blur-sm tabular-nums"><span>이전 방송</span>${shortDate ? `<span class="opacity-80">· ${escapeHtml(shortDate)}</span>` : ''}</span>`;
     }
 
     function getSyncHintLabel(ch) {
@@ -1950,7 +1994,7 @@
       }
 
       const vidRes = await fetch(
-        `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails&id=${videoIds.join(',')}&key=${encodeURIComponent(ytKey)}`
+        `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails,statistics&id=${videoIds.join(',')}&key=${encodeURIComponent(ytKey)}`
       );
       if (!vidRes.ok) {
         if (vidRes.status === 400 || vidRes.status === 403) {
@@ -1966,12 +2010,14 @@
       return { items: sorted, errorStatus: null };
     }
 
+    const DEDICATED_CHANNEL_IDS = new Set(['maebulshow', 'cbs-newsshow', 'bbs-morning', 'cbs-hanpan']);
+
     function findMatchingVideo(videos, ch, tier, allowShortFallback = false) {
       const matchKws = (ch.matchKeywords && ch.matchKeywords.length)
         ? ch.matchKeywords
         : [ch.name.split(' ').pop()];
       const excludeKws = ch.excludeKeywords || [];
-      const skipKeywordCheck = (tier === 'playlist') || (ch.strictKeywordMatch === false);
+      const skipKeywordCheck = (tier === 'playlist') || (ch.strictKeywordMatch === false) || DEDICATED_CHANNEL_IDS.has(ch.id);
 
       const candidates = (videos || []).filter(v => {
         if (v.snippet?.liveBroadcastContent === 'upcoming') return false;
@@ -1986,19 +2032,29 @@
       const liveHit = candidates.find(v => isVideoCurrentlyLive(v));
       if (liveHit) return liveHit;
 
-      // 2순위: 가장 최근 풀영상 (당일 종료본 또는 전날/직전 방송)
+      // 2순위: 진짜 풀영상 우선 (50분 이상 또는 FULL 키워드 + 30분 이상)
       const fullHit = candidates.find(v => {
         const title = v.snippet?.title || '';
         const sec = parseIsoDurationToSec(v.contentDetails?.duration);
         const isJustFinishedLive = Boolean(v.liveStreamingDetails?.actualStartTime) && sec === 0;
-        if (isJustFinishedLive || sec >= 1800) return true;
-        if ((tier === 'playlist' || tier === 'streams') && sec >= 1200) return true;
-        if (FULL_TITLE_RE.test(title) && sec >= 1200) return true;
+        if (isJustFinishedLive || sec >= 3000) return true;
+        if (FULL_TITLE_RE.test(title) && sec >= 1800) return true;
         return false;
       });
       if (fullHit) return fullHit;
 
-      // 3순위: 신규 채널(videoId 없음)은 최소 3분 이상 최신 영상으로 폴백
+      // 3순위: 일반 장편 영상 (30분 이상, 또는 재생목록/실시간 탭 20분 이상)
+      const longHit = candidates.find(v => {
+        const title = v.snippet?.title || '';
+        const sec = parseIsoDurationToSec(v.contentDetails?.duration);
+        if (sec >= 1800) return true;
+        if ((tier === 'playlist' || tier === 'streams') && sec >= 1200) return true;
+        if (FULL_TITLE_RE.test(title) && sec >= 1200) return true;
+        return false;
+      });
+      if (longHit) return longHit;
+
+      // 4순위: 신규 채널(videoId 없음)은 최소 3분 이상 최신 영상으로 폴백
       if (allowShortFallback) {
         const mediumHit = candidates.find(v => parseIsoDurationToSec(v.contentDetails?.duration) >= 180);
         if (mediumHit) return mediumHit;
@@ -2014,7 +2070,7 @@
       // 1) 이미 영상 URL/ID를 직접 입력한 경우 해당 영상 메타 조회
       if (ch.videoId) {
         try {
-          const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails&id=${encodeURIComponent(ch.videoId)}&key=${encodeURIComponent(ytKey)}`);
+          const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails,statistics&id=${encodeURIComponent(ch.videoId)}&key=${encodeURIComponent(ytKey)}`);
           if (res.ok) {
             const data = await res.json();
             const v = data.items?.[0];
@@ -2091,7 +2147,7 @@
         const curVids = [...new Set(channels.filter(c => (!targetIds || targetIds.includes(c.id)) && c.videoId).map(c => c.videoId))].slice(0, 50);
         if (curVids.length) {
           try {
-            const curRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails&id=${curVids.join(',')}&key=${encodeURIComponent(ytKey)}`);
+            const curRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails,statistics&id=${curVids.join(',')}&key=${encodeURIComponent(ytKey)}`);
             if (curRes.ok) {
               const curData = await curRes.json();
               const curMap = new Map((curData.items || []).map(v => [v.id, v]));
@@ -2108,6 +2164,7 @@
                 if (latestTitle && ch.title !== latestTitle) { ch.title = latestTitle; stateChanged = true; }
                 if (Boolean(ch.isLiveNow) !== liveNow) { ch.isLiveNow = liveNow; stateChanged = true; }
                 if (ch.duration !== durStr) { ch.duration = durStr; stateChanged = true; }
+                if (cv.statistics?.viewCount) { ch.viewCount = Number(cv.statistics.viewCount); stateChanged = true; }
                 if (rawDescNow.trim().length >= 10) {
                   ch.rawDescription = rawDescNow.trim().slice(0, 2500);
                   if (parsedNow.panels.length) ch.panels = parsedNow.panels;
@@ -2536,7 +2593,7 @@
       container.innerHTML = slotsToShow.map(slot => {
         const items = sortChannels(filtered.filter(c => c.slot === slot.id));
         if (!items.length) return '';
-        const isCollapsed = collapsedSlots.has(slot.id);
+        const isCollapsed = !(searchQuery || activeIssue || activePanelist) && collapsedSlots.has(slot.id);
 
         return `
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 border-l-4 ${slot.accentBorder} rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -2625,10 +2682,13 @@
 
           <!-- Card Body: Click Title/Body for Detail Briefing -->
           <div class="p-4 flex-1 flex flex-col">
-            <!-- Program Name & Broadcaster -->
+            <!-- Program Name, Broadcaster & View Count -->
             <div class="flex items-center justify-between gap-2 mb-1">
               <span onclick="openDetailModal('${ch.id}')" class="text-sm font-extrabold text-slate-900 dark:text-white truncate cursor-pointer hover:underline">${escapeHtml(ch.name)}</span>
-              <span class="text-[11px] text-slate-400 shrink-0">${escapeHtml(ch.broadcaster || '')}</span>
+              <div class="flex items-center gap-1.5 shrink-0 text-[11px] text-slate-400 tabular-nums">
+                ${ch.viewCount ? `<span class="font-medium text-slate-500 dark:text-slate-400">${escapeHtml(formatViewCount(ch.viewCount))}</span><span class="opacity-40">·</span>` : ''}
+                <span>${escapeHtml(ch.broadcaster || '')}</span>
+              </div>
             </div>
 
             ${ch.liveNote ? `
@@ -2676,6 +2736,21 @@
                       : 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50'
                   }">#${escapeHtml(tag)}</button>`;
                 }).join('')}
+              </div>
+            ` : ''}
+
+            <!-- Top 3 Viewer Comments Highlight -->
+            ${(ch.topComments || []).length ? `
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-1.5">
+                <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">💬 시청자 반응 하이라이트</div>
+                <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                  ${(ch.topComments || []).slice(0, 3).map(c => `
+                    <li class="flex items-start justify-between gap-2">
+                      <span class="min-w-0 break-words">“${escapeHtml(c.text)}”</span>
+                      ${c.likes ? `<span class="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">👍${c.likes >= 1000 ? (c.likes/1000).toFixed(1) + 'k' : c.likes}</span>` : ''}
+                    </li>
+                  `).join('')}
+                </ul>
               </div>
             ` : ''}
 
@@ -3664,7 +3739,7 @@
       document.getElementById('detailName').textContent = `${ch.broadcaster} ${ch.name}`;
       document.getElementById('detailDuration').textContent = `FULL · ${ch.duration}`;
       document.getElementById('detailTitle').textContent = ch.title;
-      document.getElementById('detailMeta').textContent = `${ch.schedule}${ch.host ? ` · 진행 ${ch.host}` : ''}`;
+      document.getElementById('detailMeta').textContent = `${ch.schedule}${ch.host ? ` · 진행 ${ch.host}` : ''}${ch.viewCount ? ` · ${formatViewCount(ch.viewCount)}` : ''}`;
       document.getElementById('detailSyncHint').textContent = getSyncHintLabel(ch);
 
       // Smart Dual Player setup
@@ -3725,6 +3800,17 @@
           hashList.innerHTML = (ch.hashtags || []).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}'); closeDetailModal();" class="px-2 py-1 rounded-md bg-blue-50 dark:bg-blue-950/40 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">#${escapeHtml(tag)}</button>`).join('');
         } else {
           hashWrap.classList.add('hidden');
+        }
+      }
+
+      const cmtWrap = document.getElementById('detailCommentsWrap');
+      const cmtList = document.getElementById('detailComments');
+      if (cmtWrap && cmtList) {
+        if ((ch.topComments || []).length) {
+          cmtWrap.classList.remove('hidden');
+          cmtList.innerHTML = (ch.topComments || []).slice(0, 3).map(c => `<li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3"><div class="min-w-0"><span class="font-semibold text-slate-500 dark:text-slate-400 mr-1.5">${escapeHtml(c.author || '시청자')}</span><span>${escapeHtml(c.text)}</span></div>${c.likes ? `<span class="shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">👍 ${c.likes.toLocaleString('ko-KR')}</span>` : ''}</li>`).join('');
+        } else {
+          cmtWrap.classList.add('hidden');
         }
       }
 
