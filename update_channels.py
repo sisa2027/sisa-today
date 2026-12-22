@@ -11,7 +11,9 @@ ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트)", re.IGNORECASE)
+SHORTS_ONLY_RE = re.compile(r"(#shorts|쇼츠|숏츠)", re.IGNORECASE)
 FULL_TITLE_RE = re.compile(r"(FULL|풀영상|풀버전|생방송|LIVE|전체)", re.IGNORECASE)
+CLIP_ONLY_EXCLUDE_WORDS = {"하이라이트", "클립"}
 
 KOREAN_SURNAMES = set(
     "김이박최정강조윤장임한오서신권황안송전홍류유고문양손배백허남심노하곽성차주우구민진나지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육인맹제모탁국어은편용예경봉사부가복태목형계피두감음빈동온호범좌팽승간상시갈단견당화창"
@@ -169,6 +171,11 @@ def is_live_video(v):
         return True
     if state == "upcoming":
         return False
+    try:
+        if int(details.get("concurrentViewers") or 0) > 0:
+            return True
+    except Exception:
+        pass
     sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
     if sec > 0:
         return False
@@ -530,26 +537,96 @@ def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache, max_pag
 
 DEDICATED_CHANNEL_IDS = {"maebulshow", "cbs-newsshow", "bbs-morning", "cbs-hanpan"}
 
+# 같은 유튜브 스트림을 앞 프로그램이 끝내고 뒤 프로그램이 이어받는(Relay) 규칙
+# MBC 라디오(UCTTmtS2ljy1vyl_s-d_LEHQ): 평일 17:00~18:00 웰컴투 헬마장 -> 18:05~20:00 이정민의 뉴스하이킥
+MBC_RADIO_CHANNEL_ID = "UCTTmtS2ljy1vyl_s-d_LEHQ"
 
-def find_match(videos, ch, tier, allow_short_fallback=False):
-    match_kws = ch.get("matchKeywords") or [ch.get("name", "").split()[-1]]
-    exclude_kws = ch.get("excludeKeywords") or []
-    is_dedicated = ch.get("id") in DEDICATED_CHANNEL_IDS
-    skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False) or is_dedicated
 
-    candidates = []
-    for v in videos:
-        snippet = v.get("snippet") or {}
-        if snippet.get("liveBroadcastContent") == "upcoming":
-            continue
-        title = snippet.get("title") or ""
+def is_mbc_highkick_live_window(now_dt=None):
+    dt = now_dt or datetime.now(KST)
+    if dt.weekday() >= 5:  # 토/일 제외
+        return False
+    mins = dt.hour * 60 + dt.minute
+    return (18 * 60 + 4) <= mins <= (20 * 60 + 20)
+
+
+def is_mbc_helma_live_window(now_dt=None):
+    dt = now_dt or datetime.now(KST)
+    if dt.weekday() >= 5:
+        return False
+    mins = dt.hour * 60 + dt.minute
+    return (16 * 60 + 50) <= mins <= (18 * 60 + 3)
+
+
+def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
+    snippet = v.get("snippet") or {}
+    if snippet.get("liveBroadcastContent") == "upcoming":
+        return False
+    title = snippet.get("title") or ""
+    live = is_live_video(v)
+
+    if for_clip:
+        if SHORTS_ONLY_RE.search(title):
+            return False
+    else:
         if EXCLUDE_TITLE_RE.search(title):
+            return False
+
+    ch_id = ch.get("id") or ""
+    yt_cid = ch.get("channelId") or ""
+    match_kws = list(ch.get("matchKeywords") or [ch.get("name", "").split()[-1]])
+    if for_clip and ch_id == "humble-factory":
+        for extra in ("겸손", "김어준"):
+            if extra not in match_kws:
+                match_kws.append(extra)
+
+    exclude_kws = list(ch.get("excludeKeywords") or [])
+    if for_clip:
+        exclude_kws = [ek for ek in exclude_kws if ek not in CLIP_ONLY_EXCLUDE_WORDS]
+
+    # MBC 라디오 저녁 스트림 이어받기(웰컴투 헬마장 -> 이정민의 뉴스하이킥) 규칙
+    if live and yt_cid == MBC_RADIO_CHANNEL_ID:
+        if ch_id == "mbc-helma" and is_mbc_highkick_live_window(now_dt):
+            # 18:04 이후엔 헬마장 종료, 뉴스하이킥이 스트림 이어받음 -> 헬마장은 LIVE 잡지 않음
+            return False
+        if ch_id == "mbc-highkick" and is_mbc_highkick_live_window(now_dt):
+            # 18:04~20:20 사이 MBC 라디오 저녁 라이브(하이킥 또는 헬마장 이어받기)는 뉴스하이킥 LIVE로 인식
+            if any(ek in title for ek in ("시선집중", "바사삭", "정치인싸")):
+                return False
+            if ("하이킥" in title) or ("헬마장" in title) or ("MBC" in title) or ("라디오" in title):
+                return True
+        if ch_id == "mbc-highkick" and is_mbc_helma_live_window(now_dt):
+            # 18:03 이전 헬마장 시간대에는 제목에 '하이킥' 단독 표기 없이 '헬마장'만 있으면 하이킥 LIVE 아님
+            if "헬마장" in title and "하이킥" not in title:
+                return False
+
+    has_match = any(mk and mk in title for mk in match_kws)
+    has_exclude = any(ek and ek in title for ek in exclude_kws)
+
+    # 제목에 내 프로그램 키워드(예: 하이킥)가 명시되어 있으면 합동/이어받기 제목의 다른 프로그램 키워드(예: 헬마장)로 제외하지 않음
+    if has_exclude and not has_match:
+        return False
+
+    is_dedicated = ch_id in DEDICATED_CHANNEL_IDS
+    skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False) or is_dedicated
+    if for_clip and ch_id == "humble-factory":
+        skip_kw = False
+    if not skip_kw and not has_match:
+        return False
+    return True
+
+
+def find_live_match(videos, ch, tier="streams", now_dt=None):
+    for v in (videos or []):
+        if not is_live_video(v):
             continue
-        if any(ek and ek in title for ek in exclude_kws):
-            continue
-        if not skip_kw and not any(mk and mk in title for mk in match_kws):
-            continue
-        candidates.append(v)
+        if video_matches_channel(v, ch, tier, for_clip=False, now_dt=now_dt):
+            return v
+    return None
+
+
+def find_match(videos, ch, tier, allow_short_fallback=False, now_dt=None):
+    candidates = [v for v in (videos or []) if video_matches_channel(v, ch, tier, for_clip=False, now_dt=now_dt)]
 
     # 1순위: 현재 실시간 LIVE 중인 방송
     for v in candidates:
@@ -557,7 +634,6 @@ def find_match(videos, ch, tier, allow_short_fallback=False):
             return v
 
     # 2순위: 진짜 풀영상 우선 (50분 이상 또는 제목에 FULL/풀영상/풀버전 포함 + 30분 이상)
-    # -> 이정민의 뉴스하이킥 등 재생목록에 20~25분 클립이 섞여 있어도 풀영상을 먼저 잡음
     for v in candidates:
         title = (v.get("snippet") or {}).get("title") or ""
         sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
@@ -567,13 +643,15 @@ def find_match(videos, ch, tier, allow_short_fallback=False):
         if FULL_TITLE_RE.search(title) and sec >= 1800:
             return v
 
-    # 3순위: 일반 장편 영상 (30분 이상, 또는 재생목록/실시간 탭 20분 이상)
+    # 3순위: 일반 장편 영상 (실시간 스트림 다시보기 25분+, 또는 35분+ 업로드)
+    # -> 뉴스하이킥 등 15~30분 잘라 올린 일반 클립이 풀영상을 덮어쓰지 않도록 liveStreamingDetails 우선 확인
     for v in candidates:
         title = (v.get("snippet") or {}).get("title") or ""
         sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-        if sec >= 1800:
+        has_stream = bool((v.get("liveStreamingDetails") or {}).get("actualStartTime"))
+        if has_stream and sec >= 1500:
             return v
-        if tier in ("playlist", "streams") and sec >= 1200:
+        if sec >= 2400:
             return v
         if FULL_TITLE_RE.search(title) and sec >= 1200:
             return v
@@ -587,6 +665,27 @@ def find_match(videos, ch, tier, allow_short_fallback=False):
         if candidates:
             return candidates[0]
     return None
+
+
+def is_cut_clip_video(v, ch, tier="uploads", now_dt=None):
+    """따로 잘라서 동영상으로 올린 클립 판별 (라이브 스트림/라이브 다시보기/풀영상/쇼츠 제외)"""
+    if is_live_video(v):
+        return False
+    sn = v.get("snippet") or {}
+    if (sn.get("liveBroadcastContent") or "none") != "none":
+        return False
+    # 실시간 스트림(생방송 및 종료된 라이브 다시보기)은 제외 -> 따로 편집/업로드한 동영상 클립만 채택
+    ld = v.get("liveStreamingDetails") or {}
+    if ld.get("actualStartTime") or ld.get("scheduledStartTime"):
+        return False
+    title = sn.get("title") or ""
+    if FULL_TITLE_RE.search(title):
+        return False
+    sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+    # 쇼츠(<=90초) 및 45분 이상 풀영상 제외 -> 1분 30초 ~ 45분 미만 클립
+    if sec < 90 or sec >= 2700:
+        return False
+    return video_matches_channel(v, ch, tier, for_clip=True, now_dt=now_dt)
 
 
 def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_episode=False, comments_cache=None):
@@ -670,13 +769,18 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
     # 라이브 중에는 전날 댓글이 남지 않도록 비우고 수집 건너뜀 -> 라이브 종료 직후 새로 수집
     if is_new_episode:
         ch["topComments"] = []
+        ch["commentsVideoId"] = ""
         ch["commentsUpdatedAt"] = ""
 
     if live:
         ch["topComments"] = []
+        ch["commentsVideoId"] = ""
         ch["commentsUpdatedAt"] = ""
     elif comments_cache is not None and v.get("id"):
-        need_comments = is_new_episode or was_live or not ch.get("topComments")
+        stale_vid = bool(ch.get("commentsVideoId")) and ch.get("commentsVideoId") != v["id"]
+        if stale_vid:
+            ch["topComments"] = []
+        need_comments = is_new_episode or was_live or stale_vid or not ch.get("topComments")
         if not need_comments:
             last_c_iso = ch.get("commentsUpdatedAt") or ""
             try:
@@ -688,6 +792,7 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
         if need_comments:
             top_c = fetch_top_comments(v["id"], comments_cache, max_comments=3)
             ch["topComments"] = top_c if top_c else []
+            ch["commentsVideoId"] = v["id"]
             ch["commentsUpdatedAt"] = now_iso
     ch["liveNote"] = ""
 
@@ -957,7 +1062,7 @@ def discover_rising_channels(existing_channels, vid_cache):
     return results[:6]
 
 
-def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date=""):
+def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at=""):
     now_dt = datetime.now(KST)
     d_today = today_kst
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -972,10 +1077,13 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
 
     all_recs = list(kept.values())
 
+    # 조회수 TOP 10은 라이브/풀영상 제외하고 '따로 잘라서 올린 동영상 클립(videoType == clip)'에서만 집계!
+    clip_recs_all = [r for r in all_recs if r.get("videoType") == "clip" and not r.get("isLiveNow")]
+
     def make_top10(recs):
         sorted_r = sorted(
             recs,
-            key=lambda x: (int(x.get("viewCount") or 0), int(x.get("concurrentViewers") or 0)),
+            key=lambda x: int(x.get("viewCount") or 0),
             reverse=True,
         )
         return [{
@@ -986,28 +1094,33 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             "title": r.get("title"),
             "broadcastDate": r.get("broadcastDate"),
             "duration": r.get("duration"),
-            "isLiveNow": bool(r.get("isLiveNow")),
+            "isLiveNow": False,
+            "videoType": "clip",
             "viewCount": int(r.get("viewCount") or 0),
-            "concurrentViewers": int(r.get("concurrentViewers") or 0),
         } for r in sorted_r[:10]]
 
-    daily_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_today]
+    daily_clips = [r for r in clip_recs_all if (r.get("broadcastDate") or "") >= d_today]
     daily_scope = "오늘"
-    if len(daily_recs) < 3:
+    if len(daily_clips) < 3:
         d_yest = (now_dt - timedelta(days=1)).strftime("%Y-%m-%d")
-        daily_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_yest]
+        daily_clips = [r for r in clip_recs_all if (r.get("broadcastDate") or "") >= d_yest]
         daily_scope = "최근 24시간"
-    weekly_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_week]
-    monthly_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_month]
+    weekly_clips = [r for r in clip_recs_all if (r.get("broadcastDate") or "") >= d_week]
+    monthly_clips = [r for r in clip_recs_all if (r.get("broadcastDate") or "") >= d_month]
 
-    dates_month = sorted([r.get("broadcastDate") for r in monthly_recs if r.get("broadcastDate")])
+    dates_month = sorted([r.get("broadcastDate") for r in monthly_clips if r.get("broadcastDate")])
     archive_stats = {
-        "dailyCount": len(daily_recs),
-        "weeklyCount": len(weekly_recs),
-        "monthlyCount": len(monthly_recs),
+        "dailyCount": len(daily_clips),
+        "weeklyCount": len(weekly_clips),
+        "monthlyCount": len(monthly_clips),
         "oldestDate": dates_month[0] if dates_month else "",
         "newestDate": dates_month[-1] if dates_month else "",
+        "top10Mode": "clip_only",
     }
+
+    # 트렌드는 풀영상 + 잘라 올린 클립 영상 모두 포함!
+    weekly_all = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_week]
+    monthly_all = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_month]
 
     panel_name_set = set()
     for ch in channels:
@@ -1016,20 +1129,29 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         for p in (ch.get("panels") or []):
             panel_name_set.add(re.sub(r"\([^)]*\)", "", p).strip())
 
-    # 채널별 평소 평균 조회수 기준선 (라이브 제외, 30일 기준) -> 공정한 주제별 조회수 성과 비교
-    ch_views_pool = {}
-    all_vod_views = []
-    for r in monthly_recs:
+    # (채널, 영상유형[full/clip])별 평소 평균 조회수 기준선 -> 풀영상과 클립이 함께 분석되어도 공정한 성과 비교
+    type_views_pool = {"full": [], "clip": []}
+    ch_type_pool = {}
+    for r in monthly_all:
         vc = int(r.get("viewCount") or 0)
         if vc > 0 and not r.get("isLiveNow"):
+            vtype = "clip" if r.get("videoType") == "clip" else "full"
             ck = r.get("channelKey") or r.get("channelName") or ""
-            ch_views_pool.setdefault(ck, []).append(vc)
-            all_vod_views.append(vc)
+            ch_type_pool.setdefault((ck, vtype), []).append(vc)
+            type_views_pool[vtype].append(vc)
 
-    overall_avg_views = (sum(all_vod_views) / len(all_vod_views)) if all_vod_views else 0
-    ch_baseline = {
-        ck: (sum(vs) / len(vs)) for ck, vs in ch_views_pool.items() if len(vs) >= 2
+    overall_type_avg = {
+        vt: (sum(vs) / len(vs)) if vs else 0
+        for vt, vs in type_views_pool.items()
     }
+    ch_type_baseline = {
+        k: (sum(vs) / len(vs)) for k, vs in ch_type_pool.items() if len(vs) >= 2
+    }
+
+    def get_baseline(r):
+        vtype = "clip" if r.get("videoType") == "clip" else "full"
+        ck = r.get("channelKey") or r.get("channelName") or ""
+        return ch_type_baseline.get((ck, vtype)) or overall_type_avg.get(vtype) or overall_type_avg.get("full") or 0
 
     def aggregate_field(recs, field_name, min_videos=1, filter_panels=True, exclude_live_for_views=False):
         buckets = {}
@@ -1055,7 +1177,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
                 buckets[il]["videos"].add(vid_id)
                 if vc > 0 and not (exclude_live_for_views and is_live_rec):
                     buckets[il]["views"].append(vc)
-                    base = ch_baseline.get(ch_key) or overall_avg_views
+                    base = get_baseline(r)
                     if base and base > 0:
                         buckets[il]["ratios"].append(vc / base)
         rows = []
@@ -1078,15 +1200,15 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
 
     recent_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_recent]
     if len(recent_recs) < 5:
-        recent_recs = weekly_recs or all_recs
+        recent_recs = weekly_all or all_recs
     hot_yamas = sorted(
         aggregate_field(recent_recs, "keywords", min_videos=2, filter_panels=True),
         key=lambda x: (x["channelCount"], x["avgViews"]),
         reverse=True,
     )[:12]
 
-    # 영상 하나당 대표 주제 1개만 선정 (코너명·방송국명·패널명 완전 배제, 다채널 공통 이슈 우선)
-    vod_month = [r for r in monthly_recs if not r.get("isLiveNow") and int(r.get("viewCount") or 0) > 0]
+    # 영상(풀영상 + 클립 모두 포함) 하나당 대표 주제 1개만 선정 (다채널 공통 강세 이슈 우선)
+    vod_month = [r for r in monthly_all if not r.get("isLiveNow") and int(r.get("viewCount") or 0) > 0]
     kw_ch_freq = {}
     for r in vod_month:
         ck = r.get("channelKey") or r.get("channelName") or ""
@@ -1118,7 +1240,6 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         cands.sort(reverse=True)
         return cands[0][4]
 
-    # 1) 조회수 잘 나오는 주제: 영상 1개 = 대표 주제 1개만 카운트, 다채널(>=2개 프로그램) & 평균 이상(>=0%) 우선
     primary_buckets = {}
     for r in vod_month:
         pt = pick_primary_topic(r)
@@ -1127,14 +1248,18 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         pl = re.sub(r"\s+", "", pt).lower()
         ck = r.get("channelKey") or r.get("channelName") or ""
         vc = int(r.get("viewCount") or 0)
-        base = ch_baseline.get(ck) or overall_avg_views
+        base = get_baseline(r)
         ratio = (vc / base) if (base and base > 0) else 1.0
-        b = primary_buckets.setdefault(pl, {"label": pt, "channels": set(), "videos": [], "views": [], "ratios": [], "dates": []})
+        vtype = "clip" if r.get("videoType") == "clip" else "full"
+        b = primary_buckets.setdefault(pl, {"label": pt, "channels": set(), "videos": [], "views": [], "ratios": [], "clipCount": 0, "fullCount": 0})
         b["channels"].add(ck)
         b["videos"].append(r.get("videoId"))
         b["views"].append(vc)
         b["ratios"].append(ratio)
-        b["dates"].append((r.get("broadcastDate") or "", vc, ratio))
+        if vtype == "clip":
+            b["clipCount"] += 1
+        else:
+            b["fullCount"] += 1
 
     primary_rows = []
     for b in primary_buckets.values():
@@ -1144,21 +1269,22 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             "label": b["label"],
             "channelCount": len(b["channels"]),
             "videoCount": len(b["videos"]),
+            "clipCount": b["clipCount"],
+            "fullCount": b["fullCount"],
             "avgViews": avg_v,
             "totalViews": sum(b["views"]),
             "perfPct": perf_pct,
             "_channels": b["channels"],
-            "_dates": b["dates"],
         })
 
     multi_ch_pos = [x for x in primary_rows if x["channelCount"] >= 2 and x["perfPct"] >= 0]
     multi_ch_high = multi_ch_pos if multi_ch_pos else [x for x in primary_rows if x["channelCount"] >= 2]
     multi_ch_high.sort(key=lambda x: (x["perfPct"], x["channelCount"], x["avgViews"]), reverse=True)
     high_view_keywords = []
-    for x in multi_ch_high[:6]:
+    for x in multi_ch_high[:8]:
         high_view_keywords.append({k: v for k, v in x.items() if not k.startswith("_")})
 
-    if len(high_view_keywords) < 6:
+    if len(high_view_keywords) < 8:
         used_labels = {x["label"] for x in high_view_keywords}
         used_single_ch = set()
         single_cands = sorted(
@@ -1167,7 +1293,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             reverse=True,
         )
         for x in single_cands:
-            if len(high_view_keywords) >= 6:
+            if len(high_view_keywords) >= 8:
                 break
             ch_id = next(iter(x["_channels"]), "")
             if ch_id and ch_id in used_single_ch:
@@ -1176,112 +1302,14 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
                 used_single_ch.add(ch_id)
             high_view_keywords.append({k: v for k, v in x.items() if not k.startswith("_")})
 
-    # 2) 예전보다 조회수 떨어지는 트렌드 주제 (최근 7일 vs 이전 8~30일, 또는 시간순 앞 절반 vs 뒤 절반 비교)
-    d_split = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
-
-    def calc_declining(rows_with_dates):
-        out = []
-        for x in rows_with_dates:
-            entries = sorted(x["_dates"], key=lambda t: t[0])
-            if len(entries) < 2:
-                continue
-            recent_e = [e for e in entries if e[0] >= d_split]
-            older_e = [e for e in entries if e[0] < d_split]
-            if not recent_e or not older_e:
-                if len({e[0] for e in entries}) < 2:
-                    continue
-                half = len(entries) // 2
-                older_e = entries[:half]
-                recent_e = entries[half:]
-            prev_ratio = sum(e[2] for e in older_e) / len(older_e)
-            rec_ratio = sum(e[2] for e in recent_e) / len(recent_e)
-            prev_views = int(sum(e[1] for e in older_e) / len(older_e))
-            rec_views = int(sum(e[1] for e in recent_e) / len(recent_e))
-            if prev_ratio <= 0:
-                continue
-            trend_pct = int(round(((rec_ratio - prev_ratio) / prev_ratio) * 100))
-            if trend_pct <= -10:
-                out.append({
-                    "label": x["label"],
-                    "channelCount": x["channelCount"],
-                    "videoCount": x["videoCount"],
-                    "avgViews": rec_views,
-                    "prevAvgViews": prev_views,
-                    "perfPct": trend_pct,
-                    "mode": "trend_drop",
-                })
-        out.sort(key=lambda r: (r["perfPct"], -r["channelCount"]))
-        return out
-
-    high_label_set = {x["label"] for x in high_view_keywords}
-    declining_rows = calc_declining([x for x in primary_rows if x["label"] not in high_label_set and x["channelCount"] >= 2] or [x for x in primary_rows if x["label"] not in high_label_set])
-
-    if len(declining_rows) < 6:
-        seen_dec = {x["label"] for x in declining_rows} | high_label_set
-        kw_time_buckets = {}
-        for r in vod_month:
-            ck = r.get("channelKey") or r.get("channelName") or ""
-            vc = int(r.get("viewCount") or 0)
-            base = ch_baseline.get(ck) or overall_avg_views
-            ratio = (vc / base) if (base and base > 0) else 1.0
-            seen_in_r = set()
-            for raw_k in (r.get("keywords") or [])[:5]:
-                k = str(raw_k or "").strip()
-                kl = re.sub(r"\s+", "", k).lower()
-                if not k or is_noise_tag_or_corner(k) or k in panel_name_set or kl in seen_in_r:
-                    continue
-                seen_in_r.add(kl)
-                b = kw_time_buckets.setdefault(kl, {"label": k, "channels": set(), "videos": [], "dates": []})
-                b["channels"].add(ck)
-                b["videos"].append(r.get("videoId"))
-                b["dates"].append((r.get("broadcastDate") or "", vc, ratio))
-        extra_rows = [{
-            "label": b["label"],
-            "channelCount": len(b["channels"]),
-            "videoCount": len(b["videos"]),
-            "_dates": b["dates"],
-        } for b in kw_time_buckets.values() if len(b["channels"]) >= 2 and b["label"] not in seen_dec]
-        for row in calc_declining(extra_rows):
-            if len(declining_rows) >= 6:
-                break
-            declining_rows.append(row)
-
-    if len(declining_rows) < 4:
-        used_all = {x["label"] for x in declining_rows} | high_label_set
-        used_ch_low = set()
-        low_cands = sorted(
-            [x for x in primary_rows if x["label"] not in used_all and x["perfPct"] < 0],
-            key=lambda x: (x["channelCount"] >= 2, -x["perfPct"]),
-            reverse=True,
-        )
-        for x in low_cands:
-            if len(declining_rows) >= 6:
-                break
-            ch_id = next(iter(x["_channels"]), "")
-            if x["channelCount"] == 1:
-                if ch_id in used_ch_low:
-                    continue
-                used_ch_low.add(ch_id)
-            declining_rows.append({
-                "label": x["label"],
-                "channelCount": x["channelCount"],
-                "videoCount": x["videoCount"],
-                "avgViews": x["avgViews"],
-                "prevAvgViews": 0,
-                "perfPct": x["perfPct"],
-                "mode": "below_avg",
-            })
-
-    low_view_keywords = declining_rows[:6]
-
     top_hashtags = sorted(
-        aggregate_field(weekly_recs or all_recs, "hashtags", min_videos=1, filter_panels=False),
+        aggregate_field(weekly_all or all_recs, "hashtags", min_videos=1, filter_panels=False),
         key=lambda x: (x["channelCount"], x["videoCount"], x["avgViews"]),
         reverse=True,
     )[:12]
 
     top_yt_tags = sorted(
-        aggregate_field(weekly_recs or all_recs, "ytTags", min_videos=1, filter_panels=False),
+        aggregate_field(weekly_all or all_recs, "ytTags", min_videos=1, filter_panels=False),
         key=lambda x: (x["channelCount"], x["videoCount"], x["avgViews"]),
         reverse=True,
     )[:15]
@@ -1302,16 +1330,16 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         "dailyScope": daily_scope,
         "lastDiscoveryAt": last_discovery_at,
         "lastBackfillDate": last_backfill_date,
+        "lastClipScanAt": last_clip_scan_at,
         "archiveStats": archive_stats,
         "top10": {
-            "daily": make_top10(daily_recs),
-            "weekly": make_top10(weekly_recs),
-            "monthly": make_top10(monthly_recs),
+            "daily": make_top10(daily_clips),
+            "weekly": make_top10(weekly_clips),
+            "monthly": make_top10(monthly_clips),
         },
         "trends": {
             "hotYamas": hot_yamas,
             "highViewKeywords": high_view_keywords,
-            "lowViewKeywords": low_view_keywords,
             "topHashtags": top_hashtags,
             "topYtTags": top_yt_tags,
             "channelTagSamples": channel_tag_samples[:8],
@@ -1342,6 +1370,7 @@ def main():
     prev_rising = []
     last_discovery_at = ""
     last_backfill_date = ""
+    last_clip_scan_at = ""
     if os.path.exists(ANALYTICS_PATH):
         try:
             with open(ANALYTICS_PATH, "r", encoding="utf-8") as af:
@@ -1352,6 +1381,7 @@ def main():
                     prev_rising = ((prev_analytics.get("trends") or {}).get("risingChannels")) or []
                     last_discovery_at = prev_analytics.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev_analytics.get("lastBackfillDate") or ""
+                    last_clip_scan_at = prev_analytics.get("lastClipScanAt") or ""
         except Exception:
             archive_map = {}
 
@@ -1362,11 +1392,22 @@ def main():
     today_kst = now_dt.strftime("%Y-%m-%d")
     now_iso = now_dt.isoformat()
 
-    # 하루 1회(또는 아카이브 영상이 100개 미만일 때) 2페이지(100개)까지 훑어 월간 TOP 10 30일치 확보
-    need_deep_backfill = (last_backfill_date != today_kst) or (len(archive_map) < 100)
+    # 하루 1회(또는 클립 아카이브가 적을 때) 2페이지(100개)까지 훑어 30일치 확보
+    clip_count_prev = sum(1 for r in archive_map.values() if r.get("videoType") == "clip")
+    need_deep_backfill = (last_backfill_date != today_kst) or (len(archive_map) < 100) or (clip_count_prev < 30)
     pages_per_tier = 2 if need_deep_backfill else 1
 
-    def record_video_in_archive(ch, v):
+    # 업로드(UU) 클립 스캔은 할당량 절약을 위해 35분 쿨다운 적용 (하루 ~25회, 1유닛×고유채널)
+    need_clip_scan = need_deep_backfill or not last_clip_scan_at
+    if not need_clip_scan and last_clip_scan_at:
+        try:
+            last_cs_dt = datetime.fromisoformat(last_clip_scan_at.replace("Z", "+00:00"))
+            if (now_dt - last_cs_dt).total_seconds() >= 35 * 60:
+                need_clip_scan = True
+        except Exception:
+            need_clip_scan = True
+
+    def record_video_in_archive(ch, v, video_type="full"):
         vid_id = v.get("id")
         if not vid_id:
             return
@@ -1398,6 +1439,7 @@ def main():
             "channelName": ch.get("name") or "",
             "broadcaster": ch.get("broadcaster") or "",
             "slot": ch.get("slot") or "morning",
+            "videoType": video_type,
             "title": v_title[:160],
             "broadcastDate": v_date,
             "duration": format_duration(v_sec, v_live),
@@ -1419,68 +1461,136 @@ def main():
             cid = (v.get("snippet") or {}).get("channelId")
             if cid and cid.startswith("UC") and not str(ch.get("channelId") or "").startswith("UC"):
                 ch["channelId"] = cid
-            apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
-            record_video_in_archive(ch, v)
+            # MBC 헬마장이 뉴스하이킥으로 스트림을 넘겨준 시간(평일 18:04~20:20)이라면 헬마장은 더 이상 LIVE가 아님
+            if ch.get("id") == "mbc-helma" and is_mbc_highkick_live_window(now_dt) and is_live_video(v):
+                ch["isLiveNow"] = False
+                ch["concurrentViewers"] = 0
+                if ch.get("duration") == "LIVE":
+                    ch["duration"] = "1:00:00"
+                ch["broadcastDate"] = today_kst
+            else:
+                apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
+                if not is_cut_clip_video(v, ch, "uploads", now_dt=now_dt):
+                    record_video_in_archive(ch, v, video_type="full")
 
-    # 2단계: 재생목록 -> 실시간 탭 -> 업로드 순으로 새 회차 탐색 (maxResults=50, 1유닛 동일!)
+    # 2단계: LIVE 최우선 확인(UULV) -> 재생목록(PL) -> 실시간 탭 VOD(UULV) -> 업로드(UU)
+    # -> 재생목록의 과거 VOD나 방금 잘린 클립이 현재 진행 중인 LIVE를 가리는 문제 원천 차단!
     for ch in channels:
         mode = ch.get("syncMode") or "auto"
-        tiers = []
-        if mode in ("auto", "playlist") and ch.get("playlistId"):
-            tiers.append(("playlist", ch["playlistId"], 50, "재생목록"))
         cid = ch.get("channelId") or ""
-        if mode in ("auto", "streams") and cid.startswith("UC"):
-            tiers.append(("streams", "UULV" + cid[2:], 50, "실시간 탭"))
-        if mode in ("auto", "uploads") and cid.startswith("UC"):
-            tiers.append(("uploads", "UU" + cid[2:], 50, "업로드"))
-
         matched = None
         source = ""
         is_empty_channel = not bool(ch.get("videoId"))
-        for tier, pid, max_r, label in tiers:
-            tier_pages = pages_per_tier if tier in ("playlist", "streams") else 1
-            items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=tier_pages)
-            for item_v in items:
-                if is_full_archive_video(item_v, ch, tier):
-                    record_video_in_archive(ch, item_v)
-            found = find_match(items, ch, tier, allow_short_fallback=False)
-            if found:
-                matched = found
-                source = label
-                break
 
-        if not matched and is_empty_channel:
+        # (2-A) LIVE 최우선 탐색 (streams UULV)
+        if mode in ("auto", "streams") and cid.startswith("UC"):
+            stream_items = fetch_playlist_videos("UULV" + cid[2:], 50, pl_cache, vid_cache, max_pages=pages_per_tier)
+            for item_v in stream_items:
+                if is_full_archive_video(item_v, ch, "streams"):
+                    record_video_in_archive(ch, item_v, video_type="full")
+            live_found = find_live_match(stream_items, ch, tier="streams", now_dt=now_dt)
+            if live_found:
+                matched = live_found
+                source = "실시간 탭"
+
+        # (2-B) 진행 중인 LIVE가 없을 때: 재생목록 -> 실시간 탭 VOD -> 업로드 순으로 최신 풀영상 탐색
+        if not matched:
+            tiers = []
+            if mode in ("auto", "playlist") and ch.get("playlistId"):
+                tiers.append(("playlist", ch["playlistId"], 50, "재생목록"))
+            if mode in ("auto", "streams") and cid.startswith("UC"):
+                tiers.append(("streams", "UULV" + cid[2:], 50, "실시간 탭"))
+            if mode in ("auto", "uploads") and cid.startswith("UC"):
+                tiers.append(("uploads", "UU" + cid[2:], 50, "업로드"))
+
             for tier, pid, max_r, label in tiers:
-                items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=1)
-                found = find_match(items, ch, tier, allow_short_fallback=True)
+                tier_pages = pages_per_tier if tier in ("playlist", "streams") else 1
+                items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=tier_pages)
+                for item_v in items:
+                    if is_full_archive_video(item_v, ch, tier):
+                        record_video_in_archive(ch, item_v, video_type="full")
+                found = find_match(items, ch, tier, allow_short_fallback=False, now_dt=now_dt)
                 if found:
                     matched = found
                     source = label
                     break
 
-        if not matched:
-            continue
+            if not matched and is_empty_channel:
+                for tier, pid, max_r, label in tiers:
+                    items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=1)
+                    found = find_match(items, ch, tier, allow_short_fallback=True, now_dt=now_dt)
+                    if found:
+                        matched = found
+                        source = label
+                        break
 
-        cand_date = get_video_kst_date(matched)
-        curr_date = ch.get("broadcastDate") or "1970-01-01"
-        cand_ts = get_video_ts(matched)
-        curr_ts = 0
-        if ch.get("videoPublishedAt"):
-            try:
-                curr_ts = datetime.fromisoformat(ch["videoPublishedAt"].replace("Z", "+00:00")).timestamp()
-            except Exception:
-                curr_ts = 0
+        if matched:
+            cand_date = get_video_kst_date(matched)
+            curr_date = ch.get("broadcastDate") or "1970-01-01"
+            cand_ts = get_video_ts(matched)
+            curr_ts = 0
+            if ch.get("videoPublishedAt"):
+                try:
+                    curr_ts = datetime.fromisoformat(ch["videoPublishedAt"].replace("Z", "+00:00")).timestamp()
+                except Exception:
+                    curr_ts = 0
+            cand_is_live = is_live_video(matched)
 
-        if matched["id"] == ch.get("videoId"):
-            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
-        elif is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
-            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel, comments_cache=comments_cache)
-            if is_empty_channel:
-                ch["videoId"] = matched["id"]
-                ch["broadcastDate"] = cand_date
-                ch["updatedAt"] = now_iso
+            # 현재 LIVE 방송 중이라면 일반 VOD/클립으로 덮어쓰지 않음 (단, 새로운 LIVE로 교체되거나 같은 영상 종료 시에는 반영)
+            if ch.get("isLiveNow") and not cand_is_live and matched["id"] != ch.get("videoId"):
+                pass
+            elif matched["id"] == ch.get("videoId"):
+                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
+            elif cand_is_live or is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
+                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel, comments_cache=comments_cache)
+                if is_empty_channel:
+                    ch["videoId"] = matched["id"]
+                    ch["broadcastDate"] = cand_date
+                    ch["updatedAt"] = now_iso
 
-    # 3단계: 하루 1회 기존 30일 아카이브 영상들의 조회수 일괄 갱신 (50개당 1유닛)
+    # 3단계: 업로드(UU) + 재생목록에서 '따로 잘라 올린 동영상 클립' 수집 -> archive_map(videoType="clip") & ch["dailyClips"] 갱신
+    if need_clip_scan:
+        for ch in channels:
+            cid = ch.get("channelId") or ""
+            clip_pools = []
+            if cid.startswith("UC"):
+                uu_items = fetch_playlist_videos("UU" + cid[2:], 50, pl_cache, vid_cache, max_pages=pages_per_tier)
+                clip_pools.append(("uploads", uu_items))
+            if ch.get("playlistId"):
+                pl_items = fetch_playlist_videos(ch["playlistId"], 50, pl_cache, vid_cache, max_pages=1)
+                clip_pools.append(("playlist", pl_items))
+
+            for tier_name, items in clip_pools:
+                for item_v in items:
+                    if is_cut_clip_video(item_v, ch, tier=tier_name, now_dt=now_dt):
+                        record_video_in_archive(ch, item_v, video_type="clip")
+        last_clip_scan_at = now_iso
+
+    # 각 채널의 방송일(broadcastDate)에 따로 잘라 올린 당일 클립 목록(dailyClips)을 조회수 순으로 첨부
+    for ch in channels:
+        ch_key = ch.get("id") or ""
+        target_date = ch.get("broadcastDate") or today_kst
+        main_vid = ch.get("videoId") or ""
+        day_clips = []
+        for rec in archive_map.values():
+            if rec.get("videoType") != "clip":
+                continue
+            if rec.get("channelKey") != ch_key:
+                continue
+            if rec.get("videoId") == main_vid:
+                continue
+            if rec.get("broadcastDate") == target_date:
+                day_clips.append({
+                    "videoId": rec.get("videoId"),
+                    "title": rec.get("title"),
+                    "duration": rec.get("duration"),
+                    "viewCount": int(rec.get("viewCount") or 0),
+                    "broadcastDate": rec.get("broadcastDate"),
+                })
+        day_clips.sort(key=lambda x: x["viewCount"], reverse=True)
+        ch["dailyClips"] = day_clips[:15]
+
+    # 4단계: 하루 1회 기존 30일 아카이브(클립+풀영상) 조회수 일괄 갱신 (50개당 1유닛)
     if need_deep_backfill and archive_map:
         d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
         stale_ids = [
@@ -1502,7 +1612,7 @@ def main():
                     archive_map[vid]["concurrentViewers"] = int(ld.get("concurrentViewers") or 0) if live_now else 0
         last_backfill_date = today_kst
 
-    # 4단계: 놓친/요즘 뜨는 시사 채널 탐색 (12시간 쿨다운, 하루 최대 2회 = ~404유닛)
+    # 5단계: 놓친/요즘 뜨는 시사 채널 탐색 (12시간 쿨다운, 하루 최대 2회 = ~404유닛)
     need_discovery = not prev_rising
     if not need_discovery and last_discovery_at:
         try:
@@ -1534,6 +1644,7 @@ def main():
             rising_channels=rising_channels,
             last_discovery_at=last_discovery_at,
             last_backfill_date=last_backfill_date,
+            last_clip_scan_at=last_clip_scan_at,
         )
     )
     with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:

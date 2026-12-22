@@ -286,7 +286,7 @@
       <div onclick="togglePanelCollapse('top10')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
           <span class="text-sm">🏆</span>
-          <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">조회수 TOP 10</h2>
+          <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">클립 조회수 TOP 10</h2>
           <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
             <button type="button" id="btnTop10Daily" onclick="setTop10Period('daily')" class="px-2 py-0.5 rounded-md font-semibold transition">일간</button>
             <button type="button" id="btnTop10Weekly" onclick="setTop10Period('weekly')" class="px-2 py-0.5 rounded-md font-medium transition">주간</button>
@@ -315,37 +315,26 @@
       <div id="trendsBody" class="p-4 space-y-4">
         <div id="trendsSummaryBanner" class="px-3.5 py-2.5 rounded-lg bg-gradient-to-r from-amber-50 via-orange-50/60 to-blue-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-blue-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
 
-        <!-- Row 1: 잘 나오는 주제 vs 예전보다 조회수 떨어지는 주제 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Row 1: 조회수 잘 나오는 주제 (풀영상+클립) · 인기 해시태그 · 유튜브 숨은 태그 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="p-3.5 rounded-xl bg-rose-50/40 dark:bg-rose-950/15 border border-rose-200/70 dark:border-rose-900/40 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-bold text-slate-900 dark:text-white">🔥 조회수 잘 나오는 주제</h3>
-              <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">영상당 대표 1주제 · 다채널 기준</span>
+              <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">풀영상+클립 · 다채널 기준</span>
             </div>
             <div id="trendHighViewKeywords" class="space-y-2"></div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-sky-50/40 dark:bg-sky-950/15 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-slate-900 dark:text-white">📉 예전보다 조회수 떨어지는 주제</h3>
-              <span class="text-[10px] text-sky-600 dark:text-sky-400 font-medium">이전 대비 하락 트렌드</span>
-            </div>
-            <div id="trendLowViewKeywords" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <!-- Row 2: 인기 해시태그 & 유튜브 숨은 태그 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-bold text-slate-900 dark:text-white">#️⃣ 인기 해시태그 TOP</h3>
-              <span class="text-[10px] text-slate-400">클릭 시 필터링</span>
+              <span class="text-[10px] text-slate-400">풀영상+클립 · 클릭 시 필터</span>
             </div>
             <div id="trendPopularHashtags" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-bold text-slate-900 dark:text-white">🏷️ 유튜브 영상 태그(Tags) 분석</h3>
               <span class="text-[10px] text-slate-400">채널들이 넣은 숨은 태그</span>
             </div>
@@ -354,7 +343,7 @@
           </div>
         </div>
 
-        <!-- Row 3: 놓친 채널 · 요즘 뜨는 시사 채널 -->
+        <!-- Row 2: 놓친 채널 · 요즘 뜨는 시사 채널 -->
         <div class="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold text-slate-900 dark:text-white">🚀 놓친 채널 · 요즘 뜨는 시사 채널</h3>
@@ -421,6 +410,15 @@
         <div id="detailRawDescWrap">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">유튜브 설명글 원문</h4>
           <pre id="detailRawDescBody" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words font-sans leading-relaxed max-h-96 overflow-y-auto"></pre>
+        </div>
+
+        <!-- 당일 업로드 클립 모아보기 (조회수 포함) -->
+        <div id="detailDailyClipsWrap" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 id="detailDailyClipsTitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">✂️ 당일 클립 모아보기</h4>
+            <span class="text-[10px] text-slate-400">조회수 높은 순 · 클릭 시 유튜브 이동</span>
+          </div>
+          <div id="detailDailyClipsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Panels -->
@@ -1556,6 +1554,14 @@
         }
       } catch {}
 
+      channels.forEach(c => {
+        if (c && isChannelLive(c)) {
+          c.isLiveNow = true;
+          c.topComments = [];
+          c.commentsVideoId = '';
+        }
+      });
+
       // 7) Render Dashboard Immediately
       renderAll();
       applyRoleMode();
@@ -1695,9 +1701,25 @@
       if (details.actualEndTime) return false;
       if (liveState === 'live') return true;
       if (liveState === 'upcoming') return false;
+      if (Number(details.concurrentViewers || 0) > 0) return true;
       const sec = parseIsoDurationToSec(video?.contentDetails?.duration);
       if (sec > 0) return false;
       return Boolean(details.actualStartTime) && !details.actualEndTime;
+    }
+
+    function isChannelLive(ch) {
+      if (!ch) return false;
+      if (ch.isLiveNow === true) return true;
+      if (String(ch.duration || '').trim().toUpperCase() === 'LIVE') return true;
+      if (Number(ch.concurrentViewers || 0) > 0) return true;
+      return false;
+    }
+
+    function shouldShowComments(ch) {
+      if (!ch || isChannelLive(ch)) return false;
+      if (!Array.isArray(ch.topComments) || ch.topComments.length === 0) return false;
+      if (ch.commentsVideoId && ch.videoId && ch.commentsVideoId !== ch.videoId) return false;
+      return true;
     }
 
     function formatCompactNum(n) {
@@ -1721,7 +1743,7 @@
     }
 
     function formatAudienceMetric(ch) {
-      if (ch && ch.isLiveNow) {
+      if (isChannelLive(ch)) {
         const cv = formatConcurrentViewers(ch.concurrentViewers);
         return cv || '동접 집계중';
       }
@@ -1738,7 +1760,7 @@
     }
 
     function broadcastBadgeHtml(ch) {
-      if (ch.isLiveNow) { const cv = formatConcurrentViewers(ch.concurrentViewers); return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg live-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE${cv ? ` · ${escapeHtml(cv)}` : ' 방송중'}</span>`; }
+      if (isChannelLive(ch)) { const cv = formatConcurrentViewers(ch.concurrentViewers); return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg live-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE${cv ? ` · ${escapeHtml(cv)}` : ' 방송중'}</span>`; }
       const isToday = ch.broadcastDate === getTodayKstDate();
       if (isToday) return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shadow-sm tabular-nums"><span>✓</span><span>오늘 방송 완료</span></span>`;
       const shortDate = formatShortDate(ch.broadcastDate);
@@ -2082,22 +2104,72 @@
     }
 
     const DEDICATED_CHANNEL_IDS = new Set(['maebulshow', 'cbs-newsshow', 'bbs-morning', 'cbs-hanpan']);
+    const MBC_RADIO_CHANNEL_ID = 'UCTTmtS2ljy1vyl_s-d_LEHQ';
 
-    function findMatchingVideo(videos, ch, tier, allowShortFallback = false) {
+    function getKstWeekdayAndMin() {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const v = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const wd = v.weekday || '';
+      const isWeekend = wd === 'Sat' || wd === 'Sun';
+      return { isWeekend, mins: Number(v.hour || 0) * 60 + Number(v.minute || 0) };
+    }
+
+    function isMbcHighkickLiveWindow() {
+      const { isWeekend, mins } = getKstWeekdayAndMin();
+      return !isWeekend && mins >= (18 * 60 + 4) && mins <= (20 * 60 + 20);
+    }
+
+    function isMbcHelmaLiveWindow() {
+      const { isWeekend, mins } = getKstWeekdayAndMin();
+      return !isWeekend && mins >= (16 * 60 + 50) && mins <= (18 * 60 + 3);
+    }
+
+    function videoMatchesChannelJs(v, ch, tier) {
+      if (v.snippet?.liveBroadcastContent === 'upcoming') return false;
+      const title = v.snippet?.title || '';
+      if (EXCLUDE_TITLE_RE.test(title)) return false;
+
+      const live = isVideoCurrentlyLive(v);
+      const chId = ch.id || '';
+      const ytCid = ch.channelId || '';
+
+      // MBC 라디오 저녁 스트림 이어받기 (웰컴투 헬마장 -> 이정민의 뉴스하이킥)
+      if (live && ytCid === MBC_RADIO_CHANNEL_ID) {
+        if (chId === 'mbc-helma' && isMbcHighkickLiveWindow()) return false;
+        if (chId === 'mbc-highkick' && isMbcHighkickLiveWindow()) {
+          if (['시선집중', '바사삭', '정치인싸'].some(ek => title.includes(ek))) return false;
+          if (['하이킥', '헬마장', 'MBC', '라디오'].some(kw => title.includes(kw))) return true;
+        }
+        if (chId === 'mbc-highkick' && isMbcHelmaLiveWindow()) {
+          if (title.includes('헬마장') && !title.includes('하이킥')) return false;
+        }
+      }
+
       const matchKws = (ch.matchKeywords && ch.matchKeywords.length)
         ? ch.matchKeywords
         : [ch.name.split(' ').pop()];
       const excludeKws = ch.excludeKeywords || [];
-      const skipKeywordCheck = (tier === 'playlist') || (ch.strictKeywordMatch === false) || DEDICATED_CHANNEL_IDS.has(ch.id);
+      const hasMatch = matchKws.some(mk => mk && title.includes(mk));
+      const hasExclude = excludeKws.some(ek => ek && title.includes(ek));
+      if (hasExclude && !hasMatch) return false;
 
-      const candidates = (videos || []).filter(v => {
-        if (v.snippet?.liveBroadcastContent === 'upcoming') return false;
-        const title = v.snippet?.title || '';
-        if (EXCLUDE_TITLE_RE.test(title)) return false;
-        if (excludeKws.some(ek => ek && title.includes(ek))) return false;
-        if (!skipKeywordCheck && !matchKws.some(mk => mk && title.includes(mk))) return false;
-        return true;
-      });
+      const skipKeywordCheck = (tier === 'playlist') || (ch.strictKeywordMatch === false) || DEDICATED_CHANNEL_IDS.has(chId);
+      if (!skipKeywordCheck && !hasMatch) return false;
+      return true;
+    }
+
+    function findLiveMatchJs(videos, ch, tier = 'streams') {
+      return (videos || []).find(v => isVideoCurrentlyLive(v) && videoMatchesChannelJs(v, ch, tier)) || null;
+    }
+
+    function findMatchingVideo(videos, ch, tier, allowShortFallback = false) {
+      const candidates = (videos || []).filter(v => videoMatchesChannelJs(v, ch, tier));
 
       // 1순위: 현재 실시간 LIVE 중인 방송
       const liveHit = candidates.find(v => isVideoCurrentlyLive(v));
@@ -2114,12 +2186,13 @@
       });
       if (fullHit) return fullHit;
 
-      // 3순위: 일반 장편 영상 (30분 이상, 또는 재생목록/실시간 탭 20분 이상)
+      // 3순위: 일반 장편 영상 (실시간 스트림 다시보기 25분+ 또는 40분+ 업로드)
       const longHit = candidates.find(v => {
         const title = v.snippet?.title || '';
         const sec = parseIsoDurationToSec(v.contentDetails?.duration);
-        if (sec >= 1800) return true;
-        if ((tier === 'playlist' || tier === 'streams') && sec >= 1200) return true;
+        const hasStream = Boolean(v.liveStreamingDetails?.actualStartTime);
+        if (hasStream && sec >= 1500) return true;
+        if (sec >= 2400) return true;
         if (FULL_TITLE_RE.test(title) && sec >= 1200) return true;
         return false;
       });
@@ -2269,10 +2342,21 @@
                 if (cv.statistics?.viewCount) { ch.viewCount = Number(cv.statistics.viewCount); stateChanged = true; }
                 const liveCv = liveNow ? Number(cv.liveStreamingDetails?.concurrentViewers || 0) : 0;
                 if (Number(ch.concurrentViewers || 0) !== liveCv) { ch.concurrentViewers = liveCv; stateChanged = true; }
-                if (liveNow) {
-                  if ((ch.topComments || []).length) { ch.topComments = []; stateChanged = true; }
-                } else if (wasLiveStep1) {
+                // MBC 헬마장이 뉴스하이킥으로 스트림을 넘겨준 시간대(평일 18:04~20:20)면 헬마장은 LIVE 해제
+                if (ch.id === 'mbc-helma' && isMbcHighkickLiveWindow() && liveNow) {
+                  ch.isLiveNow = false;
+                  ch.concurrentViewers = 0;
+                  if (ch.duration === 'LIVE') ch.duration = '1:00:00';
+                  stateChanged = true;
+                } else if (liveNow) {
+                  if ((ch.topComments || []).length || ch.commentsVideoId) {
+                    ch.topComments = [];
+                    ch.commentsVideoId = '';
+                    stateChanged = true;
+                  }
+                } else if (wasLiveStep1 || (ch.commentsVideoId && ch.commentsVideoId !== ch.videoId)) {
                   ch.topComments = await fetchBrowserTopComments(ch.videoId, ytKey);
+                  ch.commentsVideoId = ch.videoId;
                   stateChanged = true;
                 }
                 if (rawDescNow.trim().length >= 10) {
@@ -2293,35 +2377,52 @@
         for (const ch of channels) {
           if (targetIds && !targetIds.includes(ch.id)) continue;
           const mode = ch.syncMode || 'auto';
-          const tiers = [];
-
-          if ((mode === 'auto' || mode === 'playlist') && ch.playlistId) {
-            tiers.push({ tier: 'playlist', id: ch.playlistId, max: 25, label: '재생목록' });
-          }
-          if ((mode === 'auto' || mode === 'streams') && ch.channelId && ch.channelId.startsWith('UC')) {
-            tiers.push({ tier: 'streams', id: ch.channelId.replace(/^UC/, 'UULV'), max: 25, label: '실시간 탭' });
-          }
-          if ((mode === 'auto' || mode === 'uploads') && ch.channelId && ch.channelId.startsWith('UC')) {
-            tiers.push({ tier: 'uploads', id: ch.channelId.replace(/^UC/, 'UU'), max: 30, label: '업로드' });
-          }
-
           let matched = null;
           let matchedSource = '';
 
-          for (const t of tiers) {
-            if (t.tier === 'playlist') playlistChecked++;
-            else if (t.tier === 'streams') streamsChecked++;
-
-            const { items, errorStatus } = await fetchPlaylistVideos(t.id, t.max, ytKey, fetchCache);
+          // (2-A) LIVE 최우선 탐색: 재생목록의 과거 VOD/클립보다 현재 LIVE 스트림을 먼저 확인!
+          if ((mode === 'auto' || mode === 'streams') && ch.channelId && ch.channelId.startsWith('UC')) {
+            streamsChecked++;
+            const { items, errorStatus } = await fetchPlaylistVideos(ch.channelId.replace(/^UC/, 'UULV'), 25, ytKey, fetchCache);
             if (errorStatus) {
               fatalErrorStatus = errorStatus;
-              break;
+            } else {
+              const liveFound = findLiveMatchJs(items, ch, 'streams');
+              if (liveFound) {
+                matched = liveFound;
+                matchedSource = '실시간 탭';
+              }
             }
-            const found = findMatchingVideo(items, ch, t.tier);
-            if (found) {
-              matched = found;
-              matchedSource = t.label;
-              break;
+          }
+
+          if (fatalErrorStatus) break;
+
+          // (2-B) 진행 중인 LIVE가 없을 때: 재생목록 -> 실시간 탭 VOD -> 업로드 순 탐색
+          if (!matched) {
+            const tiers = [];
+            if ((mode === 'auto' || mode === 'playlist') && ch.playlistId) {
+              tiers.push({ tier: 'playlist', id: ch.playlistId, max: 25, label: '재생목록' });
+            }
+            if ((mode === 'auto' || mode === 'streams') && ch.channelId && ch.channelId.startsWith('UC')) {
+              tiers.push({ tier: 'streams', id: ch.channelId.replace(/^UC/, 'UULV'), max: 25, label: '실시간 탭' });
+            }
+            if ((mode === 'auto' || mode === 'uploads') && ch.channelId && ch.channelId.startsWith('UC')) {
+              tiers.push({ tier: 'uploads', id: ch.channelId.replace(/^UC/, 'UU'), max: 30, label: '업로드' });
+            }
+
+            for (const t of tiers) {
+              if (t.tier === 'playlist') playlistChecked++;
+              const { items, errorStatus } = await fetchPlaylistVideos(t.id, t.max, ytKey, fetchCache);
+              if (errorStatus) {
+                fatalErrorStatus = errorStatus;
+                break;
+              }
+              const found = findMatchingVideo(items, ch, t.tier);
+              if (found) {
+                matched = found;
+                matchedSource = t.label;
+                break;
+              }
             }
           }
 
@@ -2354,9 +2455,14 @@
               ch.duration = formatSecToDuration(sec, isLiveNow);
               if (isLiveNow) {
                 ch.broadcastDate = getTodayKstDate();
-                if ((ch.topComments || []).length) { ch.topComments = []; stateChanged = true; }
-              } else if (previousLiveState) {
+                if ((ch.topComments || []).length || ch.commentsVideoId) {
+                  ch.topComments = [];
+                  ch.commentsVideoId = '';
+                  stateChanged = true;
+                }
+              } else if (previousLiveState || (ch.commentsVideoId && ch.commentsVideoId !== ch.videoId)) {
                 ch.topComments = await fetchBrowserTopComments(ch.videoId, ytKey);
+                ch.commentsVideoId = ch.videoId;
                 stateChanged = true;
               }
               if (rawDesc.trim().length >= 10) {
@@ -2370,7 +2476,7 @@
                 stateChanged = true;
               }
               ch.liveNote = '';
-            } else if (!ch.videoId || candidateDate >= currentDate) {
+            } else if ((isLiveNow || !isChannelLive(ch)) && (isLiveNow || !ch.videoId || candidateDate >= currentDate)) {
               const wasEmpty = !ch.videoId;
               ch.isLiveNow = isLiveNow;
               ch.lastSyncSource = matchedSource;
@@ -2462,6 +2568,7 @@
       ch.viewCount = typeof next.viewCount === 'number' ? next.viewCount : 0;
       ch.concurrentViewers = ch.isLiveNow ? Number(next.concurrentViewers || 0) : 0;
       ch.topComments = ch.isLiveNow ? [] : (Array.isArray(next.topComments) ? next.topComments : []);
+      ch.commentsVideoId = ch.isLiveNow ? '' : (ch.topComments.length ? ch.videoId : '');
       ch.broadcastDate = next.broadcastDate || getTodayKstDate();
       ch.duration = next.duration || ch.duration;
       ch.title = next.title || ch.title;
@@ -2794,28 +2901,33 @@
       const today = getTodayKstDate();
       const nowMs = Date.now();
       const daysLimit = period === 'daily' ? 1 : period === 'weekly' ? 7 : 30;
-      const filtered = channels.filter(c => {
-        if (!c.videoId) return false;
-        if (period === 'daily' && c.broadcastDate === today) return true;
-        const dt = Date.parse(c.broadcastDate || 0) || 0;
-        if (!dt) return period !== 'daily';
-        return (nowMs - dt) <= (daysLimit + 1) * 86400 * 1000;
+      const clipPool = [];
+      channels.forEach(c => {
+        (c.dailyClips || []).forEach(cl => {
+          if (!cl || !cl.videoId) return;
+          const bDate = cl.broadcastDate || c.broadcastDate;
+          if (period === 'daily' && bDate !== today) {
+            const dt = Date.parse(bDate || 0) || 0;
+            if (dt && (nowMs - dt) > 2 * 86400 * 1000) return;
+          } else {
+            const dt = Date.parse(bDate || 0) || 0;
+            if (dt && (nowMs - dt) > (daysLimit + 1) * 86400 * 1000) return;
+          }
+          clipPool.push({
+            videoId: cl.videoId,
+            channelId: c.id,
+            channelName: c.name,
+            broadcaster: c.broadcaster,
+            title: cl.title,
+            broadcastDate: bDate,
+            duration: cl.duration,
+            isLiveNow: false,
+            videoType: 'clip',
+            viewCount: Number(cl.viewCount || 0)
+          });
+        });
       });
-      const pool = filtered.length ? filtered : channels.filter(c => c.videoId);
-      return [...pool]
-        .sort((a, b) => Number(b.viewCount || 0) - Number(a.viewCount || 0))
-        .slice(0, 10)
-        .map(c => ({
-          videoId: c.videoId,
-          channelId: c.id,
-          channelName: c.name,
-          broadcaster: c.broadcaster,
-          title: c.title,
-          broadcastDate: c.broadcastDate,
-          duration: c.duration,
-          isLiveNow: Boolean(c.isLiveNow),
-          viewCount: Number(c.viewCount || 0)
-        }));
+      return clipPool.sort((a, b) => b.viewCount - a.viewCount).slice(0, 10);
     }
 
     function renderTop10() {
@@ -2829,24 +2941,27 @@
       });
 
       const serverList = analyticsData?.top10?.[top10Period];
-      const items = (Array.isArray(serverList) && serverList.length) ? serverList : getFallbackTop10(top10Period);
+      const isClipMode = analyticsData?.archiveStats?.top10Mode === 'clip_only';
+      const items = (isClipMode && Array.isArray(serverList) && serverList.length)
+        ? serverList
+        : getFallbackTop10(top10Period);
 
       const scopeEl = document.getElementById('top10ScopeBadge');
       if (scopeEl) {
         const st = analyticsData?.archiveStats;
-        if (st) {
-          if (top10Period === 'daily') scopeEl.textContent = `(${analyticsData.dailyScope || '오늘'} · ${st.dailyCount || items.length}개)`;
-          else if (top10Period === 'weekly') scopeEl.textContent = `(최근 7일 · ${st.weeklyCount || items.length}개)`;
-          else scopeEl.textContent = `(최근 30일 · ${st.monthlyCount || items.length}개${st.oldestDate ? ` · ${formatShortDate(st.oldestDate).replace(/\([^)]*\)/, '')}~` : ''})`;
+        if (st && isClipMode) {
+          if (top10Period === 'daily') scopeEl.textContent = `(✂️ 잘라 올린 클립 · ${analyticsData.dailyScope || '오늘'} ${st.dailyCount || items.length}개)`;
+          else if (top10Period === 'weekly') scopeEl.textContent = `(✂️ 잘라 올린 클립 · 최근 7일 ${st.weeklyCount || items.length}개)`;
+          else scopeEl.textContent = `(✂️ 잘라 올린 클립 · 최근 30일 ${st.monthlyCount || items.length}개${st.oldestDate ? ` · ${formatShortDate(st.oldestDate).replace(/\([^)]*\)/, '')}~` : ''})`;
         } else {
-          scopeEl.textContent = top10Period === 'daily' ? '(오늘)' : top10Period === 'weekly' ? '(최근 7일)' : '(최근 30일)';
+          scopeEl.textContent = `(✂️ 잘라 올린 클립 · ${top10Period === 'daily' ? '오늘' : top10Period === 'weekly' ? '최근 7일' : '최근 30일'})`;
         }
       }
 
       const previewEl = document.getElementById('top10Preview');
       if (previewEl) {
         if (items.length) {
-          const topMetric = formatAudienceMetric(items[0]);
+          const topMetric = formatViewCount(items[0].viewCount);
           previewEl.textContent = `1위 ${items[0].channelName}${topMetric ? ` · ${topMetric}` : ''}`;
         } else {
           previewEl.textContent = '';
@@ -2856,7 +2971,7 @@
       const listEl = document.getElementById('top10List');
       if (!listEl) return;
       if (!items.length) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-3">해당 기간 조회수 데이터가 아직 없습니다. Actions 싱크 후 자동 누적됩니다.</p>';
+        listEl.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-3">따로 잘라 올린 동영상 클립을 수집 중입니다. GitHub Actions 싱크 1회 실행 후 자동 표시됩니다.</p>';
         return;
       }
 
@@ -2869,7 +2984,7 @@
               ? 'bg-amber-700/80 text-white'
               : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
         const thumb = item.videoId ? `https://i.ytimg.com/vi/${item.videoId}/mqdefault.jpg` : '';
-        const metricLabel = formatAudienceMetric(item) || '집계중';
+        const metricLabel = formatViewCount(item.viewCount) || '집계중';
         return `
           <a href="https://www.youtube.com/watch?v=${escapeHtml(item.videoId || '')}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 transition">
             <span class="w-6 h-6 rounded-lg font-mono text-xs font-extrabold flex items-center justify-center shrink-0 ${rankStyle}">${idx + 1}</span>
@@ -2877,7 +2992,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2 text-[11px]">
                 <span class="font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.channelName || '')}</span>
-                <span class="font-mono font-bold ${item.isLiveNow ? 'text-red-600 dark:text-red-400' : 'text-rose-600 dark:text-rose-400'} shrink-0 tabular-nums">${escapeHtml(metricLabel)}</span>
+                <span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 tabular-nums">${escapeHtml(metricLabel)}</span>
               </div>
               <p class="text-xs text-slate-600 dark:text-slate-300 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 mt-0.5">${escapeHtml(item.title || '')}</p>
               <div class="text-[10px] text-slate-400 font-mono mt-0.5 tabular-nums">${escapeHtml(formatShortDate(item.broadcastDate))}${item.duration ? ` · ${escapeHtml(item.duration)}` : ''}</div>
@@ -2889,58 +3004,57 @@
 
     function computeLocalTrendFallback() {
       const panelSet = getPanelAndHostSet();
-      const vodChannels = channels.filter(c => !c.isLiveNow && Number(c.viewCount || 0) > 0);
-      const overallAvg = vodChannels.length ? vodChannels.reduce((s, c) => s + Number(c.viewCount), 0) / vodChannels.length : 0;
+      const vodItems = [];
+      channels.forEach(c => {
+        if (!isChannelLive(c) && Number(c.viewCount || 0) > 0) {
+          vodItems.push({ chId: c.id, title: c.title, kws: extractLocalYamasFromChannel(c, panelSet), viewCount: Number(c.viewCount) });
+        }
+        (c.dailyClips || []).forEach(cl => {
+          if (Number(cl.viewCount || 0) > 0) {
+            const clipKws = extractLocalYamasFromChannel({ name: c.name, title: cl.title, topics: [], hashtags: [], ytTags: [] }, panelSet);
+            vodItems.push({ chId: c.id, title: cl.title, kws: clipKws, viewCount: Number(cl.viewCount) });
+          }
+        });
+      });
 
-      // 영상 하나당 대표 주제 1개만 선정 (다채널 공통 이슈 우선)
+      const overallAvg = vodItems.length ? vodItems.reduce((s, x) => s + x.viewCount, 0) / vodItems.length : 0;
       const chFreq = new Map();
-      vodChannels.forEach(ch => {
+      vodItems.forEach(it => {
         const seen = new Set();
-        extractLocalYamasFromChannel(ch, panelSet).forEach(w => {
+        it.kws.forEach(w => {
           const wl = w.toLowerCase();
           if (seen.has(wl)) return;
           seen.add(wl);
           if (!chFreq.has(wl)) chFreq.set(wl, new Set());
-          chFreq.get(wl).add(ch.id);
+          chFreq.get(wl).add(it.chId);
         });
       });
 
       const primaryBuckets = new Map();
-      vodChannels.forEach(ch => {
-        const cleanTitle = String(ch.title || '').replace(/\([^)]{1,45}\)/g, ' ').replace(/\[[^\]]{1,35}\]/g, ' ');
-        const cands = extractLocalYamasFromChannel(ch, panelSet).filter(w => !isNoiseTagOrCorner(w) && !panelSet.has(w));
+      vodItems.forEach(it => {
+        const cleanTitle = String(it.title || '').replace(/\([^)]{1,45}\)/g, ' ').replace(/\[[^\]]{1,35}\]/g, ' ');
+        const cands = it.kws.filter(w => !isNoiseTagOrCorner(w) && !panelSet.has(w));
         if (!cands.length) return;
         cands.sort((a, b) => {
           const aT = cleanTitle.includes(a) ? 1 : 0;
           const bT = cleanTitle.includes(b) ? 1 : 0;
           if (aT !== bT) return bT - aT;
-          const aF = (chFreq.get(a.toLowerCase())?.size || 0);
-          const bF = (chFreq.get(b.toLowerCase())?.size || 0);
-          return bF - aF;
+          return (chFreq.get(b.toLowerCase())?.size || 0) - (chFreq.get(a.toLowerCase())?.size || 0);
         });
         const best = cands[0];
         const key = best.toLowerCase();
         if (!primaryBuckets.has(key)) primaryBuckets.set(key, { label: best, channels: new Set(), views: [] });
-        primaryBuckets.get(key).channels.add(ch.id);
-        primaryBuckets.get(key).views.push(Number(ch.viewCount || 0));
+        primaryBuckets.get(key).channels.add(it.chId);
+        primaryBuckets.get(key).views.push(it.viewCount);
       });
 
-      const primaryRows = [...primaryBuckets.values()].map(b => {
+      const highViewKeywords = [...primaryBuckets.values()].map(b => {
         const avgV = Math.round(b.views.reduce((s, x) => s + x, 0) / b.views.length);
         const perfPct = overallAvg > 0 ? Math.round(((avgV / overallAvg) - 1) * 100) : 0;
-        return { label: b.label, channelCount: b.channels.size, videoCount: b.views.length, avgViews: avgV, perfPct, prevAvgViews: 0, mode: 'below_avg' };
-      });
-
-      const highViewKeywords = [...primaryRows]
-        .filter(x => x.perfPct >= 0)
+        return { label: b.label, channelCount: b.channels.size, videoCount: b.views.length, avgViews: avgV, perfPct };
+      })
         .sort((a, b) => (b.channelCount >= 2) - (a.channelCount >= 2) || b.perfPct - a.perfPct || b.avgViews - a.avgViews)
-        .slice(0, 6);
-
-      const highSet = new Set(highViewKeywords.map(x => x.label));
-      const lowViewKeywords = [...primaryRows]
-        .filter(x => !highSet.has(x.label) && x.perfPct < 0)
-        .sort((a, b) => (b.channelCount >= 2) - (a.channelCount >= 2) || a.perfPct - b.perfPct)
-        .slice(0, 6);
+        .slice(0, 8);
 
       const aggTag = (getArr) => {
         const m = new Map();
@@ -2966,7 +3080,7 @@
         .sort((a, b) => b.viewCount - a.viewCount)
         .slice(0, 5);
 
-      return { highViewKeywords, lowViewKeywords, topHashtags, topYtTags, channelTagSamples, risingChannels: [] };
+      return { highViewKeywords, topHashtags, topYtTags, channelTagSamples, risingChannels: [] };
     }
 
     function quickAddRisingChannel(channelId, channelName) {
@@ -2987,12 +3101,10 @@
       const cleanList = (arr) => (arr || []).filter(x => x && !isNoiseTagOrCorner(x.label));
 
       const sHigh = cleanList(serverTrends?.highViewKeywords);
-      const sLow = cleanList(serverTrends?.lowViewKeywords);
       const sHash = cleanList(serverTrends?.topHashtags);
       const sYt = cleanList(serverTrends?.topYtTags);
 
       const highViewKeywords = sHigh.length ? sHigh : localTrends.highViewKeywords;
-      const lowViewKeywords = sLow.length ? sLow : localTrends.lowViewKeywords;
       const topHashtags = sHash.length ? sHash : localTrends.topHashtags;
       const topYtTags = sYt.length ? sYt : localTrends.topYtTags;
       const channelTagSamples = ((serverTrends?.channelTagSamples?.length ? serverTrends.channelTagSamples : localTrends.channelTagSamples) || [])
@@ -3009,24 +3121,21 @@
       const bannerEl = document.getElementById('trendsSummaryBanner');
       if (bannerEl) {
         const bestKw = highViewKeywords[0];
-        const dropKw = lowViewKeywords[0];
         const bestHash = topHashtags.slice(0, 2).map(x => `#${x.label}`).join(', ');
+        const bestYt = topYtTags.slice(0, 2).map(x => x.label).join(', ');
         const parts = [];
         if (bestKw) {
           const pctStr = bestKw.perfPct > 0 ? ` (+${bestKw.perfPct}%)` : '';
-          parts.push(`강세 주제 <strong class="text-rose-600 dark:text-rose-400">‘${escapeHtml(bestKw.label)}’</strong>${bestKw.avgViews ? ` (${bestKw.channelCount}개 채널 · 평균 ${formatCompactNum(bestKw.avgViews)}회${pctStr})` : ''}`);
+          parts.push(`강세 주제 <strong class="text-rose-600 dark:text-rose-400">‘${escapeHtml(bestKw.label)}’</strong>${bestKw.avgViews ? ` (${bestKw.channelCount}채널 · 평균 ${formatCompactNum(bestKw.avgViews)}회${pctStr})` : ''}`);
         }
-        if (dropKw) {
-          const pctStr = dropKw.perfPct < 0 ? ` (${dropKw.perfPct}%)` : '';
-          parts.push(`하락 트렌드 <strong class="text-sky-700 dark:text-sky-400">‘${escapeHtml(dropKw.label)}’</strong>${pctStr}`);
-        }
-        if (bestHash) parts.push(`인기 태그 <strong class="text-blue-700 dark:text-blue-300">${escapeHtml(bestHash)}</strong>`);
+        if (bestHash) parts.push(`인기 해시태그 <strong class="text-blue-700 dark:text-blue-300">${escapeHtml(bestHash)}</strong>`);
+        if (bestYt) parts.push(`유튜브 숨은 태그 <strong class="text-emerald-700 dark:text-emerald-300">${escapeHtml(bestYt)}</strong>`);
         bannerEl.innerHTML = parts.length
-          ? `💡 ${parts.join(' · ')}`
-          : '💡 GitHub Actions 싱크가 실행되면 강세·하락 트렌드 주제, 태그, 뜨는 채널 분석이 자동으로 채워집니다.';
+          ? `💡 풀영상+클립 통합 분석 · ${parts.join(' · ')}`
+          : '💡 GitHub Actions 싱크가 실행되면 풀영상과 클립을 통합 분석한 강세 주제·태그·뜨는 채널이 자동으로 채워집니다.';
       }
 
-      // 1) 조회수 잘 나오는 주제 (영상당 대표 1주제, 다채널 우선)
+      // 1) 조회수 잘 나오는 주제 (풀영상 + 클립, 영상당 대표 1주제)
       const kwHighEl = document.getElementById('trendHighViewKeywords');
       if (kwHighEl) {
         if (!highViewKeywords.length) {
@@ -3057,40 +3166,7 @@
         }
       }
 
-      // 2) 예전보다 조회수 떨어지는 주제 (이전 대비 하락 트렌드)
-      const kwLowEl = document.getElementById('trendLowViewKeywords');
-      if (kwLowEl) {
-        if (!lowViewKeywords.length) {
-          kwLowEl.innerHTML = '<p class="text-[11px] text-slate-400">기간별 비교 데이터가 쌓이면 이전 대비 하락 주제가 표시됩니다.</p>';
-        } else {
-          const maxDrop = Math.max(...lowViewKeywords.map(k => Math.abs(k.perfPct || 0)), 1);
-          kwLowEl.innerHTML = lowViewKeywords.slice(0, 6).map((k, idx) => {
-            const wPct = Math.max(15, Math.round((Math.abs(k.perfPct || 0) / maxDrop) * 100));
-            const deltaBadge = k.perfPct < 0
-              ? `<span class="px-1.5 py-0.2 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-[10px] font-bold">${k.perfPct}%</span>`
-              : '';
-            const rightLabel = (k.mode === 'trend_drop' && k.prevAvgViews > 0)
-              ? `${formatCompactNum(k.prevAvgViews)} → ${formatCompactNum(k.avgViews)}회`
-              : `${k.channelCount > 1 ? `${k.channelCount}채널 · ` : ''}평균 ${formatCompactNum(k.avgViews)}회`;
-            return `
-              <button type="button" onclick="toggleHashtag('${escapeJsSingle(k.label)}')" class="w-full text-left group">
-                <div class="flex items-center justify-between gap-2 text-xs mb-0.5">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="font-bold text-slate-700 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 truncate">${idx + 1}. ${escapeHtml(k.label)}</span>
-                    ${deltaBadge}
-                  </div>
-                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">${escapeHtml(rightLabel)}</span>
-                </div>
-                <div class="w-full h-1.5 bg-sky-100/80 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div class="h-full rounded-full bg-sky-400/80 dark:bg-sky-600" style="width: ${wPct}%"></div>
-                </div>
-              </button>
-            `;
-          }).join('');
-        }
-      }
-
-      // 3) 인기 #해시태그
+      // 2) 인기 #해시태그
       const hashEl = document.getElementById('trendPopularHashtags');
       if (hashEl) {
         hashEl.innerHTML = topHashtags.length
@@ -3107,7 +3183,7 @@
           : '<p class="text-[11px] text-slate-400">수집된 해시태그가 없습니다.</p>';
       }
 
-      // 4) 유튜브 숨은 영상 태그
+      // 3) 유튜브 숨은 영상 태그
       const ytEl = document.getElementById('trendYtTags');
       if (ytEl) {
         ytEl.innerHTML = topYtTags.length
@@ -3136,7 +3212,7 @@
         }
       }
 
-      // 5) 놓친 채널 · 요즘 뜨는 시사 채널
+      // 4) 놓친 채널 · 요즘 뜨는 시사 채널
       const risingEl = document.getElementById('trendRisingChannels');
       if (risingEl) {
         if (!risingChannels.length) {
@@ -3355,7 +3431,7 @@
             <div class="flex items-center justify-between gap-2 mb-1">
               <span onclick="openDetailModal('${ch.id}')" class="text-sm font-extrabold text-slate-900 dark:text-white truncate cursor-pointer hover:underline">${escapeHtml(ch.name)}</span>
               <div class="flex items-center gap-1.5 shrink-0 text-[11px] text-slate-400 tabular-nums">
-                ${formatAudienceMetric(ch) ? `<span class="${ch.isLiveNow ? 'font-bold text-red-600 dark:text-red-400' : 'font-medium text-slate-500 dark:text-slate-400'}">${escapeHtml(formatAudienceMetric(ch))}</span><span class="opacity-40">·</span>` : ''}
+                ${formatAudienceMetric(ch) ? `<span class="${isChannelLive(ch) ? 'font-bold text-red-600 dark:text-red-400' : 'font-medium text-slate-500 dark:text-slate-400'}">${escapeHtml(formatAudienceMetric(ch))}</span><span class="opacity-40">·</span>` : ''}
                 <span>${escapeHtml(ch.broadcaster || '')}</span>
               </div>
             </div>
@@ -3409,7 +3485,7 @@
             ` : ''}
 
             <!-- Top 3 Viewer Comments Highlight (라이브 중 숨김, 방송 종료 후 표시) -->
-            ${(!ch.isLiveNow && (ch.topComments || []).length) ? `
+            ${shouldShowComments(ch) ? `
               <div class="mt-2.5 p-2.5 rounded-lg bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-1.5">
                 <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">💬 시청자 반응 하이라이트</div>
                 <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
@@ -3432,7 +3508,7 @@
               <div class="flex items-center gap-2.5 shrink-0">
                 <button data-admin-only onclick="openEpisodeModal('${escapeJsSingle(ch.id)}')" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">⚡ 갱신</button>
                 <button onclick="openMiniPopup('${ch.videoId}')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline">🗔 팝업</button>
-                <button onclick="openDetailModal('${ch.id}')" class="font-semibold text-slate-900 dark:text-white hover:underline">상세${ch.extraClips?.length ? `(${ch.extraClips.length})` : ''}</button>
+                <button onclick="openDetailModal('${ch.id}')" class="font-semibold text-slate-900 dark:text-white hover:underline">상세${(ch.dailyClips?.length || ch.extraClips?.length) ? ` · 클립 ${ch.dailyClips?.length || ch.extraClips?.length}` : ''}</button>
               </div>
             </div>
           </div>
@@ -3539,7 +3615,12 @@
         if (!res.ok) return false;
         const data = await res.json();
         if (!Array.isArray(data) || data.length === 0) return false;
-        channels = data;
+        channels = data.map(c => {
+          if (c && isChannelLive(c)) {
+            return { ...c, isLiveNow: true, topComments: [], commentsVideoId: '' };
+          }
+          return c;
+        });
         saveChannels();
         cachedBriefingText = '';
         const latestTs = data.reduce((mx, c) => Math.max(mx, Date.parse(c.updatedAt || 0) || 0), 0);
@@ -4396,6 +4477,38 @@
         }
       }
 
+      // 당일 업로드 클립 모아보기 (조회수 포함)
+      const dcWrap = document.getElementById('detailDailyClipsWrap');
+      const dcTitle = document.getElementById('detailDailyClipsTitle');
+      const dcList = document.getElementById('detailDailyClipsList');
+      if (dcWrap && dcList) {
+        const dayClips = ch.dailyClips || [];
+        if (dayClips.length) {
+          dcWrap.classList.remove('hidden');
+          if (dcTitle) dcTitle.textContent = `✂️ 당일 클립 모아보기 (${dayClips.length}개 · ${formatShortDate(ch.broadcastDate) || '당일'})`;
+          dcList.innerHTML = dayClips.map(cl => {
+            const cThumb = cl.videoId ? `https://i.ytimg.com/vi/${cl.videoId}/mqdefault.jpg` : '';
+            const cViews = formatViewCount(cl.viewCount) || '조회 집계중';
+            return `
+              <a href="https://www.youtube.com/watch?v=${escapeHtml(cl.videoId)}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-2.5 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 transition">
+                <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-800">
+                  ${cThumb ? `<img src="${cThumb}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />` : ''}
+                  ${cl.duration ? `<span class="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/80 text-[9px] font-mono text-white">${escapeHtml(cl.duration)}</span>` : ''}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2 leading-snug">${escapeHtml(cl.title)}</p>
+                  <div class="mt-1 flex items-center gap-2 text-[10px] font-mono text-rose-600 dark:text-rose-400 font-bold tabular-nums">
+                    <span>${escapeHtml(cViews)}</span>
+                  </div>
+                </div>
+              </a>
+            `;
+          }).join('');
+        } else {
+          dcWrap.classList.add('hidden');
+        }
+      }
+
       // 출연 패널
       const panelsWrap = document.getElementById('detailPanelsWrap');
       const panelsEl = document.getElementById('detailPanels');
@@ -4439,7 +4552,7 @@
       const cmtWrap = document.getElementById('detailCommentsWrap');
       const cmtList = document.getElementById('detailComments');
       if (cmtWrap && cmtList) {
-        if (!ch.isLiveNow && (ch.topComments || []).length) {
+        if (shouldShowComments(ch)) {
           cmtWrap.classList.remove('hidden');
           cmtList.innerHTML = (ch.topComments || []).slice(0, 3).map(c => `<li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3"><div class="min-w-0"><span class="font-semibold text-slate-500 dark:text-slate-400 mr-1.5">${escapeHtml(c.author || '시청자')}</span><span>${escapeHtml(c.text)}</span></div>${c.likes ? `<span class="shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">👍 ${c.likes.toLocaleString('ko-KR')}</span>` : ''}</li>`).join('');
         } else {
