@@ -1,0 +1,47 @@
+name: Sync YouTube Channels
+
+on:
+  schedule:
+    # KST 06:30 ~ 20:59 (방송 집중 시간대): 15분마다 실행 (UTC 21:30~21:45, 22:00~11:45)
+    - cron: '30,45 21 * * *'
+    - cron: '*/15 22-23,0-11 * * *'
+    # KST 21:00 ~ 23:59 (늦은 저녁 정리 시간대): 30분마다 실행 (UTC 12:00~14:30)
+    - cron: '0,30 12-14 * * *'
+    # KST 00:00 ~ 06:29 (심야 시간대): 2~3시간마다 실행 (UTC 16:00, 19:00, 21:00)
+    - cron: '0 16,19,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-youtube-channels
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Update channels.json & analytics.json
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python update_channels.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain channels.json analytics.json)" ]]; then
+            git add channels.json analytics.json
+            git commit -m "chore: auto sync channels & analytics"
+            git pull --rebase origin main || true
+            git push
+          fi

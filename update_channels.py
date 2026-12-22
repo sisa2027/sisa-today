@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 
 API_KEY = os.environ.get("YT_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
+ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트)", re.IGNORECASE)
@@ -97,7 +98,17 @@ NAME_DIRECT_ROLE_RE = re.compile(
 GENERIC_HASHTAGS = {
     "구독", "좋아요", "알림설정", "풀영상", "풀버전", "라이브", "생방송", "다시보기", "하이라이트",
     "유튜브", "라디오", "시사", "뉴스", "정치", "오늘의뉴스", "실시간", "본방", "full", "live", "shorts", "쇼츠",
-    "mbc", "kbs", "sbs", "cbs", "ytn", "bbs", "cpbc", "표준fm", "러브fm", "보이는라디오"
+    "mbc", "kbs", "sbs", "cbs", "ytn", "bbs", "cpbc", "표준fm", "러브fm", "보이는라디오", "시사라디오",
+    "민주당", "더불어민주당", "국민의힘", "국힘", "조국혁신당", "개혁신당", "진보당", "정의당", "더민주",
+    "여당", "야당", "여야", "정치뉴스", "시사뉴스", "시사토크", "정치토크", "뉴스분석", "시사평론", "정치평론",
+    "국회", "정부", "청와대", "용산", "대한민국", "한국", "오늘", "속보", "단독", "인터뷰", "토론", "브리핑",
+    "뉴스공장", "겸손은힘들다", "겸손방송국", "뉴스쇼", "박성태의뉴스쇼", "시선집중", "김종배의시선집중",
+    "정치쇼", "김태현의정치쇼", "뉴스명당", "장성철의뉴스명당", "전격시사", "kbs전격시사", "민티07", "민주당tv",
+    "아침저널", "정혜승의아침저널", "매불쇼", "최욱의매불쇼", "뉴스바사삭", "바사삭", "질문하는기자",
+    "시사천국", "김준일의시사천국", "뉴스하이킥", "이정민의뉴스하이킥", "한판승부", "박재홍의한판승부",
+    "뉴스정면승부", "정면승부", "헬마장", "웰컴투헬마장", "정치인싸", "시사본부", "정관용의시사본부",
+    "mbc라디오", "kbs라디오", "cbs라디오", "sbs라디오", "ytn라디오", "bbs라디오", "cpbc라디오", "mbc표준fm", "cbs표준fm", "kbs1라디오",
+    "김어준", "박성태", "김종배", "김태현", "장성철", "정창준", "박영식", "정혜승", "최욱", "성지영", "이정주", "김준일", "이정민", "박재홍", "이동형", "임경빈", "이선영", "정관용",
 }
 
 NOISE_LINE_RE = re.compile(
@@ -621,6 +632,12 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
             ch["topics"] = topics
     if hashtags:
         ch["hashtags"] = hashtags
+    yt_tags = extract_yt_tags(api_tags, channel_name=ch.get("name") or "")
+    if yt_tags:
+        ch["ytTags"] = yt_tags
+    yama_kws = extract_yama_keywords(title, topics, hashtags, yt_tags, panel_names=panels, channel_name=ch.get("name") or "")
+    if yama_kws:
+        ch["yamaKeywords"] = yama_kws
     stats = v.get("statistics") or {}
     if stats.get("viewCount") is not None:
         try:
@@ -632,6 +649,256 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
         if top_c:
             ch["topComments"] = top_c
     ch["liveNote"] = ""
+
+
+
+YAMA_STOPWORDS = GENERIC_HASHTAGS | {
+    "더불어", "민주당", "더불어민주당", "국민의", "국민의힘", "국민", "국힘", "조국혁신당", "혁신당", "개혁신당", "진보당", "정의당",
+    "기본소득당", "사회민주당", "새로운미래", "더민주", "시사라디오", "여당", "야당", "범여권", "보수", "진보", "중도",
+    "정치", "경제", "사회", "문화", "외교", "안보", "국방", "법조", "언론", "시사", "뉴스", "특집", "라이브", "풀영상", "풀버전",
+    "전체", "생방송", "본방", "오늘", "내일", "어제", "이번", "지난", "최근", "현재", "당시", "이후", "이전", "오프닝", "클로징",
+    "엔딩", "브리핑", "인터뷰", "토론", "대담", "초대석", "전화연결", "전화", "현장", "단독", "속보", "긴급", "집중", "분석",
+    "전망", "평가", "논란", "파장", "의혹", "공방", "충돌", "갈등", "반발", "확산", "개최", "발표", "출범", "예고",
+    "우리", "모두", "한국", "대한민국", "국회", "정부", "행정부", "입법부", "표준FM", "러브FM", "라디오", "유튜브", "방송",
+    "채널", "프로그램", "코너", "진행", "진행자", "출연", "출연진", "패널", "게스트", "구독", "좋아요", "알림", "후원", "광고", "제보",
+    "연장방송", "다시보기", "다시듣기", "보이는라디오", "실시간", "생중계", "제작진", "연출", "구성작가", "방송안내", "문자", "참여",
+    "대통령", "미국", "중국", "일본", "북한", "러시아", "관련", "대한", "위해", "통해", "따른", "있는", "없는", "하는", "되는", "했다", "한다",
+    "주말", "평일", "오전", "오후", "아침", "저녁", "영상", "클립", "부분", "내용", "이야기", "뒷이야기", "총정리", "포인트", "진단", "점검",
+    "배경", "원인", "이유", "속내", "과제", "성과", "핵심", "쟁점", "이슈", "요약", "정리", "직격", "전격", "연결",
+    "의원", "교수", "기자", "변호사", "평론가", "위원장", "대변인", "장관", "대표", "소장", "원장", "박사", "작가", "앵커", "논설위원",
+    "최고위원", "원내대표", "사무총장", "비대위원장", "전직", "현직", "여권", "야권", "민심", "여론", "정국", "정권", "사태", "문제", "상황",
+    "입장", "발언", "기자회견", "여론조사", "뉴스연구소", "해장토론", "법률위원회", "데이터천국", "여의도외전", "한판브리핑", "뉴스브리핑",
+    "여야어때", "사회어때", "언론어때", "스포츠공장", "겸손nsc", "퍼니포", "사이다", "헤드라인", "시네마", "역사장", "머라카노", "향우회",
+    "불교방송", "평화방송", "노컷뉴스", "오마이뉴스", "한겨레", "경향신문", "조선일보", "중앙일보", "동아일보",
+    "1부", "2부", "3부", "4부", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일",
+}
+
+PARTICLE_RE = re.compile(r"(으로|에서|에게|한테|까지|부터|보다|처럼|마저|조차|이나|이라|에는|에도|과는|와는|은|는|이|가|을|를|의|에|로|과|와|도|만)$")
+
+
+def extract_yt_tags(api_tags, channel_name=""):
+    out = []
+    seen = set()
+    ch_compact = re.sub(r"\s+", "", channel_name or "").lower()
+    for raw in (api_tags or []):
+        t = re.sub(r"^#+", "", str(raw or "").strip())
+        t = re.sub(r"\s+", " ", t).strip()
+        if not t or len(t) < 2 or len(t) > 24:
+            continue
+        compact = re.sub(r"\s+", "", t).lower()
+        if compact in GENERIC_HASHTAGS or compact == ch_compact or re.fullmatch(r"\d+", compact):
+            continue
+        if compact not in seen:
+            seen.add(compact)
+            out.append(t)
+        if len(out) >= 15:
+            break
+    return out
+
+
+def extract_yama_keywords(title, topics, hashtags, yt_tags, panel_names=None, channel_name=""):
+    exclude_set = set(panel_names or [])
+    ch_compact = re.sub(r"\s+", "", channel_name or "").lower()
+    found = []
+    seen = set()
+
+    def add_kw(raw):
+        w = re.sub(r"^#+", "", str(raw or "").strip())
+        w = re.sub(r"[^가-힣A-Za-z0-9]", "", w)
+        if len(w) < 2 or len(w) > 14:
+            return
+        if re.fullmatch(r"\d+[부일월년시분초명개건%]?", w):
+            return
+        if len(w) >= 3 and re.fullmatch(r"[가-힣]+", w):
+            w_stripped = PARTICLE_RE.sub("", w)
+            if len(w_stripped) >= 2:
+                w = w_stripped
+        wl = w.lower()
+        if wl in YAMA_STOPWORDS or w in YAMA_STOPWORDS or w in exclude_set or wl == ch_compact:
+            return
+        if ch_compact and len(wl) >= 3 and wl in ch_compact:
+            return
+        if wl not in seen:
+            seen.add(wl)
+            found.append(w)
+
+    for t in (hashtags or []):
+        add_kw(t)
+    for t in (yt_tags or []):
+        if len(re.sub(r"\s+", "", str(t))) <= 12:
+            add_kw(t)
+
+    text_pool = f"{title or ''} " + " ".join((topics or [])[:4])
+    text_pool = re.sub(r"\([^)]{1,45}\)", " ", text_pool)
+    text_pool = re.sub(r"\[[^\]]{1,20}\]", " ", text_pool)
+    for tok in re.findall(r"[가-힣]{2,10}|[A-Za-z]{2,8}\d*", text_pool):
+        add_kw(tok)
+
+    return found[:16]
+
+
+def is_full_archive_video(v, ch, tier):
+    snippet = v.get("snippet") or {}
+    if snippet.get("liveBroadcastContent") == "upcoming":
+        return False
+    title = snippet.get("title") or ""
+    if EXCLUDE_TITLE_RE.search(title):
+        return False
+    exclude_kws = ch.get("excludeKeywords") or []
+    if any(ek and ek in title for ek in exclude_kws):
+        return False
+    is_dedicated = ch.get("id") in DEDICATED_CHANNEL_IDS
+    skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False) or is_dedicated
+    match_kws = ch.get("matchKeywords") or [ch.get("name", "").split()[-1]]
+    if not skip_kw and not any(mk and mk in title for mk in match_kws):
+        return False
+    sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+    if is_live_video(v) or sec >= 2400:
+        return True
+    if FULL_TITLE_RE.search(title) and sec >= 1200:
+        return True
+    return False
+
+
+def build_analytics(archive_map, channels, today_kst, now_iso):
+    now_dt = datetime.now(KST)
+    d_today = today_kst
+    d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
+    d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
+    d_keep = (now_dt - timedelta(days=35)).strftime("%Y-%m-%d")
+    d_recent = (now_dt - timedelta(days=3)).strftime("%Y-%m-%d")
+
+    kept = {}
+    for vid, rec in archive_map.items():
+        if (rec.get("broadcastDate") or "") >= d_keep:
+            kept[vid] = rec
+
+    all_recs = list(kept.values())
+
+    def make_top10(recs):
+        sorted_r = sorted(recs, key=lambda x: int(x.get("viewCount") or 0), reverse=True)
+        return [{
+            "videoId": r.get("videoId"),
+            "channelId": r.get("channelKey"),
+            "channelName": r.get("channelName"),
+            "broadcaster": r.get("broadcaster"),
+            "title": r.get("title"),
+            "broadcastDate": r.get("broadcastDate"),
+            "duration": r.get("duration"),
+            "isLiveNow": bool(r.get("isLiveNow")),
+            "viewCount": int(r.get("viewCount") or 0),
+        } for r in sorted_r[:10]]
+
+    daily_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_today]
+    daily_scope = "오늘"
+    if len(daily_recs) < 3:
+        d_yest = (now_dt - timedelta(days=1)).strftime("%Y-%m-%d")
+        daily_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_yest]
+        daily_scope = "최근 24시간"
+    weekly_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_week]
+    monthly_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_month]
+
+    panel_name_set = set()
+    for ch in channels:
+        if ch.get("host"):
+            panel_name_set.add(re.sub(r"\([^)]*\)", "", ch["host"]).strip())
+        for p in (ch.get("panels") or []):
+            panel_name_set.add(re.sub(r"\([^)]*\)", "", p).strip())
+
+    def aggregate_field(recs, field_name, min_videos=1, filter_panels=True):
+        buckets = {}
+        for r in recs:
+            vc = int(r.get("viewCount") or 0)
+            ch_key = r.get("channelKey") or r.get("channelName") or ""
+            vid_id = r.get("videoId") or ""
+            seen_in_rec = set()
+            for raw_item in (r.get(field_name) or []):
+                item = str(raw_item or "").strip()
+                il = re.sub(r"\s+", "", item).lower()
+                if not item or len(il) < 2 or il in YAMA_STOPWORDS or item in YAMA_STOPWORDS:
+                    continue
+                if filter_panels and item in panel_name_set:
+                    continue
+                if il in seen_in_rec:
+                    continue
+                seen_in_rec.add(il)
+                if il not in buckets:
+                    buckets[il] = {"label": item, "channels": set(), "videos": set(), "views": []}
+                buckets[il]["channels"].add(ch_key)
+                buckets[il]["videos"].add(vid_id)
+                if vc > 0:
+                    buckets[il]["views"].append(vc)
+        rows = []
+        for b in buckets.values():
+            vcnt = len(b["videos"])
+            ccnt = len(b["channels"])
+            if vcnt < min_videos:
+                continue
+            avg_v = int(sum(b["views"]) / len(b["views"])) if b["views"] else 0
+            rows.append({
+                "label": b["label"],
+                "channelCount": ccnt,
+                "videoCount": vcnt,
+                "avgViews": avg_v,
+                "totalViews": sum(b["views"]),
+            })
+        return rows
+
+    recent_recs = [r for r in all_recs if (r.get("broadcastDate") or "") >= d_recent]
+    if len(recent_recs) < 5:
+        recent_recs = weekly_recs or all_recs
+    hot_yamas = sorted(
+        aggregate_field(recent_recs, "keywords", min_videos=2, filter_panels=True),
+        key=lambda x: (x["channelCount"], x["avgViews"]),
+        reverse=True,
+    )[:12]
+
+    high_view_keywords = sorted(
+        aggregate_field(weekly_recs or all_recs, "keywords", min_videos=2, filter_panels=True),
+        key=lambda x: (x["avgViews"], x["channelCount"]),
+        reverse=True,
+    )[:10]
+
+    top_hashtags = sorted(
+        aggregate_field(weekly_recs or all_recs, "hashtags", min_videos=1, filter_panels=False),
+        key=lambda x: (x["channelCount"], x["videoCount"], x["avgViews"]),
+        reverse=True,
+    )[:12]
+
+    top_yt_tags = sorted(
+        aggregate_field(weekly_recs or all_recs, "ytTags", min_videos=1, filter_panels=False),
+        key=lambda x: (x["channelCount"], x["videoCount"], x["avgViews"]),
+        reverse=True,
+    )[:15]
+
+    channel_tag_samples = []
+    for ch in channels:
+        yt_t = ch.get("ytTags") or []
+        if yt_t:
+            channel_tag_samples.append({
+                "channelName": ch.get("name"),
+                "viewCount": int(ch.get("viewCount") or 0),
+                "ytTags": yt_t[:8],
+            })
+    channel_tag_samples.sort(key=lambda x: x["viewCount"], reverse=True)
+
+    return {
+        "updatedAt": now_iso,
+        "dailyScope": daily_scope,
+        "top10": {
+            "daily": make_top10(daily_recs),
+            "weekly": make_top10(weekly_recs),
+            "monthly": make_top10(monthly_recs),
+        },
+        "trends": {
+            "hotYamas": hot_yamas,
+            "highViewKeywords": high_view_keywords,
+            "topHashtags": top_hashtags,
+            "topYtTags": top_yt_tags,
+            "channelTagSamples": channel_tag_samples[:8],
+        },
+        "archive": kept,
+    }
 
 
 def sanitize_utf8(obj):
@@ -651,11 +918,58 @@ def main():
     with open(CHANNELS_PATH, "r", encoding="utf-8") as f:
         channels = json.load(f)
 
+    archive_map = {}
+    if os.path.exists(ANALYTICS_PATH):
+        try:
+            with open(ANALYTICS_PATH, "r", encoding="utf-8") as af:
+                prev_analytics = json.load(af)
+                if isinstance(prev_analytics, dict) and isinstance(prev_analytics.get("archive"), dict):
+                    archive_map = prev_analytics["archive"]
+        except Exception:
+            archive_map = {}
+
     vid_cache = {}
     pl_cache = {}
     comments_cache = {}
     today_kst = datetime.now(KST).strftime("%Y-%m-%d")
     now_iso = datetime.now(KST).isoformat()
+
+    def record_video_in_archive(ch, v):
+        vid_id = v.get("id")
+        if not vid_id:
+            return
+        sn = v.get("snippet") or {}
+        st = v.get("statistics") or {}
+        v_title = sn.get("title") or ""
+        v_desc = sn.get("description") or ""
+        v_api_tags = sn.get("tags") or []
+        v_panels, v_topics, v_hashes = parse_description(
+            v_title, v_desc, host=ch.get("host") or "", channel_name=ch.get("name") or "", api_tags=v_api_tags
+        )
+        v_yt_tags = extract_yt_tags(v_api_tags, channel_name=ch.get("name") or "")
+        v_kws = extract_yama_keywords(v_title, v_topics, v_hashes, v_yt_tags, panel_names=v_panels, channel_name=ch.get("name") or "")
+        v_live = is_live_video(v)
+        v_sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        v_date = today_kst if v_live else get_video_kst_date(v)
+        try:
+            vc = int(st.get("viewCount") or 0)
+        except Exception:
+            vc = 0
+        archive_map[vid_id] = {
+            "videoId": vid_id,
+            "channelKey": ch.get("id") or "",
+            "channelName": ch.get("name") or "",
+            "broadcaster": ch.get("broadcaster") or "",
+            "slot": ch.get("slot") or "morning",
+            "title": v_title[:160],
+            "broadcastDate": v_date,
+            "duration": format_duration(v_sec, v_live),
+            "isLiveNow": v_live,
+            "viewCount": vc,
+            "hashtags": v_hashes[:8],
+            "ytTags": v_yt_tags[:12],
+            "keywords": v_kws[:14],
+        }
 
     # 1단계: 현재 등록된 모든 videoId를 1회 배치 호출로 최신화 (제목 수정·라이브 종료·설명글 갱신)
     existing_vids = [c.get("videoId") for c in channels if c.get("videoId")]
@@ -668,6 +982,7 @@ def main():
             if cid and cid.startswith("UC") and not str(ch.get("channelId") or "").startswith("UC"):
                 ch["channelId"] = cid
             apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
+            record_video_in_archive(ch, v)
 
     # 2단계: 재생목록 -> 실시간 탭 -> 업로드 순으로 새 회차 탐색
     for ch in channels:
@@ -686,6 +1001,9 @@ def main():
         is_empty_channel = not bool(ch.get("videoId"))
         for tier, pid, max_r, label in tiers:
             items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache)
+            for item_v in items:
+                if is_full_archive_video(item_v, ch, tier):
+                    record_video_in_archive(ch, item_v)
             found = find_match(items, ch, tier, allow_short_fallback=False)
             if found:
                 matched = found
@@ -727,6 +1045,10 @@ def main():
     safe_channels = sanitize_utf8(channels)
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(safe_channels, f, ensure_ascii=False, indent=2)
+
+    analytics_data = sanitize_utf8(build_analytics(archive_map, channels, today_kst, now_iso))
+    with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:
+        json.dump(analytics_data, af, ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":
