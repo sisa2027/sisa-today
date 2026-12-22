@@ -438,11 +438,12 @@ def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache):
     return items
 
 
-def find_match(videos, ch, tier):
+def find_match(videos, ch, tier, allow_short_fallback=False):
     match_kws = ch.get("matchKeywords") or [ch.get("name", "").split()[-1]]
     exclude_kws = ch.get("excludeKeywords") or []
     skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False)
 
+    candidates = []
     for v in videos:
         snippet = v.get("snippet") or {}
         if snippet.get("liveBroadcastContent") == "upcoming":
@@ -454,17 +455,33 @@ def find_match(videos, ch, tier):
             continue
         if not skip_kw and not any(mk and mk in title for mk in match_kws):
             continue
+        candidates.append(v)
 
-        live = is_live_video(v)
+    # 1순위: 현재 실시간 LIVE 중인 방송
+    for v in candidates:
+        if is_live_video(v):
+            return v
+
+    # 2순위: 가장 최근 풀영상 (당일 종료본 또는 전날/직전 방송)
+    for v in candidates:
+        title = (v.get("snippet") or {}).get("title") or ""
         sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
         just_finished = bool((v.get("liveStreamingDetails") or {}).get("actualStartTime")) and sec == 0
-
-        if live or just_finished or sec >= 1800:
+        if just_finished or sec >= 1800:
             return v
         if tier in ("playlist", "streams") and sec >= 1200:
             return v
         if FULL_TITLE_RE.search(title) and sec >= 1200:
             return v
+
+    # 3순위: 신규 채널(videoId가 비어있을 때)은 최소 3분 이상 최신 일반 영상으로 폴백
+    if allow_short_fallback:
+        for v in candidates:
+            sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+            if sec >= 180:
+                return v
+        if candidates:
+            return candidates[0]
     return None
 
 
@@ -565,13 +582,24 @@ def main():
 
         matched = None
         source = ""
+        is_empty_channel = not bool(ch.get("videoId"))
         for tier, pid, max_r, label in tiers:
             items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache)
-            found = find_match(items, ch, tier)
+            found = find_match(items, ch, tier, allow_short_fallback=False)
             if found:
                 matched = found
                 source = label
                 break
+
+        # 신규 추가된 채널에 20분 이상 영상이 없으면 최신 일반 영상이라도 채움
+        if not matched and is_empty_channel:
+            for tier, pid, max_r, label in tiers:
+                items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache)
+                found = find_match(items, ch, tier, allow_short_fallback=True)
+                if found:
+                    matched = found
+                    source = label
+                    break
 
         if not matched:
             continue
@@ -588,8 +616,12 @@ def main():
 
         if matched["id"] == ch.get("videoId"):
             apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False)
-        elif cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
-            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=True)
+        elif is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
+            apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel)
+            if is_empty_channel:
+                ch["videoId"] = matched["id"]
+                ch["broadcastDate"] = cand_date
+                ch["updatedAt"] = now_iso
 
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(channels, f, ensure_ascii=False, indent=2)

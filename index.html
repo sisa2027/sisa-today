@@ -150,6 +150,11 @@
             채널 관리
           </button>
 
+          <!-- 팀 전체 반영 (GitHub channels.json 즉시 저장) -->
+          <button id="headerGithubPushBtn" data-admin-only onclick="pushChannelsToGitHub()" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition" title="현재 채널 목록을 GitHub channels.json에 저장해 팀 전체에 반영">
+            ☁️ 팀 전체 반영
+          </button>
+
           <!-- AI 브리핑 -->
           <button onclick="openAiBriefingModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-xs font-semibold transition">
             AI 브리핑
@@ -508,7 +513,7 @@
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
           <button onclick="closeAddChannelModal()" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold">취소</button>
-          <button onclick="submitAddChannel()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">채널 추가하기</button>
+          <button id="addSubmitBtn" onclick="submitAddChannel()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">채널 추가하기</button>
         </div>
       </div>
     </div>
@@ -531,6 +536,9 @@
         <div class="flex items-center gap-3">
           <button onclick="restoreDefaultChannels()" class="text-rose-600 dark:text-rose-400 hover:underline font-semibold">
             기본 18개 매체 초기화/복원
+          </button>
+          <button onclick="pushChannelsToGitHub()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">
+            ☁️ GitHub 팀 전체 반영
           </button>
           <button onclick="exportChannelsJson()" class="px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 font-semibold">
             JSON 내보내기
@@ -643,6 +651,19 @@
           <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
         </div>
 
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="font-bold text-slate-900 dark:text-white">☁️ 팀 전체 즉시 반영 (GitHub 연동 · 선택)</div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">GitHub 저장소 (소유자/저장소명)</label>
+            <input type="text" id="ghRepoInput" placeholder="lyc4918-del/sisa-today" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">GitHub 토큰 (Fine-grained PAT · Contents 쓰기 권한)</label>
+            <input type="password" id="ghTokenInput" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+            <p class="text-[10px] text-slate-400 mt-1">토큰은 관리자 본인 브라우저에만 저장됩니다. 등록하면 채널 추가·삭제 후 [☁️ 팀 전체 반영] 버튼 한 번으로 GitHub channels.json이 갱신됩니다.</p>
+          </div>
+        </div>
+
         <div class="p-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-between gap-2">
           <div>
             <div class="font-semibold text-slate-800 dark:text-slate-200">시뮬레이션 업데이트</div>
@@ -662,13 +683,30 @@
   </div>
 
   <!-- Toast Container -->
-  <!-- 간단 제보 게시판: 브라우저별 로컬 저장 -->
+  <!-- 개선 의견 제보 모달 (Formspree/Webhook 전송 + GitHub Issues 지원) -->
   <div id="feedbackModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60" onclick="if(event.target===this) closeFeedbackBoard()">
     <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between gap-3"><div><h2 class="font-bold text-slate-900 dark:text-white">개선 의견 게시판</h2><p class="text-xs text-slate-500 mt-1">불편한 점이나 추가했으면 하는 기능을 남겨주세요.</p></div><button onclick="closeFeedbackBoard()" class="text-slate-400 text-xl">×</button></div>
-      <textarea id="feedbackInput" rows="4" maxlength="1500" placeholder="예: 채널별 필터가 있으면 좋겠어요." class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 p-3 text-sm"></textarea>
-      <div class="flex justify-between items-center"><span class="text-[11px] text-slate-400">작성 내용은 현재 브라우저에 저장됩니다.</span><button onclick="submitFeedback()" class="px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-semibold">의견 등록</button></div>
-      <div class="border-t border-slate-200 dark:border-slate-700 pt-3"><div class="flex items-center justify-between mb-2"><h3 class="text-sm font-bold">등록된 의견</h3><button onclick="copyFeedbacks()" class="text-xs text-blue-600 dark:text-blue-400">목록 복사</button></div><div id="feedbackList" class="space-y-2"></div></div>
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-slate-900 dark:text-white">개선 의견 보내기</h2>
+          <p class="text-xs text-slate-500 mt-1">불편한 점이나 추가했으면 하는 채널·기능을 남겨주세요.</p>
+        </div>
+        <button onclick="closeFeedbackBoard()" class="text-slate-400 hover:text-slate-600 text-xl">×</button>
+      </div>
+      <div id="feedbackModeBanner" class="px-3 py-2 rounded-lg text-[11px] leading-relaxed"></div>
+      <input type="text" id="feedbackAuthor" maxlength="40" placeholder="이름 또는 닉네임 (선택)" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none" />
+      <textarea id="feedbackInput" rows="4" maxlength="1500" placeholder="예: OOO 채널도 추가해 주세요 / 화면에서 이 부분이 불편해요." class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 p-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none"></textarea>
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <button type="button" onclick="openFeedbackGitHubIssue()" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">GitHub으로 바로 제보 ↗</button>
+        <button id="feedbackSubmitBtn" type="button" onclick="submitFeedback()" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition">관리자에게 보내기</button>
+      </div>
+      <div class="border-t border-slate-200 dark:border-slate-700 pt-3">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold text-slate-500">내가 보낸 의견 기록 (이 브라우저)</h3>
+          <button onclick="copyFeedbacks()" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">목록 복사</button>
+        </div>
+        <div id="feedbackList" class="space-y-2"></div>
+      </div>
     </div>
   </div>
   <!-- Fullscreen Refresh Feedback -->
@@ -1359,8 +1397,13 @@
       theme: 'sisa_radar_v7_theme',
       autoDetect: 'sisa_radar_v7_autodetect',
       ytKey: 'sisa_today_ytkey_v2',
-      geminiKey: 'sisa_today_geminikey_v2'
+      geminiKey: 'sisa_today_geminikey_v2',
+      ghToken: 'sisa_today_ghtoken_v1',
+      ghRepo: 'sisa_today_ghrepo_v1'
     };
+    const DEFAULT_GH_REPO = 'lyc4918-del/sisa-today';
+    // 다른 사람(시크릿창 포함)이 쓴 개선 의견을 받으려면 Formspree(https://formspree.io/f/...) 또는 Discord/Slack/Apps Script URL을 여기에 넣으세요.
+    const FEEDBACK_ENDPOINT = '';
 
     let channels = [];
     let pinnedIds = new Set();
@@ -1385,6 +1428,14 @@
 
     function getGeminiApiKey() {
       return (localStorage.getItem(STORE.geminiKey) || '').trim() || DEFAULT_GEMINI_API_KEY;
+    }
+
+    function getGhToken() {
+      return (localStorage.getItem(STORE.ghToken) || '').trim();
+    }
+
+    function getGhRepo() {
+      return (localStorage.getItem(STORE.ghRepo) || '').trim() || DEFAULT_GH_REPO;
     }
 
     // 간이 관리자 잠금: 배포 전 아래 비밀번호를 반드시 변경하세요. 서버 보안 기능은 아닙니다.
@@ -1512,6 +1563,16 @@
       return false;
     }
     function openFeedbackBoard() {
+      const banner = document.getElementById('feedbackModeBanner');
+      if (banner) {
+        if (FEEDBACK_ENDPOINT) {
+          banner.className = 'px-3 py-2 rounded-lg text-[11px] leading-relaxed bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300';
+          banner.textContent = '✓ 관리자에게 바로 전송되도록 연결되어 있습니다. 시크릿창·모바일에서도 로그인 없이 전송됩니다.';
+        } else {
+          banner.className = 'px-3 py-2 rounded-lg text-[11px] leading-relaxed bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300';
+          banner.innerHTML = '현재 전송 주소(<code>FEEDBACK_ENDPOINT</code>)가 비어 있습니다. 아래 <strong>[GitHub으로 바로 제보 ↗]</strong>를 쓰거나, 관리자가 <code>index.html</code>에 Formspree 주소를 1줄 넣으면 로그인 없이 바로 수신됩니다.';
+        }
+      }
       renderFeedbacks();
       document.getElementById('feedbackModal').classList.remove('hidden');
     }
@@ -1519,21 +1580,75 @@
     function getFeedbacks() {
       try { const v = JSON.parse(localStorage.getItem('sisa_radar_feedback_v1') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
     }
-    function submitFeedback() {
+    function openFeedbackGitHubIssue() {
+      const author = (document.getElementById('feedbackAuthor')?.value || '').trim();
+      const message = (document.getElementById('feedbackInput')?.value || '').trim();
+      const repo = getGhRepo();
+      const title = `[개선의견] ${(message || '의견 제보').slice(0, 40)}`;
+      const body = `${author ? `작성자: ${author}
+
+` : ''}${message || '개선 의견을 작성해 주세요.'}
+
+페이지: ${location.href}`;
+      const url = `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    async function submitFeedback() {
       const input = document.getElementById('feedbackInput');
-      const message = input.value.trim();
+      const authorEl = document.getElementById('feedbackAuthor');
+      const btn = document.getElementById('feedbackSubmitBtn');
+      const message = (input?.value || '').trim();
+      const author = (authorEl?.value || '').trim() || '익명';
       if (!message) { showToast('의견 내용을 입력해 주세요.'); return; }
+
+      const nowStr = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+      let delivered = false;
+
+      if (FEEDBACK_ENDPOINT) {
+        if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
+        try {
+          const isDiscord = /discord(?:app)?\.com\/api\/webhooks\//i.test(FEEDBACK_ENDPOINT);
+          const isSlack = /hooks\.slack\.com\//i.test(FEEDBACK_ENDPOINT);
+          const payload = isDiscord
+            ? { content: `**[오늘의 시사 동향 개선 의견]** (${author} · ${nowStr})
+${message}` }
+            : isSlack
+              ? { text: `*[오늘의 시사 동향 개선 의견]* (${author} · ${nowStr})
+${message}` }
+              : { author, message, submittedAt: nowStr, page: location.href };
+
+          const res = await fetch(FEEDBACK_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          delivered = true;
+        } catch (err) {
+          showToast('서버 전송에 실패했습니다. [GitHub으로 바로 제보]를 이용해 주세요.');
+          if (btn) { btn.disabled = false; btn.textContent = '관리자에게 보내기'; }
+          return;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '관리자에게 보내기'; }
+        }
+      }
+
       const items = getFeedbacks();
-      items.unshift({ message, createdAt: new Date().toLocaleString('ko-KR') });
-      localStorage.setItem('sisa_radar_feedback_v1', JSON.stringify(items.slice(0,100)));
-      input.value = '';
+      items.unshift({ author, message, createdAt: nowStr, delivered });
+      localStorage.setItem('sisa_radar_feedback_v1', JSON.stringify(items.slice(0, 100)));
+      if (input) input.value = '';
       renderFeedbacks();
-      showToast('의견을 이 브라우저에 저장했습니다.');
+
+      if (delivered) {
+        showToast('관리자에게 개선 의견이 전송되었습니다!');
+      } else {
+        showToast('전송 주소가 미설정 상태라 임시 저장만 되었습니다. [GitHub으로 바로 제보]를 눌러 주세요.');
+      }
     }
     function renderFeedbacks() {
       const el = document.getElementById('feedbackList');
       const items = getFeedbacks();
-      el.innerHTML = items.length ? items.map(x => `<div class="rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3"><p class="text-sm whitespace-pre-wrap">${escapeHtml(x.message)}</p><p class="text-[10px] text-slate-400 mt-2">${escapeHtml(x.createdAt || '')}</p></div>`).join('') : '<p class="text-xs text-slate-400 py-3">아직 등록된 의견이 없습니다.</p>';
+      el.innerHTML = items.length ? items.map(x => `<div class="rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">${escapeHtml(x.author || '익명')}</span><span class="text-[10px] font-semibold ${x.delivered ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${x.delivered ? '✓ 전송됨' : '임시 저장(미전송)'}</span></div><p class="text-sm whitespace-pre-wrap">${escapeHtml(x.message)}</p><p class="text-[10px] text-slate-400 mt-2">${escapeHtml(x.createdAt || '')}</p></div>`).join('') : '<p class="text-xs text-slate-400 py-3">아직 남긴 의견이 없습니다.</p>';
     }
     function copyFeedbacks() {
       const text = getFeedbacks().map(x => `[${x.createdAt}]\n${x.message}`).join('\n\n');
@@ -1963,30 +2078,92 @@
       return { items: sorted, errorStatus: null };
     }
 
-    function findMatchingVideo(videos, ch, tier) {
+    function findMatchingVideo(videos, ch, tier, allowShortFallback = false) {
       const matchKws = (ch.matchKeywords && ch.matchKeywords.length)
         ? ch.matchKeywords
         : [ch.name.split(' ').pop()];
       const excludeKws = ch.excludeKeywords || [];
       const skipKeywordCheck = (tier === 'playlist') || (ch.strictKeywordMatch === false);
 
-      return videos.find(v => {
+      const candidates = (videos || []).filter(v => {
         if (v.snippet?.liveBroadcastContent === 'upcoming') return false;
         const title = v.snippet?.title || '';
         if (EXCLUDE_TITLE_RE.test(title)) return false;
         if (excludeKws.some(ek => ek && title.includes(ek))) return false;
         if (!skipKeywordCheck && !matchKws.some(mk => mk && title.includes(mk))) return false;
+        return true;
+      });
 
-        const isLiveNow = isVideoCurrentlyLive(v);
+      // 1순위: 현재 실시간 LIVE 중인 방송
+      const liveHit = candidates.find(v => isVideoCurrentlyLive(v));
+      if (liveHit) return liveHit;
+
+      // 2순위: 가장 최근 풀영상 (당일 종료본 또는 전날/직전 방송)
+      const fullHit = candidates.find(v => {
+        const title = v.snippet?.title || '';
         const sec = parseIsoDurationToSec(v.contentDetails?.duration);
         const isJustFinishedLive = Boolean(v.liveStreamingDetails?.actualStartTime) && sec === 0;
-
-        if (isLiveNow || isJustFinishedLive) return true;
-        if (sec >= 1800) return true;
+        if (isJustFinishedLive || sec >= 1800) return true;
         if ((tier === 'playlist' || tier === 'streams') && sec >= 1200) return true;
         if (FULL_TITLE_RE.test(title) && sec >= 1200) return true;
         return false;
       });
+      if (fullHit) return fullHit;
+
+      // 3순위: 신규 채널(videoId 없음)은 최소 3분 이상 최신 영상으로 폴백
+      if (allowShortFallback) {
+        const mediumHit = candidates.find(v => parseIsoDurationToSec(v.contentDetails?.duration) >= 180);
+        if (mediumHit) return mediumHit;
+        if (candidates.length) return candidates[0];
+      }
+      return null;
+    }
+
+    // 채널 1개의 최신 방송(지금 LIVE면 라이브, 아니면 전날/가장 최근 방송) 즉시 조회
+    async function fetchLatestBroadcastForChannel(ch, ytKey) {
+      if (!ytKey) return null;
+
+      // 1) 이미 영상 URL/ID를 직접 입력한 경우 해당 영상 메타 조회
+      if (ch.videoId) {
+        try {
+          const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,liveStreamingDetails&id=${encodeURIComponent(ch.videoId)}&key=${encodeURIComponent(ytKey)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const v = data.items?.[0];
+            if (v) return { video: v, source: '직접 링크' };
+          }
+        } catch {}
+      }
+
+      const fetchCache = new Map();
+      const mode = ch.syncMode || 'auto';
+      const tiers = [];
+      if ((mode === 'auto' || mode === 'playlist') && ch.playlistId) {
+        tiers.push({ tier: 'playlist', id: ch.playlistId, max: 25, label: '재생목록' });
+      }
+      if ((mode === 'auto' || mode === 'streams') && ch.channelId && ch.channelId.startsWith('UC')) {
+        tiers.push({ tier: 'streams', id: ch.channelId.replace(/^UC/, 'UULV'), max: 25, label: '실시간 탭' });
+      }
+      if ((mode === 'auto' || mode === 'uploads') && ch.channelId && ch.channelId.startsWith('UC')) {
+        tiers.push({ tier: 'uploads', id: ch.channelId.replace(/^UC/, 'UU'), max: 25, label: '업로드' });
+      }
+
+      // 1차 탐색: LIVE 또는 풀영상(20~30분+) 우선
+      for (const t of tiers) {
+        const { items, errorStatus } = await fetchPlaylistVideos(t.id, t.max, ytKey, fetchCache);
+        if (errorStatus) return { errorStatus };
+        const found = findMatchingVideo(items, ch, t.tier, false);
+        if (found) return { video: found, source: t.label };
+      }
+
+      // 2차 탐색: 풀영상이 없는 채널이면 최신 일반 영상(3분+)으로 폴백
+      for (const t of tiers) {
+        const items = fetchCache.get(t.id) || [];
+        const found = findMatchingVideo(items, ch, t.tier, true);
+        if (found) return { video: found, source: t.label };
+      }
+
+      return null;
     }
 
     async function checkUpdates(isManual, targetIds = null) {
@@ -2127,23 +2304,38 @@
                 stateChanged = true;
               }
               ch.liveNote = '';
-            } else if (candidateDate >= currentDate) {
+            } else if (!ch.videoId || candidateDate >= currentDate) {
+              const wasEmpty = !ch.videoId;
               ch.isLiveNow = isLiveNow;
               ch.lastSyncSource = matchedSource;
               stateChanged = true;
               ch.liveNote = '';
-              applyEpisodeUpdate(ch, {
-                videoId: matched.id,
-                broadcastDate: candidateDate,
-                duration: formatSecToDuration(sec, isLiveNow),
-                isLiveNow,
-                videoPublishedAt,
-                title: matched.snippet?.title || ch.title,
-                panels: parsedDesc.panels.length ? parsedDesc.panels : ch.panels,
-                topics: parsedDesc.topics.length ? parsedDesc.topics : ch.topics,
-                hashtags: parsedDesc.hashtags,
-                rawDescription: rawDesc.trim().slice(0, 2500)
-              });
+              if (wasEmpty) {
+                ch.videoId = matched.id;
+                ch.broadcastDate = candidateDate;
+                ch.duration = formatSecToDuration(sec, isLiveNow);
+                ch.videoPublishedAt = videoPublishedAt;
+                ch.title = matched.snippet?.title || ch.title;
+                if (parsedDesc.panels.length) ch.panels = parsedDesc.panels;
+                if (parsedDesc.topics.length) ch.topics = parsedDesc.topics;
+                if (parsedDesc.hashtags.length) ch.hashtags = parsedDesc.hashtags;
+                if (rawDesc.trim()) ch.rawDescription = rawDesc.trim().slice(0, 2500);
+                ch.updatedAt = new Date().toISOString();
+                justUpdatedIds.add(ch.id);
+              } else {
+                applyEpisodeUpdate(ch, {
+                  videoId: matched.id,
+                  broadcastDate: candidateDate,
+                  duration: formatSecToDuration(sec, isLiveNow),
+                  isLiveNow,
+                  videoPublishedAt,
+                  title: matched.snippet?.title || ch.title,
+                  panels: parsedDesc.panels.length ? parsedDesc.panels : ch.panels,
+                  topics: parsedDesc.topics.length ? parsedDesc.topics : ch.topics,
+                  hashtags: parsedDesc.hashtags,
+                  rawDescription: rawDesc.trim().slice(0, 2500)
+                });
+              }
               updatedCount++;
             }
           }
@@ -2782,6 +2974,7 @@
 
     function openAddChannelModal() {
       if (!requireAdmin()) return;
+      pendingAddedVideoMeta = null;
       document.getElementById('addName').value = '';
       document.getElementById('addBroadcaster').value = '';
       document.getElementById('addSlot').value = 'morning';
@@ -3101,39 +3294,157 @@
       } finally { btn.disabled = false; btn.textContent = '찾기'; }
     }
 
-    function selectYouTubeChannel(id, title, handle = '') {
+    let pendingAddedVideoMeta = null;
+
+    async function selectYouTubeChannel(id, title, handle = '') {
+      pendingAddedVideoMeta = null;
       document.getElementById('addChannelId').value = id;
       const nameEl = document.getElementById('addName');
       if (nameEl) nameEl.value = title;
+      const bcEl = document.getElementById('addBroadcaster');
+      if (bcEl && !bcEl.value.trim()) bcEl.value = '유튜브 시사';
+
       const result = youtubeChannelSearchItems.find(x => x.id === id);
       const thumb = result?.snippet?.thumbnails?.medium?.url || result?.snippet?.thumbnails?.default?.url || '';
       const subs = result?.statistics?.hiddenSubscriberCount ? '구독자 비공개' : `구독자 ${Number(result?.statistics?.subscriberCount || 0).toLocaleString('ko-KR')}명`;
-      document.getElementById('addChannelSearchResults').innerHTML = `<div class="flex items-center gap-3 p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">${thumb ? `<img src="${escapeHtml(thumb)}" class="w-10 h-10 rounded-full object-cover">` : ''}<div class="min-w-0"><p class="text-emerald-700 dark:text-emerald-300 font-bold">✓ ${escapeHtml(title)} 선택됨</p><p class="text-[10px] text-slate-500">${escapeHtml(subs)} · ${escapeHtml(id)}</p></div></div>`;
-      showToast(`'${title}' 채널을 선택했습니다.`);
+      const resultsEl = document.getElementById('addChannelSearchResults');
+      const headerHtml = `<div class="flex items-center gap-3 p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">${thumb ? `<img src="${escapeHtml(thumb)}" class="w-10 h-10 rounded-full object-cover">` : ''}<div class="min-w-0"><p class="text-emerald-700 dark:text-emerald-300 font-bold">✓ ${escapeHtml(title)} 선택됨</p><p class="text-[10px] text-slate-500">${escapeHtml(subs)} · ${escapeHtml(id)}</p></div></div>`;
+      resultsEl.innerHTML = headerHtml + `<p class="text-[11px] text-slate-500 px-1">⏳ 라이브 또는 최근 방송 썸네일·내용을 자동으로 불러오는 중...</p>`;
+
+      const ytKey = getYtApiKey();
+      if (!ytKey) {
+        resultsEl.innerHTML = headerHtml;
+        showToast(`'${title}' 채널을 선택했습니다.`);
+        return;
+      }
+
+      const tempCh = {
+        name: title,
+        host: document.getElementById('addHost').value.trim(),
+        channelId: id,
+        videoId: extractVideoId(document.getElementById('addVideoUrl').value),
+        playlistId: extractPlaylistId(document.getElementById('addPlaylistUrl').value),
+        syncMode: document.getElementById('addSyncMode').value || 'auto',
+        strictKeywordMatch: false
+      };
+
+      const fetched = await fetchLatestBroadcastForChannel(tempCh, ytKey);
+      if (fetched && fetched.video) {
+        const v = fetched.video;
+        const isLiveNow = isVideoCurrentlyLive(v);
+        const sec = parseIsoDurationToSec(v.contentDetails?.duration);
+        const dur = formatSecToDuration(sec, isLiveNow);
+        const bDate = isLiveNow ? getTodayKstDate() : getVideoKstDate(v);
+        const vTitle = v.snippet?.title || title;
+        const rawDesc = v.snippet?.description || '';
+        const pubAt = v.liveStreamingDetails?.actualStartTime || v.snippet?.publishedAt || '';
+        const parsed = parseDescriptionLocally(vTitle, rawDesc, tempCh.host, title, v.snippet?.tags || []);
+
+        document.getElementById('addVideoUrl').value = `https://www.youtube.com/watch?v=${v.id}`;
+        document.getElementById('addDuration').value = dur;
+        document.getElementById('addDate').value = bDate;
+        document.getElementById('addTitle').value = vTitle;
+        if (parsed.panels.length) document.getElementById('addPanels').value = parsed.panels.join(', ');
+        if (parsed.topics.length) document.getElementById('addTopics').value = parsed.topics.join('\n');
+
+        pendingAddedVideoMeta = {
+          videoId: v.id,
+          isLiveNow,
+          duration: dur,
+          broadcastDate: bDate,
+          videoPublishedAt: pubAt,
+          lastSyncSource: fetched.source || '실시간 탭',
+          hashtags: parsed.hashtags,
+          rawDescription: rawDesc.trim().slice(0, 2500)
+        };
+
+        const vThumb = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+        const statusTag = isLiveNow
+          ? `<span class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">LIVE 방송중</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-slate-700 text-white text-[10px] font-semibold">${escapeHtml(formatBroadcastBadge(bDate))}</span>`;
+
+        resultsEl.innerHTML = headerHtml + `
+          <div class="flex items-center gap-3 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <img src="${vThumb}" alt="" class="w-24 aspect-video rounded object-cover shrink-0 bg-slate-800" />
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5">${statusTag}<span class="text-[10px] font-mono text-slate-400">${escapeHtml(dur)}</span></div>
+              <p class="font-semibold text-slate-900 dark:text-white line-clamp-2 text-[11px]">${escapeHtml(vTitle)}</p>
+            </div>
+          </div>`;
+        showToast(isLiveNow ? `'${title}' 현재 LIVE 방송 정보를 불러왔습니다!` : `'${title}' 최근 방송(${formatBroadcastBadge(bDate)})을 불러왔습니다!`);
+      } else {
+        resultsEl.innerHTML = headerHtml + `<p class="text-[11px] text-amber-600 dark:text-amber-400 px-1">최근 방송 영상을 자동으로 찾지 못했습니다. 풀영상 URL이나 재생목록(PL...)을 입력할 수 있습니다.</p>`;
+      }
     }
 
-    function submitAddChannel() {
+    async function submitAddChannel() {
       if (!requireAdmin()) return;
       const name = document.getElementById('addName').value.trim();
       if (!name) {
         showToast('프로그램명은 필수 입력 항목입니다.');
         return;
       }
+
+      const btn = document.getElementById('addSubmitBtn');
       const slot = document.getElementById('addSlot').value;
       const broadcaster = document.getElementById('addBroadcaster').value.trim() || '유튜브 시사';
       const schedule = document.getElementById('addSchedule').value.trim() || '정규 방송';
       const host = document.getElementById('addHost').value.trim() || '';
-      const videoId = extractVideoId(document.getElementById('addVideoUrl').value);
-      const duration = document.getElementById('addDuration').value.trim() || '1:30:00';
+      let videoId = extractVideoId(document.getElementById('addVideoUrl').value);
+      let duration = document.getElementById('addDuration').value.trim() || '';
       const playlistId = extractPlaylistId(document.getElementById('addPlaylistUrl').value);
       const syncMode = document.getElementById('addSyncMode').value || 'auto';
-      const broadcastDate = document.getElementById('addDate').value || getTodayKstDate();
-      const channelId = document.getElementById('addChannelId').value.trim();
-      const panels = document.getElementById('addPanels').value
-        .split(',').map(s => s.trim()).filter(Boolean);
-      const topics = document.getElementById('addTopics').value
-        .split('\n').map(s => s.trim()).filter(Boolean);
-      const title = document.getElementById('addTitle').value.trim() || topics[0] || `${name} 최신 풀영상`;
+      let broadcastDate = document.getElementById('addDate').value || getTodayKstDate();
+      let channelId = document.getElementById('addChannelId').value.trim();
+      let panels = document.getElementById('addPanels').value.split(',').map(s => s.trim()).filter(Boolean);
+      let topics = document.getElementById('addTopics').value.split('\n').map(s => s.trim()).filter(Boolean);
+      let title = document.getElementById('addTitle').value.trim();
+      let isLiveNow = /youtube\.com\/live\//i.test(document.getElementById('addVideoUrl').value);
+      let videoPublishedAt = '';
+      let lastSyncSource = '';
+      let hashtags = [];
+      let rawDescription = '';
+
+      // selectYouTubeChannel 단계에서 미리 불러온 메타가 일치하면 그대로 활용
+      if (pendingAddedVideoMeta && pendingAddedVideoMeta.videoId === videoId) {
+        isLiveNow = pendingAddedVideoMeta.isLiveNow;
+        videoPublishedAt = pendingAddedVideoMeta.videoPublishedAt || '';
+        lastSyncSource = pendingAddedVideoMeta.lastSyncSource || '';
+        hashtags = pendingAddedVideoMeta.hashtags || [];
+        rawDescription = pendingAddedVideoMeta.rawDescription || '';
+        if (!duration) duration = pendingAddedVideoMeta.duration;
+      } else if (getYtApiKey() && (channelId || playlistId || videoId)) {
+        // 아직 메타를 안 불러온 상태에서 바로 추가를 눌렀다면 추가 직전에 자동 조회
+        if (btn) { btn.disabled = true; btn.textContent = '방송 불러오는 중...'; }
+        try {
+          const fetched = await fetchLatestBroadcastForChannel({
+            name, host, channelId, videoId, playlistId, syncMode, strictKeywordMatch: false
+          }, getYtApiKey());
+          if (fetched && fetched.video) {
+            const v = fetched.video;
+            videoId = v.id;
+            if (!channelId && v.snippet?.channelId) channelId = v.snippet.channelId;
+            isLiveNow = isVideoCurrentlyLive(v);
+            const sec = parseIsoDurationToSec(v.contentDetails?.duration);
+            if (!duration) duration = formatSecToDuration(sec, isLiveNow);
+            broadcastDate = isLiveNow ? getTodayKstDate() : getVideoKstDate(v);
+            videoPublishedAt = v.liveStreamingDetails?.actualStartTime || v.snippet?.publishedAt || '';
+            lastSyncSource = fetched.source || '실시간 탭';
+            const rawDesc = v.snippet?.description || '';
+            rawDescription = rawDesc.trim().slice(0, 2500);
+            const parsed = parseDescriptionLocally(v.snippet?.title || title, rawDesc, host, name, v.snippet?.tags || []);
+            if (!title) title = v.snippet?.title || '';
+            if (!panels.length && parsed.panels.length) panels = parsed.panels;
+            if (!topics.length && parsed.topics.length) topics = parsed.topics;
+            hashtags = parsed.hashtags || [];
+          }
+        } catch {} finally {
+          if (btn) { btn.disabled = false; btn.textContent = '채널 추가하기'; }
+        }
+      }
+
+      title = title || topics[0] || `${name} 최신 풀영상`;
+      duration = duration || (isLiveNow ? 'LIVE' : '1:30:00');
 
       const newCh = {
         id: `custom-${Date.now()}`,
@@ -3143,19 +3454,24 @@
         schedule,
         host,
         videoId,
-        isLiveNow: /youtube\.com\/live\//i.test(document.getElementById('addVideoUrl').value),
+        isLiveNow,
         broadcastDate,
         duration,
+        videoPublishedAt,
+        lastSyncSource,
         updatedAt: new Date().toISOString(),
         channelId,
         playlistId,
         syncMode,
-        strictKeywordMatch: !playlistId,
+        strictKeywordMatch: false,
         title,
-        panels: panels.length ? panels : [host || '패널'],
-        topics: topics.length ? topics : [title]
+        panels: panels.length ? panels : [],
+        topics: topics.length ? topics : [title],
+        hashtags,
+        rawDescription
       };
 
+      pendingAddedVideoMeta = null;
       channels.unshift(newCh);
       justUpdatedIds.add(newCh.id);
       saveChannels();
@@ -3163,7 +3479,12 @@
       collapsedSlots.delete(slot);
       localStorage.setItem(STORE.collapsed, JSON.stringify([...collapsedSlots]));
       renderAll();
-      showToast(`'${name}' 채널이 추가되었습니다.`);
+
+      if (getGhToken()) {
+        showToast(`'${name}' 추가됨 · 팀 전체에 반영하려면 상단 [☁️ 팀 전체 반영]을 눌러주세요.`);
+      } else {
+        showToast(`'${name}' 추가됨 (내 브라우저만 적용 · 팀 공유는 채널 관리 → GitHub 반영 또는 JSON 내보내기)`);
+      }
     }
 
     // Channel Manage Modal
@@ -3679,6 +4000,10 @@
       if (!requireAdmin()) return;
       document.getElementById('ytKeyInput').value = localStorage.getItem(STORE.ytKey) || '';
       document.getElementById('geminiKeyInput').value = localStorage.getItem(STORE.geminiKey) || '';
+      const repoEl = document.getElementById('ghRepoInput');
+      const tokenEl = document.getElementById('ghTokenInput');
+      if (repoEl) repoEl.value = getGhRepo();
+      if (tokenEl) tokenEl.value = getGhToken();
       document.getElementById('settingsModal').classList.remove('hidden');
     }
     function closeSettingsModal() {
@@ -3688,11 +4013,72 @@
       if (!requireAdmin()) return;
       const yt = document.getElementById('ytKeyInput').value.trim();
       const gm = document.getElementById('geminiKeyInput').value.trim();
+      const ghRepo = (document.getElementById('ghRepoInput')?.value || '').trim();
+      const ghToken = (document.getElementById('ghTokenInput')?.value || '').trim();
       if (yt) localStorage.setItem(STORE.ytKey, yt); else localStorage.removeItem(STORE.ytKey);
       if (gm) localStorage.setItem(STORE.geminiKey, gm); else localStorage.removeItem(STORE.geminiKey);
+      if (ghRepo) localStorage.setItem(STORE.ghRepo, ghRepo); else localStorage.removeItem(STORE.ghRepo);
+      if (ghToken) localStorage.setItem(STORE.ghToken, ghToken); else localStorage.removeItem(STORE.ghToken);
       updateApiDot();
       closeSettingsModal();
-      showToast('API 설정이 저장되었습니다.');
+      showToast('API 및 GitHub 연동 설정이 저장되었습니다.');
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function pushChannelsToGitHub() {
+      if (!requireAdmin()) return;
+      const token = getGhToken();
+      const repo = getGhRepo();
+      if (!token) {
+        showToast('API 설정에서 GitHub 토큰을 먼저 등록하거나 [JSON 내보내기]로 GitHub에 업로드해 주세요.');
+        openSettingsModal();
+        return;
+      }
+
+      showRefreshOverlay('GitHub에 channels.json 저장 중...', true);
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/channels.json`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json'
+        };
+
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          sha = getData.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`조회 실패 (HTTP ${getRes.status})`);
+        }
+
+        const payload = {
+          message: 'chore: update channels.json from dashboard',
+          content: utf8ToBase64(JSON.stringify(channels, null, 2)),
+          ...(sha ? { sha } : {})
+        };
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) {
+          throw new Error(`저장 실패 (HTTP ${putRes.status})`);
+        }
+
+        showRefreshOverlay('팀 전체 반영 완료! (1~2분 내 적용)', false, 1500);
+        showToast('GitHub channels.json이 갱신되었습니다. 1~2분 뒤 모든 팀원 화면에 반영됩니다.');
+      } catch (err) {
+        hideRefreshOverlay();
+        showToast(`GitHub 반영 실패: ${err.message || '토큰 권한(Contents: Read and write)을 확인해 주세요.'}`);
+      }
     }
     function updateApiDot() {
       document.getElementById('apiDot').classList.toggle('hidden', !getYtApiKey());
