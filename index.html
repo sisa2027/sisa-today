@@ -698,7 +698,13 @@
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">Gemini API 키 (선택)</label>
+          <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">AI 중계 서버 주소 (Cloudflare Worker · 팀 전체 자동 연동)</label>
+          <input type="url" id="aiProxyUrlInput" placeholder="https://dry-paper-8c35.yechan5181.workers.dev" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-mono text-[11px] focus:outline-none" />
+          <p class="text-[10px] text-slate-400 mt-1">기본 중계 서버가 연결되어 있어 별도 키 입력 없이도 Flash Lite(일 500회 무료)로 자동 작동합니다.</p>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">개인 Gemini API 키 (선택 · 중계 서버 미사용 시)</label>
           <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
         </div>
 
@@ -1425,6 +1431,7 @@
       autoDetect: 'sisa_radar_v7_autodetect',
       ytKey: 'sisa_today_ytkey_v2',
       geminiKey: 'sisa_today_geminikey_v2',
+      aiProxyUrl: 'sisa_today_aiproxy_v1',
       ghToken: 'sisa_today_ghtoken_v1',
       ghRepo: 'sisa_today_ghrepo_v1'
     };
@@ -1453,6 +1460,7 @@
     let backgroundIntervalId = null;
     const DEFAULT_YT_API_KEY = ''; // 필요 시 공유용 YouTube Data API v3 키 입력
     const DEFAULT_GEMINI_API_KEY = ''; // 권장: 비워두기
+    const DEFAULT_AI_PROXY_URL = 'https://dry-paper-8c35.yechan5181.workers.dev';
 
     function getYtApiKey() {
       return (localStorage.getItem(STORE.ytKey) || '').trim() || DEFAULT_YT_API_KEY;
@@ -1460,6 +1468,13 @@
 
     function getGeminiApiKey() {
       return (localStorage.getItem(STORE.geminiKey) || '').trim() || DEFAULT_GEMINI_API_KEY;
+    }
+
+    function getAiProxyUrl() {
+      const saved = localStorage.getItem(STORE.aiProxyUrl);
+      const raw = saved === null ? DEFAULT_AI_PROXY_URL : saved;
+      const clean = String(raw || '').trim().replace(/\/+$/, '');
+      return /^https?:\/\/.+/i.test(clean) ? clean : '';
     }
 
     function getGhToken() {
@@ -4800,13 +4815,82 @@
     // =========================================================================
     // 13. GEMINI API & AI BRIEFING
     // =========================================================================
-    const GEMINI_MODEL_CHAIN = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3-flash-preview'];
+    const GEMINI_MODEL_FALLBACK = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.5-flash-lite-preview',
+      'gemini-2.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-3.8-flash-preview',
+      'gemini-2.5-flash',
+      'gemini-2.0-flash',
+      'gemini-3-flash-preview'
+    ];
+    let cachedDiscoveredGeminiModels = null;
+    let cachedDiscoveredGeminiAt = 0;
+
+    async function discoverGeminiModels(apiKey) {
+      const now = Date.now();
+      if (cachedDiscoveredGeminiModels && (now - cachedDiscoveredGeminiAt) < 10 * 60 * 1000) {
+        return cachedDiscoveredGeminiModels;
+      }
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`);
+        if (!res.ok) return GEMINI_MODEL_FALLBACK;
+        const data = await res.json();
+        const excludeRe = /embedding|imagen|veo|tts|audio|live|vision|aqa|robotics|computer-use|deep-research|learnlm|gemma|pro/i;
+        const list = (data.models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+          .map(m => String(m.name || '').replace(/^models\//, ''))
+          .filter(id => /^gemini-/i.test(id) && /flash/i.test(id) && !excludeRe.test(id));
+        if (!list.length) return GEMINI_MODEL_FALLBACK;
+
+        const scoreModel = (id) => {
+          const low = id.toLowerCase();
+          const vm = low.match(/gemini-(\d+(?:\.\d+)?)/);
+          const ver = vm ? parseFloat(vm[1]) : 0;
+          let sc = ver * 10 + ((low.includes('flash-lite') || low.includes('lite')) ? 1000 : 500);
+          if (low.includes('exp') || low.includes('thinking')) sc -= 20;
+          if (/^gemini-3(?:\.0)?-flash(?:-preview)?$/.test(low)) sc -= 120;
+          return sc;
+        };
+        cachedDiscoveredGeminiModels = [...new Set(list)].sort((a, b) => scoreModel(b) - scoreModel(a)).slice(0, 8);
+        cachedDiscoveredGeminiAt = now;
+        return cachedDiscoveredGeminiModels;
+      } catch {
+        return GEMINI_MODEL_FALLBACK;
+      }
+    }
 
     async function callGemini(payload) {
-      const apiKey = getGeminiApiKey();
-      if (!apiKey) throw new Error('NO_KEY');
       let lastErr = '알 수 없는 오류';
-      for (const model of GEMINI_MODEL_CHAIN) {
+
+      // 1순위: 공용 Cloudflare Worker 중계 서버 (Flash Lite 일 500회 자동 선택 · 시크릿모드/팀원 전체 자동 작동)
+      const proxyUrl = getAiProxyUrl();
+      if (proxyUrl) {
+        try {
+          const res = await fetch(proxyUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ payload, useGoogleSearch: false })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data?.ok && data?.text && String(data.text).trim()) {
+            return String(data.text).trim();
+          }
+          lastErr = `중계 서버: ${data?.error || `HTTP ${res.status}`}`;
+        } catch (err) {
+          lastErr = `중계 서버 연결 실패 (${err?.message || '네트워크 오류'})`;
+        }
+      }
+
+      // 2순위: 브라우저에 저장된 개인 Gemini API 키 (Flash Lite 우선 자동 탐색)
+      const apiKey = getGeminiApiKey();
+      if (!apiKey) {
+        throw new Error(proxyUrl ? lastErr : 'NO_KEY');
+      }
+
+      const models = await discoverGeminiModels(apiKey);
+      for (const model of models) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
         try {
           const res = await fetch(url, {
@@ -4821,7 +4905,6 @@
               if (errJson?.error?.message) errDetail = `${errDetail} (${errJson.error.message.slice(0, 80)})`;
             } catch {}
             lastErr = `${model}: ${errDetail}`;
-            // 401/403 API key error -> stop immediately
             if (res.status === 401 || (res.status === 400 && errDetail.toLowerCase().includes('api key'))) {
               throw new Error(lastErr);
             }
@@ -4951,7 +5034,7 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
       const isFilteredView = Boolean(activeIssue || activePanelist || searchQuery || activeTab !== 'all');
       const visible = sortChannels(getFilteredChannels(), activeTab !== 'all' && activeTab !== 'favorites' ? activeTab : null);
       const nowStamp = getCurrentKstTimestampLabel();
-      const hasBrowserKey = Boolean(getGeminiApiKey());
+      const hasBrowserKey = Boolean(getAiProxyUrl() || getGeminiApiKey());
 
       // 1) 브라우저에 Gemini 키가 없고 전체 뷰라면, 서버(GitHub Actions)가 생성해 둔 AI 브리핑 사용 (다시 생성 시 analytics.json 재조회)
       if (!hasBrowserKey && !isFilteredView) {
@@ -5073,6 +5156,8 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
     function openSettingsModal() {
       if (!requireAdmin()) return;
       document.getElementById('ytKeyInput').value = localStorage.getItem(STORE.ytKey) || '';
+      const proxyEl = document.getElementById('aiProxyUrlInput');
+      if (proxyEl) proxyEl.value = getAiProxyUrl();
       document.getElementById('geminiKeyInput').value = localStorage.getItem(STORE.geminiKey) || '';
       const repoEl = document.getElementById('ghRepoInput');
       const tokenEl = document.getElementById('ghTokenInput');
@@ -5086,16 +5171,20 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
     function saveSettings() {
       if (!requireAdmin()) return;
       const yt = document.getElementById('ytKeyInput').value.trim();
+      const proxy = (document.getElementById('aiProxyUrlInput')?.value || '').trim();
       const gm = document.getElementById('geminiKeyInput').value.trim();
       const ghRepo = (document.getElementById('ghRepoInput')?.value || '').trim();
       const ghToken = (document.getElementById('ghTokenInput')?.value || '').trim();
       if (yt) localStorage.setItem(STORE.ytKey, yt); else localStorage.removeItem(STORE.ytKey);
+      localStorage.setItem(STORE.aiProxyUrl, proxy);
       if (gm) localStorage.setItem(STORE.geminiKey, gm); else localStorage.removeItem(STORE.geminiKey);
       if (ghRepo) localStorage.setItem(STORE.ghRepo, ghRepo); else localStorage.removeItem(STORE.ghRepo);
       if (ghToken) localStorage.setItem(STORE.ghToken, ghToken); else localStorage.removeItem(STORE.ghToken);
+      cachedDiscoveredGeminiModels = null;
+      cachedBriefingText = '';
       updateApiDot();
       closeSettingsModal();
-      showToast('API 및 GitHub 연동 설정이 저장되었습니다.');
+      showToast('API 및 AI 중계 설정이 저장되었습니다.');
     }
 
     function utf8ToBase64(str) {
