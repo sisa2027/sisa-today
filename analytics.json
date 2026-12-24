@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-24T12:42:09.213352+09:00",
+  "updatedAt": "2026-12-24T13:44:44.618982+09:00",
   "dailyScope": "오늘",
   "lastDiscoveryAt": "2026-12-24T08:16:26.760509+09:00",
   "lastBackfillDate": "2026-12-24",
-  "lastClipScanAt": "2026-12-24T12:42:09.213352+09:00",
+  "lastClipScanAt": "2026-12-24T13:44:44.618982+09:00",
   "archiveStats": {
-    "dailyCount": 25,
-    "weeklyCount": 264,
-    "monthlyCount": 522,
+    "dailyCount": 30,
+    "weeklyCount": 269,
+    "monthlyCount": 527,
     "oldestDate": "2026-11-24",
     "newestDate": "2026-12-24",
     "top10Mode": "clip_only"
@@ -24,7 +24,7 @@
         "duration": "27:57",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 99025
+        "viewCount": 122418
       },
       {
         "videoId": "VZretX9Oev4",
@@ -36,7 +36,7 @@
         "duration": "29:56",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 66136
+        "viewCount": 114887
       },
       {
         "videoId": "yhtONF_r69k",
@@ -48,55 +48,7 @@
         "duration": "23:55",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 55523
-      },
-      {
-        "videoId": "AfahwvyscxM",
-        "channelId": "ytn-myungdang",
-        "channelName": "장성철의 뉴스명당",
-        "broadcaster": "YTN 라디오",
-        "title": "[뉴스명당] 전남대도 들고 일어났다! 제대로 성난 대학가, 이러나 저러나 '사퇴' 뿐인 김민석? #강찬호 #서용주 #김준일 #장성철 261224",
-        "broadcastDate": "2026-12-24",
-        "duration": "25:45",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 37175
-      },
-      {
-        "videoId": "VFt5G-2N8hw",
-        "channelId": "sbs-politics",
-        "channelName": "김태현의 정치쇼",
-        "broadcaster": "SBS 러브FM",
-        "title": "[김태현의 정치쇼]헌재, 대법원 판결 첫 취소/국회 앞 8500명 대학생 총궐기/한은 포함 공공기관 174곳 이전|김형래 SBS 기자, 하어영 한겨레 기자 261224(목)",
-        "broadcastDate": "2026-12-24",
-        "duration": "27:12",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 25610
-      },
-      {
-        "videoId": "TKB7VaIbys4",
-        "channelId": "mbc-focus",
-        "channelName": "김종배의 시선집중",
-        "broadcaster": "MBC 표준FM",
-        "title": "[시선집중] 27개 기관 지방 이전, 경제적 관점으로 분석해보면? | 경제어때(우석진, 김원장)",
-        "broadcastDate": "2026-12-24",
-        "duration": "29:09",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 24448
-      },
-      {
-        "videoId": "l3PXlknjBX0",
-        "channelId": "cbs-newsshow",
-        "channelName": "박성태의 뉴스쇼",
-        "broadcaster": "CBS 표준FM",
-        "title": "주호영 인터뷰 \"장동혁! 당 대표 알박기하나?\" 비대위 카드 꺼내든 주호영 | 주호영 국민의힘 의원",
-        "broadcastDate": "2026-12-24",
-        "duration": "22:11",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 24213
+        "viewCount": 89353
       },
       {
         "videoId": "hq9JqPXvK-M",
@@ -108,7 +60,67 @@
         "duration": "43:10",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 16989
+        "viewCount": 56851
+      },
+      {
+        "videoId": "TKB7VaIbys4",
+        "channelId": "mbc-focus",
+        "channelName": "김종배의 시선집중",
+        "broadcaster": "MBC 표준FM",
+        "title": "[시선집중] 27개 기관 지방 이전, 경제적 관점으로 분석해보면? | 경제어때(우석진, 김원장)",
+        "broadcastDate": "2026-12-24",
+        "duration": "29:09",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 49762
+      },
+      {
+        "videoId": "AfahwvyscxM",
+        "channelId": "ytn-myungdang",
+        "channelName": "장성철의 뉴스명당",
+        "broadcaster": "YTN 라디오",
+        "title": "[뉴스명당] 전남대도 들고 일어났다! 제대로 성난 대학가, 이러나 저러나 '사퇴' 뿐인 김민석? #강찬호 #서용주 #김준일 #장성철 261224",
+        "broadcastDate": "2026-12-24",
+        "duration": "25:45",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 48920
+      },
+      {
+        "videoId": "l3PXlknjBX0",
+        "channelId": "cbs-newsshow",
+        "channelName": "박성태의 뉴스쇼",
+        "broadcaster": "CBS 표준FM",
+        "title": "주호영 인터뷰 \"장동혁! 당 대표 알박기하나?\" 비대위 카드 꺼내든 주호영 | 주호영 국민의힘 의원",
+        "broadcastDate": "2026-12-24",
+        "duration": "22:11",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 39407
+      },
+      {
+        "videoId": "VFt5G-2N8hw",
+        "channelId": "sbs-politics",
+        "channelName": "김태현의 정치쇼",
+        "broadcaster": "SBS 러브FM",
+        "title": "[김태현의 정치쇼]헌재, 대법원 판결 첫 취소/국회 앞 8500명 대학생 총궐기/한은 포함 공공기관 174곳 이전|김형래 SBS 기자, 하어영 한겨레 기자 261224(목)",
+        "broadcastDate": "2026-12-24",
+        "duration": "27:12",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 28051
+      },
+      {
+        "videoId": "bTd986F5YAA",
+        "channelId": "cbs-newsshow",
+        "channelName": "박성태의 뉴스쇼",
+        "broadcaster": "CBS 표준FM",
+        "title": "\"대학생들 참다가 폭발했어요\" 낭만꼰대 김근식의 사자후 | 김용남 김근식 박성민 김성열 [여의도 사자후]",
+        "broadcastDate": "2026-12-24",
+        "duration": "16:18",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 13462
       },
       {
         "videoId": "DVu5cBnZeyY",
@@ -120,19 +132,7 @@
         "duration": "16:50",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 11608
-      },
-      {
-        "videoId": "eAEtFrpEcmA",
-        "channelId": "kbs-jeongyeok",
-        "channelName": "KBS 전격시사",
-        "broadcaster": "KBS 1라디오",
-        "title": "[전격시사] \"청년들이 거리로…부끄럽고 죄송. 장동혁, 동료 제명 몰두 안타까워” 가처분 신청 한동훈 靑 앞 1인 시위, 왜?-진종오 국민의힘 의원 | KBS 261224 방송",
-        "broadcastDate": "2026-12-24",
-        "duration": "21:07",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 9285
+        "viewCount": 13268
       }
     ],
     "weekly": [
@@ -146,7 +146,7 @@
         "duration": "1:45",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1182943
+        "viewCount": 1194656
       },
       {
         "videoId": "L_by3zlF2dA",
@@ -158,7 +158,7 @@
         "duration": "41:11",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 757629
+        "viewCount": 761915
       },
       {
         "videoId": "HDf0T8THZ2M",
@@ -170,19 +170,7 @@
         "duration": "29:46",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 584546
-      },
-      {
-        "videoId": "I5oDjBXqUPI",
-        "channelId": "custom-1797906349780",
-        "channelName": "장르만 여의도",
-        "broadcaster": "유튜브 시사",
-        "title": "변호사 없이 대형 보험사 상대 'AI로 소송한' 30대 ‘승소’",
-        "broadcastDate": "2026-12-19",
-        "duration": "15:52",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 533809
+        "viewCount": 584624
       },
       {
         "videoId": "qOmi6GEohI0",
@@ -194,7 +182,19 @@
         "duration": "38:16",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 524504
+        "viewCount": 544128
+      },
+      {
+        "videoId": "I5oDjBXqUPI",
+        "channelId": "custom-1797906349780",
+        "channelName": "장르만 여의도",
+        "broadcaster": "유튜브 시사",
+        "title": "변호사 없이 대형 보험사 상대 'AI로 소송한' 30대 ‘승소’",
+        "broadcastDate": "2026-12-19",
+        "duration": "15:52",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 535239
       },
       {
         "videoId": "8BLlq2ffp_4",
@@ -206,7 +206,7 @@
         "duration": "1:51",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 523710
+        "viewCount": 524835
       },
       {
         "videoId": "5yjCvjAZ3rg",
@@ -218,7 +218,7 @@
         "duration": "42:37",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 497767
+        "viewCount": 498021
       },
       {
         "videoId": "kT_KDaM3cq0",
@@ -230,7 +230,7 @@
         "duration": "42:11",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 472925
+        "viewCount": 474147
       },
       {
         "videoId": "6OB9MNPhB3s",
@@ -242,7 +242,7 @@
         "duration": "44:51",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 458781
+        "viewCount": 460257
       },
       {
         "videoId": "OAHn1LF5jQE",
@@ -254,7 +254,7 @@
         "duration": "24:19",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 458304
+        "viewCount": 459581
       }
     ],
     "monthly": [
@@ -268,7 +268,7 @@
         "duration": "32:02",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1347419
+        "viewCount": 1347673
       },
       {
         "videoId": "1hqr_nGUSYk",
@@ -292,7 +292,7 @@
         "duration": "1:45",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1182943
+        "viewCount": 1194656
       },
       {
         "videoId": "eujeMalDHdE",
@@ -304,7 +304,7 @@
         "duration": "1:31",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1027119
+        "viewCount": 1027738
       },
       {
         "videoId": "UXHcKdegHDs",
@@ -340,7 +340,7 @@
         "duration": "1:35",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 830476
+        "viewCount": 830644
       },
       {
         "videoId": "L_by3zlF2dA",
@@ -352,7 +352,7 @@
         "duration": "41:11",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 757629
+        "viewCount": 761915
       },
       {
         "videoId": "AVcuWDUqB7E",
@@ -385,98 +385,98 @@
       {
         "label": "탄핵",
         "channelCount": 17,
-        "videoCount": 67,
-        "avgViews": 115745,
-        "totalViews": 7754917,
-        "perfPct": 4
+        "videoCount": 68,
+        "avgViews": 116515,
+        "totalViews": 7923065,
+        "perfPct": 5
       },
       {
         "label": "조희대",
         "channelCount": 16,
-        "videoCount": 70,
-        "avgViews": 118203,
-        "totalViews": 8274215,
-        "perfPct": -9
+        "videoCount": 71,
+        "avgViews": 118840,
+        "totalViews": 8437685,
+        "perfPct": -8
       },
       {
         "label": "대학생",
         "channelCount": 14,
         "videoCount": 37,
-        "avgViews": 152092,
-        "totalViews": 5627406,
-        "perfPct": -22
+        "avgViews": 157460,
+        "totalViews": 5826027,
+        "perfPct": -18
       },
       {
         "label": "최민희",
         "channelCount": 12,
         "videoCount": 24,
-        "avgViews": 78114,
-        "totalViews": 1874756,
+        "avgViews": 78158,
+        "totalViews": 1875795,
         "perfPct": -30
       },
       {
         "label": "정청래",
         "channelCount": 11,
         "videoCount": 18,
-        "avgViews": 135044,
-        "totalViews": 2430809,
+        "avgViews": 135720,
+        "totalViews": 2442966,
         "perfPct": 4
       },
       {
         "label": "한동훈",
         "channelCount": 11,
-        "videoCount": 59,
-        "avgViews": 76692,
-        "totalViews": 4524848,
-        "perfPct": -15
+        "videoCount": 60,
+        "avgViews": 76935,
+        "totalViews": 4616125,
+        "perfPct": -14
       },
       {
         "label": "총궐기",
         "channelCount": 11,
         "videoCount": 18,
-        "avgViews": 61614,
-        "totalViews": 1109060,
-        "perfPct": -19
+        "avgViews": 62251,
+        "totalViews": 1120526,
+        "perfPct": -18
+      },
+      {
+        "label": "규탄",
+        "channelCount": 11,
+        "videoCount": 17,
+        "avgViews": 58289,
+        "totalViews": 990922,
+        "perfPct": -10
       },
       {
         "label": "이재명",
         "channelCount": 10,
         "videoCount": 53,
-        "avgViews": 91589,
-        "totalViews": 4854225,
-        "perfPct": -13
-      },
-      {
-        "label": "규탄",
-        "channelCount": 10,
-        "videoCount": 16,
-        "avgViews": 57230,
-        "totalViews": 915687,
-        "perfPct": -8
+        "avgViews": 93108,
+        "totalViews": 4934745,
+        "perfPct": -9
       },
       {
         "label": "대학생들",
         "channelCount": 9,
         "videoCount": 19,
-        "avgViews": 91072,
-        "totalViews": 1730374,
-        "perfPct": -9
+        "avgViews": 94154,
+        "totalViews": 1788939,
+        "perfPct": -6
       },
       {
         "label": "가처분",
         "channelCount": 9,
-        "videoCount": 21,
-        "avgViews": 70252,
-        "totalViews": 1475295,
-        "perfPct": -4
+        "videoCount": 22,
+        "avgViews": 69412,
+        "totalViews": 1527081,
+        "perfPct": -3
       },
       {
         "label": "대학",
         "channelCount": 9,
         "videoCount": 16,
-        "avgViews": 55387,
-        "totalViews": 886202,
-        "perfPct": 14
+        "avgViews": 56317,
+        "totalViews": 901081,
+        "perfPct": 15
       }
     ],
     "highViewKeywords": [
@@ -488,7 +488,7 @@
         "fullCount": 0,
         "avgViews": 455343,
         "totalViews": 910687,
-        "perfPct": 195
+        "perfPct": 194
       },
       {
         "label": "탄핵소추",
@@ -498,7 +498,7 @@
         "fullCount": 0,
         "avgViews": 33394,
         "totalViews": 100182,
-        "perfPct": 179
+        "perfPct": 178
       },
       {
         "label": "같은",
@@ -508,7 +508,7 @@
         "fullCount": 0,
         "avgViews": 99586,
         "totalViews": 199172,
-        "perfPct": 137
+        "perfPct": 136
       },
       {
         "label": "위기",
@@ -518,7 +518,7 @@
         "fullCount": 0,
         "avgViews": 292489,
         "totalViews": 584979,
-        "perfPct": 126
+        "perfPct": 124
       },
       {
         "label": "내란",
@@ -528,7 +528,7 @@
         "fullCount": 1,
         "avgViews": 190661,
         "totalViews": 381323,
-        "perfPct": 122
+        "perfPct": 121
       },
       {
         "label": "지지율",
@@ -536,8 +536,8 @@
         "videoCount": 10,
         "clipCount": 8,
         "fullCount": 2,
-        "avgViews": 103710,
-        "totalViews": 1037102,
+        "avgViews": 103920,
+        "totalViews": 1039207,
         "perfPct": 84
       },
       {
@@ -546,8 +546,8 @@
         "videoCount": 2,
         "clipCount": 2,
         "fullCount": 0,
-        "avgViews": 278216,
-        "totalViews": 556433,
+        "avgViews": 279168,
+        "totalViews": 558336,
         "perfPct": 81
       },
       {
@@ -556,9 +556,9 @@
         "videoCount": 2,
         "clipCount": 2,
         "fullCount": 0,
-        "avgViews": 268496,
-        "totalViews": 536993,
-        "perfPct": 76
+        "avgViews": 268548,
+        "totalViews": 537097,
+        "perfPct": 75
       }
     ],
     "topHashtags": [
@@ -566,96 +566,96 @@
         "label": "이재명",
         "channelCount": 15,
         "videoCount": 89,
-        "avgViews": 102384,
-        "totalViews": 9112189,
-        "perfPct": -11
+        "avgViews": 103734,
+        "totalViews": 9232384,
+        "perfPct": -9
       },
       {
         "label": "김민석",
         "channelCount": 11,
-        "videoCount": 49,
-        "avgViews": 123001,
-        "totalViews": 6027084,
-        "perfPct": -2
+        "videoCount": 50,
+        "avgViews": 121217,
+        "totalViews": 6060857,
+        "perfPct": -3
       },
       {
         "label": "탄핵",
         "channelCount": 11,
         "videoCount": 28,
-        "avgViews": 158584,
-        "totalViews": 4440373,
-        "perfPct": 24
+        "avgViews": 160719,
+        "totalViews": 4500149,
+        "perfPct": 29
       },
       {
         "label": "조희대",
         "channelCount": 10,
-        "videoCount": 61,
-        "avgViews": 133763,
-        "totalViews": 8159568,
-        "perfPct": 9
+        "videoCount": 62,
+        "avgViews": 134408,
+        "totalViews": 8333313,
+        "perfPct": 10
       },
       {
         "label": "정청래",
         "channelCount": 9,
         "videoCount": 32,
-        "avgViews": 160263,
-        "totalViews": 5128424,
+        "avgViews": 160707,
+        "totalViews": 5142625,
         "perfPct": 3
       },
       {
         "label": "최민희",
         "channelCount": 9,
         "videoCount": 16,
-        "avgViews": 137099,
-        "totalViews": 2193593,
+        "avgViews": 137647,
+        "totalViews": 2202356,
         "perfPct": -8
       },
       {
         "label": "한동훈",
         "channelCount": 8,
-        "videoCount": 63,
-        "avgViews": 93394,
-        "totalViews": 5883857,
+        "videoCount": 64,
+        "avgViews": 93490,
+        "totalViews": 5983423,
         "perfPct": -16
       },
       {
         "label": "장동혁",
         "channelCount": 8,
-        "videoCount": 43,
-        "avgViews": 126280,
-        "totalViews": 5430074,
+        "videoCount": 44,
+        "avgViews": 126878,
+        "totalViews": 5582655,
         "perfPct": -7
       },
       {
         "label": "트럼프",
         "channelCount": 8,
         "videoCount": 12,
-        "avgViews": 118071,
-        "totalViews": 1416853,
-        "perfPct": 3
+        "avgViews": 118207,
+        "totalViews": 1418491,
+        "perfPct": 8
       },
       {
         "label": "한준호",
         "channelCount": 7,
         "videoCount": 18,
-        "avgViews": 94561,
-        "totalViews": 1702099,
+        "avgViews": 94783,
+        "totalViews": 1706100,
         "perfPct": -21
       },
       {
         "label": "한국은행",
         "channelCount": 7,
         "videoCount": 11,
-        "avgViews": 37540,
-        "totalViews": 412948,
-        "perfPct": -64
+        "avgViews": 47635,
+        "totalViews": 523992,
+        "perfPct": -56
       },
       {
         "label": "강수영",
         "channelCount": 6,
         "videoCount": 13,
-        "avgViews": 133797,
-        "totalViews": 1739361,
+        "avgViews": 135925,
+        "totalViews": 1767028,
         "perfPct": 31
       }
     ],
@@ -664,127 +664,127 @@
         "label": "이재명",
         "channelCount": 11,
         "videoCount": 119,
-        "avgViews": 117942,
-        "totalViews": 14035120,
-        "perfPct": -2
+        "avgViews": 119765,
+        "totalViews": 14252100,
+        "perfPct": -1
       },
       {
         "label": "한동훈",
         "channelCount": 8,
         "videoCount": 86,
-        "avgViews": 86550,
-        "totalViews": 7443357,
-        "perfPct": -3
+        "avgViews": 88854,
+        "totalViews": 7641525,
+        "perfPct": -1
       },
       {
         "label": "김민석",
         "channelCount": 7,
         "videoCount": 53,
-        "avgViews": 157214,
-        "totalViews": 8332378,
-        "perfPct": -1
+        "avgViews": 160091,
+        "totalViews": 8484840,
+        "perfPct": 1
       },
       {
         "label": "선거",
         "channelCount": 5,
-        "videoCount": 112,
-        "avgViews": 50576,
-        "totalViews": 5664524,
+        "videoCount": 117,
+        "avgViews": 49050,
+        "totalViews": 5738960,
         "perfPct": -2
       },
       {
         "label": "윤석열",
         "channelCount": 5,
         "videoCount": 44,
-        "avgViews": 145714,
-        "totalViews": 6411424,
-        "perfPct": -3
+        "avgViews": 148692,
+        "totalViews": 6542450,
+        "perfPct": -1
       },
       {
         "label": "장동혁",
         "channelCount": 4,
         "videoCount": 46,
-        "avgViews": 196848,
-        "totalViews": 9055049,
-        "perfPct": 0
+        "avgViews": 200414,
+        "totalViews": 9219085,
+        "perfPct": 1
       },
       {
         "label": "이준석",
         "channelCount": 3,
         "videoCount": 29,
-        "avgViews": 117400,
-        "totalViews": 3404611,
-        "perfPct": -1
+        "avgViews": 117567,
+        "totalViews": 3409443,
+        "perfPct": 0
       },
       {
         "label": "조국",
         "channelCount": 3,
         "videoCount": 26,
-        "avgViews": 56891,
-        "totalViews": 1479182,
-        "perfPct": -1
+        "avgViews": 58187,
+        "totalViews": 1512871,
+        "perfPct": 1
       },
       {
         "label": "정청래",
         "channelCount": 3,
         "videoCount": 24,
-        "avgViews": 246993,
-        "totalViews": 5927844,
-        "perfPct": 7
+        "avgViews": 252309,
+        "totalViews": 6055422,
+        "perfPct": 10
       },
       {
         "label": "윤희석",
         "channelCount": 3,
         "videoCount": 10,
-        "avgViews": 123383,
-        "totalViews": 1233839,
-        "perfPct": -7
+        "avgViews": 126446,
+        "totalViews": 1264461,
+        "perfPct": -4
       },
       {
         "label": "서용주",
         "channelCount": 3,
         "videoCount": 10,
-        "avgViews": 117778,
-        "totalViews": 1177783,
-        "perfPct": -11
+        "avgViews": 120852,
+        "totalViews": 1208523,
+        "perfPct": -8
       },
       {
         "label": "조희대탄핵",
         "channelCount": 3,
         "videoCount": 9,
-        "avgViews": 153789,
-        "totalViews": 1384107,
-        "perfPct": 7
+        "avgViews": 153923,
+        "totalViews": 1385314,
+        "perfPct": 6
       },
       {
         "label": "트럼프",
         "channelCount": 3,
         "videoCount": 6,
-        "avgViews": 318489,
-        "totalViews": 1910937,
-        "perfPct": -10
+        "avgViews": 319430,
+        "totalViews": 1916585,
+        "perfPct": -9
       },
       {
         "label": "헌법재판소",
         "channelCount": 3,
         "videoCount": 5,
-        "avgViews": 74690,
-        "totalViews": 373452,
-        "perfPct": -53
+        "avgViews": 88911,
+        "totalViews": 444557,
+        "perfPct": -49
       },
       {
         "label": "대선",
         "channelCount": 2,
         "videoCount": 30,
-        "avgViews": 59748,
-        "totalViews": 1792461,
-        "perfPct": -2
+        "avgViews": 61626,
+        "totalViews": 1848780,
+        "perfPct": -1
       }
     ],
     "channelTagSamples": [
       {
         "channelName": "이선영의 정치인싸",
-        "viewCount": 202367,
+        "viewCount": 202400,
         "ytTags": [
           "선거",
           "A40084G"
@@ -792,7 +792,7 @@
       },
       {
         "channelName": "이동형의 뉴스정면승부",
-        "viewCount": 174917,
+        "viewCount": 175637,
         "ytTags": [
           "이재명",
           "대선",
@@ -805,8 +805,15 @@
         ]
       },
       {
+        "channelName": "김태현의 정치쇼",
+        "viewCount": 133339,
+        "ytTags": [
+          "김현정"
+        ]
+      },
+      {
         "channelName": "정관용의 시사본부",
-        "viewCount": 132162,
+        "viewCount": 132218,
         "ytTags": [
           "경제쇼",
           "윤지호",
@@ -820,7 +827,7 @@
       },
       {
         "channelName": "박재홍의 한판승부",
-        "viewCount": 129891,
+        "viewCount": 130209,
         "ytTags": [
           "FM98.1",
           "진중권",
@@ -828,15 +835,22 @@
         ]
       },
       {
-        "channelName": "김태현의 정치쇼",
-        "viewCount": 112263,
+        "channelName": "장르만 여의도",
+        "viewCount": 110680,
         "ytTags": [
-          "김현정"
+          "윤석열",
+          "이재명",
+          "장동혁",
+          "김민석",
+          "신장식",
+          "한국은행",
+          "공공기관",
+          "한동훈"
         ]
       },
       {
         "channelName": "민주당TV #민티07",
-        "viewCount": 103659,
+        "viewCount": 107155,
         "ytTags": [
           "민주당티비",
           "이재명",
@@ -850,7 +864,7 @@
       },
       {
         "channelName": "이정민의 뉴스하이킥",
-        "viewCount": 98898,
+        "viewCount": 99044,
         "ytTags": [
           "선거",
           "한동훈",
@@ -860,15 +874,6 @@
           "좌파",
           "개헌",
           "여의도"
-        ]
-      },
-      {
-        "channelName": "웰컴투 헬마장",
-        "viewCount": 84682,
-        "ytTags": [
-          "선거",
-          "헬마우스",
-          "C10053G"
         ]
       }
     ],
@@ -960,8 +965,8 @@
     ]
   },
   "aiBriefing": {
-    "text": "🕒 2026.12.24(목) 12:42 KST 기준 · 20개 프로그램 분석\n\n## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름\n\n- **대학생 ‘조희대 탄핵 규탄’ 총궐기 및 국회 행진:** 서울대·경희대 등 주요 대학생 8,500여 명이 신촌에서 국회까지 행진하며 탄핵 반대 목소리를 높인 사건이 최대 화두였습니다. 방송가는 '20대 보수화' 프레임을 넘어선 자발적 헌법 수호 움직임이라는 시각과, 일부에서는 집단적 움직임의 배경에 대한 의구심을 제기하며 엇갈린 시선을 보냈습니다.\n- **공공기관 174곳 지방 이전(한국은행 세종행):** 정부의 대규모 공공기관 지방 이전 발표에 대해 한국은행 노조가 삭발 투쟁과 1인 시위로 전면전을 선포하며 파장이 커지고 있습니다. 국토 균형 발전이라는 대의에는 공감하면서도, 선정 기준의 모호성과 국면 전환용 정책이라는 비판이 팽팽하게 맞붙었습니다.\n- **국민의힘 장동혁-한동훈 법정 공방 격화:** '한동훈 제명' 가처분 심문에 장동혁 대표가 직접 변론에 나서면서 여권 내 갈등이 정점으로 치닫고 있습니다. 장 대표의 강경 행보를 '대표다운 결단'으로 보는 시각과 '정권 붕괴를 초래할 자중지란'으로 우려하는 당내 원로 및 의원들의 목소리가 동시에 분출되었습니다.\n\n## 2. 프로그램별 주요 내용 · 출연진 정리\n\n- **박성태의 뉴스쇼:** 주호영 의원이 출연해 조희대 대법원장 탄핵 심판에서 김상환·오영준 대법관이 회피해야 한다고 주장했으며, 대학생 총궐기 현장을 연결해 학생들의 목소리를 생생하게 전달했습니다.\n- **김어준의 겸손은힘들다 뉴스공장:** 서울대 95.9%, 경희대 99.7%라는 압도적인 탄핵 규탄 투표 결과를 공유하며 대학가의 '윤어게인' 정서와 교수·연구자들의 조희대 파면 촉구 서명 배경을 심층 분석했습니다.\n- **김종배의 시선집중:** 윤건영 의원이 출연해 하락세를 보이는 대통령 지지율의 돌파구를 진단했고, 조상호 세종시장이 출연해 27개 기관 추가 이전에 따른 준비 상황과 기대 효과를 설명했습니다.\n- **장성철의 뉴스명당:** 조경태 의원이 출연해 가처분 법정에 직접 출석한 장동혁 대표를 향해 \"당대표로서 자격을 상실한 행위\"라고 강하게 비판하며 여권 내부의 싸늘한 분위기를 전했습니다.\n- **이정민의 뉴스하이킥:** 김성태 전 의원이 출연해 \"당 꼬라지가 제멋대로\"라는 이재오 상임고문의 발언을 인용하며, 장동혁 대표의 행보에 대한 당 원로들의 깊은 우려를 전달했습니다.\n- **KBS 전격시사:** 김이탁 국토교통부 1차관이 출연해 174개 공공기관 지방 이전의 구체적인 목표와 수도권 잔류 기준에 대해 정부 측 입장을 상세히 설명했습니다.\n- **장르만 여의도:** 헌법재판소의 첫 재판소원 인용 및 대법원 판결 취소 결정이 사법부에 미칠 파장을 분석하고, 한국은행 노조의 세종 이전 반대 투쟁 상황을 다뤘습니다.\n- **민주당TV:** 이훈기 의원이 주가누르기 방지법 등 민생 입법 성과를 강조하는 한편, 조희대 대법원장 측의 법정 공개신문 거부 입장을 비판했습니다.\n\n## 3. 주목할 패널 · 핵심 발언 포인트\n\n- **주호영 (박성태의 뉴스쇼):** \"조희대 탄핵 심판의 공정성을 위해 해당 사건과 연관된 김상환·오영준 대법관은 반드시 재판에서 제척되거나 스스로 회피해야 한다.\"\n- **조경태 (장성철의 뉴스명당):** \"장동혁 대표가 가처분 심문에 직접 변론하러 나간 것 자체가 당대표의 무게감을 스스로 깎아먹는 일이며, 당을 수렁으로 몰아넣는 행위다.\"\n- **윤상현 (정혜승의 아침저널):** \"장동혁과 한동훈의 법정 싸움은 결국 보수 진영 전체의 궤멸과 정권 붕괴를 초래할 수 있는 위험천만한 불장난이다.\"\n- **이언주 (이동형의 뉴스정면승부):** \"예상치 못한 대학가의 대규모 시국선언과 이재명 대표의 지지율 정체 현상은 민주당이 기존의 투쟁 방식을 넘어 새로운 민생 메시지를 내야 한다는 신호다.\"\n- **김명환 (뉴스공장):** \"500여 명의 교수·연구자들이 조희대 대법원장의 정년 전 파면을 촉구하는 것은 사법부의 헌법적 한계 이탈에 대한 지식인 사회의 준엄한 경고다.\"\n- **김영헌 (김종배의 시선집중):** \"금융감독원은 남겨두고 예금보험공사 등 일부 기관만 이전하는 정부의 기준은 형평성에 어긋나며, 이는 명백한 정치적 결정이다.\"",
-    "generatedAt": "2026-12-24T12:42:09.213352+09:00",
+    "text": "🕒 2026.12.24(목) 13:44 KST 기준 · 20개 프로그램 분석\n\n## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름\n\n**① 대학가 '조희대 탄핵 규탄' 총궐기 및 시국선언 확산**\n신촌에서 여의도 국회까지 이어진 대학생들의 행진과 30여 개 대학의 시국선언이 정국의 핵으로 부상했습니다. 보수 성향 방송들은 이를 '민주주의를 지키려는 청년들의 자발적 분노'로 규정하며 야당의 탄핵 몰아붙이기를 비판한 반면, 진보 성향 방송에서는 과거 학생운동과는 결이 다른 양상이라며 배후 의구심을 제기하거나 민주당 지도부의 대화 노력을 조명하는 등 시각 차를 보였습니다.\n\n**② 174개 공공기관 지방 이전 발표와 한국은행의 반발**\n정부가 한국은행을 포함한 174개 공공기관의 세종 및 지방 이전을 공식화하면서 대규모 국면 전환 시도라는 비판과 지역 균형 발전의 결단이라는 평가가 엇갈렸습니다. 특히 한국은행 노조가 '전면전'을 선포하며 삭발 투쟁에 나선 것을 두고, 정부의 일방적인 밀어붙이기식 행정이라는 지적과 국책은행과의 형평성 논란이 주요 쟁점으로 다뤄졌습니다.\n\n**③ 한동훈-장동혁 법정 공방 및 여권 내 계파 갈등 격화**\n한동훈 전 대표의 제명 효력정지 가처분 심문에 장동혁 대표가 직접 출석하며 여권 내 '강대강' 대치가 정점으로 치닫고 있습니다. 장 대표가 이번 사안을 '드루킹 사건'에 비유하며 공세 수위를 높이자, 한 전 대표 측은 '연좌제'라며 강하게 반발하고 있습니다. 방송가에서는 김무성 등 원로들의 화합 권고가 무색해진 여권의 분열 상황을 비중 있게 분석했습니다.\n\n## 2. 프로그램별 주요 내용 · 출연진 정리\n\n*   **장르만 여의도 (김용남, 정옥임, 박원석 등):** 한국은행을 포함한 공공기관 지방 이전이 가져올 파장과 장동혁-한동훈 간의 법정 다툼이 가져올 여권 내 파국 가능성을 집중 진단했습니다. 헌법재판소의 첫 재판소원 인용 결정이 대법원 판결 취소로 이어진 사법적 의미도 짚었습니다.\n*   **김어준의 겸손은힘들다 뉴스공장 (하명진, 김우석, 김지은 등):** 서울대, 경희대 등 주요 대학의 탄핵 규탄 투표 결과와 현장 분위기를 전하며, 20대의 보수화 담론보다는 이번 집회의 성격과 배후에 대한 의구심을 패널들과 논의했습니다.\n*   **박성태의 뉴스쇼 (주호영, 김준일, 박순봉 등):** 주호영 의원이 출연해 조희대 탄핵심판에서 김상환·오영준 재판관의 회피 필요성을 주장했으며, 대학생 총궐기대회 현장 관계자를 연결해 학생들의 실질적 요구 사항을 청취했습니다.\n*   **장성철의 뉴스명당 (조경태, 강찬호, 서용주 등):** 조경태 의원이 출연해 한동훈 제명 관련 가처분 소송에 장동혁 대표가 직접 변론에 나선 것을 '대표 자격 상실'이라며 강도 높게 비판하고 당내 갈등의 심각성을 토로했습니다.\n*   **김종배의 시선집중 (윤건영, 김영헌, 조상호 등):** 윤건영 의원이 대통령 지지율 하락에 따른 정국 돌파구를 분석했으며, 김영헌 한은 노조위원장과 조상호 세종시장을 각각 연결해 공공기관 이전의 타당성과 준비 상황을 점검했습니다.\n*   **박재홍의 한판승부 (금태섭, 김종혁, 서용주 등):** 대학생들의 독자적 집회 행보와 민주당의 당혹스러운 기류를 분석하고, 한동훈-장동혁 간의 법정 공방이 보수 진영의 대통합에 미칠 부정적 영향을 논의했습니다.\n\n## 3. 주목할 패널 · 핵심 발언 포인트\n\n- **장동혁 (장르만 여의도 외):** \"이번 사건은 드루킹보다 훨씬 심각한 사안이다. 정권 붕괴의 위험을 초래한 책임에서 자유로울 수 없다.\"\n- **주호영 (박성태의 뉴스쇼):** \"김상환·오영준 재판관은 조희대 대법원장 탄핵심판에서 공정성을 기하기 위해 반드시 회피해야 한다.\"\n- **이언주 (이동형의 뉴스정면승부):** \"예상치 못한 대학가 시국선언과 지지율 하락은 민주당에 뼈아픈 대목이다. 지금은 생수와 흙탕물을 가릴 때가 아니다.\"\n- **조경태 (장성철의 뉴스명당):** \"당 대표가 가처분 심문에 직접 출석해 변론하는 것 자체가 이미 리더십을 상실했다는 증거다.\"\n- **윤건영 (김종배의 시선집중):** \"국정 지지율이 연일 하락하고 있지만, 정부는 민심을 읽지 못하고 공공기관 이전 같은 국면 전환용 카드만 꺼내고 있다.\"\n- **김영헌 (김종배의 시선집중):** \"금감원은 남고 한국은행만 세종으로 가라는 기준이 무엇인가? 정부의 일방적 발표에 대해 삭발 투쟁을 포함한 전면전을 벌이겠다.\"",
+    "generatedAt": "2026-12-24T13:44:44.618982+09:00",
     "model": "gemini-3-flash-preview",
     "channelCount": 20
   },
@@ -977,7 +982,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:26:29",
       "isLiveNow": false,
-      "viewCount": 85969,
+      "viewCount": 86324,
       "concurrentViewers": 0,
       "hashtags": [
         "시국선언",
@@ -1031,7 +1036,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "2:51:45",
       "isLiveNow": false,
-      "viewCount": 355891,
+      "viewCount": 356036,
       "concurrentViewers": 0,
       "hashtags": [
         "최민희",
@@ -1080,7 +1085,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:12:04",
       "isLiveNow": false,
-      "viewCount": 87987,
+      "viewCount": 88067,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -1118,7 +1123,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "3:17:59",
       "isLiveNow": false,
-      "viewCount": 1153470,
+      "viewCount": 1154112,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -1138,7 +1143,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:38:49",
       "isLiveNow": false,
-      "viewCount": 212592,
+      "viewCount": 212631,
       "concurrentViewers": 0,
       "hashtags": [
         "고란과허준영의금융치료",
@@ -1178,7 +1183,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:46:57",
       "isLiveNow": false,
-      "viewCount": 126566,
+      "viewCount": 126620,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -1225,7 +1230,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:27:46",
       "isLiveNow": false,
-      "viewCount": 170643,
+      "viewCount": 170678,
       "concurrentViewers": 0,
       "hashtags": [
         "대법원민주당충돌",
@@ -1366,7 +1371,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:29:06",
       "isLiveNow": false,
-      "viewCount": 155257,
+      "viewCount": 155290,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -1474,7 +1479,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "3:59:26",
       "isLiveNow": false,
-      "viewCount": 1112079,
+      "viewCount": 1113931,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -1507,7 +1512,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:02:33",
       "isLiveNow": false,
-      "viewCount": 50912,
+      "viewCount": 50942,
       "concurrentViewers": 0,
       "hashtags": [
         "서용주",
@@ -1559,7 +1564,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:26:20",
       "isLiveNow": false,
-      "viewCount": 48936,
+      "viewCount": 48953,
       "concurrentViewers": 0,
       "hashtags": [
         "강수영",
@@ -1681,7 +1686,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "2:11:52",
       "isLiveNow": false,
-      "viewCount": 114176,
+      "viewCount": 114233,
       "concurrentViewers": 0,
       "hashtags": [
         "조갑제",
@@ -1726,7 +1731,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:37:55",
       "isLiveNow": false,
-      "viewCount": 164979,
+      "viewCount": 165026,
       "concurrentViewers": 0,
       "hashtags": [
         "김민석",
@@ -1778,7 +1783,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:50:57",
       "isLiveNow": false,
-      "viewCount": 134886,
+      "viewCount": 134920,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -1832,7 +1837,7 @@
       "broadcastDate": "2026-12-20",
       "duration": "47:01",
       "isLiveNow": false,
-      "viewCount": 202367,
+      "viewCount": 202400,
       "concurrentViewers": 0,
       "hashtags": [
         "강수영",
@@ -1980,7 +1985,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:32:11",
       "isLiveNow": false,
-      "viewCount": 96850,
+      "viewCount": 96860,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -2034,7 +2039,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:25:08",
       "isLiveNow": false,
-      "viewCount": 101883,
+      "viewCount": 101886,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -2088,7 +2093,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "1:22:12",
       "isLiveNow": false,
-      "viewCount": 73929,
+      "viewCount": 73932,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -2196,7 +2201,7 @@
       "broadcastDate": "2026-12-01",
       "duration": "1:17:02",
       "isLiveNow": false,
-      "viewCount": 68116,
+      "viewCount": 68118,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -2304,7 +2309,7 @@
       "broadcastDate": "2026-11-24",
       "duration": "1:17:06",
       "isLiveNow": false,
-      "viewCount": 74474,
+      "viewCount": 74473,
       "concurrentViewers": 0,
       "hashtags": [
         "개각",
@@ -2412,7 +2417,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "2:56:22",
       "isLiveNow": false,
-      "viewCount": 381271,
+      "viewCount": 381363,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -2520,7 +2525,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "2:52:20",
       "isLiveNow": false,
-      "viewCount": 386555,
+      "viewCount": 386648,
       "concurrentViewers": 0,
       "hashtags": [
         "정청래",
@@ -2618,7 +2623,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "2:59:33",
       "isLiveNow": false,
-      "viewCount": 460727,
+      "viewCount": 460752,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -2667,7 +2672,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "2:52:03",
       "isLiveNow": false,
-      "viewCount": 381398,
+      "viewCount": 381415,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -2868,7 +2873,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "2:56:29",
       "isLiveNow": false,
-      "viewCount": 435952,
+      "viewCount": 435959,
       "concurrentViewers": 0,
       "hashtags": [
         "김민석",
@@ -3064,7 +3069,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "3:08:42",
       "isLiveNow": false,
-      "viewCount": 551089,
+      "viewCount": 551102,
       "concurrentViewers": 0,
       "hashtags": [
         "유시민",
@@ -3511,7 +3516,7 @@
       "broadcastDate": "2026-11-19",
       "duration": "2:42:32",
       "isLiveNow": false,
-      "viewCount": 858917,
+      "viewCount": 858927,
       "concurrentViewers": 0,
       "hashtags": [
         "이진우",
@@ -3560,7 +3565,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:15:25",
       "isLiveNow": false,
-      "viewCount": 105964,
+      "viewCount": 105982,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -3598,7 +3603,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:19:31",
       "isLiveNow": false,
-      "viewCount": 131940,
+      "viewCount": 131973,
       "concurrentViewers": 0,
       "hashtags": [
         "강성필",
@@ -3635,7 +3640,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:14:50",
       "isLiveNow": false,
-      "viewCount": 96740,
+      "viewCount": 96850,
       "concurrentViewers": 0,
       "hashtags": [
         "강수영",
@@ -3711,7 +3716,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:11:38",
       "isLiveNow": false,
-      "viewCount": 122677,
+      "viewCount": 122674,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -3749,7 +3754,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:19:04",
       "isLiveNow": false,
-      "viewCount": 130527,
+      "viewCount": 130529,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -3787,7 +3792,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:46:10",
       "isLiveNow": false,
-      "viewCount": 131733,
+      "viewCount": 131736,
       "concurrentViewers": 0,
       "hashtags": [
         "강성필",
@@ -3939,7 +3944,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:11:12",
       "isLiveNow": false,
-      "viewCount": 128568,
+      "viewCount": 128567,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -4129,7 +4134,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "1:20:34",
       "isLiveNow": false,
-      "viewCount": 116968,
+      "viewCount": 116969,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -4243,7 +4248,7 @@
       "broadcastDate": "2026-11-25",
       "duration": "1:13:39",
       "isLiveNow": false,
-      "viewCount": 92288,
+      "viewCount": 92289,
       "concurrentViewers": 0,
       "hashtags": [
         "강성필",
@@ -4319,7 +4324,7 @@
       "broadcastDate": "2026-11-23",
       "duration": "1:18:14",
       "isLiveNow": false,
-      "viewCount": 107957,
+      "viewCount": 107958,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -4432,7 +4437,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "3:11:35",
       "isLiveNow": false,
-      "viewCount": 1293349,
+      "viewCount": 1293758,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -4452,7 +4457,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "3:03:05",
       "isLiveNow": false,
-      "viewCount": 1314913,
+      "viewCount": 1314996,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -4469,7 +4474,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "3:06:06",
       "isLiveNow": false,
-      "viewCount": 1277867,
+      "viewCount": 1278104,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -4489,7 +4494,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:58:35",
       "isLiveNow": false,
-      "viewCount": 242911,
+      "viewCount": 242929,
       "concurrentViewers": 0,
       "hashtags": [
         "박원석",
@@ -4528,7 +4533,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:39:28",
       "isLiveNow": false,
-      "viewCount": 211801,
+      "viewCount": 211813,
       "concurrentViewers": 0,
       "hashtags": [
         "뉴스락",
@@ -4687,7 +4692,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:39:13",
       "isLiveNow": false,
-      "viewCount": 223101,
+      "viewCount": 223115,
       "concurrentViewers": 0,
       "hashtags": [
         "뉴스락",
@@ -4767,7 +4772,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "1:56:32",
       "isLiveNow": false,
-      "viewCount": 166492,
+      "viewCount": 166495,
       "concurrentViewers": 0,
       "hashtags": [
         "뉴스뒷테일",
@@ -4807,7 +4812,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "1:55:58",
       "isLiveNow": false,
-      "viewCount": 180965,
+      "viewCount": 180967,
       "concurrentViewers": 0,
       "hashtags": [
         "고란과허준영의금융치료",
@@ -4847,7 +4852,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:40:02",
       "isLiveNow": false,
-      "viewCount": 194233,
+      "viewCount": 194236,
       "concurrentViewers": 0,
       "hashtags": [
         "박원석",
@@ -5277,7 +5282,7 @@
       "broadcastDate": "2026-11-20",
       "duration": "1:56:08",
       "isLiveNow": false,
-      "viewCount": 202214,
+      "viewCount": 202217,
       "concurrentViewers": 0,
       "hashtags": [
         "뉴스락",
@@ -5317,7 +5322,7 @@
       "broadcastDate": "2026-11-19",
       "duration": "1:54:40",
       "isLiveNow": false,
-      "viewCount": 182324,
+      "viewCount": 182326,
       "concurrentViewers": 0,
       "hashtags": [
         "여의도사자후",
@@ -5405,7 +5410,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "2:23:23",
       "isLiveNow": false,
-      "viewCount": 111495,
+      "viewCount": 111524,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -5452,7 +5457,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:51:37",
       "isLiveNow": false,
-      "viewCount": 115354,
+      "viewCount": 115373,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -5640,7 +5645,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:28:23",
       "isLiveNow": false,
-      "viewCount": 194748,
+      "viewCount": 194789,
       "concurrentViewers": 0,
       "hashtags": [
         "학생총회",
@@ -5726,7 +5731,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:02:50",
       "isLiveNow": false,
-      "viewCount": 223565,
+      "viewCount": 223759,
       "concurrentViewers": 0,
       "hashtags": [
         "본방불가",
@@ -5765,7 +5770,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:28:53",
       "isLiveNow": false,
-      "viewCount": 163308,
+      "viewCount": 163332,
       "concurrentViewers": 0,
       "hashtags": [
         "G20정상회의",
@@ -5851,7 +5856,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:28:15",
       "isLiveNow": false,
-      "viewCount": 205884,
+      "viewCount": 205888,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -5894,7 +5899,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:26:51",
       "isLiveNow": false,
-      "viewCount": 42237,
+      "viewCount": 42285,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -5940,7 +5945,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:49:26",
       "isLiveNow": false,
-      "viewCount": 25875,
+      "viewCount": 25877,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -5986,7 +5991,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:28:28",
       "isLiveNow": false,
-      "viewCount": 19829,
+      "viewCount": 19828,
       "concurrentViewers": 0,
       "hashtags": [
         "박지훈",
@@ -6033,7 +6038,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:43:21",
       "isLiveNow": false,
-      "viewCount": 25350,
+      "viewCount": 25351,
       "concurrentViewers": 0,
       "hashtags": [
         "박지훈",
@@ -6080,7 +6085,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:46:21",
       "isLiveNow": false,
-      "viewCount": 37749,
+      "viewCount": 37747,
       "concurrentViewers": 0,
       "hashtags": [
         "박지훈",
@@ -6127,7 +6132,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:48:41",
       "isLiveNow": false,
-      "viewCount": 32281,
+      "viewCount": 32282,
       "concurrentViewers": 0,
       "hashtags": [
         "박지훈",
@@ -6265,7 +6270,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "1:24:31",
       "isLiveNow": false,
-      "viewCount": 23590,
+      "viewCount": 23591,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -6311,7 +6316,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "1:24:52",
       "isLiveNow": false,
-      "viewCount": 42595,
+      "viewCount": 42596,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -6357,7 +6362,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:25:36",
       "isLiveNow": false,
-      "viewCount": 29998,
+      "viewCount": 30000,
       "concurrentViewers": 0,
       "hashtags": [
         "신인규",
@@ -6404,7 +6409,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:40:51",
       "isLiveNow": false,
-      "viewCount": 151387,
+      "viewCount": 151476,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -6512,7 +6517,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:30:31",
       "isLiveNow": false,
-      "viewCount": 181433,
+      "viewCount": 181478,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -6566,7 +6571,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:27:07",
       "isLiveNow": false,
-      "viewCount": 150576,
+      "viewCount": 150595,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -7808,7 +7813,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "3:37:15",
       "isLiveNow": false,
-      "viewCount": 1066607,
+      "viewCount": 1066951,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -7838,7 +7843,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "3:56:41",
       "isLiveNow": false,
-      "viewCount": 1346347,
+      "viewCount": 1346616,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -7868,7 +7873,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "3:39:45",
       "isLiveNow": false,
-      "viewCount": 1081980,
+      "viewCount": 1082120,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -7897,7 +7902,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "2:41:10",
       "isLiveNow": false,
-      "viewCount": 1148417,
+      "viewCount": 1148481,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -7929,7 +7934,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "3:44:31",
       "isLiveNow": false,
-      "viewCount": 1185926,
+      "viewCount": 1185966,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -7990,7 +7995,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "3:51:00",
       "isLiveNow": false,
-      "viewCount": 1221246,
+      "viewCount": 1221336,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8020,7 +8025,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "3:43:06",
       "isLiveNow": false,
-      "viewCount": 1186747,
+      "viewCount": 1186783,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8049,7 +8054,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "2:31:21",
       "isLiveNow": false,
-      "viewCount": 1047190,
+      "viewCount": 1047251,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8146,7 +8151,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "3:55:30",
       "isLiveNow": false,
-      "viewCount": 1143900,
+      "viewCount": 1143936,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8175,7 +8180,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "3:40:30",
       "isLiveNow": false,
-      "viewCount": 968521,
+      "viewCount": 968550,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8204,7 +8209,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "2:25:55",
       "isLiveNow": false,
-      "viewCount": 960761,
+      "viewCount": 960775,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8302,7 +8307,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "3:44:21",
       "isLiveNow": false,
-      "viewCount": 1101003,
+      "viewCount": 1101014,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8330,7 +8335,7 @@
       "broadcastDate": "2026-11-26",
       "duration": "3:35:41",
       "isLiveNow": false,
-      "viewCount": 1148713,
+      "viewCount": 1148727,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8457,7 +8462,7 @@
       "broadcastDate": "2026-11-20",
       "duration": "3:59:35",
       "isLiveNow": false,
-      "viewCount": 1301928,
+      "viewCount": 1301952,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8488,7 +8493,7 @@
       "broadcastDate": "2026-11-19",
       "duration": "3:46:40",
       "isLiveNow": false,
-      "viewCount": 1346852,
+      "viewCount": 1346864,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -8516,7 +8521,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:01:13",
       "isLiveNow": false,
-      "viewCount": 41176,
+      "viewCount": 41205,
       "concurrentViewers": 0,
       "hashtags": [
         "정구승",
@@ -8568,7 +8573,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:00:39",
       "isLiveNow": false,
-      "viewCount": 58012,
+      "viewCount": 58018,
       "concurrentViewers": 0,
       "hashtags": [
         "박원석",
@@ -8620,7 +8625,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:01:23",
       "isLiveNow": false,
-      "viewCount": 54668,
+      "viewCount": 54673,
       "concurrentViewers": 0,
       "hashtags": [
         "현근택",
@@ -8776,7 +8781,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "57:39",
       "isLiveNow": false,
-      "viewCount": 46553,
+      "viewCount": 46554,
       "concurrentViewers": 0,
       "hashtags": [
         "정구승",
@@ -9061,7 +9066,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:30:40",
       "isLiveNow": false,
-      "viewCount": 59181,
+      "viewCount": 59183,
       "concurrentViewers": 0,
       "hashtags": [
         "강수영",
@@ -9225,7 +9230,7 @@
       "broadcastDate": "2026-11-26",
       "duration": "1:20:26",
       "isLiveNow": false,
-      "viewCount": 86871,
+      "viewCount": 86873,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -9380,7 +9385,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "2:12:56",
       "isLiveNow": false,
-      "viewCount": 10834,
+      "viewCount": 10838,
       "concurrentViewers": 0,
       "hashtags": [
         "김종일",
@@ -9578,7 +9583,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "2:14:09",
       "isLiveNow": false,
-      "viewCount": 16868,
+      "viewCount": 16869,
       "concurrentViewers": 0,
       "hashtags": [
         "권대중",
@@ -10360,7 +10365,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:15:32",
       "isLiveNow": false,
-      "viewCount": 234178,
+      "viewCount": 234268,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -10450,7 +10455,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:15:57",
       "isLiveNow": false,
-      "viewCount": 170074,
+      "viewCount": 170102,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -10495,7 +10500,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "2:13:40",
       "isLiveNow": false,
-      "viewCount": 151748,
+      "viewCount": 151751,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -10540,7 +10545,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:15:33",
       "isLiveNow": false,
-      "viewCount": 213478,
+      "viewCount": 213482,
       "concurrentViewers": 0,
       "hashtags": [
         "김정철",
@@ -10976,7 +10981,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "1:15:14",
       "isLiveNow": false,
-      "viewCount": 164367,
+      "viewCount": 164378,
       "concurrentViewers": 0,
       "hashtags": [
         "김정철",
@@ -11156,7 +11161,7 @@
       "broadcastDate": "2026-11-24",
       "duration": "59:14",
       "isLiveNow": false,
-      "viewCount": 189270,
+      "viewCount": 189307,
       "concurrentViewers": 0,
       "hashtags": [
         "신지호",
@@ -11247,7 +11252,7 @@
       "broadcastDate": "2026-11-23",
       "duration": "1:15:54",
       "isLiveNow": false,
-      "viewCount": 136565,
+      "viewCount": 136566,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -11461,7 +11466,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "2:59:13",
       "isLiveNow": false,
-      "viewCount": 1251922,
+      "viewCount": 1252027,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -11481,7 +11486,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "3:07:33",
       "isLiveNow": false,
-      "viewCount": 1310878,
+      "viewCount": 1310972,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -11680,7 +11685,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:51:16",
       "isLiveNow": false,
-      "viewCount": 124291,
+      "viewCount": 124333,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -11774,7 +11779,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "1:59:03",
       "isLiveNow": false,
-      "viewCount": 87264,
+      "viewCount": 87267,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -11821,7 +11826,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "1:47:40",
       "isLiveNow": false,
-      "viewCount": 94740,
+      "viewCount": 94744,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -12479,7 +12484,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:28:11",
       "isLiveNow": false,
-      "viewCount": 174909,
+      "viewCount": 174965,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대탄핵",
@@ -12522,7 +12527,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:29:24",
       "isLiveNow": false,
-      "viewCount": 154106,
+      "viewCount": 154107,
       "concurrentViewers": 0,
       "hashtags": [
         "대법원장탄핵",
@@ -12565,7 +12570,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "55:50",
       "isLiveNow": false,
-      "viewCount": 264836,
+      "viewCount": 264800,
       "concurrentViewers": 0,
       "hashtags": [
         "본방불가",
@@ -12647,7 +12652,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "1:29:45",
       "isLiveNow": false,
-      "viewCount": 144871,
+      "viewCount": 144883,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대탄핵안",
@@ -13410,7 +13415,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "1:27:00",
       "isLiveNow": false,
-      "viewCount": 29847,
+      "viewCount": 29848,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13456,7 +13461,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "1:26:39",
       "isLiveNow": false,
-      "viewCount": 32401,
+      "viewCount": 32402,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13502,7 +13507,7 @@
       "broadcastDate": "2026-12-01",
       "duration": "1:26:33",
       "isLiveNow": false,
-      "viewCount": 44116,
+      "viewCount": 44118,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13595,7 +13600,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "1:51:41",
       "isLiveNow": false,
-      "viewCount": 34963,
+      "viewCount": 34965,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13640,7 +13645,7 @@
       "broadcastDate": "2026-11-26",
       "duration": "1:18:35",
       "isLiveNow": false,
-      "viewCount": 33694,
+      "viewCount": 33696,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13686,7 +13691,7 @@
       "broadcastDate": "2026-11-25",
       "duration": "1:17:26",
       "isLiveNow": false,
-      "viewCount": 21626,
+      "viewCount": 21627,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13778,7 +13783,7 @@
       "broadcastDate": "2026-11-23",
       "duration": "1:20:31",
       "isLiveNow": false,
-      "viewCount": 22962,
+      "viewCount": 22963,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -13824,7 +13829,7 @@
       "broadcastDate": "2026-11-20",
       "duration": "1:51:36",
       "isLiveNow": false,
-      "viewCount": 36894,
+      "viewCount": 36895,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -14240,7 +14245,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "1:27:31",
       "isLiveNow": false,
-      "viewCount": 179397,
+      "viewCount": 179410,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -16197,7 +16202,7 @@
       "broadcastDate": "2026-12-05",
       "duration": "44:57",
       "isLiveNow": false,
-      "viewCount": 198955,
+      "viewCount": 198961,
       "concurrentViewers": 0,
       "hashtags": [
         "강수영",
@@ -16368,7 +16373,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:03:26",
       "isLiveNow": false,
-      "viewCount": 85186,
+      "viewCount": 85586,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -16413,7 +16418,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "1:31:46",
       "isLiveNow": false,
-      "viewCount": 198427,
+      "viewCount": 198438,
       "concurrentViewers": 0,
       "hashtags": [
         "손수호변호사",
@@ -16456,7 +16461,7 @@
       "broadcastDate": "2026-12-12",
       "duration": "1:30:34",
       "isLiveNow": false,
-      "viewCount": 178598,
+      "viewCount": 178608,
       "concurrentViewers": 0,
       "hashtags": [
         "손수호변호사",
@@ -16617,7 +16622,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:50:50",
       "isLiveNow": false,
-      "viewCount": 125537,
+      "viewCount": 125553,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -16671,7 +16676,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:50:53",
       "isLiveNow": false,
-      "viewCount": 104956,
+      "viewCount": 104965,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -16779,7 +16784,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:50:55",
       "isLiveNow": false,
-      "viewCount": 115171,
+      "viewCount": 115185,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -16833,7 +16838,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 156242,
+      "viewCount": 156273,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -16887,7 +16892,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 229661,
+      "viewCount": 229666,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -16941,7 +16946,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 163857,
+      "viewCount": 163859,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -16995,7 +17000,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:50:57",
       "isLiveNow": false,
-      "viewCount": 163056,
+      "viewCount": 163059,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -17157,7 +17162,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 195092,
+      "viewCount": 195093,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -17693,7 +17698,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "12:08",
       "isLiveNow": false,
-      "viewCount": 40734,
+      "viewCount": 40765,
       "concurrentViewers": 0,
       "hashtags": [
         "주호영",
@@ -17747,7 +17752,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "17:14",
       "isLiveNow": false,
-      "viewCount": 22095,
+      "viewCount": 22096,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -18392,7 +18397,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "37:39",
       "isLiveNow": false,
-      "viewCount": 243838,
+      "viewCount": 245055,
       "concurrentViewers": 0,
       "hashtags": [
         "갑질",
@@ -18441,7 +18446,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "44:51",
       "isLiveNow": false,
-      "viewCount": 458781,
+      "viewCount": 460257,
       "concurrentViewers": 0,
       "hashtags": [
         "리만가설",
@@ -18490,7 +18495,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "37:28",
       "isLiveNow": false,
-      "viewCount": 363539,
+      "viewCount": 365363,
       "concurrentViewers": 0,
       "hashtags": [
         "슈퍼엘리뇨",
@@ -18539,7 +18544,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:45",
       "isLiveNow": false,
-      "viewCount": 92023,
+      "viewCount": 92135,
       "concurrentViewers": 0,
       "hashtags": [
         "시상식",
@@ -18616,7 +18621,7 @@
       "broadcastDate": "2026-12-20",
       "duration": "15:13",
       "isLiveNow": false,
-      "viewCount": 85621,
+      "viewCount": 85681,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명"
@@ -18650,7 +18655,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "15:52",
       "isLiveNow": false,
-      "viewCount": 533809,
+      "viewCount": 535239,
       "concurrentViewers": 0,
       "hashtags": [
         "AI",
@@ -18686,7 +18691,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "10:57",
       "isLiveNow": false,
-      "viewCount": 143542,
+      "viewCount": 143895,
       "concurrentViewers": 0,
       "hashtags": [
         "듄3",
@@ -18724,7 +18729,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "30:07",
       "isLiveNow": false,
-      "viewCount": 322685,
+      "viewCount": 322953,
       "concurrentViewers": 0,
       "hashtags": [
         "치이카와",
@@ -18773,7 +18778,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "27:18",
       "isLiveNow": false,
-      "viewCount": 86763,
+      "viewCount": 86882,
       "concurrentViewers": 0,
       "hashtags": [
         "한준호",
@@ -18827,7 +18832,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "42:37",
       "isLiveNow": false,
-      "viewCount": 497767,
+      "viewCount": 498021,
       "concurrentViewers": 0,
       "hashtags": [
         "영화추천",
@@ -18877,7 +18882,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "40:27",
       "isLiveNow": false,
-      "viewCount": 387255,
+      "viewCount": 387354,
       "concurrentViewers": 0,
       "hashtags": [
         "주식",
@@ -18927,7 +18932,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "36:24",
       "isLiveNow": false,
-      "viewCount": 89961,
+      "viewCount": 89957,
       "concurrentViewers": 0,
       "hashtags": [
         "AI",
@@ -18976,7 +18981,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "42:27",
       "isLiveNow": false,
-      "viewCount": 378081,
+      "viewCount": 378331,
       "concurrentViewers": 0,
       "hashtags": [
         "ai",
@@ -19025,7 +19030,7 @@
       "broadcastDate": "2026-12-13",
       "duration": "9:35",
       "isLiveNow": false,
-      "viewCount": 233814,
+      "viewCount": 233982,
       "concurrentViewers": 0,
       "hashtags": [
         "프로야구",
@@ -19097,7 +19102,7 @@
       "broadcastDate": "2026-12-13",
       "duration": "12:03",
       "isLiveNow": false,
-      "viewCount": 259897,
+      "viewCount": 259945,
       "concurrentViewers": 0,
       "hashtags": [
         "코스피",
@@ -19146,7 +19151,7 @@
       "broadcastDate": "2026-12-12",
       "duration": "19:12",
       "isLiveNow": false,
-      "viewCount": 77015,
+      "viewCount": 77018,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -20060,7 +20065,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:43",
       "isLiveNow": false,
-      "viewCount": 13768,
+      "viewCount": 13789,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20110,7 +20115,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:33",
       "isLiveNow": false,
-      "viewCount": 25064,
+      "viewCount": 25098,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20161,7 +20166,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:35",
       "isLiveNow": false,
-      "viewCount": 29536,
+      "viewCount": 29596,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20208,7 +20213,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "21:33",
       "isLiveNow": false,
-      "viewCount": 88110,
+      "viewCount": 88162,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스"
@@ -20244,7 +20249,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:55",
       "isLiveNow": false,
-      "viewCount": 13765,
+      "viewCount": 13760,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20276,7 +20281,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:34",
       "isLiveNow": false,
-      "viewCount": 13301,
+      "viewCount": 13303,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20323,7 +20328,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:38",
       "isLiveNow": false,
-      "viewCount": 16562,
+      "viewCount": 16563,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20363,7 +20368,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:47",
       "isLiveNow": false,
-      "viewCount": 83375,
+      "viewCount": 83396,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20410,7 +20415,7 @@
       "broadcastDate": "2026-12-12",
       "duration": "30:56",
       "isLiveNow": false,
-      "viewCount": 53239,
+      "viewCount": 53245,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20511,7 +20516,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "2:01",
       "isLiveNow": false,
-      "viewCount": 32733,
+      "viewCount": 32736,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스"
@@ -20689,7 +20694,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "1:48",
       "isLiveNow": false,
-      "viewCount": 107147,
+      "viewCount": 107173,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -20788,7 +20793,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "13:49",
       "isLiveNow": false,
-      "viewCount": 28820,
+      "viewCount": 28821,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -21487,7 +21492,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:59",
       "isLiveNow": false,
-      "viewCount": 31538,
+      "viewCount": 31595,
       "concurrentViewers": 0,
       "hashtags": [
         "서용주",
@@ -21527,7 +21532,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "20:11",
       "isLiveNow": false,
-      "viewCount": 64515,
+      "viewCount": 64966,
       "concurrentViewers": 0,
       "hashtags": [
         "한국은행",
@@ -21601,7 +21606,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "30:41",
       "isLiveNow": false,
-      "viewCount": 215087,
+      "viewCount": 215366,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -21633,7 +21638,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "19:19",
       "isLiveNow": false,
-      "viewCount": 146937,
+      "viewCount": 147108,
       "concurrentViewers": 0,
       "hashtags": [
         "서용주",
@@ -21677,7 +21682,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "2:27",
       "isLiveNow": false,
-      "viewCount": 180986,
+      "viewCount": 181347,
       "concurrentViewers": 0,
       "hashtags": [
         "박원석",
@@ -21718,7 +21723,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "25:19",
       "isLiveNow": false,
-      "viewCount": 6603,
+      "viewCount": 6620,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -21750,7 +21755,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "40:06",
       "isLiveNow": false,
-      "viewCount": 94013,
+      "viewCount": 94302,
       "concurrentViewers": 0,
       "hashtags": [
         "트럼프",
@@ -21792,7 +21797,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "23:23",
       "isLiveNow": false,
-      "viewCount": 291520,
+      "viewCount": 291585,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -21823,7 +21828,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "26:37",
       "isLiveNow": false,
-      "viewCount": 202993,
+      "viewCount": 203046,
       "concurrentViewers": 0,
       "hashtags": [
         "박원석",
@@ -21894,7 +21899,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "43:42",
       "isLiveNow": false,
-      "viewCount": 296923,
+      "viewCount": 296977,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -21926,7 +21931,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:57",
       "isLiveNow": false,
-      "viewCount": 168994,
+      "viewCount": 169314,
       "concurrentViewers": 0,
       "hashtags": [
         "뉴스락",
@@ -22050,7 +22055,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "20:56",
       "isLiveNow": false,
-      "viewCount": 272731,
+      "viewCount": 273127,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -22080,7 +22085,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "29:46",
       "isLiveNow": false,
-      "viewCount": 584546,
+      "viewCount": 584624,
       "concurrentViewers": 0,
       "hashtags": [
         "박순봉",
@@ -22157,7 +22162,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:51",
       "isLiveNow": false,
-      "viewCount": 523710,
+      "viewCount": 524835,
       "concurrentViewers": 0,
       "hashtags": [
         "월간",
@@ -22194,7 +22199,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "23:26",
       "isLiveNow": false,
-      "viewCount": 37607,
+      "viewCount": 37627,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -22226,7 +22231,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "30:55",
       "isLiveNow": false,
-      "viewCount": 273370,
+      "viewCount": 273392,
       "concurrentViewers": 0,
       "hashtags": [
         "박순봉",
@@ -22260,7 +22265,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "33:34",
       "isLiveNow": false,
-      "viewCount": 382180,
+      "viewCount": 382559,
       "concurrentViewers": 0,
       "hashtags": [
         "김종인",
@@ -22348,7 +22353,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "2:59",
       "isLiveNow": false,
-      "viewCount": 261226,
+      "viewCount": 261559,
       "concurrentViewers": 0,
       "hashtags": [
         "하헌기",
@@ -22425,7 +22430,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "25:30",
       "isLiveNow": false,
-      "viewCount": 9615,
+      "viewCount": 9616,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -22457,7 +22462,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "24:28",
       "isLiveNow": false,
-      "viewCount": 65960,
+      "viewCount": 65984,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -25494,7 +25499,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "42:11",
       "isLiveNow": false,
-      "viewCount": 472925,
+      "viewCount": 474147,
       "concurrentViewers": 0,
       "hashtags": [
         "윤태곤",
@@ -25532,7 +25537,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "26:12",
       "isLiveNow": false,
-      "viewCount": 4383,
+      "viewCount": 4377,
       "concurrentViewers": 0,
       "hashtags": [
         "성기홍",
@@ -25610,7 +25615,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "42:43",
       "isLiveNow": false,
-      "viewCount": 238643,
+      "viewCount": 238680,
       "concurrentViewers": 0,
       "hashtags": [
         "서정욱",
@@ -25647,7 +25652,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "18:04",
       "isLiveNow": false,
-      "viewCount": 47143,
+      "viewCount": 47178,
       "concurrentViewers": 0,
       "hashtags": [
         "윤상현",
@@ -26258,7 +26263,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "24:25",
       "isLiveNow": false,
-      "viewCount": 275820,
+      "viewCount": 277980,
       "concurrentViewers": 0,
       "hashtags": [
         "김종혁",
@@ -26301,7 +26306,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "24:51",
       "isLiveNow": false,
-      "viewCount": 66857,
+      "viewCount": 66899,
       "concurrentViewers": 0,
       "hashtags": [
         "김종혁",
@@ -26344,7 +26349,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "23:51",
       "isLiveNow": false,
-      "viewCount": 65119,
+      "viewCount": 65292,
       "concurrentViewers": 0,
       "hashtags": [
         "김종혁",
@@ -26435,7 +26440,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "19:03",
       "isLiveNow": false,
-      "viewCount": 113909,
+      "viewCount": 113994,
       "concurrentViewers": 0,
       "hashtags": [
         "노영희",
@@ -28002,7 +28007,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "29:38",
       "isLiveNow": false,
-      "viewCount": 13130,
+      "viewCount": 13139,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -28044,7 +28049,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "18:59",
       "isLiveNow": false,
-      "viewCount": 23157,
+      "viewCount": 23377,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -28225,7 +28230,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "28:30",
       "isLiveNow": false,
-      "viewCount": 7506,
+      "viewCount": 7508,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -29489,7 +29494,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:45",
       "isLiveNow": false,
-      "viewCount": 1182943,
+      "viewCount": 1194656,
       "concurrentViewers": 0,
       "hashtags": [
         "대법원장",
@@ -29524,7 +29529,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "41:11",
       "isLiveNow": false,
-      "viewCount": 757629,
+      "viewCount": 761915,
       "concurrentViewers": 0,
       "hashtags": [
         "미국",
@@ -29559,7 +29564,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "40:42",
       "isLiveNow": false,
-      "viewCount": 370511,
+      "viewCount": 370697,
       "concurrentViewers": 0,
       "hashtags": [
         "췌장암",
@@ -29609,7 +29614,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "41:55",
       "isLiveNow": false,
-      "viewCount": 452878,
+      "viewCount": 452962,
       "concurrentViewers": 0,
       "hashtags": [
         "G20",
@@ -29659,7 +29664,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "37:03",
       "isLiveNow": false,
-      "viewCount": 365820,
+      "viewCount": 365898,
       "concurrentViewers": 0,
       "hashtags": [
         "격투기",
@@ -29697,7 +29702,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "40:06",
       "isLiveNow": false,
-      "viewCount": 459116,
+      "viewCount": 459129,
       "concurrentViewers": 0,
       "hashtags": [
         "G20",
@@ -29743,7 +29748,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "27:13",
       "isLiveNow": false,
-      "viewCount": 287479,
+      "viewCount": 287535,
       "concurrentViewers": 0,
       "hashtags": [
         "문무",
@@ -29781,7 +29786,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:31",
       "isLiveNow": false,
-      "viewCount": 1027119,
+      "viewCount": 1027738,
       "concurrentViewers": 0,
       "hashtags": [
         "황희두",
@@ -29858,7 +29863,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "43:57",
       "isLiveNow": false,
-      "viewCount": 630385,
+      "viewCount": 630508,
       "concurrentViewers": 0,
       "hashtags": [
         "역사",
@@ -29900,7 +29905,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:39",
       "isLiveNow": false,
-      "viewCount": 266187,
+      "viewCount": 266241,
       "concurrentViewers": 0,
       "hashtags": [
         "삼성라이온즈",
@@ -29949,7 +29954,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "36:18",
       "isLiveNow": false,
-      "viewCount": 241190,
+      "viewCount": 241207,
       "concurrentViewers": 0,
       "hashtags": [
         "부동산",
@@ -30003,7 +30008,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "32:02",
       "isLiveNow": false,
-      "viewCount": 1347419,
+      "viewCount": 1347673,
       "concurrentViewers": 0,
       "hashtags": [
         "AI",
@@ -30079,7 +30084,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "1:34",
       "isLiveNow": false,
-      "viewCount": 475961,
+      "viewCount": 476022,
       "concurrentViewers": 0,
       "hashtags": [
         "주진우",
@@ -30133,7 +30138,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "1:35",
       "isLiveNow": false,
-      "viewCount": 830476,
+      "viewCount": 830644,
       "concurrentViewers": 0,
       "hashtags": [
         "김우리",
@@ -31370,7 +31375,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "44:13",
       "isLiveNow": false,
-      "viewCount": 21865,
+      "viewCount": 22016,
       "concurrentViewers": 0,
       "hashtags": [
         "질문하는기자들",
@@ -31401,7 +31406,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "15:30",
       "isLiveNow": false,
-      "viewCount": 52275,
+      "viewCount": 52462,
       "concurrentViewers": 0,
       "hashtags": [
         "질문하는기자들",
@@ -31474,7 +31479,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "19:41",
       "isLiveNow": false,
-      "viewCount": 22951,
+      "viewCount": 22973,
       "concurrentViewers": 0,
       "hashtags": [
         "한미회담",
@@ -31915,7 +31920,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "10:38",
       "isLiveNow": false,
-      "viewCount": 16964,
+      "viewCount": 16992,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -31995,7 +32000,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "17:59",
       "isLiveNow": false,
-      "viewCount": 419317,
+      "viewCount": 419536,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -32035,7 +32040,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "19:35",
       "isLiveNow": false,
-      "viewCount": 16291,
+      "viewCount": 16295,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -32115,7 +32120,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "25:56",
       "isLiveNow": false,
-      "viewCount": 70546,
+      "viewCount": 70589,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -32275,7 +32280,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "31:11",
       "isLiveNow": false,
-      "viewCount": 13533,
+      "viewCount": 13534,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -32315,7 +32320,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "17:59",
       "isLiveNow": false,
-      "viewCount": 84484,
+      "viewCount": 84509,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -32631,7 +32636,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "19:36",
       "isLiveNow": false,
-      "viewCount": 185935,
+      "viewCount": 186028,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -32671,7 +32676,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "18:00",
       "isLiveNow": false,
-      "viewCount": 226318,
+      "viewCount": 226390,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -33506,7 +33511,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:35",
       "isLiveNow": false,
-      "viewCount": 88081,
+      "viewCount": 88384,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -33557,7 +33562,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "24:22",
       "isLiveNow": false,
-      "viewCount": 8534,
+      "viewCount": 8602,
       "concurrentViewers": 0,
       "hashtags": [
         "오태석",
@@ -33608,7 +33613,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "15:00",
       "isLiveNow": false,
-      "viewCount": 208874,
+      "viewCount": 209061,
       "concurrentViewers": 0,
       "hashtags": [
         "김정철",
@@ -33656,7 +33661,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "33:11",
       "isLiveNow": false,
-      "viewCount": 151458,
+      "viewCount": 151596,
       "concurrentViewers": 0,
       "hashtags": [
         "김정철",
@@ -33707,7 +33712,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:42",
       "isLiveNow": false,
-      "viewCount": 385914,
+      "viewCount": 388113,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -33758,7 +33763,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "2:09",
       "isLiveNow": false,
-      "viewCount": 181822,
+      "viewCount": 182526,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -33809,7 +33814,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "23:56",
       "isLiveNow": false,
-      "viewCount": 250990,
+      "viewCount": 251196,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -33858,7 +33863,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "31:33",
       "isLiveNow": false,
-      "viewCount": 245473,
+      "viewCount": 245512,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -33909,7 +33914,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "19:18",
       "isLiveNow": false,
-      "viewCount": 206963,
+      "viewCount": 207055,
       "concurrentViewers": 0,
       "hashtags": [
         "김영우",
@@ -33960,7 +33965,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "19:21",
       "isLiveNow": false,
-      "viewCount": 88035,
+      "viewCount": 88070,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -34062,7 +34067,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "29:36",
       "isLiveNow": false,
-      "viewCount": 228140,
+      "viewCount": 228152,
       "concurrentViewers": 0,
       "hashtags": [
         "서정욱",
@@ -34113,7 +34118,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "2:24",
       "isLiveNow": false,
-      "viewCount": 128299,
+      "viewCount": 128548,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -34317,7 +34322,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "24:05",
       "isLiveNow": false,
-      "viewCount": 421990,
+      "viewCount": 422050,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -36764,7 +36769,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "43:31",
       "isLiveNow": false,
-      "viewCount": 160455,
+      "viewCount": 162338,
       "concurrentViewers": 0,
       "hashtags": [
         "일본",
@@ -36808,7 +36813,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "28:08",
       "isLiveNow": false,
-      "viewCount": 42602,
+      "viewCount": 42633,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -36848,7 +36853,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "23:58",
       "isLiveNow": false,
-      "viewCount": 37268,
+      "viewCount": 37318,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -36888,7 +36893,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:31",
       "isLiveNow": false,
-      "viewCount": 399309,
+      "viewCount": 400761,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -36939,7 +36944,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "2:13",
       "isLiveNow": false,
-      "viewCount": 236826,
+      "viewCount": 239795,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -36990,7 +36995,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "25:18",
       "isLiveNow": false,
-      "viewCount": 31771,
+      "viewCount": 31927,
       "concurrentViewers": 0,
       "hashtags": [
         "박주민",
@@ -37041,7 +37046,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "22:58",
       "isLiveNow": false,
-      "viewCount": 134975,
+      "viewCount": 135567,
       "concurrentViewers": 0,
       "hashtags": [
         "학생총회",
@@ -37090,7 +37095,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "24:19",
       "isLiveNow": false,
-      "viewCount": 458304,
+      "viewCount": 459581,
       "concurrentViewers": 0,
       "hashtags": [
         "장동혁",
@@ -37184,7 +37189,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "18:43",
       "isLiveNow": false,
-      "viewCount": 27085,
+      "viewCount": 27160,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -37224,7 +37229,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "19:23",
       "isLiveNow": false,
-      "viewCount": 18609,
+      "viewCount": 18640,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -37315,7 +37320,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "43:29",
       "isLiveNow": false,
-      "viewCount": 30904,
+      "viewCount": 30968,
       "concurrentViewers": 0,
       "hashtags": [
         "시국선언",
@@ -37369,7 +37374,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:41",
       "isLiveNow": false,
-      "viewCount": 41837,
+      "viewCount": 41990,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -37420,7 +37425,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:39:14",
       "isLiveNow": false,
-      "viewCount": 196930,
+      "viewCount": 197184,
       "concurrentViewers": 0,
       "hashtags": [
         "월간이유불문",
@@ -37459,7 +37464,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:30:16",
       "isLiveNow": false,
-      "viewCount": 141127,
+      "viewCount": 141470,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -37513,7 +37518,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "3:15:52",
       "isLiveNow": false,
-      "viewCount": 1094740,
+      "viewCount": 1097291,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -37533,7 +37538,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:47:43",
       "isLiveNow": false,
-      "viewCount": 108577,
+      "viewCount": 108847,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -37580,7 +37585,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:28:45",
       "isLiveNow": false,
-      "viewCount": 203444,
+      "viewCount": 204476,
       "concurrentViewers": 0,
       "hashtags": [
         "이언주",
@@ -37675,7 +37680,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:27:39",
       "isLiveNow": false,
-      "viewCount": 24436,
+      "viewCount": 24505,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -37775,7 +37780,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "5:35",
       "isLiveNow": false,
-      "viewCount": 4745,
+      "viewCount": 4874,
       "concurrentViewers": 0,
       "hashtags": [
         "그냥드림",
@@ -37819,7 +37824,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "15:59",
       "isLiveNow": false,
-      "viewCount": 8286,
+      "viewCount": 8327,
       "concurrentViewers": 0,
       "hashtags": [
         "박성준",
@@ -37863,7 +37868,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "17:39",
       "isLiveNow": false,
-      "viewCount": 13550,
+      "viewCount": 13596,
       "concurrentViewers": 0,
       "hashtags": [
         "김민석",
@@ -37907,7 +37912,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "27:23",
       "isLiveNow": false,
-      "viewCount": 69118,
+      "viewCount": 69206,
       "concurrentViewers": 0,
       "hashtags": [
         "김도형",
@@ -37946,7 +37951,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "22:47",
       "isLiveNow": false,
-      "viewCount": 31069,
+      "viewCount": 31214,
       "concurrentViewers": 0,
       "hashtags": [
         "이기인",
@@ -37993,7 +37998,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "13:31",
       "isLiveNow": false,
-      "viewCount": 10862,
+      "viewCount": 10864,
       "concurrentViewers": 0,
       "hashtags": [
         "정윤경",
@@ -38234,7 +38239,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "19:45",
       "isLiveNow": false,
-      "viewCount": 17285,
+      "viewCount": 17557,
       "concurrentViewers": 0,
       "hashtags": [
         "오찬호",
@@ -38335,7 +38340,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "30:49",
       "isLiveNow": false,
-      "viewCount": 162618,
+      "viewCount": 162844,
       "concurrentViewers": 0,
       "hashtags": [
         "하헌기",
@@ -38375,7 +38380,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "28:42",
       "isLiveNow": false,
-      "viewCount": 312359,
+      "viewCount": 317499,
       "concurrentViewers": 0,
       "hashtags": [
         "임재성",
@@ -38419,7 +38424,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "29:40",
       "isLiveNow": false,
-      "viewCount": 111842,
+      "viewCount": 114872,
       "concurrentViewers": 0,
       "hashtags": [
         "곽우신",
@@ -38467,7 +38472,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "25:15",
       "isLiveNow": false,
-      "viewCount": 15151,
+      "viewCount": 15473,
       "concurrentViewers": 0,
       "hashtags": [
         "경제쇼",
@@ -38521,7 +38526,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:55:15",
       "isLiveNow": false,
-      "viewCount": 375484,
+      "viewCount": 376459,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -38570,7 +38575,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "19:37",
       "isLiveNow": false,
-      "viewCount": 146519,
+      "viewCount": 147007,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -38600,7 +38605,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "24:56",
       "isLiveNow": false,
-      "viewCount": 98129,
+      "viewCount": 98755,
       "concurrentViewers": 0,
       "hashtags": [
         "이재오",
@@ -38644,7 +38649,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "21:14",
       "isLiveNow": false,
-      "viewCount": 145760,
+      "viewCount": 147885,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -38676,7 +38681,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:17:14",
       "isLiveNow": false,
-      "viewCount": 93000,
+      "viewCount": 93522,
       "concurrentViewers": 0,
       "hashtags": [
         "강성필",
@@ -38714,7 +38719,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "43:10",
       "isLiveNow": false,
-      "viewCount": 292409,
+      "viewCount": 294281,
       "concurrentViewers": 0,
       "hashtags": [
         "강찬호",
@@ -38752,7 +38757,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "17:25",
       "isLiveNow": false,
-      "viewCount": 103204,
+      "viewCount": 103813,
       "concurrentViewers": 0,
       "hashtags": [
         "김성태",
@@ -38790,7 +38795,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "21:38",
       "isLiveNow": false,
-      "viewCount": 69673,
+      "viewCount": 71342,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -38837,7 +38842,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "45:10",
       "isLiveNow": false,
-      "viewCount": 43825,
+      "viewCount": 43899,
       "concurrentViewers": 0,
       "hashtags": [
         "박충희",
@@ -38929,7 +38934,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:59",
       "isLiveNow": false,
-      "viewCount": 15185,
+      "viewCount": 15264,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -38966,7 +38971,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:14",
       "isLiveNow": false,
-      "viewCount": 10579,
+      "viewCount": 10777,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -39006,7 +39011,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "30:00",
       "isLiveNow": false,
-      "viewCount": 19273,
+      "viewCount": 19766,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -39053,7 +39058,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:16:46",
       "isLiveNow": false,
-      "viewCount": 57591,
+      "viewCount": 57905,
       "concurrentViewers": 0,
       "hashtags": [
         "장예찬",
@@ -39089,7 +39094,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:16:26",
       "isLiveNow": false,
-      "viewCount": 934951,
+      "viewCount": 940937,
       "concurrentViewers": 0,
       "hashtags": [
         "팟빵"
@@ -39123,7 +39128,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:17:56",
       "isLiveNow": false,
-      "viewCount": 174917,
+      "viewCount": 175637,
       "concurrentViewers": 0,
       "hashtags": [
         "김민석",
@@ -39176,7 +39181,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "10:56",
       "isLiveNow": false,
-      "viewCount": 23068,
+      "viewCount": 23174,
       "concurrentViewers": 0,
       "hashtags": [
         "박충희",
@@ -39228,7 +39233,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "9:57",
       "isLiveNow": false,
-      "viewCount": 16011,
+      "viewCount": 16168,
       "concurrentViewers": 0,
       "hashtags": [
         "박충희",
@@ -39280,7 +39285,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "18:40",
       "isLiveNow": false,
-      "viewCount": 16870,
+      "viewCount": 16998,
       "concurrentViewers": 0,
       "hashtags": [
         "박충희",
@@ -39332,7 +39337,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:11:40",
       "isLiveNow": false,
-      "viewCount": 9029,
+      "viewCount": 9050,
       "concurrentViewers": 0,
       "hashtags": [
         "허준영",
@@ -39368,7 +39373,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:07",
       "isLiveNow": false,
-      "viewCount": 15378,
+      "viewCount": 15577,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -39417,7 +39422,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:17",
       "isLiveNow": false,
-      "viewCount": 13449,
+      "viewCount": 13606,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -39454,7 +39459,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:48",
       "isLiveNow": false,
-      "viewCount": 19577,
+      "viewCount": 19886,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -39495,7 +39500,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 98898,
+      "viewCount": 99044,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -39549,7 +39554,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "22:54",
       "isLiveNow": false,
-      "viewCount": 5523,
+      "viewCount": 5596,
       "concurrentViewers": 0,
       "hashtags": [
         "정청래",
@@ -39603,7 +39608,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "38:16",
       "isLiveNow": false,
-      "viewCount": 524504,
+      "viewCount": 544128,
       "concurrentViewers": 0,
       "hashtags": [
         "자영업",
@@ -39653,7 +39658,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "10:37",
       "isLiveNow": false,
-      "viewCount": 7956,
+      "viewCount": 8279,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -39685,7 +39690,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:15:14",
       "isLiveNow": false,
-      "viewCount": 129891,
+      "viewCount": 130209,
       "concurrentViewers": 0,
       "hashtags": [
         "조희대",
@@ -39730,7 +39735,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:03:21",
       "isLiveNow": false,
-      "viewCount": 84682,
+      "viewCount": 87005,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -39775,7 +39780,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:49",
       "isLiveNow": false,
-      "viewCount": 19259,
+      "viewCount": 19494,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -39826,7 +39831,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "25:42",
       "isLiveNow": false,
-      "viewCount": 60487,
+      "viewCount": 62592,
       "concurrentViewers": 0,
       "hashtags": [
         "한동훈",
@@ -39864,7 +39869,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "25:48",
       "isLiveNow": false,
-      "viewCount": 292344,
+      "viewCount": 297384,
       "concurrentViewers": 0,
       "hashtags": [
         "최민희",
@@ -39915,7 +39920,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:31",
       "isLiveNow": false,
-      "viewCount": 17570,
+      "viewCount": 17881,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -39966,7 +39971,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "20:06",
       "isLiveNow": false,
-      "viewCount": 118031,
+      "viewCount": 119544,
       "concurrentViewers": 0,
       "hashtags": [
         "대학생",
@@ -40017,7 +40022,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "28:25",
       "isLiveNow": false,
-      "viewCount": 34167,
+      "viewCount": 35324,
       "concurrentViewers": 0,
       "hashtags": [
         "한국은행",
@@ -40068,7 +40073,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:43",
       "isLiveNow": false,
-      "viewCount": 59793,
+      "viewCount": 60732,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -40112,7 +40117,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "18:40",
       "isLiveNow": false,
-      "viewCount": 22387,
+      "viewCount": 22812,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -40152,7 +40157,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "19:15",
       "isLiveNow": false,
-      "viewCount": 99981,
+      "viewCount": 104792,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -40192,7 +40197,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "17:56",
       "isLiveNow": false,
-      "viewCount": 113376,
+      "viewCount": 115671,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -40232,7 +40237,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "34:13",
       "isLiveNow": false,
-      "viewCount": 28588,
+      "viewCount": 29052,
       "concurrentViewers": 0,
       "hashtags": [
         "선거",
@@ -40272,7 +40277,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:42",
       "isLiveNow": false,
-      "viewCount": 42458,
+      "viewCount": 45065,
       "concurrentViewers": 0,
       "hashtags": [
         "정옥임",
@@ -40323,7 +40328,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:36",
       "isLiveNow": false,
-      "viewCount": 29897,
+      "viewCount": 30533,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스",
@@ -40367,7 +40372,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "42:43",
       "isLiveNow": false,
-      "viewCount": 21464,
+      "viewCount": 22666,
       "concurrentViewers": 0,
       "hashtags": [
         "헬마우스"
@@ -40403,7 +40408,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "3:23:32",
       "isLiveNow": false,
-      "viewCount": 846744,
+      "viewCount": 908203,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -40424,7 +40429,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:41:59",
       "isLiveNow": false,
-      "viewCount": 183458,
+      "viewCount": 188343,
       "concurrentViewers": 0,
       "hashtags": [
         "여의도사자후",
@@ -40464,7 +40469,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:49:15",
       "isLiveNow": false,
-      "viewCount": 74932,
+      "viewCount": 78170,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -40511,7 +40516,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:30:17",
       "isLiveNow": false,
-      "viewCount": 171825,
+      "viewCount": 176169,
       "concurrentViewers": 0,
       "hashtags": [
         "대학생",
@@ -40554,7 +40559,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:29:40",
       "isLiveNow": false,
-      "viewCount": 25510,
+      "viewCount": 27135,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -40600,7 +40605,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:58:36",
       "isLiveNow": false,
-      "viewCount": 4975,
+      "viewCount": 4981,
       "concurrentViewers": 0,
       "hashtags": [
         "신성원의오늘세계는",
@@ -40652,7 +40657,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:14:26",
       "isLiveNow": false,
-      "viewCount": 103659,
+      "viewCount": 107155,
       "concurrentViewers": 0,
       "hashtags": [
         "open",
@@ -40706,7 +40711,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:39:21",
       "isLiveNow": false,
-      "viewCount": 5995,
+      "viewCount": 6248,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -40760,7 +40765,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "15:32",
       "isLiveNow": false,
-      "viewCount": 9156,
+      "viewCount": 10180,
       "concurrentViewers": 0,
       "hashtags": [
         "윤건영",
@@ -40804,7 +40809,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "16:50",
       "isLiveNow": false,
-      "viewCount": 11608,
+      "viewCount": 13268,
       "concurrentViewers": 0,
       "hashtags": [
         "대학생",
@@ -40848,7 +40853,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "27:12",
       "isLiveNow": false,
-      "viewCount": 25610,
+      "viewCount": 28051,
       "concurrentViewers": 0,
       "hashtags": [
         "김형래",
@@ -40884,7 +40889,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "23:51",
       "isLiveNow": false,
-      "viewCount": 9173,
+      "viewCount": 11268,
       "concurrentViewers": 0,
       "hashtags": [
         "조경태",
@@ -40931,7 +40936,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "21:07",
       "isLiveNow": false,
-      "viewCount": 9285,
+      "viewCount": 10351,
       "concurrentViewers": 0,
       "hashtags": [
         "경제쇼",
@@ -40985,7 +40990,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "9:16",
       "isLiveNow": false,
-      "viewCount": 429,
+      "viewCount": 452,
       "concurrentViewers": 0,
       "hashtags": [
         "경제쇼",
@@ -41039,7 +41044,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "27:57",
       "isLiveNow": false,
-      "viewCount": 99025,
+      "viewCount": 122418,
       "concurrentViewers": 0,
       "hashtags": [
         "전남대",
@@ -41073,7 +41078,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "11:15",
       "isLiveNow": false,
-      "viewCount": 9127,
+      "viewCount": 11704,
       "concurrentViewers": 0,
       "hashtags": [
         "금감원",
@@ -41115,7 +41120,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "5:36",
       "isLiveNow": false,
-      "viewCount": 2474,
+      "viewCount": 2848,
       "concurrentViewers": 0,
       "hashtags": [
         "AI",
@@ -41159,7 +41164,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "25:45",
       "isLiveNow": false,
-      "viewCount": 37175,
+      "viewCount": 48920,
       "concurrentViewers": 0,
       "hashtags": [
         "강찬호",
@@ -41207,7 +41212,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "14:35",
       "isLiveNow": false,
-      "viewCount": 3771,
+      "viewCount": 4086,
       "concurrentViewers": 0,
       "hashtags": [
         "신현주",
@@ -41254,7 +41259,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "28:01",
       "isLiveNow": false,
-      "viewCount": 5276,
+      "viewCount": 6121,
       "concurrentViewers": 0,
       "hashtags": [
         "경제쇼",
@@ -41308,7 +41313,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:01:35",
       "isLiveNow": false,
-      "viewCount": 112263,
+      "viewCount": 133339,
       "concurrentViewers": 0,
       "hashtags": [
         "본방불가",
@@ -41348,7 +41353,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "22:11",
       "isLiveNow": false,
-      "viewCount": 24213,
+      "viewCount": 39407,
       "concurrentViewers": 0,
       "hashtags": [
         "주호영",
@@ -41392,7 +41397,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "29:09",
       "isLiveNow": false,
-      "viewCount": 24448,
+      "viewCount": 49762,
       "concurrentViewers": 0,
       "hashtags": [
         "우석진",
@@ -41431,7 +41436,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "12:55",
       "isLiveNow": false,
-      "viewCount": 3434,
+      "viewCount": 5577,
       "concurrentViewers": 0,
       "hashtags": [
         "공공기관",
@@ -41473,7 +41478,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "23:55",
       "isLiveNow": false,
-      "viewCount": 55523,
+      "viewCount": 89353,
       "concurrentViewers": 0,
       "hashtags": [
         "강찬호",
@@ -41521,7 +41526,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "25:10",
       "isLiveNow": false,
-      "viewCount": 2073,
+      "viewCount": 2210,
       "concurrentViewers": 0,
       "hashtags": [
         "경제쇼",
@@ -41575,7 +41580,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:24:25",
       "isLiveNow": false,
-      "viewCount": 9742,
+      "viewCount": 39401,
       "concurrentViewers": 0,
       "hashtags": [
         "이재명",
@@ -41627,10 +41632,10 @@
       "videoType": "full",
       "title": "5년짜리 정부가! 이제 전쟁!...한은노조 전면전 선포 │2026.12.24 Ep.806 LIVE🔴",
       "broadcastDate": "2026-12-24",
-      "duration": "LIVE",
-      "isLiveNow": true,
-      "viewCount": 40042,
-      "concurrentViewers": 23741,
+      "duration": "3:04:22",
+      "isLiveNow": false,
+      "viewCount": 110680,
+      "concurrentViewers": 0,
       "hashtags": [
         "조희대",
         "장동혁",
@@ -41678,7 +41683,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "16:18",
       "isLiveNow": false,
-      "viewCount": 6812,
+      "viewCount": 13462,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -41710,7 +41715,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "29:56",
       "isLiveNow": false,
-      "viewCount": 66136,
+      "viewCount": 114887,
       "concurrentViewers": 0,
       "hashtags": [],
       "ytTags": [],
@@ -41742,7 +41747,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "43:10",
       "isLiveNow": false,
-      "viewCount": 16989,
+      "viewCount": 56851,
       "concurrentViewers": 0,
       "hashtags": [
         "박원석",
@@ -41781,7 +41786,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:33",
       "isLiveNow": false,
-      "viewCount": 1688,
+      "viewCount": 2145,
       "concurrentViewers": 0,
       "hashtags": [
         "진종오"
@@ -41815,7 +41820,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:16:45",
       "isLiveNow": false,
-      "viewCount": 16344,
+      "viewCount": 43767,
       "concurrentViewers": 0,
       "hashtags": [
         "김완",
@@ -41853,7 +41858,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "17:56",
       "isLiveNow": false,
-      "viewCount": 8666,
+      "viewCount": 13212,
       "concurrentViewers": 0,
       "hashtags": [
         "김영진",
@@ -41890,7 +41895,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "23:44",
       "isLiveNow": false,
-      "viewCount": 460,
+      "viewCount": 1511,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -41932,7 +41937,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "20:42",
       "isLiveNow": false,
-      "viewCount": 76,
+      "viewCount": 358,
       "concurrentViewers": 0,
       "hashtags": [
         "BBS불교방송",
@@ -41973,10 +41978,10 @@
       "videoType": "full",
       "title": "[LIVE🔴](현근택X정광재) 신촌서 국회까지.. 대학생들 ‘조희대 탄핵 규탄’ / 헌재, 재판소원 첫 인용 / 배현진 징계 무효 소송 1심 승소 261224 뉴스바사삭 MBC",
       "broadcastDate": "2026-12-24",
-      "duration": "LIVE",
-      "isLiveNow": true,
-      "viewCount": 1539,
-      "concurrentViewers": 821,
+      "duration": "58:44",
+      "isLiveNow": false,
+      "viewCount": 4798,
+      "concurrentViewers": 0,
       "hashtags": [
         "박충희",
         "현근택",
@@ -42028,7 +42033,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "2:14",
       "isLiveNow": false,
-      "viewCount": 3762,
+      "viewCount": 9544,
       "concurrentViewers": 0,
       "hashtags": [
         "박순봉",
@@ -42053,6 +42058,218 @@
         "아래",
         "링크",
         "확인하세요"
+      ]
+    },
+    "GnE1_ZEC6o0": {
+      "videoId": "GnE1_ZEC6o0",
+      "channelKey": "cbs-asklive",
+      "channelName": "이정주의 질문하는 기자",
+      "broadcaster": "CBS 노컷 유튜브",
+      "slot": "noon",
+      "videoType": "full",
+      "title": "[LIVE]🔴전남대도 탄핵 규탄/조희대측, 증인채택에 반대/민주당내 탄핵철회론 논란/한동훈 가처분 심문에 장동혁 등판(이정주,강성필,정구승)[질문하는 기자 261224]",
+      "broadcastDate": "2026-12-24",
+      "duration": "LIVE",
+      "isLiveNow": true,
+      "viewCount": 4387,
+      "concurrentViewers": 5040,
+      "hashtags": [
+        "강성필",
+        "정구승",
+        "조희대",
+        "대학가시국선언",
+        "김민석",
+        "한동훈",
+        "장동혁"
+      ],
+      "ytTags": [],
+      "keywords": [
+        "전남대",
+        "탄핵",
+        "규탄",
+        "조희대측",
+        "증인채택",
+        "반대",
+        "민주당내",
+        "탄핵철회론",
+        "한동훈",
+        "가처분",
+        "심문",
+        "장동혁",
+        "등판",
+        "조희대"
+      ]
+    },
+    "kwJqlHrR6-s": {
+      "videoId": "kwJqlHrR6-s",
+      "channelKey": "mbc-focus",
+      "channelName": "김종배의 시선집중",
+      "broadcaster": "MBC 표준FM",
+      "slot": "morning",
+      "videoType": "clip",
+      "title": "[시선집중] 중산층 힘들다는 조선일보... 종부세로 재산 역산해보니",
+      "broadcastDate": "2026-12-24",
+      "duration": "2:57",
+      "isLiveNow": false,
+      "viewCount": 3874,
+      "concurrentViewers": 0,
+      "hashtags": [
+        "선거",
+        "mbc라디오시사",
+        "엠비씨라디오",
+        "A43211G"
+      ],
+      "ytTags": [
+        "선거",
+        "A43211G"
+      ],
+      "keywords": [
+        "중산층",
+        "힘들다",
+        "종부세",
+        "재산",
+        "역산해보니",
+        "선거",
+        "A43211G",
+        "분에",
+        "만나요"
+      ]
+    },
+    "uUkMt8DN6Y4": {
+      "videoId": "uUkMt8DN6Y4",
+      "channelKey": "mbc-focus",
+      "channelName": "김종배의 시선집중",
+      "broadcaster": "MBC 표준FM",
+      "slot": "morning",
+      "videoType": "clip",
+      "title": "[시선집중] 한국은행 세종 이전, 가장 큰 문제는?",
+      "broadcastDate": "2026-12-24",
+      "duration": "1:55",
+      "isLiveNow": false,
+      "viewCount": 3958,
+      "concurrentViewers": 0,
+      "hashtags": [
+        "선거",
+        "mbc라디오시사",
+        "엠비씨라디오",
+        "A43211G"
+      ],
+      "ytTags": [
+        "선거",
+        "A43211G"
+      ],
+      "keywords": [
+        "한국은행",
+        "세종",
+        "가장",
+        "선거",
+        "A43211G",
+        "분에",
+        "만나요"
+      ]
+    },
+    "usNfYNVqL4A": {
+      "videoId": "usNfYNVqL4A",
+      "channelKey": "mbc-focus",
+      "channelName": "김종배의 시선집중",
+      "broadcaster": "MBC 표준FM",
+      "slot": "morning",
+      "videoType": "clip",
+      "title": "[시선집중] 예보 노조 “세종 이전에 직원들 울먹여…돈으로 환산할 수 없는 문제..”",
+      "broadcastDate": "2026-12-24",
+      "duration": "2:14",
+      "isLiveNow": false,
+      "viewCount": 1539,
+      "concurrentViewers": 0,
+      "hashtags": [
+        "선거",
+        "mbc라디오시사",
+        "엠비씨라디오",
+        "A43211G"
+      ],
+      "ytTags": [
+        "선거",
+        "A43211G"
+      ],
+      "keywords": [
+        "예보",
+        "노조",
+        "세종",
+        "직원들",
+        "울먹여",
+        "돈으로",
+        "환산할",
+        "선거",
+        "A43211G",
+        "분에",
+        "만나요"
+      ]
+    },
+    "C2UAJjUHnTU": {
+      "videoId": "C2UAJjUHnTU",
+      "channelKey": "mbc-focus",
+      "channelName": "김종배의 시선집중",
+      "broadcaster": "MBC 표준FM",
+      "slot": "morning",
+      "videoType": "clip",
+      "title": "[시선집중] 27개 기관 지방이전 발표... 세종 시장의 입장은?",
+      "broadcastDate": "2026-12-24",
+      "duration": "2:58",
+      "isLiveNow": false,
+      "viewCount": 3478,
+      "concurrentViewers": 0,
+      "hashtags": [
+        "선거",
+        "mbc라디오시사",
+        "엠비씨라디오",
+        "A43211G"
+      ],
+      "ytTags": [
+        "선거",
+        "A43211G"
+      ],
+      "keywords": [
+        "기관",
+        "지방이전",
+        "세종",
+        "시장",
+        "선거",
+        "A43211G",
+        "분에",
+        "만나요"
+      ]
+    },
+    "a8fe9kHmGLE": {
+      "videoId": "a8fe9kHmGLE",
+      "channelKey": "mbc-focus",
+      "channelName": "김종배의 시선집중",
+      "broadcaster": "MBC 표준FM",
+      "slot": "morning",
+      "videoType": "clip",
+      "title": "[시선집중]  민주당 징계 갈등, 김민석 돌파구는?",
+      "broadcastDate": "2026-12-24",
+      "duration": "1:52",
+      "isLiveNow": false,
+      "viewCount": 1979,
+      "concurrentViewers": 0,
+      "hashtags": [
+        "선거",
+        "mbc라디오시사",
+        "엠비씨라디오",
+        "A43211G"
+      ],
+      "ytTags": [
+        "선거",
+        "A43211G"
+      ],
+      "keywords": [
+        "징계",
+        "김민석",
+        "돌파구",
+        "선거",
+        "A43211G",
+        "분에",
+        "만나요"
       ]
     }
   }
