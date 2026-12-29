@@ -89,29 +89,37 @@ NON_NAME_WORDS = STOPWORDS | {
     "공공정책", "국제정치", "정치외교", "대학원", "막내작가", "더막내작가", "브리퍼", "오피니언즈",
     "청년위원회", "영화공장", "겸손브리핑", "명당데이터랩", "전지적국회시점", "이슈인터뷰", "잠깐만인터뷰",
     "세계일보", "서울신문", "국민일보", "문화일보", "매일경제", "한국경제", "시사저널", "주간조선", "주간경향",
+    "홍익대", "한국외대", "한양대", "성균관대", "서강대", "중앙대", "경희대", "건국대", "동국대", "이화여대",
+    "숙명여대", "부산대", "경북대", "전남대", "충남대", "카이스트", "포스텍", "법무부", "국방부", "외교부",
+    "통일부", "행안부", "기재부", "과기부", "국토부", "복지부", "환경부", "교육부", "고용부", "문체부",
+    "산업부", "해수부", "여가부", "보훈부", "검찰청", "경찰청", "국세청", "관세청", "병무청", "방사청",
+    "대통령실", "국무조정실", "국정원", "금감원", "공정위", "방통위", "인권위", "선관위", "변호단", "대리인단",
+    "성남시", "수원시", "용인시", "고양시", "창원시", "청주시", "천안시", "전주시", "포항시", "음악", "게임",
 }
 
 NON_NAME_SUFFIXES = (
-    "당", "대", "부", "청", "원", "위", "국", "실", "회", "단", "팀", "처", "소", "관",
     "학과", "학부", "대학", "교수", "박사", "의원", "기자", "대표", "위원", "소장", "원장", "장관", "차관",
     "시장", "지사", "작가", "앵커", "주임", "명예", "석좌", "겸임", "객원", "초빙", "특임", "수석", "선임",
     "책임", "상임", "강사", "감독", "국장", "부장", "팀장", "차장", "실장", "처장", "센터", "협회", "연맹",
-    "재단", "포럼", "학회", "브리퍼", "평론", "칼럼", "피디",
+    "재단", "포럼", "학회", "브리퍼", "평론", "칼럼", "피디", "진행", "법인", "정당", "민당", "신당", "보당", "의당",
     "일보", "신문", "방송", "뉴스", "통신", "저널", "타임즈", "매거진", "포스트", "리포트",
     "시사", "정치", "경제", "사회", "문화", "외교", "안보", "토론", "브리핑", "연구소", "위원회", "총회", "선언", "공장", "시점", "인터뷰"
 )
 
-KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카"}
+KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카", "재재", "침착맨", "궤도"}
 
-ROLE_PREFIX_MODS = r"(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|부|조|정|수습|인턴|막내|전|현|신임|前|現)\s*){0,2}"
+ROLE_PREFIX_MODS = r"(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|MZ)\s*){0,2}"
 
 ROLE_WORDS = (
-    r"국회의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|"
-    r"변호사|기자|MZ브리퍼|브리퍼|(?:[가-힣]{0,3})평론가|(?:[가-힣]{0,3})전문가|(?:[가-힣]{0,3})학자|소장|부소장|"
-    r"(?:[가-힣]{0,3})위원장|부위원장|위원|수석대변인|대변인|당대표|원내대표|대표|원장|부원장|박사|막내작가|작가|앵커|피디|PD|"
-    r"특파원|사무총장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|"
-    r"차장|팀장|선임연구원|책임연구원|주임연구원|연구원|연구위원|칼럼니스트|유튜버|방송인|아나운서|감독|강사|의사|약사|회계사|세무사|노무사|"
-    r"판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트"
+    r"국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|"
+    r"명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|"
+    r"변호사|기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|"
+    r"소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|수석대변인|대변인|당대표|원내대표|대표이사|대표|"
+    r"원장|부원장|이사장|본부장|센터장|실장|처장|관장|회장|부회장|박사|막내작가|작가|앵커|피디|PD|"
+    r"특파원|사무총장|사무국장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|"
+    r"차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|"
+    r"영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|"
+    r"최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|개그맨|배우|가수|패널"
 )
 
 NAME_ROLE_RE = re.compile(
@@ -151,7 +159,7 @@ NOISE_LINE_RE = re.compile(
     r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|[♬♪♫🎵🎶]|"
     r"표준\s*FM\s*\d|러브\s*FM\s*\d|FM\s*\d{2,3}\.\d|\d{2,3}\.\d\s*MHz|미니\s*앱|레인보우\s*앱|고릴라\s*앱|콩\s*앱|보이는\s*라디오\s*안내|"
     r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|저녁)\s*\d{1,2}시|"
-    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|제작\s*[:：]|연출\s*[:：]|작가\s*[:：]|기술\s*[:：]|진행\s*[:：]|MC\s*[:：])",
+    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|^(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|MC)\s*[:：])",
     re.IGNORECASE,
 )
 
@@ -247,8 +255,42 @@ def get_video_kst_date(v):
     return dt.strftime("%Y-%m-%d")
 
 
+ROLE_END_RE = re.compile(rf"{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})\s*$")
+ROLE_ANY_RE = re.compile(rf"(?:{ROLE_WORDS})")
+CAST_START_SYMBOL_RE = re.compile(r"^[▷▶►]")
+CAST_LABEL_LINE_RE = re.compile(r"^(?:출연진?|패널|게스트|초대석|전화연결|대담)\s*[:：]\s*(.+)$")
+CAST_ITEM_ROLE_RE = re.compile(
+    rf"^([가-힣]{{2,4}}|[A-Za-z]{{2}}[가-힣]{{2}}|거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도)"
+    rf"(?:\s*\([^)]{{1,20}}\))?"
+    rf"(?:\s+(?:전|현|신임|前|現))?"
+    rf"(?:\s+[가-힣A-Za-z0-9·ㆍ&()\/\-]+){{0,5}}?\s*{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})\s*$"
+)
+INLINE_TRAILING_CAST_RE = re.compile(
+    rf"\s+[-–—]\s+([가-힣]{{2,4}})(?:\s+(?:전|현|신임|前|現))?(?:\s+[가-힣A-Za-z0-9·]+){{0,4}}?\s+{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})\s*$"
+)
+
+TOPIC_CONTENT_SIGNAL_RE = re.compile(
+    r"([?!\"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|"
+    r"과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|"
+    r"계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|"
+    r"경제|부동산|물가|환율|금리|투입|요금|올려야|대전환|흥행|스크린|참여작|풍경|구금|사태|반란|정권교체|공습|알고리즘|위험성|반응은)"
+)
+
+BARE_BRACKET_ONLY_RE = re.compile(r"^[\[\(【<〈][^\]\)】>〉]{1,42}[\]\)】>〉]$")
+SHORT_CORNER_NAME_RE = re.compile(
+    r"^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|Q|GO!?)|"
+    r"JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*)$",
+    re.IGNORECASE,
+)
+LEADING_BRACKET_TAG_RE = re.compile(r"^[\[\(【<〈]([^\]\)】>〉]{1,24})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$")
+
+
 def normalize_person_name(token):
     t = str(token or "").strip()
+    if not t:
+        return ""
+    t = re.sub(r"\([^)]*\)", "", t).strip()
+    t = re.sub(r"^[:：\-–|·•\s]+|[:：\-–|·•\s]+$", "", t).strip()
     if not t:
         return ""
     if t in KNOWN_NICKNAMES:
@@ -284,38 +326,147 @@ def is_valid_person_name(token, host_names=None, allow_two_char=True):
     return True
 
 
-def extract_names_from_chunk(chunk, host_names=None):
-    found = []
-    parts = re.split(r"[·•ㆍ,&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])", chunk)
+def parse_plain_name_list(chunk, host_names=None):
+    parts = [p.strip() for p in re.split(r"[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])", chunk or "") if p.strip()]
+    if not parts:
+        return [], False
+    names = []
+    all_valid = True
     for part in parts:
         p = LEADING_DECOR_RE.sub("", part).strip()
         p = re.sub(r"^[:：\-–|]+\s*", "", p).strip()
         if not p:
             continue
-        m_slash_role = re.match(rf"^([가-힣]{{2,4}})\s*/\s*{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})", p)
-        if m_slash_role:
-            cand = normalize_person_name(m_slash_role.group(1))
-            if is_valid_person_name(cand, host_names, allow_two_char=True):
-                found.append(cand)
-                continue
-        m_plain = re.fullmatch(r"([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2})(?:\s*\([^)]{1,15}\))?", p)
+        m_plain = re.fullmatch(r"([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도)(?:\s*\([^)]{1,18}\))?", p)
         if m_plain:
             cand = normalize_person_name(m_plain.group(1))
-            if is_valid_person_name(cand, host_names):
-                found.append(cand)
+            if is_valid_person_name(cand, host_names, allow_two_char=True):
+                names.append(cand)
                 continue
-        m_role = NAME_ROLE_RE.search(p)
-        if m_role:
-            cand = normalize_person_name(m_role.group(1))
-            if is_valid_person_name(cand, host_names, allow_two_char=False):
-                found.append(cand)
+            elif host_names and cand in host_names:
                 continue
-        m_drole = NAME_DIRECT_ROLE_RE.search(p)
-        if m_drole:
-            cand = normalize_person_name(m_drole.group(1))
+        all_valid = False
+    return names, (all_valid and len(names) > 0)
+
+
+def parse_cast_line(raw_line, host_names=None):
+    """
+    한 줄이 출연진 소개 줄인지 구조적으로 판별하고 (is_cast_line, [출연자 이름...]) 반환.
+    - 뉴스공장 양식: '▷ 김승현 / 김승현의 논제 편집장' -> 왼쪽 '김승현'만 추출, 오른쪽 소속/직함은 절대 재스캔 안 함!
+    - 시선집중 양식: '- 임재성 법무법인 해마루 변호사' -> 맨 앞 이름 '임재성'만 추출!
+    - 정치쇼/뉴스명당 양식: '윤희웅 오피니언즈 대표, 김정현 한국일보 기자, 구민주 시사저널 기자' -> 각 항목 맨 앞 이름만 추출!
+    - 제작진/스태프 단독 줄: '더 막내작가' -> 주제에서 제외하되 이름은 추가 안 함!
+    """
+    raw = str(raw_line or "").strip()
+    if not raw:
+        return False, []
+    started_with_arrow = bool(CAST_START_SYMBOL_RE.match(raw))
+    s = LEADING_DECOR_RE.sub("", raw).strip()
+    s = TIME_PREFIX_RE.sub(r"\2", s).strip()
+    s = re.sub(r"^[:：\-–|]+\s*", "", s).strip()
+    if not s:
+        return False, []
+
+    if re.fullmatch(r"(?:더\s*)?막내\s*작가", s):
+        return True, []
+
+    m_lbl = CAST_LABEL_LINE_RE.match(s)
+    if m_lbl:
+        after = m_lbl.group(1).strip()
+        _, names = parse_cast_line(after, host_names)
+        if not names:
+            names = extract_names_from_bracket_or_label(after, host_names)
+        return True, names
+
+    if "/" in s:
+        left, right = s.split("/", 1)
+        left_s = left.strip()
+        right_s = right.strip()
+        if left_s and right_s and not re.search(r"[?!…⋯]$", right_s):
+            left_names, left_all_valid = parse_plain_name_list(left_s, host_names)
+            if left_all_valid and (started_with_arrow or ROLE_ANY_RE.search(right_s)):
+                return True, left_names
+            if started_with_arrow and host_names and normalize_person_name(left_s) in host_names:
+                return True, []
+
+    if TOPIC_CONTENT_SIGNAL_RE.search(s) and not started_with_arrow:
+        return False, []
+
+    segs = [x.strip() for x in re.split(r"[,&]|\s+및\s+", s) if x.strip()]
+    if segs:
+        extracted = []
+        matched_segs = 0
+        for seg in segs:
+            seg_c = LEADING_DECOR_RE.sub("", seg).strip()
+            seg_c = re.sub(r"^[:：\-–|]+\s*", "", seg_c).strip()
+            if not seg_c:
+                continue
+            if re.fullmatch(r"(?:더\s*)?막내\s*작가", seg_c):
+                matched_segs += 1
+                continue
+            m_item = CAST_ITEM_ROLE_RE.match(seg_c)
+            if m_item:
+                cand = normalize_person_name(m_item.group(1))
+                if is_valid_person_name(cand, host_names, allow_two_char=True):
+                    extracted.append(cand)
+                    matched_segs += 1
+                    continue
+                elif host_names and cand in host_names:
+                    matched_segs += 1
+                    continue
+            sub_names, sub_all_valid = parse_plain_name_list(seg_c, host_names)
+            if sub_all_valid and (started_with_arrow or len(sub_names) >= 2 or len(segs) >= 2):
+                extracted.extend(sub_names)
+                matched_segs += 1
+                continue
+            if "·" in seg_c:
+                dot_parts = [dp.strip() for dp in seg_c.split("·") if dp.strip()]
+                dot_names = []
+                dot_ok = 0
+                for dp in dot_parts:
+                    m_dp = CAST_ITEM_ROLE_RE.match(dp)
+                    if m_dp:
+                        cand = normalize_person_name(m_dp.group(1))
+                        if is_valid_person_name(cand, host_names, allow_two_char=True):
+                            dot_names.append(cand)
+                            dot_ok += 1
+                if dot_ok == len(dot_parts) and dot_ok >= 1:
+                    extracted.extend(dot_names)
+                    matched_segs += 1
+                    continue
+
+        if matched_segs == len(segs) and matched_segs > 0:
+            return True, extracted
+
+    if started_with_arrow:
+        first_tok = s.split()[0] if s.split() else ""
+        cand = normalize_person_name(first_tok)
+        if is_valid_person_name(cand, host_names, allow_two_char=True):
+            return True, [cand]
+
+    return False, []
+
+
+def extract_names_from_bracket_or_label(chunk, host_names=None):
+    found = []
+    parts = re.split(r"[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])", chunk or "")
+    for part in parts:
+        p = LEADING_DECOR_RE.sub("", part).strip()
+        p = re.sub(r"^[:：\-–|]+\s*", "", p).strip()
+        if not p:
+            continue
+        m_plain = re.fullmatch(r"([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도)(?:\s*\([^)]{1,18}\))?", p)
+        if m_plain:
+            cand = normalize_person_name(m_plain.group(1))
             if is_valid_person_name(cand, host_names, allow_two_char=True):
                 found.append(cand)
-                continue
+            continue
+        m_item = CAST_ITEM_ROLE_RE.match(p)
+        if m_item:
+            cand = normalize_person_name(m_item.group(1))
+            if is_valid_person_name(cand, host_names, allow_two_char=True):
+                found.append(cand)
+            continue
     return found
 
 
@@ -329,53 +480,49 @@ def extract_panels(title, desc, host="", channel_name=""):
     if m_ch:
         host_names.add(m_ch.group(1))
 
-    full_text = f"{title or ''}\n{desc or ''}"
     panels = []
     seen = set()
 
-    def add_name(n, allow_two_char=True):
+    def add_name(n):
         cn = normalize_person_name(n)
-        if cn and cn not in seen and is_valid_person_name(cn, host_names, allow_two_char=allow_two_char):
+        if cn and cn not in seen and is_valid_person_name(cn, host_names, allow_two_char=True):
             seen.add(cn)
             panels.append(cn)
 
-    for grp in re.findall(r"[\(\[]([^()\[\]]{2,80})[\)\]]", full_text):
+    # 1순위: 설명글의 구조화된 출연진 줄 (▷ 이름 / 소속·직함, - 이름 소속 직함, 출연: ...)
+    for raw_line in (desc or "").splitlines():
+        if not raw_line.strip() or raw_line.strip().startswith("#") or NOISE_LINE_RE.search(raw_line):
+            continue
+        is_cast, names = parse_cast_line(raw_line, host_names)
+        if is_cast:
+            for n in names:
+                add_name(n)
+            continue
+        m_tail = INLINE_TRAILING_CAST_RE.search(raw_line.strip())
+        if m_tail:
+            add_name(m_tail.group(1))
+        for grp in re.findall(r"\(([^()]{2,60})\)", raw_line):
+            if re.search(r"\d{1,2}:\d{2}", grp):
+                continue
+            for n in extract_names_from_bracket_or_label(grp, host_names):
+                add_name(n)
+
+    # 2순위: 제목의 괄호/대괄호 및 X-체인 출연진
+    title_str = title or ""
+    for grp in re.findall(r"[\(\[]([^()\[\]]{2,90})[\)\]]", title_str):
         if re.search(r"\d{1,2}:\d{2}", grp) or len(grp) <= 2:
             continue
-        for n in extract_names_from_chunk(grp, host_names):
+        for n in extract_names_from_bracket_or_label(grp, host_names):
             add_name(n)
 
-    for line in full_text.splitlines():
-        l = LEADING_DECOR_RE.sub("", line).strip()
-        if not l or l.startswith("#") or NOISE_LINE_RE.search(l):
-            continue
-        l = TIME_PREFIX_RE.sub(r"\2", l).strip()
-        if not l:
-            continue
-        for seg in re.split(r"[,&]", l):
-            seg = seg.strip()
-            if not seg:
-                continue
-            m_s = re.match(rf"^([가-힣]{{2,4}})\s*(?:/\s*)?(?:(?:전|현|신임|前|現)\s+)?(?:[가-힣A-Za-z0-9·()]+\s+){{0,4}}{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})(?![가-힣])", seg)
-            if m_s:
-                add_name(m_s.group(1), allow_two_char=True)
-                continue
-            m_r = NAME_ROLE_RE.search(seg)
-            if m_r:
-                add_name(m_r.group(1), allow_two_char=False)
-            m_dr = NAME_DIRECT_ROLE_RE.search(seg)
-            if m_dr:
-                add_name(m_dr.group(1), allow_two_char=True)
+    for xchain in re.findall(r"(?:[가-힣]{2,4}|거의없다|라이너|기추자|MC장원)(?:\s*[Xx×]\s*(?:[가-힣]{2,4}|거의없다|라이너|기추자|MC장원))+", title_str):
+        for n in extract_names_from_bracket_or_label(xchain, host_names):
+            add_name(n)
 
-        if re.search(r"(출연진?|패널|게스트|인터뷰|초대석|대담)\s*[:：\-]", l):
-            after = re.split(r"(?:출연진?|패널|게스트|인터뷰|초대석|대담)\s*[:：\-]", l, maxsplit=1)[1]
-            for n in extract_names_from_chunk(after, host_names):
-                add_name(n)
-        elif re.search(r"[·X×&]", l) and len(l) <= 100:
-            for n in extract_names_from_chunk(l, host_names):
-                add_name(n)
+    for m_iv in re.finditer(r"(?<![가-힣])([가-힣]{2,4})\s+인터뷰(?![가-힣])", title_str):
+        add_name(m_iv.group(1))
 
-    return panels[:18]
+    return panels[:25]
 
 
 def extract_hashtags(title, desc, api_tags=None, channel_name=""):
@@ -397,11 +544,9 @@ def extract_hashtags(title, desc, api_tags=None, channel_name=""):
             seen.add(tl)
             tags.append(t)
 
-    # 1순위: 유튜브 설명글·제목의 #해시태그
     for m in re.findall(r"#([가-힣A-Za-z0-9_]{2,20})", f"{desc or ''}\n{title or ''}"):
         add_tag(m)
 
-    # 2순위: 설명글 해시태그가 적을 때 유튜브 영상 태그(snippet.tags) 보조 활용
     if len(tags) < 3 and api_tags:
         for t in api_tags:
             clean = re.sub(r"\s+", "", str(t))
@@ -413,51 +558,7 @@ def extract_hashtags(title, desc, api_tags=None, channel_name=""):
     return tags[:8]
 
 
-TOPIC_CONTENT_SIGNAL_RE = re.compile(
-    r"([?!\"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|"
-    r"과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|"
-    r"계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|경제|부동산|물가|환율|금리)"
-)
-
-BARE_BRACKET_ONLY_RE = re.compile(r"^[\[\(【<〈][^\]\)】>〉]{1,36}[\]\)】>〉]$")
-SHORT_CORNER_NAME_RE = re.compile(
-    r"^(?:(?:[가-힣A-Za-z0-9:·\s]{1,18})(?:브리핑|인터뷰\d*|토론|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|Q|GO!?)|"
-    r"JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드)$",
-    re.IGNORECASE,
-)
-CAST_SEG_ROLE_RE = re.compile(
-    rf"(?:{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})|더\s*막내작가|막내작가|MZ브리퍼|브리퍼|진행자|게스트|패널|출연진)\s*$"
-)
-LEADING_BRACKET_TAG_RE = re.compile(r"^[\[\(【<〈]([^\]\)】>〉]{1,22})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$")
-
-
-def is_cast_only_line(s):
-    if not s:
-        return True
-    if TOPIC_CONTENT_SIGNAL_RE.search(s):
-        return False
-    body = re.sub(r"\([^)]{1,24}\)", "", s).strip()
-    body = re.sub(r"^[\[\(【<〈][^\]\)】>〉]{1,22}[\]\)】>〉]\s*[:：\-–|]?\s*", "", body).strip()
-    if not body:
-        return True
-    if re.fullmatch(r"(?:더\s*)?막내\s*작가", body):
-        return True
-    if re.fullmatch(rf"[가-힣]{{2,4}}\s*/\s*(?:[가-힣A-Za-z0-9·\s]{{0,16}})?(?:{ROLE_WORDS})", body):
-        return True
-    segs = [x.strip() for x in re.split(r"[,&·•ㆍ]|(?:\s+및\s+)", body) if x.strip()]
-    if not segs:
-        return True
-    cast_like = 0
-    for seg in segs:
-        seg_clean = re.sub(r"^(?:전|현|신임|前|現)\s+", "", seg).strip()
-        if CAST_SEG_ROLE_RE.search(seg_clean) and len(seg_clean) <= 32:
-            cast_like += 1
-        elif re.fullmatch(r"[가-힣]{2,4}", seg_clean) and seg_clean[0] in KOREAN_SURNAMES:
-            cast_like += 1
-    return cast_like == len(segs)
-
-
-def is_bare_corner_or_meta_line(s, raw_had_circle=False):
+def is_bare_corner_or_meta_line(s, raw_line="", host_names=None):
     if not s or len(s) < 3:
         return True
     if BARE_BRACKET_ONLY_RE.fullmatch(s):
@@ -470,9 +571,11 @@ def is_bare_corner_or_meta_line(s, raw_had_circle=False):
         return True
     if SHORT_CORNER_NAME_RE.fullmatch(s) and not TOPIC_CONTENT_SIGNAL_RE.search(s):
         return True
+    raw_had_circle = bool(re.match(r"^[◎○◈◉●•▪▫▶▷►]", (raw_line or "").strip()))
     if raw_had_circle and len(s) <= 22 and not TOPIC_CONTENT_SIGNAL_RE.search(s):
         return True
-    if is_cast_only_line(s):
+    is_cast, _ = parse_cast_line(raw_line or s, host_names)
+    if is_cast:
         return True
     return False
 
@@ -480,6 +583,15 @@ def is_bare_corner_or_meta_line(s, raw_had_circle=False):
 def parse_description(title, desc, host="", channel_name="", api_tags=None):
     hashtags = extract_hashtags(title, desc, api_tags=api_tags, channel_name=channel_name)
     panels = extract_panels(title, desc, host=host, channel_name=channel_name)
+
+    host_names = set()
+    if host:
+        clean_host = re.sub(r"\([^)]*\)", "", host).strip()
+        if clean_host:
+            host_names.add(clean_host)
+    m_ch = re.match(r"^([가-힣]{2,4})의\s+", channel_name or "")
+    if m_ch:
+        host_names.add(m_ch.group(1))
 
     raw_lines = [l.strip() for l in (desc or "").splitlines()]
     topics = []
@@ -494,7 +606,10 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
         if not line_no_hash or NOISE_LINE_RE.search(line_no_hash):
             continue
 
-        raw_had_circle = bool(re.match(r"^[◎○◈◉●•▪▫▶▷►]", line_no_hash))
+        is_cast, _ = parse_cast_line(line_no_hash, host_names)
+        if is_cast:
+            continue
+
         s = LEADING_DECOR_RE.sub("", line_no_hash).strip()
         if not s or len(s) < 3:
             continue
@@ -524,17 +639,19 @@ def parse_description(title, desc, host="", channel_name="", api_tags=None):
             continue
 
         s = re.sub(r"^[:：\-–|]\s*", "", s).strip()
+
         m_lt = LEADING_BRACKET_TAG_RE.match(s)
         if m_lt:
             rest_after_tag = m_lt.group(2).strip()
-            if rest_after_tag and not is_bare_corner_or_meta_line(rest_after_tag, raw_had_circle=False):
+            if rest_after_tag and not is_bare_corner_or_meta_line(rest_after_tag, raw_line=rest_after_tag, host_names=host_names):
                 s = rest_after_tag
             else:
                 continue
 
-        if is_bare_corner_or_meta_line(s, raw_had_circle=raw_had_circle):
+        if is_bare_corner_or_meta_line(s, raw_line=line_no_hash, host_names=host_names):
             continue
 
+        s = INLINE_TRAILING_CAST_RE.sub("", s).strip()
         s = re.sub(r"^\d{1,2}\.\s*", "", s).strip()
         if not s or len(s) < 5:
             continue
@@ -885,15 +1002,13 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
     if live:
         ch["broadcastDate"] = today_kst
     if len(desc.strip()) >= 10:
-        ch["rawDescription"] = desc.strip()[:2500]
-        if panels:
-            ch["panels"] = panels
+        ch["rawDescription"] = desc.strip()[:5000]
+        ch["panels"] = panels
         if topics:
             ch["topics"] = topics
     elif is_new_episode:
-        ch["rawDescription"] = desc.strip()[:2500]
-        if panels:
-            ch["panels"] = panels
+        ch["rawDescription"] = desc.strip()[:5000]
+        ch["panels"] = panels
         if topics:
             ch["topics"] = topics
     if hashtags:
@@ -1086,134 +1201,6 @@ def is_full_archive_video(v, ch, tier):
     if FULL_TITLE_RE.search(title) and sec >= 1200:
         return True
     return False
-
-
-def discover_rising_channels(existing_channels, vid_cache):
-    """Discover high-performing or rising Korean current-affairs YouTube channels not yet registered.
-    Costs ~202 units total (2 search.list + 1 videos.list + 1 channels.list). Called at most once every 12h.
-    """
-    existing_cids = {c.get("channelId") for c in existing_channels if c.get("channelId")}
-    existing_names = {re.sub(r"\s+", "", c.get("name") or "").lower() for c in existing_channels}
-    published_after = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    queries = [
-        "시사 정치 풀영상 OR 라이브",
-        "정치 시사 토론 분석",
-    ]
-    cand_vids = []
-    seen_vids = set()
-    for q_text in queries:
-        q = urllib.parse.urlencode({
-            "part": "snippet",
-            "type": "video",
-            "q": q_text,
-            "order": "viewCount",
-            "publishedAfter": published_after,
-            "videoDuration": "long",
-            "regionCode": "KR",
-            "relevanceLanguage": "ko",
-            "maxResults": 25,
-            "key": API_KEY,
-        })
-        try:
-            res = api_get(f"https://www.googleapis.com/youtube/v3/search?{q}")
-            for it in res.get("items") or []:
-                vid = (it.get("id") or {}).get("videoId")
-                sn = it.get("snippet") or {}
-                cid = sn.get("channelId") or ""
-                ctitle = re.sub(r"\s+", "", sn.get("channelTitle") or "").lower()
-                if not vid or not cid or vid in seen_vids:
-                    continue
-                if cid in existing_cids or ctitle in existing_names:
-                    continue
-                seen_vids.add(vid)
-                cand_vids.append(vid)
-        except Exception:
-            continue
-
-    if not cand_vids:
-        return []
-
-    vmap = fetch_videos_by_ids(cand_vids[:50], vid_cache)
-    by_channel = {}
-    for vid, v in vmap.items():
-        sn = v.get("snippet") or {}
-        cid = sn.get("channelId") or ""
-        if not cid or cid in existing_cids:
-            continue
-        title = sn.get("title") or ""
-        if EXCLUDE_TITLE_RE.search(title):
-            continue
-        sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-        live = is_live_video(v)
-        if not live and sec < 900:
-            continue
-        vc = int((v.get("statistics") or {}).get("viewCount") or 0)
-        cv = int((v.get("liveStreamingDetails") or {}).get("concurrentViewers") or 0) if live else 0
-        score = max(vc, cv * 20)
-        prev = by_channel.get(cid)
-        if not prev or score > prev["score"]:
-            by_channel[cid] = {
-                "channelId": cid,
-                "channelName": sn.get("channelTitle") or "",
-                "recentVideoId": vid,
-                "recentVideoTitle": title[:120],
-                "recentVideoViews": vc,
-                "isLiveNow": live,
-                "concurrentViewers": cv,
-                "duration": format_duration(sec, live),
-                "publishedDate": get_video_kst_date(v),
-                "score": score,
-            }
-
-    if not by_channel:
-        return []
-
-    cids = list(by_channel.keys())[:50]
-    cq = urllib.parse.urlencode({
-        "part": "snippet,statistics",
-        "id": ",".join(cids),
-        "key": API_KEY,
-    })
-    ch_meta = {}
-    try:
-        cdata = api_get(f"https://www.googleapis.com/youtube/v3/channels?{cq}")
-        for item in cdata.get("items") or []:
-            ch_meta[item["id"]] = item
-    except Exception:
-        pass
-
-    results = []
-    for cid, info in by_channel.items():
-        meta = ch_meta.get(cid) or {}
-        msn = meta.get("snippet") or {}
-        mst = meta.get("statistics") or {}
-        subs = int(mst.get("subscriberCount") or 0)
-        hidden_subs = bool(mst.get("hiddenSubscriberCount"))
-        thumb = ((msn.get("thumbnails") or {}).get("medium") or (msn.get("thumbnails") or {}).get("default") or {}).get("url") or ""
-        breakout = info["score"] / max(subs, 15000) if subs > 0 else 1.0
-        rank_score = info["score"] * (1.0 + min(breakout, 3.0) * 0.35)
-        results.append({
-            "channelId": cid,
-            "channelName": msn.get("title") or info["channelName"],
-            "thumbnail": thumb,
-            "subscriberCount": 0 if hidden_subs else subs,
-            "recentVideoId": info["recentVideoId"],
-            "recentVideoTitle": info["recentVideoTitle"],
-            "recentVideoViews": info["recentVideoViews"],
-            "isLiveNow": info["isLiveNow"],
-            "concurrentViewers": info["concurrentViewers"],
-            "duration": info["duration"],
-            "publishedDate": info["publishedDate"],
-            "isBreakout": breakout >= 0.45 and subs > 0,
-            "_rankScore": rank_score,
-        })
-
-    results.sort(key=lambda x: x["_rankScore"], reverse=True)
-    for r in results:
-        r.pop("_rankScore", None)
-    return results[:6]
-
 
 
 def clean_desc_for_briefing(raw_desc, channel_name=""):
