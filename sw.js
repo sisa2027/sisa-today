@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sisa-today-pwa-v8';
+const CACHE_NAME = 'sisa-today-pwa-v9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,27 +38,15 @@ self.addEventListener('fetch', (event) => {
   const isDataJson = pathname.endsWith('/channels.json') || pathname.endsWith('/analytics.json');
   const isHtmlNav = req.mode === 'navigate' || pathname.endsWith('/') || pathname.endsWith('/index.html');
 
-  // 1) channels.json / analytics.json: Safari 안전 no-store 네트워크 직통 (오프라인 시에만 캐시 폴백)
+  // 1) channels.json / analytics.json: 서비스워커 완전 우회 (모바일 캐시 고착·구버전 200 OK 원천 차단)
   if (isDataJson) {
-    const cleanKey = new Request(url.origin + pathname);
-    event.respondWith(
-      fetch(new Request(url.href, { cache: 'no-store', credentials: 'same-origin' }))
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(cleanKey, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(cleanKey))
-    );
     return;
   }
 
-  // 2) index.html / 페이지 탐색: 항상 최신 배포본 우선 로드 (no-store), 오프라인 시 캐시 폴백
+  // 2) index.html / 페이지 탐색: 항상 최신 배포본 우선 로드 (no-store), 오프라인 시에만 캐시 폴백
   if (isHtmlNav) {
     event.respondWith(
-      fetch(new Request(url.href, { cache: 'no-store', credentials: 'same-origin' }))
+      fetch(url.href, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

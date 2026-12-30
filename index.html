@@ -164,7 +164,7 @@
         <!-- Right Global Actions (Desktop + Mobile Unified Clean Row) -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <!-- 새로고침 -->
-          <button type="button" onclick="checkUpdates(true)" title="지금 최신 방송 새로고침 (평소 2분마다 자동 반영)" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold active:scale-95 transition whitespace-nowrap" aria-label="새로고침">
+          <button type="button" onclick="checkUpdates(true)" title="지금 최신 방송 새로고침 (방송 시간대 90초마다 · 앱 복귀 시 자동 반영)" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold active:scale-95 transition whitespace-nowrap" aria-label="새로고침">
             <svg id="checkSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -1630,6 +1630,9 @@
     let expandedPanelIds = new Set();
     let silentPollIntervalId = null;
     let lastRemoteFetchMs = 0;
+    let isSilentRefreshing = false;
+    let wakeRetryTimer = null;
+    let swRegistrationRef = null;
     let lastDataSignature = '';
     let browserMetricsSyncedAt = 0;
     let activePageTab = 'live'; // 'live' | 'issues' | 'panelists' | 'top10' | 'trends'
@@ -1818,11 +1821,24 @@
       }
     }
 
+    function purgeStaleJsonCaches() {
+      if (!('caches' in window)) return;
+      caches.keys().then((keys) => Promise.all(keys.map((k) =>
+        caches.open(k).then((cache) => cache.keys().then((reqs) => Promise.all(
+          reqs.filter((r) => /\/(channels|analytics)\.json(?:\?|$)/.test(r.url)).map((r) => cache.delete(r))
+        )))
+      ))).catch(() => {});
+    }
+
     function initPwaSupport() {
-      // 1) Service Worker 등록 + 모바일 캐시 즉시 최신화
+      purgeStaleJsonCaches();
+      // 1) Service Worker 등록 (updateViaCache: 'none'으로 iOS/모바일 구버전 SW 고착 방지)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then((reg) => { try { reg.update(); } catch {} })
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+          .then((reg) => {
+            swRegistrationRef = reg;
+            try { reg.update(); } catch {}
+          })
           .catch(() => {});
       }
 
@@ -2144,6 +2160,9 @@
       const clockEl = document.getElementById('clockDisplay');
       if (clockEl) {
         clockEl.textContent = `${getPart('month')}/${getPart('day')}(${getPart('weekday')}) ${getPart('hour')}:${getPart('minute')} KST`;
+      }
+      if (now.getSeconds() % 15 === 0) {
+        maybeRunWallClockPoll();
       }
       if (now.getSeconds() === 0) {
         updateSyncTimeDisplay();
@@ -3307,32 +3326,98 @@
       return `t=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
     }
 
-    async function silentRefreshRemoteData(forceNow = false) {
-      if (!forceNow) {
-        if (document.hidden || isAnyModalOpen() || isDraggingCard) return;
-        const activeEl = document.activeElement;
-        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
+    function getRemotePayloadTsMs(chList, anObj) {
+      let mx = Date.parse(anObj?.updatedAt || 0) || 0;
+      (chList || []).forEach(c => {
+        const t1 = Date.parse(c?.metricsSyncedAt || 0) || 0;
+        const t2 = Date.parse(c?.updatedAt || 0) || 0;
+        if (t1 > mx) mx = t1;
+        if (t2 > mx) mx = t2;
+      });
+      return mx;
+    }
+
+    function getDynamicPollIntervalMs() {
+      const { mins } = getKstWeekdayAndMin();
+      // 집중 방송 시간대(07~20시) 90초, 그 외 3분 (정적 JSON 조회라 API 할당량 0)
+      return (mins >= 7 * 60 && mins <= 20 * 60) ? 90 * 1000 : 3 * 60 * 1000;
+    }
+
+    async function fetchJsonNoStore(url) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res || !res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    async function fetchLatestRemotePair(allowRawBoost = false) {
+      const qs = getCacheBustParam();
+      const [rawCh, rawAn] = await Promise.all([
+        fetchJsonNoStore(`./channels.json?${qs}`),
+        fetchJsonNoStore(`./analytics.json?${qs}`)
+      ]);
+      let nextChannels = (Array.isArray(rawCh) && rawCh.length > 0) ? rawCh.map(sanitizeChannelState) : null;
+      let nextAnalytics = (rawAn && typeof rawAn === 'object' && rawAn.top10) ? rawAn : null;
+      let bestTs = getRemotePayloadTsMs(nextChannels, nextAnalytics);
+
+      // GitHub Pages 배포·CDN 캐시가 6분 이상 뒤처져 있을 때 raw.githubusercontent.com에서 더 최신 커밋이 있으면 자동 채택
+      const repo = getGhRepo();
+      const isRemoteHost = location.protocol === 'https:' && Boolean(repo);
+      const looksStale = !nextChannels || (bestTs > 0 && (Date.now() - bestTs) >= 6 * 60 * 1000);
+      if (isRemoteHost && (allowRawBoost || looksStale) && looksStale) {
+        const rawBase = `https://raw.githubusercontent.com/${repo}/main`;
+        const qs2 = getCacheBustParam();
+        const [ghCh, ghAn] = await Promise.all([
+          fetchJsonNoStore(`${rawBase}/channels.json?${qs2}`),
+          fetchJsonNoStore(`${rawBase}/analytics.json?${qs2}`)
+        ]);
+        const ghChannels = (Array.isArray(ghCh) && ghCh.length > 0) ? ghCh.map(sanitizeChannelState) : null;
+        const ghAnalytics = (ghAn && typeof ghAn === 'object' && ghAn.top10) ? ghAn : null;
+        const ghTs = getRemotePayloadTsMs(ghChannels, ghAnalytics);
+        if (ghTs > bestTs) {
+          if (ghChannels) nextChannels = ghChannels;
+          if (ghAnalytics) nextAnalytics = ghAnalytics;
+          bestTs = ghTs;
+        }
       }
 
-      lastRemoteFetchMs = Date.now();
+      return {
+        ok: Boolean(nextChannels || nextAnalytics),
+        channels: nextChannels,
+        analytics: nextAnalytics,
+        tsMs: bestTs
+      };
+    }
+
+    async function silentRefreshRemoteData(forceNow = false, allowWakeRetry = false) {
+      if (isSilentRefreshing) return false;
+      if (!forceNow) {
+        if (document.hidden || isAnyModalOpen() || isDraggingCard) return false;
+        const activeEl = document.activeElement;
+        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return false;
+      }
+
+      isSilentRefreshing = true;
       try {
-        const qs = getCacheBustParam();
-        const [chRes, anRes] = await Promise.all([
-          fetch(`./channels.json?${qs}`, { cache: 'no-store' }).catch(() => null),
-          fetch(`./analytics.json?${qs}`, { cache: 'no-store' }).catch(() => null)
-        ]);
-        let nextChannels = null;
-        let nextAnalytics = null;
-        if (chRes && chRes.ok) {
-          const parsed = await chRes.json();
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            nextChannels = parsed.map(sanitizeChannelState);
+        const res = await fetchLatestRemotePair(false);
+        if (!res.ok) {
+          // 모바일 깨어난 직후 통신망 재연결 지연 대비 2.5초 후 1회 자동 재시도
+          if (allowWakeRetry && !wakeRetryTimer) {
+            wakeRetryTimer = setTimeout(() => {
+              wakeRetryTimer = null;
+              if (!document.hidden && autoDetectEnabled) silentRefreshRemoteData(false, false);
+            }, 2500);
           }
+          return false;
         }
-        if (anRes && anRes.ok) {
-          const parsedA = await anRes.json();
-          if (parsedA && typeof parsedA === 'object' && parsedA.top10) nextAnalytics = parsedA;
-        }
+
+        // 실제로 네트워크 응답을 받았을 때만 마지막 갱신 시각을 기록 (실패 시 쿨다운 잠김 방지)
+        lastRemoteFetchMs = Date.now();
+        const nextChannels = res.channels;
+        const nextAnalytics = res.analytics;
         const nextSig = computeDataSignature(nextChannels || channels, nextAnalytics || analyticsData);
         if (nextSig !== lastDataSignature) {
           const sy = window.scrollY;
@@ -3348,7 +3433,27 @@
         } else {
           updateSyncTimeDisplay();
         }
-      } catch {}
+        return true;
+      } catch {
+        return false;
+      } finally {
+        isSilentRefreshing = false;
+      }
+    }
+
+    function maybeRunWallClockPoll() {
+      if (!autoDetectEnabled || document.hidden || isSilentRefreshing) return;
+      if (Date.now() - lastRemoteFetchMs >= getDynamicPollIntervalMs()) {
+        silentRefreshRemoteData(false, false);
+      }
+    }
+
+    function handleMobileWakeRefresh() {
+      if (document.hidden || !autoDetectEnabled) return;
+      if (swRegistrationRef) { try { swRegistrationRef.update(); } catch {} }
+      if (Date.now() - lastRemoteFetchMs >= 15 * 1000) {
+        silentRefreshRemoteData(false, true);
+      }
     }
 
     function startBackgroundPoll() {
@@ -3359,20 +3464,24 @@
       if (autoDetectEnabled) {
         backgroundIntervalId = setInterval(runScheduleWindowCheck, 60 * 1000);
         runScheduleWindowCheck();
-        // 집중 방송 시간대(07~20시) 2분, 그 외 4분마다 정적 channels.json / analytics.json 무음 갱신 (API 0!)
-        const { mins } = getKstWeekdayAndMin();
-        const pollMs = (mins >= 7 * 60 && mins <= 20 * 60) ? 2 * 60 * 1000 : 4 * 60 * 1000;
-        silentPollIntervalId = setInterval(silentRefreshRemoteData, pollMs);
+        // 모바일 타이머 절전에도 실제 경과 시간(wall-clock) 기준으로 즉시 반응하도록 20초마다 점검
+        silentPollIntervalId = setInterval(maybeRunWallClockPoll, 20 * 1000);
       }
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && autoDetectEnabled && (Date.now() - lastRemoteFetchMs >= 45 * 1000)) {
-        silentRefreshRemoteData();
-      }
+      if (!document.hidden) handleMobileWakeRefresh();
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) lastRemoteFetchMs = 0;
+      handleMobileWakeRefresh();
+    });
+    window.addEventListener('focus', () => {
+      handleMobileWakeRefresh();
     });
     window.addEventListener('online', () => {
-      if (autoDetectEnabled) silentRefreshRemoteData();
+      lastRemoteFetchMs = 0;
+      if (autoDetectEnabled) silentRefreshRemoteData(false, true);
     });
 
     function getKstDateTimeParts() {
@@ -3818,16 +3927,40 @@
 
       if (!ytKey) {
         if (isManual) {
-          showRefreshOverlay('최신 목록을 불러오는 중...', true);
+          showRefreshOverlay('최신 방송 데이터를 확인하는 중...', true);
         }
         try {
           if (isManual) {
-            const [ok] = await Promise.all([loadRemoteChannelsJson(false), loadRemoteAnalyticsJson()]);
+            const prevSig = lastDataSignature || computeDataSignature(channels, analyticsData);
+            const res = await fetchLatestRemotePair(true);
+            if (!res.ok) {
+              updateSyncTimeDisplay();
+              showRefreshOverlay('네트워크 연결을 확인해 주세요', false, 1300);
+              return;
+            }
+            lastRemoteFetchMs = Date.now();
+            if (res.channels) { channels = res.channels; saveChannels(); cachedBriefingText = ''; }
+            if (res.analytics) analyticsData = res.analytics;
+            const nextSig = computeDataSignature(channels, analyticsData);
+            const changed = nextSig !== prevSig;
+            lastDataSignature = nextSig;
             applySmartSlotCollapse(false);
             updateSyncTimeDisplay();
             renderAll();
             notifyLiveTransitions(prevLiveSnapshot, channels);
-            showRefreshOverlay(ok ? '최신 상태로 새로고침되었습니다' : '저장된 목록을 확인했습니다', false, 900);
+
+            const tsMs = getMetricsSyncTimestampMs();
+            const diffMin = tsMs > 0 ? Math.max(0, Math.floor((Date.now() - tsMs) / 60000)) : 0;
+            const hhmm = tsMs > 0 ? new Intl.DateTimeFormat('ko-KR', {
+              timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false
+            }).format(new Date(tsMs)) : '';
+            if (changed) {
+              showRefreshOverlay(`최신 방송 반영 완료${hhmm ? ` (${hhmm} 기준)` : ''}`, false, 1100);
+            } else if (diffMin >= 12) {
+              showRefreshOverlay(`서버 마지막 동기화가 ${diffMin}분 전입니다 (${hhmm} · 갱신 대기중)`, false, 1700);
+            } else {
+              showRefreshOverlay(`이미 최신 상태입니다${hhmm ? ` (${hhmm} 기준)` : ''}`, false, 1000);
+            }
           } else {
             updateSyncTimeDisplay();
           }
