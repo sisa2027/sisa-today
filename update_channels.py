@@ -208,32 +208,61 @@ def parse_iso_duration_sec(iso):
 
 
 def format_duration(sec, is_live=False):
-    if is_live or sec <= 0:
+    if is_live:
         return "LIVE"
+    if sec is None or sec <= 0:
+        return "집계중"
     h = sec // 3600
     m = (sec % 3600) // 60
     s = sec % 60
     return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m}:{s:02d}"
 
 
-def is_live_video(v):
-    state = (v.get("snippet") or {}).get("liveBroadcastContent") or "none"
+def is_live_video(v, now_dt=None):
+    snippet = v.get("snippet") or {}
+    state = snippet.get("liveBroadcastContent") or "none"
     details = v.get("liveStreamingDetails") or {}
     if details.get("actualEndTime"):
         return False
-    if state == "live":
-        return True
     if state == "upcoming":
         return False
-    try:
-        if int(details.get("concurrentViewers") or 0) > 0:
-            return True
-    except Exception:
-        pass
+
     sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+    try:
+        cv = int(details.get("concurrentViewers") or 0)
+    except Exception:
+        cv = 0
+
+    now = now_dt or datetime.now(KST)
+    start_iso = details.get("actualStartTime") or ""
+    elapsed_sec = None
+    if start_iso:
+        try:
+            start_dt = datetime.fromisoformat(start_iso.replace("Z", "+00:00"))
+            elapsed_sec = (now - start_dt).total_seconds()
+        except Exception:
+            elapsed_sec = None
+
+    # 1) 확정 재생시간(sec > 0)이 이미 부여됐다면 일반 라이브는 종료된 상태
+    #    (단, 실제 유튜브 최초공개 프리미어가 재생 중일 때만 LIVE 인정)
     if sec > 0:
+        if state == "live" and cv > 0 and elapsed_sec is not None and 0 <= elapsed_sec < sec + 60:
+            return True
         return False
-    return bool(details.get("actualStartTime")) and not details.get("actualEndTime")
+
+    # 2) duration == 0 이고 state == "live": 진짜 방송 중 (12시간 초과 좀비 스트림 제외)
+    if state == "live":
+        if elapsed_sec is not None and elapsed_sec > 12 * 3600 and cv <= 0:
+            return False
+        return True
+
+    # 3) state == "none" 이고 duration == 0:
+    #    방송 종료 직후 VOD 인코딩 중에는 actualEndTime이 잠시 비어 있을 수 있으므로,
+    #    실제 동접자(cv > 0)가 있고 시작 10시간 이내일 때만 LIVE로 인정!
+    if cv > 0 and (elapsed_sec is None or elapsed_sec <= 10 * 3600):
+        return True
+
+    return False
 
 
 def get_video_ts(v):
@@ -1011,12 +1040,46 @@ def is_mbc_helma_live_window(now_dt=None):
     return (16 * 60 + 50) <= mins <= (18 * 60 + 3)
 
 
+def norm_match_text(s):
+    return re.sub(r"[\s\u00a0\u200b]+", "", str(s or "")).lower()
+
+
+BROADCASTER_FAMILY_TOKENS = {
+    "cbs-asklive": ("cbs", "노컷", "nocut", "질문하는"),
+    "cbs-newsshow": ("cbs", "뉴스쇼"),
+    "cbs-hanpan": ("cbs", "한판승부"),
+    "mbc-": ("mbc", "마봉춘", "시선집중", "하이킥", "바사삭", "헬마장", "정치인싸"),
+    "kbs-": ("kbs", "전격시사", "시사본부"),
+    "sbs-": ("sbs", "정치쇼"),
+    "ytn-": ("ytn", "뉴스명당", "정면승부"),
+    "cpbc-": ("cpbc", "평화", "시사천국"),
+    "bbs-": ("bbs", "불교", "아침저널"),
+    "maebulshow": ("매불쇼", "팟빵", "최욱"),
+    "humble-factory": ("겸손", "김어준", "뉴스공장"),
+    "minjoo-tv": ("더불어민주당", "민주당", "델리민주", "민티"),
+}
+
+
+def channel_title_matches_family(ch, channel_title):
+    ct = norm_match_text(channel_title)
+    if not ct:
+        return False
+    cid_key = ch.get("id") or ""
+    for prefix, toks in BROADCASTER_FAMILY_TOKENS.items():
+        if cid_key == prefix or (prefix.endswith("-") and cid_key.startswith(prefix)):
+            return any(norm_match_text(t) in ct for t in toks)
+    bc = norm_match_text(ch.get("broadcaster") or "").replace("라디오", "").replace("유튜브", "").replace("표준fm", "").replace("러브fm", "")
+    nm = norm_match_text(ch.get("name") or "")
+    return (bc and len(bc) >= 2 and bc in ct) or (nm and len(nm) >= 3 and nm in ct)
+
+
 def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
     snippet = v.get("snippet") or {}
     if snippet.get("liveBroadcastContent") == "upcoming":
         return False
     title = snippet.get("title") or ""
-    live = is_live_video(v)
+    title_norm = norm_match_text(title)
+    live = is_live_video(v, now_dt=now_dt)
 
     if for_clip:
         if SHORTS_ONLY_RE.search(title):
@@ -1028,6 +1091,10 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
     ch_id = ch.get("id") or ""
     yt_cid = ch.get("channelId") or ""
     match_kws = list(ch.get("matchKeywords") or [ch.get("name", "").split()[-1]])
+    if ch_id == "cbs-asklive":
+        for extra in ("질문하는기자", "질문하는 기자"):
+            if extra not in match_kws:
+                match_kws.append(extra)
     if for_clip and ch_id == "humble-factory":
         for extra in ("겸손", "김어준"):
             if extra not in match_kws:
@@ -1040,23 +1107,25 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
     # MBC 라디오 저녁 스트림 이어받기(웰컴투 헬마장 -> 이정민의 뉴스하이킥) 규칙
     if live and yt_cid == MBC_RADIO_CHANNEL_ID:
         if ch_id == "mbc-helma" and is_mbc_highkick_live_window(now_dt):
-            # 18:04 이후엔 헬마장 종료, 뉴스하이킥이 스트림 이어받음 -> 헬마장은 LIVE 잡지 않음
             return False
         if ch_id == "mbc-highkick" and is_mbc_highkick_live_window(now_dt):
-            # 18:04~20:20 사이 MBC 라디오 저녁 라이브(하이킥 또는 헬마장 이어받기)는 뉴스하이킥 LIVE로 인식
-            if any(ek in title for ek in ("시선집중", "바사삭", "정치인싸")):
+            if any(ek in title_norm for ek in ("시선집중", "바사삭", "정치인싸")):
                 return False
-            if ("하이킥" in title) or ("헬마장" in title) or ("MBC" in title) or ("라디오" in title):
+            if any(kw in title_norm for kw in ("하이킥", "헬마장", "mbc", "라디오")):
                 return True
         if ch_id == "mbc-highkick" and is_mbc_helma_live_window(now_dt):
-            # 18:03 이전 헬마장 시간대에는 제목에 '하이킥' 단독 표기 없이 '헬마장'만 있으면 하이킥 LIVE 아님
-            if "헬마장" in title and "하이킥" not in title:
+            if "헬마장" in title_norm and "하이킥" not in title_norm:
                 return False
 
-    has_match = any(mk and mk in title for mk in match_kws)
-    has_exclude = any(ek and ek in title for ek in exclude_kws)
+    # 공백·유니코드 특수공백 무시 매칭 ('질문하는 기자' == '질문하는기자')
+    has_match = any(norm_match_text(mk) and norm_match_text(mk) in title_norm for mk in match_kws)
+    # cbs-asklive 보조: 제목에 '이정주' 포함 + (LIVE 또는 25분 이상 장편)이면 질문하는 기자로 인정
+    if not has_match and ch_id == "cbs-asklive" and not for_clip and "이정주" in title_norm:
+        sec_chk = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        if live or sec_chk >= 1500:
+            has_match = True
+    has_exclude = any(norm_match_text(ek) and norm_match_text(ek) in title_norm for ek in exclude_kws)
 
-    # 제목에 내 프로그램 키워드(예: 하이킥)가 명시되어 있으면 합동/이어받기 제목의 다른 프로그램 키워드(예: 헬마장)로 제외하지 않음
     if has_exclude and not has_match:
         return False
 
@@ -1071,45 +1140,48 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
 
 def find_live_match(videos, ch, tier="streams", now_dt=None):
     for v in (videos or []):
-        if not is_live_video(v):
+        if not is_live_video(v, now_dt=now_dt):
             continue
         if video_matches_channel(v, ch, tier, for_clip=False, now_dt=now_dt):
             return v
     return None
 
 
+def score_full_candidate(v, now_dt=None):
+    """같은 날짜 여러 후보 중 진짜 풀영상(라이브 > 50분+ > 스트림 다시보기/35분+ > FULL 20분+) 우선 랭킹"""
+    title = (v.get("snippet") or {}).get("title") or ""
+    sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+    has_stream = bool((v.get("liveStreamingDetails") or {}).get("actualStartTime"))
+    live = is_live_video(v, now_dt=now_dt)
+    just_finished = has_stream and sec == 0
+    bdate = get_video_kst_date(v)
+    ts = get_video_ts(v)
+
+    if live:
+        quality = 4
+    elif just_finished or sec >= 3000:
+        quality = 3
+    elif (FULL_TITLE_RE.search(title) and sec >= 1800) or (has_stream and sec >= 1200) or sec >= 2100:
+        quality = 2
+    elif FULL_TITLE_RE.search(title) and sec >= 1200:
+        quality = 1
+    else:
+        return None
+    return (1 if live else 0, bdate, quality, sec, ts)
+
+
 def find_match(videos, ch, tier, allow_short_fallback=False, now_dt=None):
     candidates = [v for v in (videos or []) if video_matches_channel(v, ch, tier, for_clip=False, now_dt=now_dt)]
 
-    # 1순위: 현재 실시간 LIVE 중인 방송
+    scored = []
     for v in candidates:
-        if is_live_video(v):
-            return v
+        sc = score_full_candidate(v, now_dt=now_dt)
+        if sc is not None:
+            scored.append((sc, v))
+    if scored:
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return scored[0][1]
 
-    # 2순위: 진짜 풀영상 우선 (50분 이상 또는 제목에 FULL/풀영상/풀버전 포함 + 30분 이상)
-    for v in candidates:
-        title = (v.get("snippet") or {}).get("title") or ""
-        sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-        just_finished = bool((v.get("liveStreamingDetails") or {}).get("actualStartTime")) and sec == 0
-        if just_finished or sec >= 3000:
-            return v
-        if FULL_TITLE_RE.search(title) and sec >= 1800:
-            return v
-
-    # 3순위: 일반 장편 영상 (실시간 스트림 다시보기 25분+, 또는 35분+ 업로드)
-    # -> 뉴스하이킥 등 15~30분 잘라 올린 일반 클립이 풀영상을 덮어쓰지 않도록 liveStreamingDetails 우선 확인
-    for v in candidates:
-        title = (v.get("snippet") or {}).get("title") or ""
-        sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-        has_stream = bool((v.get("liveStreamingDetails") or {}).get("actualStartTime"))
-        if has_stream and sec >= 1500:
-            return v
-        if sec >= 2400:
-            return v
-        if FULL_TITLE_RE.search(title) and sec >= 1200:
-            return v
-
-    # 4순위: 신규 채널(videoId가 비어있을 때)은 최소 3분 이상 최신 일반 영상으로 폴백
     if allow_short_fallback:
         for v in candidates:
             sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
@@ -1120,9 +1192,77 @@ def find_match(videos, ch, tier, allow_short_fallback=False, now_dt=None):
     return None
 
 
+def is_scheduled_today_and_started(ch, now_dt):
+    sched = str(ch.get("schedule") or "")
+    wd = now_dt.weekday()  # 0=Mon .. 6=Sun
+    is_day = True
+    if "월~목" in sched:
+        is_day = wd in (0, 1, 2, 3)
+    elif "월~금" in sched or "평일" in sched:
+        is_day = wd in (0, 1, 2, 3, 4)
+    elif "토·일" in sched or "주말" in sched:
+        is_day = wd in (5, 6)
+    if not is_day:
+        return False
+    m = re.search(r"([01]?\d|2[0-3]):([0-5]\d)", sched)
+    if not m:
+        return False
+    start_min = int(m.group(1)) * 60 + int(m.group(2))
+    now_min = now_dt.hour * 60 + now_dt.minute
+    return (start_min + 15) <= now_min <= (23 * 60 + 30)
+
+
+def try_search_fallback(ch, today_kst, vid_cache, now_dt):
+    """UULV/PL/UU 모두에서 오늘 방송을 놓쳤을 때만 제한적 search.list 보완 (공식 채널군 검증 필수)"""
+    q_text = str(ch.get("name") or "").strip()
+    if ch.get("id") == "cbs-asklive":
+        q_text = "이정주의 질문하는 기자"
+    elif ch.get("id") == "maebulshow":
+        q_text = "최욱의 매불쇼"
+    if not q_text:
+        return None
+    start_of_day = datetime.strptime(today_kst, "%Y-%m-%d").replace(tzinfo=KST).astimezone(timezone.utc)
+    published_after = start_of_day.strftime("%Y-%m-%dT%H:%M:%SZ")
+    sq = urllib.parse.urlencode({
+        "part": "snippet",
+        "type": "video",
+        "q": q_text,
+        "order": "date",
+        "publishedAfter": published_after,
+        "maxResults": 10,
+        "key": API_KEY,
+    })
+    try:
+        sdata = api_get(f"https://www.googleapis.com/youtube/v3/search?{sq}")
+    except Exception:
+        return None
+    vids = [
+        ((it.get("id") or {}).get("videoId"))
+        for it in (sdata.get("items") or [])
+        if ((it.get("id") or {}).get("videoId"))
+    ]
+    if not vids:
+        return None
+    vmap = fetch_videos_by_ids(vids, vid_cache)
+    valid = []
+    for v in vmap.values():
+        sn = v.get("snippet") or {}
+        if not channel_title_matches_family(ch, sn.get("channelTitle") or ""):
+            continue
+        if not video_matches_channel(v, ch, tier="uploads", for_clip=False, now_dt=now_dt):
+            continue
+        sc = score_full_candidate(v, now_dt=now_dt)
+        if sc is not None:
+            valid.append((sc, v))
+    if not valid:
+        return None
+    valid.sort(key=lambda x: x[0], reverse=True)
+    return valid[0][1]
+
+
 def is_cut_clip_video(v, ch, tier="uploads", now_dt=None):
     """따로 잘라서 동영상으로 올린 클립 판별 (라이브 스트림/라이브 다시보기/풀영상/쇼츠 제외)"""
-    if is_live_video(v):
+    if is_live_video(v, now_dt=now_dt):
         return False
     sn = v.get("snippet") or {}
     if (sn.get("liveBroadcastContent") or "none") != "none":
@@ -1141,7 +1281,7 @@ def is_cut_clip_video(v, ch, tier="uploads", now_dt=None):
     return video_matches_channel(v, ch, tier, for_clip=True, now_dt=now_dt)
 
 
-def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_episode=False, comments_cache=None):
+def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_episode=False, comments_cache=None, now_dt=None):
     snippet = v.get("snippet") or {}
     title = snippet.get("title") or ch.get("title") or ""
     desc = snippet.get("description") or ""
@@ -1154,7 +1294,7 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
         api_tags=api_tags,
     )
 
-    live = is_live_video(v)
+    live = is_live_video(v, now_dt=now_dt)
     sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
     pub_at = (v.get("liveStreamingDetails") or {}).get("actualStartTime") or snippet.get("publishedAt") or ""
     cand_date = get_video_kst_date(v)
@@ -1218,6 +1358,7 @@ def apply_video_details_to_channel(ch, v, source, today_kst, now_iso, is_new_epi
             ch["concurrentViewers"] = 0
     else:
         ch["concurrentViewers"] = 0
+    ch["metricsSyncedAt"] = now_iso
 
     # 라이브 중에는 전날 댓글이 남지 않도록 비우고 수집 건너뜀 -> 라이브 종료 직후 새로 수집
     if is_new_episode:
@@ -1365,23 +1506,29 @@ def extract_yama_keywords(title, topics, hashtags, yt_tags, panel_names=None, ch
     return found[:14]
 
 
-def is_full_archive_video(v, ch, tier):
+def is_full_archive_video(v, ch, tier, now_dt=None):
     snippet = v.get("snippet") or {}
     if snippet.get("liveBroadcastContent") == "upcoming":
         return False
     title = snippet.get("title") or ""
     if EXCLUDE_TITLE_RE.search(title):
         return False
+    title_norm = norm_match_text(title)
+    match_kws = list(ch.get("matchKeywords") or [ch.get("name", "").split()[-1]])
+    if ch.get("id") == "cbs-asklive":
+        for extra in ("질문하는기자", "질문하는 기자"):
+            if extra not in match_kws:
+                match_kws.append(extra)
     exclude_kws = ch.get("excludeKeywords") or []
-    if any(ek and ek in title for ek in exclude_kws):
+    has_match = any(norm_match_text(mk) and norm_match_text(mk) in title_norm for mk in match_kws)
+    if any(norm_match_text(ek) and norm_match_text(ek) in title_norm for ek in exclude_kws) and not has_match:
         return False
     is_dedicated = ch.get("id") in DEDICATED_CHANNEL_IDS
     skip_kw = (tier == "playlist") or (ch.get("strictKeywordMatch") is False) or is_dedicated
-    match_kws = ch.get("matchKeywords") or [ch.get("name", "").split()[-1]]
-    if not skip_kw and not any(mk and mk in title for mk in match_kws):
+    if not skip_kw and not has_match:
         return False
     sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-    if is_live_video(v) or sec >= 2400:
+    if is_live_video(v, now_dt=now_dt) or sec >= 2100:
         return True
     if FULL_TITLE_RE.search(title) and sec >= 1200:
         return True
@@ -1471,7 +1618,7 @@ def generate_server_ai_briefing(channels, now_dt):
     return None
 
 
-def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", ai_briefing=None):
+def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", ai_briefing=None, search_fallback_meta=None):
     now_dt = datetime.now(KST)
     d_today = today_kst
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -1902,6 +2049,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         "lastDiscoveryAt": last_discovery_at,
         "lastBackfillDate": last_backfill_date,
         "lastClipScanAt": last_clip_scan_at,
+        "searchFallbackMeta": search_fallback_meta or {},
         "archiveStats": archive_stats,
         "top10": {
             "daily": make_top10(daily_clips),
@@ -1946,6 +2094,7 @@ def main():
     last_clip_scan_at = ""
     prev_ai_briefing = None
     prev_parser_version = 0
+    search_fallback_meta = {"date": "", "count": 0, "at": {}}
     if os.path.exists(ANALYTICS_PATH):
         try:
             with open(ANALYTICS_PATH, "r", encoding="utf-8") as af:
@@ -1959,6 +2108,12 @@ def main():
                     last_clip_scan_at = prev_analytics.get("lastClipScanAt") or ""
                     prev_ai_briefing = prev_analytics.get("aiBriefing")
                     prev_parser_version = int(prev_analytics.get("parserVersion") or 0)
+                    if isinstance(prev_analytics.get("searchFallbackMeta"), dict):
+                        search_fallback_meta = {
+                            "date": prev_analytics["searchFallbackMeta"].get("date") or "",
+                            "count": int(prev_analytics["searchFallbackMeta"].get("count") or 0),
+                            "at": dict(prev_analytics["searchFallbackMeta"].get("at") or {}),
+                        }
         except Exception:
             archive_map = {}
 
@@ -1999,7 +2154,7 @@ def main():
         )
         v_yt_tags = extract_yt_tags(v_api_tags, channel_name=ch.get("name") or "")
         v_kws = extract_yama_keywords(v_title, v_topics, v_hashes, v_yt_tags, panel_names=v_panels, channel_name=ch.get("name") or "")
-        v_live = is_live_video(v)
+        v_live = is_live_video(v, now_dt=now_dt)
         v_sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
         v_date = today_kst if v_live else get_video_kst_date(v)
         try:
@@ -2030,6 +2185,12 @@ def main():
             "keywords": v_kws[:14],
         }
 
+    # 날짜 바뀌면 search.list 폴백 카운터 초기화
+    if search_fallback_meta.get("date") != today_kst:
+        search_fallback_meta["date"] = today_kst
+        search_fallback_meta["count"] = 0
+    search_calls_this_run = 0
+
     # 1단계: 현재 등록된 모든 videoId를 1회 배치 호출로 최신화 (제목·라이브 종료·동접자·조회수·설명글)
     existing_vids = [c.get("videoId") for c in channels if c.get("videoId")]
     current_vmap = fetch_videos_by_ids(existing_vids, vid_cache)
@@ -2041,19 +2202,32 @@ def main():
             if cid and cid.startswith("UC") and not str(ch.get("channelId") or "").startswith("UC"):
                 ch["channelId"] = cid
             # MBC 헬마장이 뉴스하이킥으로 스트림을 넘겨준 시간(평일 18:04~20:20)이라면 헬마장은 더 이상 LIVE가 아님
-            if ch.get("id") == "mbc-helma" and is_mbc_highkick_live_window(now_dt) and is_live_video(v):
+            if ch.get("id") == "mbc-helma" and is_mbc_highkick_live_window(now_dt) and is_live_video(v, now_dt=now_dt):
                 ch["isLiveNow"] = False
                 ch["concurrentViewers"] = 0
                 if ch.get("duration") == "LIVE":
                     ch["duration"] = "1:00:00"
                 ch["broadcastDate"] = today_kst
+                ch["metricsSyncedAt"] = now_iso
             else:
-                apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
+                apply_video_details_to_channel(ch, v, ch.get("lastSyncSource") or "", today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache, now_dt=now_dt)
                 if not is_cut_clip_video(v, ch, "uploads", now_dt=now_dt):
                     record_video_in_archive(ch, v, video_type="full")
+        elif vid:
+            # 이전 videoId가 삭제·비공개·교체되어 API 응답에서 사라졌다면 좀비 LIVE 상태 즉시 해제
+            if ch.get("isLiveNow"):
+                ch["isLiveNow"] = False
+                ch["concurrentViewers"] = 0
+                if str(ch.get("duration") or "").strip().upper() == "LIVE":
+                    ch["duration"] = "집계중"
+            ch["metricsSyncedAt"] = now_iso
+        else:
+            # videoId가 비어있는 채널도 방어 정화
+            if ch.get("isLiveNow"):
+                ch["isLiveNow"] = False
+                ch["concurrentViewers"] = 0
 
-    # 2단계: LIVE 최우선 확인(UULV) -> 재생목록(PL) -> 실시간 탭 VOD(UULV) -> 업로드(UU)
-    # -> 재생목록의 과거 VOD나 방금 잘린 클립이 현재 진행 중인 LIVE를 가리는 문제 원천 차단!
+    # 2단계: LIVE 최우선 확인(UULV) -> 재생목록(PL)/실시간(UULV)/업로드(UU) 통합 최신 후보 비교 -> 필요 시 search.list 보완
     for ch in channels:
         mode = ch.get("syncMode") or "auto"
         cid = ch.get("channelId") or ""
@@ -2065,14 +2239,15 @@ def main():
         if mode in ("auto", "streams") and cid.startswith("UC"):
             stream_items = fetch_playlist_videos("UULV" + cid[2:], 50, pl_cache, vid_cache, max_pages=pages_per_tier)
             for item_v in stream_items:
-                if is_full_archive_video(item_v, ch, "streams"):
+                if is_full_archive_video(item_v, ch, "streams", now_dt=now_dt):
                     record_video_in_archive(ch, item_v, video_type="full")
             live_found = find_live_match(stream_items, ch, tier="streams", now_dt=now_dt)
             if live_found:
                 matched = live_found
                 source = "실시간 탭"
 
-        # (2-B) 진행 중인 LIVE가 없을 때: 재생목록 -> 실시간 탭 VOD -> 업로드 순으로 최신 풀영상 탐색
+        # (2-B) 진행 중인 LIVE가 없을 때: 모든 후보 티어를 비교해 가장 최신(오늘 우선) 방송을 선택
+        #       기존처럼 첫 티어에서 어제 영상이 잡혔다고 break 하지 않음! (질문하는 기자 누락 완벽 해결)
         if not matched:
             tiers = []
             if mode in ("auto", "playlist") and ch.get("playlistId"):
@@ -2082,17 +2257,23 @@ def main():
             if mode in ("auto", "uploads") and cid.startswith("UC"):
                 tiers.append(("uploads", "UU" + cid[2:], 50, "업로드"))
 
+            best_score = None
             for tier, pid, max_r, label in tiers:
-                tier_pages = pages_per_tier if tier in ("playlist", "streams") else 1
+                # 이미 오늘 날짜의 진짜 풀영상을 앞 티어(PL/UULV)에서 찾았다면, 추가 UU 호출 생략해 API 절약
+                if tier == "uploads" and best_score is not None and best_score[1] >= today_kst and best_score[2] >= 2 and not is_empty_channel:
+                    continue
+                tier_pages = 2 if (need_deep_backfill or (tier == "uploads" and (best_score is None or best_score[1] < today_kst))) else 1
                 items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=tier_pages)
                 for item_v in items:
-                    if is_full_archive_video(item_v, ch, tier):
+                    if is_full_archive_video(item_v, ch, tier, now_dt=now_dt):
                         record_video_in_archive(ch, item_v, video_type="full")
                 found = find_match(items, ch, tier, allow_short_fallback=False, now_dt=now_dt)
                 if found:
-                    matched = found
-                    source = label
-                    break
+                    sc = score_full_candidate(found, now_dt=now_dt)
+                    if sc is not None and (best_score is None or sc > best_score):
+                        best_score = sc
+                        matched = found
+                        source = label
 
             if not matched and is_empty_channel:
                 for tier, pid, max_r, label in tiers:
@@ -2102,6 +2283,35 @@ def main():
                         matched = found
                         source = label
                         break
+
+        # (2-C) 최후 보완: 정규 방송 시작 15분 지났는데도 오늘 방송을 못 찾았으면 제한적 search.list 보완
+        #       (형제 채널 업로드, 100개+ 뉴스 쇼츠에 밀림 등 완벽 방어 · 하루 최대 5회/채널 90분 쿨다운)
+        best_date_so_far = get_video_kst_date(matched) if matched else (ch.get("broadcastDate") or "")
+        if (
+            not (matched and is_live_video(matched, now_dt=now_dt))
+            and best_date_so_far < today_kst
+            and is_scheduled_today_and_started(ch, now_dt)
+            and search_calls_this_run < 2
+            and search_fallback_meta["count"] < 5
+        ):
+            ch_key_sf = ch.get("id") or ch.get("name") or ""
+            last_sf_iso = (search_fallback_meta["at"] or {}).get(ch_key_sf) or ""
+            allow_sf = True
+            if last_sf_iso:
+                try:
+                    last_sf_dt = datetime.fromisoformat(last_sf_iso.replace("Z", "+00:00"))
+                    if (now_dt - last_sf_dt).total_seconds() < 90 * 60:
+                        allow_sf = False
+                except Exception:
+                    allow_sf = True
+            if allow_sf:
+                search_calls_this_run += 1
+                search_fallback_meta["count"] += 1
+                search_fallback_meta["at"][ch_key_sf] = now_iso
+                sf_found = try_search_fallback(ch, today_kst, vid_cache, now_dt)
+                if sf_found:
+                    matched = sf_found
+                    source = "검색 보완"
 
         if matched:
             cand_date = get_video_kst_date(matched)
@@ -2113,15 +2323,23 @@ def main():
                     curr_ts = datetime.fromisoformat(ch["videoPublishedAt"].replace("Z", "+00:00")).timestamp()
                 except Exception:
                     curr_ts = 0
-            cand_is_live = is_live_video(matched)
+            cand_is_live = is_live_video(matched, now_dt=now_dt)
 
-            # 현재 LIVE 방송 중이라면 일반 VOD/클립으로 덮어쓰지 않음 (단, 새로운 LIVE로 교체되거나 같은 영상 종료 시에는 반영)
-            if ch.get("isLiveNow") and not cand_is_live and matched["id"] != ch.get("videoId"):
+            # 현재 videoId가 '이번 실행에서 실제로 LIVE로 재확인된' 경우에만 비라이브 VOD 교체를 보류!
+            cur_vid = ch.get("videoId")
+            cur_confirmed_live = bool(
+                cur_vid
+                and cur_vid in current_vmap
+                and is_live_video(current_vmap[cur_vid], now_dt=now_dt)
+                and not (ch.get("id") == "mbc-helma" and is_mbc_highkick_live_window(now_dt))
+            )
+
+            if cur_confirmed_live and not cand_is_live and matched["id"] != cur_vid:
                 pass
-            elif matched["id"] == ch.get("videoId"):
-                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache)
+            elif matched["id"] == cur_vid:
+                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache, now_dt=now_dt)
             elif cand_is_live or is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
-                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel, comments_cache=comments_cache)
+                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel, comments_cache=comments_cache, now_dt=now_dt)
                 if is_empty_channel:
                     ch["videoId"] = matched["id"]
                     ch["broadcastDate"] = cand_date
@@ -2206,7 +2424,7 @@ def main():
                 if vid in archive_map:
                     st = v.get("statistics") or {}
                     ld = v.get("liveStreamingDetails") or {}
-                    live_now = is_live_video(v)
+                    live_now = is_live_video(v, now_dt=now_dt)
                     archive_map[vid]["isLiveNow"] = live_now
                     try:
                         archive_map[vid]["viewCount"] = int(st.get("viewCount") or archive_map[vid].get("viewCount") or 0)
@@ -2260,6 +2478,7 @@ def main():
             last_backfill_date=last_backfill_date,
             last_clip_scan_at=last_clip_scan_at,
             ai_briefing=ai_briefing_obj,
+            search_fallback_meta=search_fallback_meta,
         )
     )
     with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:

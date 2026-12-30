@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sisa-today-pwa-v1';
+const CACHE_NAME = 'sisa-today-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -32,19 +32,17 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // 외부 API(YouTube, Gemini, GitHub API) 및 외부 도메인은 가로채지 않고 네트워크 직통
   if (url.origin !== self.location.origin) return;
 
   const pathname = url.pathname;
   const isDataJson = pathname.endsWith('/channels.json') || pathname.endsWith('/analytics.json');
   const isHtmlNav = req.mode === 'navigate' || pathname.endsWith('/') || pathname.endsWith('/index.html');
 
-  // 1) channels.json / analytics.json: 항상 네트워크 최우선(최신 데이터 보장), 오프라인일 때만 캐시 폴백
+  // 1) channels.json / analytics.json: Safari 안전 no-store 네트워크 직통 (오프라인 시에만 캐시 폴백)
   if (isDataJson) {
     const cleanKey = new Request(url.origin + pathname);
     event.respondWith(
-      fetch(req, { cache: 'no-store' })
+      fetch(new Request(url.href, { cache: 'no-store', credentials: 'same-origin' }))
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -57,10 +55,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2) index.html / 페이지 탐색: 네트워크 우선(GitHub 업데이트 즉시 반영), 오프라인 시 캐시 폴백
+  // 2) index.html / 페이지 탐색: 항상 최신 배포본 우선 로드 (no-store), 오프라인 시 캐시 폴백
   if (isHtmlNav) {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(url.href, { cache: 'no-store', credentials: 'same-origin' }))
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -73,7 +71,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3) 아이콘·매니페스트 등 정적 파일: 캐시 우선 + 백그라운드 갱신
+  // 3) 정적 아이콘·매니페스트: 캐시 우선 + 백그라운드 갱신
   event.respondWith(
     caches.match(req).then((cached) => {
       const netFetch = fetch(req).then((res) => {
