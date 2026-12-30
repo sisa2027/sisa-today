@@ -382,9 +382,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-    <p>오늘의 시동 · 시사동향 · MBC 우선 · 시간대별 LIVE 동접자·조회수 순 자동 정렬</p>
-    <p class="tabular-nums text-[11px] text-slate-400/75 dark:text-slate-500">개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center text-center text-[11px] text-slate-400">
+    <p class="tabular-nums text-[11px] text-slate-400/80 dark:text-slate-500">오류·개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
   </footer>
 
   <!-- ==================== MODAL 1: 상세 보기 ==================== -->
@@ -684,6 +683,10 @@
         <button onclick="closeAiBriefingModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
       <div class="p-5">
+        <div class="mb-3.5 px-3 py-2 rounded-lg bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 leading-snug">
+          <span class="shrink-0">ℹ️</span>
+          <span>AI가 방송 설명글을 바탕으로 자동 요약한 내용으로, 실제 방송 내용과 다르거나 정확하지 않을 수 있습니다.</span>
+        </div>
         <div id="aiLoading" class="py-10 text-center space-y-2">
           <div class="inline-block w-6 h-6 border-2 border-slate-800 dark:border-slate-200 border-t-transparent rounded-full animate-spin"></div>
           <p class="text-xs font-medium text-slate-600 dark:text-slate-300">방송 데이터를 분석하고 있습니다...</p>
@@ -1917,13 +1920,13 @@
       '문화','외교','안보','토론','브리핑','연구소','위원회','총회','선언','공장','시점','인터뷰'
     ];
 
-    const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|MZ)\\s*){0,2}';
-    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|변호사|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|원장|부원장|이사장|상무이사|전무이사|이사|본부장|센터장|실장|처장|관장|회장|부회장|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|개그맨|배우|가수|패널';
+    const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|상근|비상근|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|MZ)\\s*){0,3}';
+    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|대표변호사|변호사|변호인|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|상근부대변인|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|원장|부원장|이사장|상무이사|전무이사|이사|본부장|센터장|실장|처장|관장|회장|부회장|단장|부단장|의장|부의장|고문|지회장|교장|교감|교사|선생님|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|사무처장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|목사|신부|스님|개그맨|배우|가수|패널';
     const ROLE_ANY_JS_RE = new RegExp(`(?:${ROLE_WORDS_JS})`);
     const NICK_ALT_JS = '거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도';
     const PLAIN_NAME_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,18}\\))?$`);
-    const CAST_ITEM_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,20}\\))?(?:\\s*,\\s*|\\s+)(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9·ㆍ&()\\/\\-]+\\s+){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
-    const CAST_COMMA_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*,\\s*(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9·ㆍ&()\\/\\-]+\\s*){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
+    const CAST_ITEM_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,20}\\))?(?:\\s*,\\s*|\\s+)(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
+    const CAST_COMMA_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*,\\s*(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
     const CAST_DIRECT_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
     const INLINE_TRAILING_CAST_JS_RE = new RegExp(`\\s+[-–—]\\s+([가-힣]{2,4})(?:\\s+(?:전|현|신임|前|現))?(?:\\s+[가-힣A-Za-z0-9·]+){0,4}?\\s+${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
     const LEADING_DECOR_JS_RE = /^(?:[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+/;
@@ -1968,7 +1971,7 @@
     }
 
     function matchSingleCastItemJs(seg, hostNames = null) {
-      const s = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').trim();
+      const s = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').replace(/\s*\([^)]{1,22}\)\s*$/, '').trim();
       if (!s) return { matched: false, name: null };
       if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { matched: true, name: null };
       for (const pat of [CAST_COMMA_ROLE_JS_RE, CAST_ITEM_ROLE_JS_RE, CAST_DIRECT_ROLE_JS_RE]) {
@@ -2102,11 +2105,7 @@
         if (vsOk === vsParts.length && vsOk >= 2) return { isCast: true, names: vsNames };
       }
 
-      // 6) 단일 '이름, 소속 직함' 또는 '이름 소속 직함' (전격시사, 시선집중, 정치쇼)
-      const resSingle = matchSingleCastItemJs(s, hostNames);
-      if (resSingle.matched) return { isCast: true, names: resSingle.name ? [resSingle.name] : [] };
-
-      // 7) '·'로 연결된 다수 출연진 양식 (장르만 여의도)
+      // 6) '·'로 연결된 다수 출연진 양식 (장르만 여의도 등) - 단일 항목 매칭보다 먼저 검사!
       if (s.includes('·')) {
         const dotParts = s.split('·').map(dp => dp.trim()).filter(Boolean);
         if (dotParts.length >= 2) {
@@ -2125,6 +2124,10 @@
           if (dotOk === dotParts.length) return { isCast: true, names: dotNames };
         }
       }
+
+      // 7) 단일 '이름, 소속 직함' 또는 '이름 소속 직함' (전격시사, 시선집중, 정치쇼)
+      const resSingle = matchSingleCastItemJs(s, hostNames);
+      if (resSingle.matched) return { isCast: true, names: resSingle.name ? [resSingle.name] : [] };
 
       // 8) X / × 연결 순수 이름 나열 (매불쇼)
       if (/[Xx×]/.test(s)) {
@@ -2153,6 +2156,22 @@
         }
         if (matchedSegs === segs.length && matchedSegs > 0) {
           return { isCast: true, names: extracted };
+        }
+        if (/^[-•▪▷▶]/.test(raw) && segs.length >= 3 && matchedSegs >= segs.length - 1) {
+          const fallbackNames = [...extracted];
+          let allSoftOk = true;
+          for (const seg of segs) {
+            if (matchSingleCastItemJs(seg, hostNames).matched) continue;
+            const sc = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/\s*\([^)]{1,22}\)\s*$/, '').trim();
+            const toks = sc.split(/\s+/);
+            if (toks.length >= 2 && toks.length <= 5 && sc.length <= 30 && isValidPanelNameJs(toks[0], hostNames)) {
+              fallbackNames.push(normalizePanelNameJs(toks[0]));
+            } else {
+              allSoftOk = false;
+              break;
+            }
+          }
+          if (allSoftOk && fallbackNames.length) return { isCast: true, names: fallbackNames };
         }
       }
 
@@ -2270,7 +2289,7 @@
     // ---- 주제 핵심 내용 정제 (코너명·부수·출연진 소개 줄 완전 제거) ----
     const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
     const BRIEFING_PART_ONLY_RE = /^[◎◈○●◉■□▪▫▶▷►◆◇★☆\-\*\s]*[\[\(【<〈]?(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?[\]\)】>〉]?\s*[:：\-–|]?\s*(?:\(\d{1,2}:\d{2}[^)]*\))?\s*$/;
-    const BRIEFING_BARE_BRACKET_RE = /^[\[\(【<〈][^\]\)】>〉]{1,42}[\]\)】>〉]$/;
+    const BRIEFING_BARE_BRACKET_RE = /^(?:\[[^\]]{1,42}\]|\([^)]{1,42}\)|【[^】]{1,42}】|<[^>]{1,42}>|〈[^〉]{1,42}〉)$/;
     const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
     const BRIEFING_STATION_INTRO_RE = /^(?:MBC|KBS|SBS|CBS|YTN|BBS|CPBC)\s*(?:표준\s*FM|러브\s*FM|1?\s*라디오)?\s*[〈<\[「]?[가-힣A-Za-z0-9#\s·]{2,25}[〉>\]」]?\s*(?:생방송|라이브|LIVE|풀영상|\d{4}년?\s*\d{1,2}월\s*\d{1,2}일.*방송)?$/i;
     const TOPIC_SIGNAL_JS_RE = /([?!"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|경제|부동산|물가|환율|금리|투입|요금|올려야|대전환|흥행|스크린|참여작|풍경|구금|사태|반란|정권교체|공습|알고리즘|위험성|반응은)/;

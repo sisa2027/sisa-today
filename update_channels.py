@@ -108,18 +108,19 @@ NON_NAME_SUFFIXES = (
 
 KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카", "재재", "침착맨", "궤도"}
 
-ROLE_PREFIX_MODS = r"(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|MZ)\s*){0,2}"
+ROLE_PREFIX_MODS = r"(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|상근|비상근|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|MZ)\s*){0,3}"
 
 ROLE_WORDS = (
     r"국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|"
     r"명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|"
-    r"변호사|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|"
-    r"소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|"
-    r"원장|부원장|이사장|상무이사|전무이사|이사|본부장|센터장|실장|처장|관장|회장|부회장|박사|막내작가|작가|앵커|피디|PD|"
-    r"특파원|사무총장|사무국장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|"
+    r"대표변호사|변호사|변호인|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|"
+    r"소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|상근부대변인|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|"
+    r"원장|부원장|이사장|상무이사|전무이사|이사|본부장|센터장|실장|처장|관장|회장|부회장|단장|부단장|의장|부의장|고문|지회장|"
+    r"교장|교감|교사|선생님|박사|막내작가|작가|앵커|피디|PD|"
+    r"특파원|사무총장|사무국장|사무처장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|"
     r"차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|"
     r"영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|"
-    r"최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|개그맨|배우|가수|패널"
+    r"최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|목사|신부|스님|개그맨|배우|가수|패널"
 )
 
 NAME_ROLE_RE = re.compile(
@@ -265,7 +266,7 @@ CAST_ITEM_ROLE_RE = re.compile(
     rf"(?:\s*\([^)]{{1,20}}\))?"
     rf"(?:\s*,\s*|\s+)"
     rf"(?:(?:전|현|신임|前|現)\s+)?"
-    rf"(?:[가-힣A-Za-z0-9·ㆍ&()\/\-]+\s+){{0,5}}"
+    rf"(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\/\-]*\s+){{0,5}}"
     rf"{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})\s*$"
 )
 CAST_COMMA_ROLE_RE = re.compile(
@@ -290,7 +291,7 @@ TOPIC_CONTENT_SIGNAL_RE = re.compile(
     r"폭격|기습|재시동|기조|선포설|도보행진|창당|기억식|사고|횡단보도|비상|포기|권리|추진|습관|인간|수능|결혼식|식당)"
 )
 
-BARE_BRACKET_ONLY_RE = re.compile(r"^[\[\(【<〈][^\]\)】>〉]{1,42}[\]\)】>〉]$")
+BARE_BRACKET_ONLY_RE = re.compile(r"^(?:\[[^\]]{1,42}\]|\([^)]{1,42}\)|【[^】]{1,42}】|<[^>]{1,42}>|〈[^〉]{1,42}〉)$")
 SHORT_CORNER_NAME_RE = re.compile(
     r"^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|Q|GO!?)|"
     r"JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사)$",
@@ -343,6 +344,7 @@ def is_valid_person_name(token, host_names=None, allow_two_char=True):
 def match_single_cast_item(seg, host_names=None):
     s = LEADING_DECOR_RE.sub("", seg or "").strip()
     s = re.sub(r"^[:：\-–|]+\s*", "", s).strip()
+    s = re.sub(r"\s*\([^)]{1,22}\)\s*$", "", s).strip()
     if not s:
         return False, None
     if re.fullmatch(r"(?:더\s*)?막내\s*작가", s):
@@ -459,12 +461,7 @@ def parse_cast_line(raw_line, host_names=None, depth=0):
         if vs_ok == len(vs_parts) and vs_ok >= 2:
             return True, vs_names
 
-    # 6) 단일 '이름, 소속 직함' 또는 '이름 소속 직함' 양식 (전격시사, 시선집중, 정치쇼)
-    ok_single, name_single = match_single_cast_item(s, host_names)
-    if ok_single:
-        return True, ([name_single] if name_single else [])
-
-    # 7) '·'로 연결된 다수 출연진 양식 (장르만 여의도)
+    # 6) '·'로 연결된 다수 출연진 양식 (장르만 여의도 등) - 단일 항목 매칭보다 먼저 검사!
     if "·" in s:
         dot_parts = [dp.strip() for dp in s.split("·") if dp.strip()]
         if len(dot_parts) >= 2:
@@ -483,6 +480,11 @@ def parse_cast_line(raw_line, host_names=None, depth=0):
                         dot_ok += 1
             if dot_ok == len(dot_parts):
                 return True, dot_names
+
+    # 7) 단일 '이름, 소속 직함' 또는 '이름 소속 직함' 양식 (전격시사, 시선집중, 정치쇼)
+    ok_single, name_single = match_single_cast_item(s, host_names)
+    if ok_single:
+        return True, ([name_single] if name_single else [])
 
     # 8) X / × 로 연결된 순수 이름 나열 (매불쇼)
     if re.search(r"[Xx×]", s):
@@ -509,6 +511,22 @@ def parse_cast_line(raw_line, host_names=None, depth=0):
                 continue
         if matched_segs == len(segs) and matched_segs > 0:
             return True, extracted
+        if raw.startswith(("-", "•", "▪", "▷", "▶")) and len(segs) >= 3 and matched_segs >= len(segs) - 1:
+            fallback_names = list(extracted)
+            all_soft_ok = True
+            for seg in segs:
+                ok_s, _ = match_single_cast_item(seg, host_names)
+                if ok_s:
+                    continue
+                sc = re.sub(r"\s*\([^)]{1,22}\)\s*$", "", LEADING_DECOR_RE.sub("", seg).strip()).strip()
+                toks = sc.split()
+                if 2 <= len(toks) <= 5 and len(sc) <= 30 and is_valid_person_name(toks[0], host_names, allow_two_char=True):
+                    fallback_names.append(normalize_person_name(toks[0]))
+                else:
+                    all_soft_ok = False
+                    break
+            if all_soft_ok and fallback_names:
+                return True, fallback_names
 
     # 10) ▷ 로 시작하는 줄 폴백
     if started_with_arrow:
