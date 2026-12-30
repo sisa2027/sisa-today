@@ -164,9 +164,9 @@
         <!-- Right Global Actions (Desktop + Mobile Unified Clean Row) -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <!-- 페이지 자동 새로고침 카운트다운 버튼 -->
-          <button id="autoReloadBtn" type="button" onclick="cycleAutoReloadMinutes()" title="페이지 자동 새로고침 주기 변경 (10분→15분→30분→5분→꺼짐)" class="inline-flex items-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums transition whitespace-nowrap">
+          <button id="autoReloadBtn" type="button" onclick="cycleAutoReloadMinutes()" title="페이지 자동 새로고침 주기 변경 (5분→10분→15분→30분→꺼짐)" class="inline-flex items-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums transition whitespace-nowrap">
             <span>⏱</span>
-            <span id="autoReloadLabel">10:00</span>
+            <span id="autoReloadLabel">05:00</span>
           </button>
 
           <!-- 새로고침 -->
@@ -686,7 +686,7 @@
       <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 text-xs">
         <div class="flex items-center gap-3">
           <button onclick="restoreDefaultChannels()" class="text-rose-600 dark:text-rose-400 hover:underline font-semibold">
-            기본 18개 매체 초기화/복원
+            기본 21개 매체 초기화/복원
           </button>
           <button onclick="pushChannelsToGitHub()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">
             ☁️ GitHub 팀 전체 반영
@@ -922,7 +922,7 @@
         id: 'weekend',
         icon: '📅',
         label: '주말',
-        subtitle: '토·일 11:00 ~ 14:00 · 주말 집중 시사',
+        subtitle: '토·일 06:00 ~ 20:00 · 주말 시사',
         accentBorder: 'border-l-emerald-500',
         headerBg: 'bg-emerald-50/70 dark:bg-emerald-950/20',
         badgeColor: 'text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/40'
@@ -1001,7 +1001,7 @@
         syncMode: 'auto',
         strictKeywordMatch: false,
         matchKeywords: ['뉴스쇼', '박성태'],
-        excludeKeywords: ['하이라이트', '클립', '쇼츠'],
+        excludeKeywords: ['주말뉴스쇼', '주말 뉴스쇼', '하이라이트', '클립', '쇼츠'],
         title: '12/21(월) 조희대 탄핵은 성장통(박원석·윤희석·김준일·박순봉) / 고려대 학생총회(임영웅) / 曺탄핵 법률대리인단(김기표) / 주한미군 철수 트럼프 속내(조용근)',
         panels: ['박원석', '윤희석', '김준일', '박순봉', '임영웅(고려대)', '김기표', '조용근'],
         topics: [
@@ -1131,6 +1131,7 @@
         channelId: '',
         playlistId: '',
         syncMode: 'auto',
+        minDurationSec: 900,
         matchKeywords: ['전격시사'],
         excludeKeywords: ['시사본부', '오늘 아침 1라디오'],
         title: "[전격시사 12/21 본방] '조희대 탄핵 심판' 국회 변호인단 '창' 역할 & 한미정상회담 성과·대학가 시국선언 (김현정·김성태·김우영·봉영식)",
@@ -1367,7 +1368,7 @@
         playlistId: 'PLqCB8pKLc7sxDJ1Xwp0qaIYtHGf0ObRID',
         syncMode: 'auto',
         matchKeywords: ['하이킥'],
-        excludeKeywords: ['시선집중', '바사삭', '헬마장', '정치인싸'],
+        excludeKeywords: ['김치형', '주말', '시선집중', '바사삭', '헬마장', '정치인싸'],
         title: "[이정민의 뉴스하이킥 FULL] 장동혁 다시 꺼낸 '한동훈 당게' ㅣ 김민석 면전서 쓴소리한 박지원 ㅣ 李 지지율 31% 최저",
         panels: ['박상수', '신인규', '노재필', '김건', '거의없다'],
         topics: [
@@ -1517,22 +1518,93 @@
         broadcaster: 'KBS 1라디오',
         schedule: '토·일 12:10~13:56',
         host: '정관용',
-        videoId: 'nczHwbunCOY',
-        broadcastDate: '2026-12-20',
-        duration: '42:21',
-        updatedAt: '2026-12-20T14:15:00+09:00',
+        videoId: 'm1bEu0YU7JY',
+        broadcastDate: '2026-12-26',
+        duration: '38:00',
+        updatedAt: '2026-12-26T14:15:00+09:00',
         channelId: '',
-        playlistId: '',
-        syncMode: 'auto',
+        channelUrl: 'https://www.youtube.com/playlist?list=PLFnESzVU01TGQsMCK5G2_k15zezMjsuC8',
+        playlistId: 'PLFnESzVU01TGQsMCK5G2_k15zezMjsuC8',
+        syncMode: 'playlist',
+        strictKeywordMatch: false,
+        minDurationSec: 900,
         matchKeywords: ['시사본부'],
         excludeKeywords: ['전격시사'],
-        title: '[정관용의 시사본부] 대학가 시국선언 확산, 민주당 잇단 설화에 사과 (최창렬·최진)',
-        panels: ['최창렬', '최진'],
+        title: '[정관용의 시사본부] "조희대는 트리거일 뿐 본질은 민주당 비토 정서" | 장윤미 전 더불어민주당 대변인, 송영훈 전 국민의힘 대변인 | KBS 261226',
+        panels: ['장윤미', '송영훈'],
         topics: [
-          '고려대 학생총회 대법원장 탄핵소추 규탄 공식 결의 & 중도층·2030 민심 이탈',
-          '민주당 잇단 설화 사과 & 한준호 장관 이해충돌 논란',
-          '장동혁 "한동훈 가족 동일 IP 계정 3개 추가 확인" & 제명 가처분 D-3'
+          '거두절미, 각설하Go! — 조희대 탄핵 파장과 여야 민심 분석 (장윤미·송영훈)',
+          'KBS 1라디오 공식 시사본부 재생목록 연동 완료'
         ]
+      },
+      {
+        id: 'cbs-weekend-newsshow',
+        slot: 'weekend',
+        name: '손수호의 주말뉴스쇼',
+        broadcaster: 'CBS 표준FM',
+        schedule: '토 07:00~09:00',
+        host: '손수호',
+        videoId: '',
+        broadcastDate: '2026-12-26',
+        duration: '1:31:18',
+        updatedAt: '2026-12-26T09:05:00+09:00',
+        channelId: 'UC4Aa3OPkMenwTANpf0oWVRQ',
+        channelUrl: 'https://www.youtube.com/playlist?list=PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6',
+        playlistId: 'PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6',
+        syncMode: 'auto',
+        strictKeywordMatch: false,
+        minDurationSec: 1200,
+        matchKeywords: ['주말뉴스쇼', '주말 뉴스쇼'],
+        excludeKeywords: ['박성태', '김현정', '댓꿀쇼', '하이라이트', '클립', '쇼츠'],
+        title: '12/26(토) 손수호의 주말뉴스쇼',
+        panels: [],
+        topics: ['동기화 시 최신 손수호의 주말뉴스쇼 방송 내용과 출연진이 자동 반영됩니다.']
+      },
+      {
+        id: 'mbc-weekend-highkick',
+        slot: 'weekend',
+        name: '김치형의 뉴스하이킥',
+        broadcaster: 'MBC 표준FM',
+        schedule: '토·일 18:05~20:00',
+        host: '김치형',
+        videoId: 'zfJIUZR3eAY',
+        broadcastDate: '2026-12-27',
+        duration: '45:00',
+        updatedAt: '2026-12-27T20:10:00+09:00',
+        channelId: 'UCTTmtS2ljy1vyl_s-d_LEHQ',
+        channelUrl: 'https://www.youtube.com/@mbcradio_sisa/videos',
+        playlistId: '',
+        syncMode: 'auto',
+        strictKeywordMatch: true,
+        minDurationSec: 900,
+        matchKeywords: ['김치형'],
+        excludeKeywords: ['이정민', '시선집중', '바사삭', '헬마장', '정치인싸', '물음표'],
+        title: '12/27(일) 김치형의 뉴스하이킥 [찐텐정치] (노영희·이창근)',
+        panels: ['노영희', '이창근'],
+        topics: ['동기화 시 최신 주말 김치형의 뉴스하이킥 방송과 출연진이 자동 반영됩니다.']
+      },
+      {
+        id: 'mbc-questionmark',
+        slot: 'weekend',
+        name: '김경일의 물음표',
+        broadcaster: 'MBC 표준FM',
+        schedule: '토 06:05~07:00 (유튜브 목 20:00)',
+        host: '김경일',
+        videoId: '',
+        broadcastDate: '2026-12-26',
+        duration: '45:26',
+        updatedAt: '2026-12-26T07:05:00+09:00',
+        channelId: 'UCTTmtS2ljy1vyl_s-d_LEHQ',
+        channelUrl: 'https://www.youtube.com/@mbcradio_sisa/videos',
+        playlistId: '',
+        syncMode: 'auto',
+        strictKeywordMatch: true,
+        minDurationSec: 1200,
+        matchKeywords: ['물음표', '김경일'],
+        excludeKeywords: ['시선집중', '하이킥', '바사삭', '헬마장', '정치인싸'],
+        title: '12/26(토) 김경일의 물음표',
+        panels: [],
+        topics: ['동기화 시 최신 김경일의 물음표 방송 내용과 출연진이 자동 반영됩니다.']
       }
     ];
 
@@ -1569,11 +1641,11 @@
     let activePageTab = 'live'; // 'live' | 'issues' | 'panelists' | 'top10' | 'trends'
     let manualSlotOverrides = {}; // { morning: true/false, ... }
     let lastSmartSlotKey = '';
-    const AUTO_RELOAD_KEY = 'sisa_today_auto_reload_min_v1';
+    const AUTO_RELOAD_KEY = 'sisa_today_auto_reload_min_v2';
     const RELOAD_STATE_KEY = 'sisa_today_reload_state_v1';
-    const AUTO_RELOAD_OPTIONS = [10, 15, 30, 5, 0];
-    let autoReloadMinutes = 10;
-    let autoReloadRemainingSec = 600;
+    const AUTO_RELOAD_OPTIONS = [5, 10, 15, 30, 0];
+    let autoReloadMinutes = 5;
+    let autoReloadRemainingSec = 300;
     let isDraggingCard = false;
     let pinnedIds = new Set();
     let customOrderMap = {}; // { morning: [...], noon: [...], evening: [...], weekend: [...], latest: [...] }
@@ -2423,7 +2495,7 @@
     ];
 
     const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|상근|비상근|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|역사|서양사|동양사|MZ)\\s*){0,3}';
-    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|대표변호사|변호사|변호인|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,5})위원장|부위원장|위원|상근부대변인|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|연구원장|부원장|원장|이사장|상무이사|전무이사|이사|본부장|센터장|정책실장|비서실장|실장|처장|관장|회장|부회장|단장|부단장|의장|부의장|고문|지회장|교장|교감|교사|선생님|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|사무처장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집위원|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|크리에이터|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|목사|신부|스님|개그맨|배우|가수|패널';
+    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|대표변호사|변호사|변호인|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,5})위원장|부위원장|위원|상근부대변인|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|연구원장|부원장|원장|이사장|상무이사|전무이사|이사|본부장|센터장|정책실장|비서실장|실장|처장|관장|회장|부회장|단장|부단장|의장|부의장|고문|지회장|교장|교감|교사|선생님|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|사무처장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집위원|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|크리에이터|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|목사|신부|스님|개그맨|배우|가수|패널|리포터|캐스터';
     const ROLE_ANY_JS_RE = new RegExp(`(?:${ROLE_WORDS_JS})`);
     const NICK_ALT_JS = '거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도';
     const PLAIN_NAME_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\(([^)]{1,18})\\))?$`);
@@ -2491,7 +2563,7 @@
     }
 
     function matchSingleCastItemJs(seg, hostNames = null) {
-      const s = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').replace(/\s*\([^)]{1,22}\)\s*$/, '').trim();
+      const s = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').replace(/^(?:with|w\/)\s+/i, '').replace(/\s*\([^)]{1,22}\)\s*$/, '').trim();
       if (!s) return { matched: false, name: null, role: '' };
       if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { matched: true, name: null, role: '' };
       for (const pat of [CAST_COMMA_ROLE_JS_RE, CAST_ITEM_ROLE_JS_RE, CAST_DIRECT_ROLE_JS_RE]) {
@@ -2566,7 +2638,7 @@
       const startedWithArrow = /^[▷▶►]/.test(raw);
       let s = raw.replace(LEADING_DECOR_JS_RE, '').trim();
       s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
-      s = s.replace(/^[:：\-–|]+\s*/, '').trim();
+      s = s.replace(/^[:：\-–|]+\s*/, '').replace(/^(?:with|w\/|출연)\s+/i, '').trim();
       if (!s) return { isCast: false, names: [], roles: {} };
 
       if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { isCast: true, names: [], roles: {} };
@@ -2680,7 +2752,7 @@
         if (xn.allValid && xn.names.length >= 2) return { isCast: true, names: xn.names, roles: xn.roles };
       }
 
-      const segs = s.split(/[,&]|\s+및\s+/).map(x => x.trim()).filter(Boolean);
+      const segs = s.split(/[,&+]|\s+및\s+/).map(x => x.trim()).filter(Boolean);
       if (segs.length) {
         const extracted = [];
         const extRoles = {};
@@ -2796,6 +2868,21 @@
       }
       for (const ivm of titleStr.matchAll(/(?<![가-힣])([가-힣]{2,4})\s+인터뷰(?![가-힣])/g)) {
         addName(ivm[1]);
+      }
+      for (const tSeg of titleStr.split(/\s*[|ㅣ]\s*/)) {
+        const tc = tSeg.trim();
+        if (!tc) continue;
+        const cRes = parseCastLineJs(tc, hostNames);
+        if (cRes.isCast && cRes.names.length) {
+          cRes.names.forEach(n => addName(n, cRes.roles[n] || ''));
+        }
+        const mWith = tc.match(/\bwith\s+([^|ㅣ\[\]()]{2,45})$/i);
+        if (mWith) {
+          const wRes = parseCastLineJs(mWith[1].trim(), hostNames);
+          if (wRes.isCast && wRes.names.length) {
+            wRes.names.forEach(n => addName(n, wRes.roles[n] || ''));
+          }
+        }
       }
 
       const finalPanels = panels.slice(0, 25);
@@ -3469,7 +3556,14 @@
       return { items: sorted, errorStatus: null };
     }
 
-    const DEDICATED_CHANNEL_IDS = new Set(['maebulshow', 'cbs-newsshow', 'bbs-morning', 'cbs-hanpan']);
+    const DEDICATED_CHANNEL_IDS = new Set(['maebulshow', 'bbs-morning', 'cbs-hanpan']);
+    const HARD_EXCLUDE_BY_CHANNEL_JS = {
+      'cbs-newsshow': ['주말뉴스쇼', '주말 뉴스쇼'],
+      'cbs-weekend-newsshow': ['박성태', '김현정', '댓꿀쇼'],
+      'mbc-highkick': ['김치형', '주말김치형', '주말뉴스하이킥'],
+      'mbc-weekend-highkick': ['이정민', '시선집중', '바사삭', '헬마장', '정치인싸', '물음표'],
+      'mbc-questionmark': ['시선집중', '하이킥', '바사삭', '헬마장', '정치인싸']
+    };
     const MBC_RADIO_CHANNEL_ID = 'UCTTmtS2ljy1vyl_s-d_LEHQ';
 
     function getKstWeekdayAndMin() {
@@ -3530,6 +3624,12 @@
         const secChk = parseIsoDurationToSec(v.contentDetails?.duration);
         if (live || secChk >= 1500) hasMatch = true;
       }
+      const hardExcl = HARD_EXCLUDE_BY_CHANNEL_JS[chId] || [];
+      if (hardExcl.some(he => titleNorm.includes(normMatchTextJs(he)))) return false;
+      const { isWeekend } = getKstWeekdayAndMin();
+      if (chId === 'mbc-highkick' && isWeekend && live && !titleNorm.includes('이정민')) return false;
+      if (chId === 'mbc-weekend-highkick' && !isWeekend && live && !titleNorm.includes('김치형')) return false;
+
       const hasExclude = excludeKws.some(ek => normMatchTextJs(ek) && titleNorm.includes(normMatchTextJs(ek)));
       if (hasExclude && !hasMatch) return false;
 
@@ -3542,7 +3642,7 @@
       return (videos || []).find(v => isVideoCurrentlyLive(v) && videoMatchesChannelJs(v, ch, tier)) || null;
     }
 
-    function scoreFullCandidateJs(v) {
+    function scoreFullCandidateJs(v, ch = null) {
       const title = v.snippet?.title || '';
       const sec = parseIsoDurationToSec(v.contentDetails?.duration);
       const hasStream = Boolean(v.liveStreamingDetails?.actualStartTime);
@@ -3550,12 +3650,13 @@
       const justFinished = hasStream && sec === 0;
       const bdate = getVideoKstDate(v);
       const ts = getVideoTimestampMs(v);
+      const minSec = Number(ch?.minDurationSec || 0);
 
       let quality = 0;
       if (live) quality = 4;
       else if (justFinished || sec >= 3000) quality = 3;
       else if ((FULL_TITLE_RE.test(title) && sec >= 1800) || (hasStream && sec >= 1200) || sec >= 2100) quality = 2;
-      else if (FULL_TITLE_RE.test(title) && sec >= 1200) quality = 1;
+      else if ((FULL_TITLE_RE.test(title) && sec >= 1200) || (minSec > 0 && sec >= minSec)) quality = 1;
       else return null;
 
       return { isLive: live ? 1 : 0, bdate, quality, sec, ts };
@@ -3574,7 +3675,7 @@
       let best = null;
       let bestScore = null;
       for (const v of candidates) {
-        const sc = scoreFullCandidateJs(v);
+        const sc = scoreFullCandidateJs(v, ch);
         if (sc && (!bestScore || compareFullScoresJs(sc, bestScore) > 0)) {
           bestScore = sc;
           best = v;
@@ -3824,7 +3925,7 @@
               }
               const found = findMatchingVideo(items, ch, t.tier);
               if (found) {
-                const sc = scoreFullCandidateJs(found);
+                const sc = scoreFullCandidateJs(found, ch);
                 if (sc && (!bestTierScore || compareFullScoresJs(sc, bestTierScore) > 0)) {
                   bestTierScore = sc;
                   matched = found;
@@ -5818,7 +5919,7 @@
 
     function restoreDefaultChannels() {
       if (!requireAdmin()) return;
-      if (!confirm('기본 18개 매체로 초기화/복원하시겠습니까? 추가한 채널과 재생목록 연동 설정이 초기화됩니다.')) return;
+      if (!confirm('기본 21개 매체로 초기화/복원하시겠습니까? 추가한 채널과 재생목록 연동 설정이 초기화됩니다.')) return;
       channels = structuredClone(INITIAL_CHANNELS);
       customOrderMap = {};
       saveCustomOrderMap();
@@ -5827,7 +5928,7 @@
       saveChannels();
       renderManageList();
       renderAll();
-      showToast('기본 18개 매체로 복원되었습니다.');
+      showToast('기본 21개 매체로 복원되었습니다.');
     }
 
     // =========================================================================
