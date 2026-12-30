@@ -10,11 +10,12 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
-PARSER_VERSION = 7
+PARSER_VERSION = 8
 BRIEFING_VERSION = 3
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7)", re.IGNORECASE)
-SHORTS_ONLY_RE = re.compile(r"(#shorts|쇼츠|숏츠)", re.IGNORECASE)
+SHORTS_ONLY_RE = re.compile(r"(#shorts|\bshorts\b|쇼츠|숏츠)", re.IGNORECASE)
+MIN_CLIP_DURATION_SEC = 181  # 유튜브 쇼츠 최대 길이(3분=180초) 초과 일반 클립만 수집
 FULL_TITLE_RE = re.compile(r"(FULL|풀영상|풀버전|생방송|LIVE|전체)", re.IGNORECASE)
 CLIP_ONLY_EXCLUDE_WORDS = {"하이라이트", "클립"}
 
@@ -300,6 +301,49 @@ def format_duration(sec, is_live=False):
     m = (sec % 3600) // 60
     s = sec % 60
     return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m}:{s:02d}"
+
+
+def parse_duration_str_sec(dur_str):
+    s = str(dur_str or "").strip()
+    if not s or s.upper() == "LIVE" or ":" not in s:
+        return 0
+    parts = s.split(":")
+    try:
+        nums = [int(p) for p in parts]
+    except Exception:
+        return 0
+    if len(nums) == 2:
+        return nums[0] * 60 + nums[1]
+    if len(nums) == 3:
+        return nums[0] * 3600 + nums[1] * 60 + nums[2]
+    return 0
+
+
+def is_shorts_text(title="", desc="", api_tags=None):
+    if SHORTS_ONLY_RE.search(title or ""):
+        return True
+    if desc and SHORTS_ONLY_RE.search(desc):
+        return True
+    if api_tags:
+        for t in api_tags:
+            if SHORTS_ONLY_RE.search(str(t or "")):
+                return True
+    return False
+
+
+def is_shorts_archive_rec(rec):
+    if not isinstance(rec, dict) or rec.get("videoType") != "clip":
+        return False
+    if is_shorts_text(
+        rec.get("title") or "",
+        "",
+        list(rec.get("hashtags") or []) + list(rec.get("ytTags") or []),
+    ):
+        return True
+    sec = int(rec.get("durationSec") or 0) or parse_duration_str_sec(rec.get("duration"))
+    if 0 < sec < MIN_CLIP_DURATION_SEC:
+        return True
+    return False
 
 
 def is_live_video(v, now_dt=None):
@@ -1268,7 +1312,7 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
     live = is_live_video(v, now_dt=now_dt)
 
     if for_clip:
-        if SHORTS_ONLY_RE.search(title) or re.search(r"실시간\s*스트리밍|24시간", title):
+        if is_shorts_text(title, snippet.get("description") or "", snippet.get("tags") or []) or re.search(r"실시간\s*스트리밍|24시간", title):
             return False
     else:
         if EXCLUDE_TITLE_RE.search(title):
@@ -1512,11 +1556,15 @@ def is_cut_clip_video(v, ch, tier="uploads", now_dt=None):
     if ld.get("actualStartTime") or ld.get("scheduledStartTime"):
         return False
     title = sn.get("title") or ""
+    desc = sn.get("description") or ""
+    api_tags = sn.get("tags") or []
     if FULL_TITLE_RE.search(title):
         return False
+    if is_shorts_text(title, desc, api_tags):
+        return False
     sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-    # 쇼츠(<=90초) 및 45분 이상 풀영상 제외 -> 1분 30초 ~ 45분 미만 클립
-    if sec < 90 or sec >= 2700:
+    # 유튜브 쇼츠(<=3분=180초) 및 45분 이상 풀영상 완전 제외 -> 3분 초과 ~ 45분 미만 일반 클립만 수집
+    if sec < MIN_CLIP_DURATION_SEC or sec >= 2700:
         return False
     return video_matches_channel(v, ch, tier, for_clip=True, now_dt=now_dt)
 
@@ -2007,10 +2055,16 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         bdate = rec.get("broadcastDate") or ""
         if bdate < d_keep:
             continue
+        if is_shorts_archive_rec(rec):
+            continue
+        rec_sec = int(rec.get("durationSec") or 0) or parse_duration_str_sec(rec.get("duration"))
         if bdate >= d_rich_keep:
+            if rec_sec and not rec.get("durationSec"):
+                rec = dict(rec)
+                rec["durationSec"] = rec_sec
             kept[vid] = rec
         else:
-            # 35일 초과 105일 이내 기록은 3개월 채널 증감 분석용 경량 필드만 유지해 analytics.json 용량 절약
+            # 35일 초과 105일 이내 기록은 3개월 채널 증감 분석용 경량 필드만 유지 (쇼츠 판별용 durationSec 보존)
             kept[vid] = {
                 "videoId": rec.get("videoId") or vid,
                 "channelKey": rec.get("channelKey") or "",
@@ -2019,6 +2073,8 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
                 "slot": rec.get("slot") or "morning",
                 "videoType": rec.get("videoType") or "full",
                 "broadcastDate": bdate,
+                "duration": rec.get("duration") or "",
+                "durationSec": rec_sec,
                 "isLiveNow": False,
                 "viewCount": int(rec.get("viewCount") or 0),
             }
@@ -2965,6 +3021,10 @@ def main():
         except Exception:
             archive_map = {}
 
+    # 기존 아카이브에 섞여 있던 쇼츠(<=3분 또는 #shorts/쇼츠/숏츠) 즉시 제거
+    if archive_map:
+        archive_map = {vid: rec for vid, rec in archive_map.items() if not is_shorts_archive_rec(rec)}
+
     # 신규 주말 시사 라디오 3종 1회 자동 추가 (parserVersion < 3 최초 실행 시에만, 이미 있으면 건너뜀)
     if prev_parser_version < 3:
         existing_ids = {c.get("id") for c in channels}
@@ -3102,6 +3162,9 @@ def main():
         v_kws = extract_yama_keywords(v_title, v_topics, v_hashes, v_yt_tags, panel_names=v_panels, channel_name=ch.get("name") or "")
         v_live = is_live_video(v, now_dt=now_dt)
         v_sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        if video_type == "clip" and (v_sec < MIN_CLIP_DURATION_SEC or is_shorts_text(v_title, v_desc, v_api_tags)):
+            archive_map.pop(vid_id, None)
+            return
         v_date = today_kst if v_live else get_video_kst_date(v)
         try:
             vc = int(st.get("viewCount") or 0)
@@ -3121,6 +3184,7 @@ def main():
             "title": v_title[:160],
             "broadcastDate": v_date,
             "duration": format_duration(v_sec, v_live),
+            "durationSec": v_sec,
             "isLiveNow": v_live,
             "viewCount": vc,
             "concurrentViewers": cv,
@@ -3328,7 +3392,7 @@ def main():
         main_vid = ch.get("videoId") or ""
         day_clips = []
         for rec in archive_map.values():
-            if rec.get("videoType") != "clip":
+            if rec.get("videoType") != "clip" or is_shorts_archive_rec(rec):
                 continue
             if rec.get("channelKey") != ch_key:
                 continue
@@ -3339,6 +3403,7 @@ def main():
                     "videoId": rec.get("videoId"),
                     "title": rec.get("title"),
                     "duration": rec.get("duration"),
+                    "durationSec": int(rec.get("durationSec") or 0) or parse_duration_str_sec(rec.get("duration")),
                     "viewCount": int(rec.get("viewCount") or 0),
                     "broadcastDate": rec.get("broadcastDate"),
                     "panels": (rec.get("panels") or [])[:6],
@@ -3369,6 +3434,22 @@ def main():
                     "host": "",
                 }
                 record_video_in_archive(ch_obj, v, video_type=rec.get("videoType") or "full")
+
+        # 기존 90일 클립 아카이브 중 설명글/태그에 #shorts가 숨어 있거나 3분 이하인 쇼츠 1회 일괄 정화
+        clip_verify_ids = [
+            vid for vid, rec in list(archive_map.items())
+            if rec.get("videoType") == "clip"
+        ][:300]
+        if clip_verify_ids:
+            refreshed_clips = fetch_videos_by_ids(clip_verify_ids, vid_cache)
+            for vid, v in refreshed_clips.items():
+                sn = v.get("snippet") or {}
+                c_sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+                if c_sec < MIN_CLIP_DURATION_SEC or is_shorts_text(sn.get("title") or "", sn.get("description") or "", sn.get("tags") or []):
+                    archive_map.pop(vid, None)
+                elif vid in archive_map:
+                    archive_map[vid]["duration"] = format_duration(c_sec, False)
+                    archive_map[vid]["durationSec"] = c_sec
 
     # 4단계: (B) 하루 1회 기존 90일 아카이브(클립+풀영상) 조회수 일괄 갱신 (50개당 1유닛)
     if need_deep_backfill and archive_map:

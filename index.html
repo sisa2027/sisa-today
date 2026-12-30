@@ -2483,6 +2483,29 @@
       return formatViewCount(ch?.viewCount);
     }
 
+    const MIN_CLIP_DURATION_SEC_JS = 181; // 유튜브 쇼츠 최대 길이(3분=180초) 초과 일반 클립만 허용
+    const SHORTS_CLIP_JS_RE = /(#shorts|\bshorts\b|쇼츠|숏츠)/i;
+
+    function parseDurationStrToSecJs(durStr) {
+      const s = String(durStr || '').trim();
+      if (!s || s.toUpperCase() === 'LIVE' || !s.includes(':')) return 0;
+      const nums = s.split(':').map(p => parseInt(p, 10));
+      if (nums.some(n => Number.isNaN(n))) return 0;
+      if (nums.length === 2) return nums[0] * 60 + nums[1];
+      if (nums.length === 3) return nums[0] * 3600 + nums[1] * 60 + nums[2];
+      return 0;
+    }
+
+    function isShortsClipRecordJs(rec) {
+      if (!rec || typeof rec !== 'object') return false;
+      if (SHORTS_CLIP_JS_RE.test(String(rec.title || ''))) return true;
+      const tags = [...(rec.hashtags || []), ...(rec.ytTags || [])];
+      if (tags.some(t => SHORTS_CLIP_JS_RE.test(String(t || '')))) return true;
+      const sec = Number(rec.durationSec || 0) || parseDurationStrToSecJs(rec.duration);
+      if (sec > 0 && sec < MIN_CLIP_DURATION_SEC_JS) return true;
+      return false;
+    }
+
     function formatShortDate(dateStr) {
       if (!dateStr) return '';
       const parts = String(dateStr).split('-');
@@ -4790,10 +4813,41 @@
       const today = getTodayKstDate();
       const nowMs = Date.now();
       const daysLimit = period === 'daily' ? 1 : period === 'weekly' ? 7 : 30;
-      const clipPool = [];
+      const fmtOff = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date(nowMs - d * 86400 * 1000));
+      const clipByVid = new Map();
+
+      // 1) analyticsData.archive에서 3분 초과 일반 클립(쇼츠 제외) 수집
+      if (analyticsData?.archive && typeof analyticsData.archive === 'object') {
+        const minDate = period === 'daily' ? fmtOff(1) : fmtOff(daysLimit);
+        Object.values(analyticsData.archive).forEach(r => {
+          if (!r || r.videoType !== 'clip' || r.isLiveNow || !r.videoId) return;
+          if (isShortsClipRecordJs(r)) return;
+          const bDate = r.broadcastDate || '';
+          if (period === 'daily') {
+            if (bDate < today && bDate < minDate) return;
+          } else if (bDate < minDate) {
+            return;
+          }
+          clipByVid.set(r.videoId, {
+            videoId: r.videoId,
+            channelId: r.channelKey,
+            channelName: r.channelName,
+            broadcaster: r.broadcaster,
+            title: r.title,
+            broadcastDate: bDate,
+            duration: r.duration,
+            durationSec: r.durationSec,
+            isLiveNow: false,
+            videoType: 'clip',
+            viewCount: Number(r.viewCount || 0)
+          });
+        });
+      }
+
+      // 2) channels.dailyClips 보완 (쇼츠 제외)
       channels.forEach(c => {
         (c.dailyClips || []).forEach(cl => {
-          if (!cl || !cl.videoId) return;
+          if (!cl || !cl.videoId || isShortsClipRecordJs(cl) || clipByVid.has(cl.videoId)) return;
           const bDate = cl.broadcastDate || c.broadcastDate;
           if (period === 'daily' && bDate !== today) {
             const dt = Date.parse(bDate || 0) || 0;
@@ -4802,7 +4856,7 @@
             const dt = Date.parse(bDate || 0) || 0;
             if (dt && (nowMs - dt) > (daysLimit + 1) * 86400 * 1000) return;
           }
-          clipPool.push({
+          clipByVid.set(cl.videoId, {
             videoId: cl.videoId,
             channelId: c.id,
             channelName: c.name,
@@ -4810,13 +4864,21 @@
             title: cl.title,
             broadcastDate: bDate,
             duration: cl.duration,
+            durationSec: cl.durationSec,
             isLiveNow: false,
             videoType: 'clip',
             viewCount: Number(cl.viewCount || 0)
           });
         });
       });
-      return clipPool.sort((a, b) => b.viewCount - a.viewCount).slice(0, 10);
+
+      const allClips = [...clipByVid.values()];
+      if (period === 'daily') {
+        const todayOnly = allClips.filter(x => x.broadcastDate === today);
+        const target = todayOnly.length >= 3 ? todayOnly : allClips;
+        return target.sort((a, b) => b.viewCount - a.viewCount).slice(0, 10);
+      }
+      return allClips.sort((a, b) => b.viewCount - a.viewCount).slice(0, 10);
     }
 
     function renderTop10() {
@@ -4829,21 +4891,22 @@
           : 'px-2 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
       });
 
-      const serverList = analyticsData?.top10?.[top10Period];
+      const serverList = (analyticsData?.top10?.[top10Period] || []).filter(it => !isShortsClipRecordJs(it));
       const isClipMode = analyticsData?.archiveStats?.top10Mode === 'clip_only';
-      const items = (isClipMode && Array.isArray(serverList) && serverList.length)
+      const isShortsCleanedServer = Number(analyticsData?.parserVersion || 0) >= 8;
+      const items = (isClipMode && isShortsCleanedServer && serverList.length)
         ? serverList
-        : getFallbackTop10(top10Period);
+        : (getFallbackTop10(top10Period).length ? getFallbackTop10(top10Period) : serverList);
 
       const scopeEl = document.getElementById('top10ScopeBadge');
       if (scopeEl) {
         const st = analyticsData?.archiveStats;
-        if (st && isClipMode) {
-          if (top10Period === 'daily') scopeEl.textContent = `(✂️ 잘라 올린 클립 · ${analyticsData.dailyScope || '오늘'} ${st.dailyCount || items.length}개)`;
-          else if (top10Period === 'weekly') scopeEl.textContent = `(✂️ 잘라 올린 클립 · 최근 7일 ${st.weeklyCount || items.length}개)`;
-          else scopeEl.textContent = `(✂️ 잘라 올린 클립 · 최근 30일 ${st.monthlyCount || items.length}개${st.oldestDate ? ` · ${formatShortDate(st.oldestDate).replace(/\([^)]*\)/, '')}~` : ''})`;
+        if (st && isClipMode && isShortsCleanedServer) {
+          if (top10Period === 'daily') scopeEl.textContent = `(✂️ 일반 클립·쇼츠 제외 · ${analyticsData.dailyScope || '오늘'} ${st.dailyCount || items.length}개)`;
+          else if (top10Period === 'weekly') scopeEl.textContent = `(✂️ 일반 클립·쇼츠 제외 · 최근 7일 ${st.weeklyCount || items.length}개)`;
+          else scopeEl.textContent = `(✂️ 일반 클립·쇼츠 제외 · 최근 30일 ${st.monthlyCount || items.length}개${st.oldestDate ? ` · ${formatShortDate(st.oldestDate).replace(/\([^)]*\)/, '')}~` : ''})`;
         } else {
-          scopeEl.textContent = `(✂️ 잘라 올린 클립 · ${top10Period === 'daily' ? '오늘' : top10Period === 'weekly' ? '최근 7일' : '최근 30일'})`;
+          scopeEl.textContent = `(✂️ 일반 클립·쇼츠 제외 · ${top10Period === 'daily' ? '오늘' : top10Period === 'weekly' ? '최근 7일' : '최근 30일'})`;
         }
       }
 
@@ -4899,7 +4962,7 @@
           vodItems.push({ chId: c.id, title: c.title, kws: extractLocalYamasFromChannel(c, panelSet), viewCount: Number(c.viewCount) });
         }
         (c.dailyClips || []).forEach(cl => {
-          if (Number(cl.viewCount || 0) > 0) {
+          if (!isShortsClipRecordJs(cl) && Number(cl.viewCount || 0) > 0) {
             const clipKws = extractLocalYamasFromChannel({ name: c.name, title: cl.title, topics: [], hashtags: [], ytTags: [] }, panelSet);
             vodItems.push({ chId: c.id, title: cl.title, kws: clipKws, viewCount: Number(cl.viewCount) });
           }
@@ -5127,6 +5190,7 @@
         if (!r || r.isLiveNow) return false;
         const vc = Number(r.viewCount || 0);
         if (vc <= 0) return false;
+        if (r.videoType === 'clip' && isShortsClipRecordJs(r)) return false;
         return (mode === 'clip') === (r.videoType === 'clip') && Boolean(r.broadcastDate);
       });
       const completed = modeRecs.filter(r => r.broadcastDate < todayStr);
@@ -5302,8 +5366,9 @@
           : 'px-2 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
       });
 
-      // 2) 서버 데이터 우선 + 클라이언트 표본 신뢰도 정규화
-      const serverBlock = analyticsData?.channelGrowth?.[growthMode]?.[growthPeriod];
+      // 2) 서버 데이터 우선 + 쇼츠 제외(parserVersion>=8) 미반영 구버전 클립은 클라이언트에서 쇼츠 즉시 필터링
+      const useServerClip = Number(analyticsData?.parserVersion || 0) >= 8 || growthMode !== 'clip';
+      const serverBlock = useServerClip ? analyticsData?.channelGrowth?.[growthMode]?.[growthPeriod] : null;
       const rawBlock = (serverBlock && Array.isArray(serverBlock.channels))
         ? serverBlock
         : computeLocalChannelGrowthFallback(growthMode, growthPeriod);
@@ -5311,7 +5376,7 @@
       const meta = rawBlock.meta || {};
       const chById = Object.fromEntries(channels.map(c => [c.id, c]));
       const slotMetaMap = Object.fromEntries(TIME_SLOTS.map(s => [s.id, s]));
-      const modeName = growthMode === 'clip' ? '클립 영상' : '라이브·풀영상';
+      const modeName = growthMode === 'clip' ? '일반 클립 (3분 초과·쇼츠 제외)' : '라이브·풀영상';
       const metricName = growthMetric === 'median' ? '대표 조회수(중앙값)' : '편당 평균 조회수';
 
       const allNorm = (rawBlock.channels || []).map(r => normalizeGrowthRow(r, growthPeriod));
@@ -5517,7 +5582,7 @@
       const ch = channels.find(c => c.id === chId) || { id: chId, name: chId, broadcaster: '', slot: 'morning', host: '' };
       const allRecs = analyticsData?.archive ? Object.values(analyticsData.archive).filter(r => r && r.channelKey === chId && !r.isLiveNow && Number(r.viewCount || 0) > 0) : [];
       const liveRecs = allRecs.filter(r => r.videoType !== 'clip');
-      const clipRecs = allRecs.filter(r => r.videoType === 'clip');
+      const clipRecs = allRecs.filter(r => r.videoType === 'clip' && !isShortsClipRecordJs(r));
       const todayMs = Date.now();
       const d30 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date(todayMs - 30 * 86400 * 1000));
       const live30 = liveRecs.filter(r => (r.broadcastDate || '') >= d30);
@@ -5638,14 +5703,19 @@
       if (!id) return;
       const ch = channels.find(c => c.id === id) || { id, name: id, broadcaster: '', slot: 'morning', host: '' };
       const sm = TIME_SLOTS.find(s => s.id === ch.slot) || TIME_SLOTS[0];
-      const profile = analyticsData?.channelProfiles?.[id] || buildLocalChannelProfileFallback(id);
+      const profile = (Number(analyticsData?.parserVersion || 0) >= 8 && analyticsData?.channelProfiles?.[id])
+        ? analyticsData.channelProfiles[id]
+        : buildLocalChannelProfileFallback(id);
 
       document.getElementById('caAvatar').innerHTML = buildChannelAvatarHtml(ch, 'w-8 h-8');
       document.getElementById('caName').textContent = ch.name || profile.name;
       document.getElementById('caSubtitle').textContent = `${sm.icon} ${sm.label} · ${ch.broadcaster || profile.broadcaster || ''}${ch.host ? ` · 진행 ${ch.host}` : ''}${profile.oldestDate ? ` · 분석기간 ${formatShortDate(profile.oldestDate).replace(/\([^)]*\)/, '')}~${formatShortDate(profile.newestDate).replace(/\([^)]*\)/, '')}` : ''}`;
 
       const getGrowthRow = (mode, period) => {
-        const blk = analyticsData?.channelGrowth?.[mode]?.[period] || computeLocalChannelGrowthFallback(mode, period);
+        const okServer = Number(analyticsData?.parserVersion || 0) >= 8 || mode !== 'clip';
+        const blk = (okServer && analyticsData?.channelGrowth?.[mode]?.[period])
+          ? analyticsData.channelGrowth[mode][period]
+          : computeLocalChannelGrowthFallback(mode, period);
         const found = (blk?.channels || []).find(x => x.id === id);
         return found ? normalizeGrowthRow(found, period) : null;
       };
@@ -5780,7 +5850,7 @@
       ` : '';
 
       // 흥행 영상 TOP 5
-      const topVids = analyticsModalMode === 'clip' ? (profile.topClipVideos || []) : (profile.topLiveVideos || []);
+      const topVids = analyticsModalMode === 'clip' ? (profile.topClipVideos || []).filter(v => !isShortsClipRecordJs(v)) : (profile.topLiveVideos || []);
       const topVidsHtml = topVids.length ? `
         <div class="space-y-2">
           ${topVids.map((v, i) => `
@@ -6385,7 +6455,7 @@
             <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5 text-[11px]">
               <button data-admin-only onclick="openEpisodeModal('${escapeJsSingle(ch.id)}')" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">⚡ 갱신</button>
               <button onclick="openMiniPopup('${ch.videoId}')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline">🗔 팝업</button>
-              <button onclick="openDetailModal('${ch.id}')" class="font-semibold text-slate-900 dark:text-white hover:underline">상세${(ch.dailyClips?.length || ch.extraClips?.length) ? ` · 클립 ${ch.dailyClips?.length || ch.extraClips?.length}` : ''}</button>
+              <button onclick="openDetailModal('${ch.id}')" class="font-semibold text-slate-900 dark:text-white hover:underline">상세${(() => { const dc = (ch.dailyClips || []).filter(cl => !isShortsClipRecordJs(cl)).length; const cnt = dc || (ch.extraClips?.length || 0); return cnt ? ` · 클립 ${cnt}` : ''; })()}</button>
             </div>
           </div>
         </article>
@@ -7357,10 +7427,10 @@
       const dcTitle = document.getElementById('detailDailyClipsTitle');
       const dcList = document.getElementById('detailDailyClipsList');
       if (dcWrap && dcList) {
-        const dayClips = ch.dailyClips || [];
+        const dayClips = (ch.dailyClips || []).filter(cl => !isShortsClipRecordJs(cl));
         if (dayClips.length) {
           dcWrap.classList.remove('hidden');
-          if (dcTitle) dcTitle.textContent = `✂️ 당일 클립 모아보기 (${dayClips.length}개 · ${formatShortDate(ch.broadcastDate) || '당일'})`;
+          if (dcTitle) dcTitle.textContent = `✂️ 당일 클립 모아보기 (${dayClips.length}개 · 쇼츠 제외 · ${formatShortDate(ch.broadcastDate) || '당일'})`;
           dcList.innerHTML = dayClips.map(cl => {
             const cThumb = cl.videoId ? `https://i.ytimg.com/vi/${cl.videoId}/mqdefault.jpg` : '';
             const cViews = formatViewCount(cl.viewCount) || '조회 집계중';
@@ -7534,7 +7604,7 @@
       const bDate = c?.broadcastDate || '';
       const seen = new Map();
       const pushClip = (cl) => {
-        if (!cl) return;
+        if (!cl || isShortsClipRecordJs(cl)) return;
         const t = String(cl.title || '').trim();
         if (!t || isYooWriterContentJs(t, chId, chName)) return;
         const key = cl.videoId || t;
