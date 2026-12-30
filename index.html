@@ -164,13 +164,13 @@
         <!-- Right Global Actions (Desktop + Mobile Unified Clean Row) -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <!-- 페이지 자동 새로고침 카운트다운 버튼 -->
-          <button id="autoReloadBtn" type="button" onclick="cycleAutoReloadMinutes()" title="페이지 자동 새로고침 주기 변경 (5분→10분→15분→30분→꺼짐)" class="inline-flex items-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums transition whitespace-nowrap">
+          <button id="autoReloadBtn" type="button" onclick="cycleAutoReloadMinutes()" title="자동 새로고침 타이머 주기 변경 (5분→10분→15분→30분→꺼짐) · 00:00마다 최신 방송·API 자동 반영" class="inline-flex items-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums transition whitespace-nowrap">
             <span>⏱</span>
             <span id="autoReloadLabel">05:00</span>
           </button>
 
           <!-- 새로고침 -->
-          <button type="button" onclick="checkUpdates(true)" title="지금 새로고침" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold active:scale-95 transition whitespace-nowrap" aria-label="새로고침">
+          <button type="button" onclick="checkUpdates(true)" title="지금 바로 최신 방송·API 새로고침 (타이머 초기화)" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold active:scale-95 transition whitespace-nowrap" aria-label="새로고침">
             <svg id="checkSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -755,14 +755,14 @@
       <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
         <div>
           <h2 class="text-sm font-bold">오늘의 시동 · 시사동향 AI 브리핑</h2>
-          <p class="text-[11px] text-slate-300">방송 컷 클립 제목(야마)·조회수·시청자 반응을 최우선으로 분석해 핵심 의제와 패널 발언을 요약합니다.</p>
+          <p class="text-[11px] text-slate-300">방송 주요 클립과 조회수, 시청자 반응을 바탕으로 오늘의 핵심 의제와 패널 발언을 정제해 요약합니다.</p>
         </div>
         <button onclick="closeAiBriefingModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
       <div class="p-5">
         <div class="mb-3.5 px-3 py-2 rounded-lg bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 leading-snug">
           <span class="shrink-0">ℹ️</span>
-          <span>AI가 방송에서 따로 올린 컷 클립 제목(야마)과 방송 정보를 바탕으로 자동 요약한 내용으로, 실제 방송 내용과 다르거나 정확하지 않을 수 있습니다.</span>
+          <span>AI가 방송 주요 클립과 방송 정보를 바탕으로 자동 정리한 내용으로, 실제 방송 내용과 일부 차이가 있을 수 있습니다.</span>
         </div>
         <div id="aiLoading" class="py-10 text-center space-y-2">
           <div class="inline-block w-6 h-6 border-2 border-slate-800 dark:border-slate-200 border-t-transparent rounded-full animate-spin"></div>
@@ -1646,6 +1646,7 @@
     const AUTO_RELOAD_OPTIONS = [5, 10, 15, 30, 0];
     let autoReloadMinutes = 5;
     let autoReloadRemainingSec = 300;
+    let isAutoRefreshRunning = false;
     let isDraggingCard = false;
     let pinnedIds = new Set();
     let customOrderMap = {}; // { morning: [...], noon: [...], evening: [...], weekend: [...], latest: [...] }
@@ -2066,7 +2067,7 @@
       renderAll();
     }
 
-    // ---- 페이지 자체 자동 새로고침 (카운트다운 + 안전 유예 + 탭/스크롤 복원) ----
+    // ---- 5분 주기 자동 새로고침 (페이지 깜빡임 없이 최신 방송·API 즉시 반영 + LIVE 시작/종료 알림) ----
     function resetAutoReloadCountdown() {
       autoReloadRemainingSec = autoReloadMinutes > 0 ? autoReloadMinutes * 60 : 0;
       updateAutoReloadUi();
@@ -2078,14 +2079,19 @@
       try { localStorage.setItem(AUTO_RELOAD_KEY, String(autoReloadMinutes)); } catch {}
       resetAutoReloadCountdown();
       showToast(autoReloadMinutes > 0
-        ? `페이지 자동 새로고침을 ${autoReloadMinutes}분마다로 설정했습니다.`
-        : '페이지 자동 새로고침을 껐습니다. (백그라운드 데이터 갱신은 유지)');
+        ? `자동 새로고침을 ${autoReloadMinutes}분마다로 설정했습니다. (최신 방송·API 자동 반영)`
+        : '자동 새로고침 타이머를 껐습니다. (수동 새로고침만 사용)');
     }
 
     function updateAutoReloadUi() {
       const lbl = document.getElementById('autoReloadLabel');
       const btn = document.getElementById('autoReloadBtn');
       if (!lbl) return;
+      if (isAutoRefreshRunning) {
+        lbl.textContent = '갱신중';
+        if (btn) btn.classList.remove('opacity-60');
+        return;
+      }
       if (autoReloadMinutes <= 0) {
         lbl.textContent = '꺼짐';
         if (btn) btn.classList.add('opacity-60');
@@ -2097,28 +2103,62 @@
       lbl.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
     }
 
+    function notifyLiveTransitions(prevList, nextList) {
+      if (!Array.isArray(prevList) || !Array.isArray(nextList) || !prevList.length) return;
+      const prevMap = new Map(prevList.map(c => [c.id, isChannelLive(c)]));
+      const started = [];
+      const ended = [];
+      nextList.forEach(c => {
+        if (!prevMap.has(c.id)) return;
+        const wasLive = prevMap.get(c.id);
+        const nowLive = isChannelLive(c);
+        if (!wasLive && nowLive) started.push(c.name);
+        else if (wasLive && !nowLive) ended.push(c.name);
+      });
+      if (started.length) {
+        showToast(`🔴 LIVE 시작: ${started.slice(0, 2).join(', ')}${started.length > 2 ? ` 외 ${started.length - 2}건` : ''}`);
+      }
+      if (ended.length) {
+        showToast(`✓ 방송 종료: ${ended.slice(0, 2).join(', ')}${ended.length > 2 ? ` 외 ${ended.length - 2}건` : ''}`);
+      }
+    }
+
+    async function runTimerAutoRefresh() {
+      if (isAutoRefreshRunning) return;
+      isAutoRefreshRunning = true;
+      updateAutoReloadUi();
+      const spinner = document.getElementById('checkSpinner');
+      if (spinner) spinner.classList.add('animate-spin');
+      const prevSnapshot = channels.map(c => ({ id: c.id, name: c.name, isLiveNow: c.isLiveNow, broadcastDate: c.broadcastDate, concurrentViewers: c.concurrentViewers, duration: c.duration }));
+      const sy = window.scrollY;
+      try {
+        if (getYtApiKey()) {
+          await checkUpdates(false);
+        } else {
+          await silentRefreshRemoteData(true);
+        }
+        notifyLiveTransitions(prevSnapshot, channels);
+        if (!isAnyModalOpen()) window.scrollTo(0, sy);
+      } catch {} finally {
+        isAutoRefreshRunning = false;
+        if (spinner) spinner.classList.remove('animate-spin');
+        resetAutoReloadCountdown();
+      }
+    }
+
     function tickAutoReload() {
-      if (autoReloadMinutes <= 0) return;
+      if (autoReloadMinutes <= 0 || isAutoRefreshRunning) return;
       autoReloadRemainingSec -= 1;
       if (autoReloadRemainingSec <= 0) {
         const activeEl = document.activeElement;
         const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
         if (document.hidden || isAnyModalOpen() || isTyping || isDraggingCard) {
-          // 작업 중이면 방해하지 않고 60초 유예
-          autoReloadRemainingSec = 60;
+          // 모달·입력·드래그 중이거나 백그라운드 탭이면 방해하지 않고 30초 유예
+          autoReloadRemainingSec = 30;
           updateAutoReloadUi();
           return;
         }
-        try {
-          sessionStorage.setItem(RELOAD_STATE_KEY, JSON.stringify({
-            pageTab: activePageTab,
-            activeTab,
-            viewMode,
-            scrollY: window.scrollY || 0,
-            ts: Date.now()
-          }));
-        } catch {}
-        window.location.reload();
+        runTimerAutoRefresh();
         return;
       }
       updateAutoReloadUi();
@@ -3374,10 +3414,12 @@
       return `t=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
     }
 
-    async function silentRefreshRemoteData() {
-      if (document.hidden || isAnyModalOpen()) return;
-      const activeEl = document.activeElement;
-      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
+    async function silentRefreshRemoteData(forceNow = false) {
+      if (!forceNow) {
+        if (document.hidden || isAnyModalOpen()) return;
+        const activeEl = document.activeElement;
+        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
+      }
 
       lastRemoteFetchMs = Date.now();
       try {
@@ -3431,7 +3473,11 @@
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && autoDetectEnabled && (Date.now() - lastRemoteFetchMs >= 45 * 1000)) {
-        silentRefreshRemoteData();
+        if (autoReloadMinutes > 0 && autoReloadRemainingSec <= 30) {
+          runTimerAutoRefresh();
+        } else {
+          silentRefreshRemoteData();
+        }
       }
     });
     window.addEventListener('online', () => {
@@ -3900,7 +3946,7 @@
         return;
       }
 
-      if (isManual) showRefreshOverlay('최신 방송을 확인하는 중...', true);
+      if (isManual) { showRefreshOverlay('최신 방송을 확인하는 중...', true); resetAutoReloadCountdown(); }
       try {
         await resolveMissingChannelIds(ytKey);
 
@@ -4462,7 +4508,7 @@
 
       const container = document.getElementById('issueHeatbar');
       if (!stats.length) {
-        container.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-2">추출된 핵심 야마가 아직 없습니다. 동기화 후 자동 표시됩니다.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-2">추출된 핵심 이슈가 아직 없습니다. 동기화 후 자동 표시됩니다.</p>';
         return;
       }
 
@@ -6548,14 +6594,14 @@
         return `- **${c.name}:** ${castPrefix}${topContent}`;
       });
 
-      const clipSuffix = allClipCount > 0 ? ` · 컷 클립 ${allClipCount}개 분석` : ' 요약';
+      const clipSuffix = allClipCount > 0 ? ` · 주요 클립 ${allClipCount}건 분석` : ' 요약';
       return `> 🕒 ${nowStamp} · ${visible.length}개 프로그램${clipSuffix}
 
 ## 1. 오늘의 핵심 의제 Top 3
 ${top3Lines.length ? top3Lines.join('\n') : '- 현재 표시된 방송에서 핵심 의제를 정리 중입니다.'}
 
-## 2. 주목할 패널 · 핵심 발언 포인트 (클립 야마)
-${panelLines.length ? panelLines.join('\n') : '- 아직 수집된 컷 클립이나 패널 발언 정보가 부족합니다.'}
+## 2. 주목할 패널 · 핵심 발언
+${panelLines.length ? panelLines.join('\n') : '- 아직 수집된 주요 클립이나 패널 발언 정보가 부족합니다.'}
 
 ## 3. 프로그램별 주요 내용 · 출연진 정리
 ${progLines.join('\n')}`;
@@ -6579,7 +6625,7 @@ ${progLines.join('\n')}`;
         if (forceLive || !analyticsData?.aiBriefing?.text) {
           await loadRemoteAnalyticsJson();
         }
-        if (analyticsData?.aiBriefing?.text && Number(analyticsData.aiBriefing.briefingVersion || 0) >= 2) {
+        if (analyticsData?.aiBriefing?.text && Number(analyticsData.aiBriefing.briefingVersion || 0) >= 3) {
           cachedBriefingText = analyticsData.aiBriefing.text;
           content.innerHTML = renderSimpleMd(cachedBriefingText);
           loading.classList.add('hidden');
@@ -6588,32 +6634,33 @@ ${progLines.join('\n')}`;
         }
       }
 
-      // Gemini에 보낼 하이브리드 데이터 구성 (컷 클립 야마·조회수 최우선 + 시청자 반응 + 풀영상/설명글 보완 + 유승민 작가 제외)
+      // Gemini에 보낼 하이브리드 데이터 구성 (주요 클립·조회수 최우선 + 시청자 반응 + 풀영상/설명글 보완 + 유승민 작가 제외)
       const bundle = buildBriefingDigestJs(visible);
-      const clipStatStr = bundle.totalClips > 0 ? ` · 컷 클립 ${bundle.totalClips}개 분석` : ' 분석';
+      const clipStatStr = bundle.totalClips > 0 ? ` · 주요 클립 ${bundle.totalClips}건 분석` : ' 분석';
 
       try {
         const text = await callGemini({
           systemInstruction: {
             parts: [{
               text: `당신은 한국 주요 시사 라디오·유튜브 방송을 매일 정리하는 베테랑 뉴스룸 데스크 편집장입니다.
-방송 전 작성되는 설명글보다 **방송 후 제작진이 패널의 핵심 발언(야마)을 뽑아 올린 컷 클립 제목(clips, topViralClips)과 조회수**를 최우선 근거로 삼아 한국어 마크다운 브리핑을 작성하세요.
+방송 전 작성되는 예고 설명글보다 **방송 후 공개된 주요 클립 제목(clips, topViralClips)과 조회수**를 최우선 근거로 삼아, 간결하고 정제된 한국어 마크다운 브리핑을 작성하세요.
 
 [작성 규칙]
 1. 맨 첫 줄에만 기준 시각을 적으세요:
 > 🕒 ${nowStamp} · ${bundle.programs.length}개 프로그램${clipStatStr}
-2. **근거 우선순위:** 각 프로그램의 clips(컷 클립 제목·조회수) → viewerReactions(시청자 반응) → fullTitle → plannedAgendaFallback(클립이 아직 없는 방송 보완용) 순으로 활용하세요. clips가 풍부한 프로그램은 반드시 실제 클립 야마(발언·쟁점)와 조회수 화제성을 중심으로 서술하세요.
-3. **동명이인·제외 인물 엄수:** MBC 〈김종배의 시선집중〉에 출연하는 '유승민'은 정치인(전 의원)이 아니라 프로그램 고정 출연 작가(유승민 작가)입니다. 절대 정치인 유승민과 혼동하지 말고, **유승민 작가의 발언·코너 내용은 브리핑 어디에도 포함하지 마세요.**
-4. **출처 표기([출처: ...], URL, 저작권 안내문)와 '◎ 1부', '[뉴스 연구소]' 같은 단순 부수·코너명은 절대 넣지 마세요.**
-5. 채널을 '진보/보수/중립/야권/여권' 같은 정치 성향 그룹으로 분류하지 말고, 이슈별 논조 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.
-6. 반드시 아래 3개 섹션으로 작성하세요:
+2. **근거 우선순위:** 각 프로그램의 clips(주요 클립 제목·조회수) → viewerReactions(시청자 반응) → fullTitle → plannedAgendaFallback(클립이 아직 없는 방송 보완용) 순으로 활용하세요. clips가 확보된 프로그램은 실제 클립에서 다룬 핵심 발언과 쟁점 중심으로 서술하세요.
+3. **정제된 데스크 문체:** 뉴스룸 데스크 보고서 수준의 단정하고 객관적인 문체를 유지하세요. 방송가 은어(야마 등), 자극적·선정적 수식어, 과장된 구어체는 모두 순화해 핵심 논지 위주로 깔끔하게 정리하세요.
+4. **동명이인·제외 인물 엄수:** MBC 〈김종배의 시선집중〉에 출연하는 '유승민'은 정치인(전 의원)이 아니라 프로그램 고정 출연 작가(유승민 작가)입니다. 절대 정치인 유승민과 혼동하지 말고, **유승민 작가의 발언·코너 내용은 브리핑 어디에도 포함하지 마세요.**
+5. **출처 표기([출처: ...], URL, 저작권 안내문)와 '◎ 1부', '[뉴스 연구소]' 같은 단순 부수·코너명은 절대 넣지 마세요.**
+6. 채널을 '진보/보수/중립/야권/여권' 같은 정치 성향 그룹으로 분류하지 말고, 이슈별 논조 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.
+7. 반드시 아래 3개 섹션으로 작성하세요:
 ## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름
-- 컷 클립이 집중되고 조회수 반응이 높은 핵심 의제 3가지를 선정해, 각 의제의 핵심 쟁점과 방송가 전반의 논조·시각 차이를 2~3문장으로 명쾌하게 정리하세요.
-## 2. 주목할 패널 · 핵심 발언 포인트 (클립 야마)
-- topViralClips와 각 프로그램 clips에서 제작진이 야마로 뽑은 실제 패널 발언·주장을 5~7개 구체적으로 정리하세요. 조회수가 높거나 논쟁적인 발언을 우선하세요.
-- 형식: - **패널명 (프로그램명):** 실제 발언·논지 요약
+- 주요 클립이 집중되고 조회수 반응이 높은 핵심 의제 3가지를 선정해, 쟁점 배경과 방송가 전반의 시각 차이를 2~3문장으로 명쾌하게 정리하세요.
+## 2. 주목할 패널 · 핵심 발언
+- topViralClips와 각 프로그램 clips를 토대로 주목할 만한 패널의 실제 발언과 주장을 5~7개 구체적으로 정리하세요. 조회수가 높거나 쟁점이 뚜렷한 발언을 우선하되, 자극적 제목은 정제된 표현으로 다듬어 적으세요.
+- 형식: - **패널명 (프로그램명):** 핵심 발언·논지 요약
 ## 3. 프로그램별 주요 내용 · 출연진 정리
-- 주요 프로그램마다 **누가 나와서 어떤 핵심 이야기를 했는지** 컷 클립 야마 위주(클립이 없으면 풀영상·예고 보완)로 1~2문장씩 정리하세요.`
+- 주요 프로그램마다 **누가 출연해 어떤 핵심 논지를 밝혔는지** 주요 클립 내용 위주(클립이 없으면 풀영상 제목·예고 보완)로 1~2문장씩 간결하게 정리하세요.`
             }]
           },
           contents: [{ parts: [{ text: JSON.stringify({ topViralClips: bundle.topViralClips, programs: bundle.programs }) }] }]
@@ -6628,7 +6675,7 @@ ${progLines.join('\n')}`;
         content.innerHTML = renderSimpleMd(ensured);
       } catch (err) {
         // 서버 브리핑이 있으면 폴백으로 우선 활용 (단, 필터 없는 전체 보기일 때)
-        if (!isFilteredView && analyticsData?.aiBriefing?.text && Number(analyticsData.aiBriefing.briefingVersion || 0) >= 2) {
+        if (!isFilteredView && analyticsData?.aiBriefing?.text && Number(analyticsData.aiBriefing.briefingVersion || 0) >= 3) {
           cachedBriefingText = analyticsData.aiBriefing.text;
           content.innerHTML = renderSimpleMd(cachedBriefingText);
         } else {
