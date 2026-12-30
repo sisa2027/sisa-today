@@ -163,14 +163,8 @@
 
         <!-- Right Global Actions (Desktop + Mobile Unified Clean Row) -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <!-- 페이지 자동 새로고침 카운트다운 버튼 -->
-          <button id="autoReloadBtn" type="button" onclick="cycleAutoReloadMinutes()" title="자동 새로고침 타이머 주기 변경 (5분→10분→15분→30분→꺼짐) · 00:00마다 최신 방송·API 자동 반영" class="inline-flex items-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums transition whitespace-nowrap">
-            <span>⏱</span>
-            <span id="autoReloadLabel">05:00</span>
-          </button>
-
           <!-- 새로고침 -->
-          <button type="button" onclick="checkUpdates(true)" title="지금 바로 최신 방송·API 새로고침 (타이머 초기화)" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold active:scale-95 transition whitespace-nowrap" aria-label="새로고침">
+          <button type="button" onclick="checkUpdates(true)" title="지금 최신 방송 새로고침 (평소 2분마다 자동 반영)" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold active:scale-95 transition whitespace-nowrap" aria-label="새로고침">
             <svg id="checkSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -1641,12 +1635,6 @@
     let activePageTab = 'live'; // 'live' | 'issues' | 'panelists' | 'top10' | 'trends'
     let manualSlotOverrides = {}; // { morning: true/false, ... }
     let lastSmartSlotKey = '';
-    const AUTO_RELOAD_KEY = 'sisa_today_auto_reload_min_v2';
-    const RELOAD_STATE_KEY = 'sisa_today_reload_state_v1';
-    const AUTO_RELOAD_OPTIONS = [5, 10, 15, 30, 0];
-    let autoReloadMinutes = 5;
-    let autoReloadRemainingSec = 300;
-    let isAutoRefreshRunning = false;
     let isDraggingCard = false;
     let pinnedIds = new Set();
     let customOrderMap = {}; // { morning: [...], noon: [...], evening: [...], weekend: [...], latest: [...] }
@@ -1747,31 +1735,6 @@
         customOrderMap = {};
       }
 
-      // Restore saved auto-reload interval (default 10 min)
-      try {
-        const savedMin = Number(localStorage.getItem(AUTO_RELOAD_KEY));
-        if (!Number.isNaN(savedMin) && AUTO_RELOAD_OPTIONS.includes(savedMin)) {
-          autoReloadMinutes = savedMin;
-        }
-      } catch {}
-      resetAutoReloadCountdown();
-
-      // Restore tab & scroll position right after an automatic page self-reload
-      let restoredScrollY = 0;
-      try {
-        const rawReload = sessionStorage.getItem(RELOAD_STATE_KEY);
-        if (rawReload) {
-          sessionStorage.removeItem(RELOAD_STATE_KEY);
-          const st = JSON.parse(rawReload);
-          if (st && (Date.now() - Number(st.ts || 0)) < 25000) {
-            if (['live', 'issues', 'panelists', 'top10', 'trends'].includes(st.pageTab)) activePageTab = st.pageTab;
-            if (st.activeTab) activeTab = st.activeTab;
-            if (['slots', 'latest', 'table'].includes(st.viewMode)) viewMode = st.viewMode;
-            restoredScrollY = Number(st.scrollY || 0);
-          }
-        }
-      } catch {}
-
       // Sanitize local cached channels so stale LIVE/duration never leaks
       channels = channels.map(sanitizeChannelState);
       applySmartSlotCollapse(true);
@@ -1779,9 +1742,8 @@
       const savedAuto = localStorage.getItem(STORE.autoDetect);
       autoDetectEnabled = savedAuto === null ? true : savedAuto === 'true';
 
-      // 4) Start KST Clock + Auto-Reload 1s Tick
+      // 4) Start KST Clock
       updateClock();
-      updateAutoReloadUi();
       setInterval(updateClock, 1000);
 
       // 5) Sync UI Controls & Background Polling
@@ -1799,9 +1761,6 @@
       applyRoleMode();
       Promise.all([loadRemoteAnalyticsJson(), loadRemoteChannelsJson(false)]).then(([, chLoaded]) => {
         if (!chLoaded && getYtApiKey()) checkUpdates(false);
-        if (restoredScrollY > 0) {
-          requestAnimationFrame(() => window.scrollTo(0, restoredScrollY));
-        }
       });
       initPwaSupport();
     }
@@ -2067,40 +2026,16 @@
       renderAll();
     }
 
-    // ---- 5분 주기 자동 새로고침 (페이지 깜빡임 없이 최신 방송·API 즉시 반영 + LIVE 시작/종료 알림) ----
-    function resetAutoReloadCountdown() {
-      autoReloadRemainingSec = autoReloadMinutes > 0 ? autoReloadMinutes * 60 : 0;
-      updateAutoReloadUi();
-    }
-
-    function cycleAutoReloadMinutes() {
-      const idx = AUTO_RELOAD_OPTIONS.indexOf(autoReloadMinutes);
-      autoReloadMinutes = AUTO_RELOAD_OPTIONS[(idx + 1) % AUTO_RELOAD_OPTIONS.length];
-      try { localStorage.setItem(AUTO_RELOAD_KEY, String(autoReloadMinutes)); } catch {}
-      resetAutoReloadCountdown();
-      showToast(autoReloadMinutes > 0
-        ? `자동 새로고침을 ${autoReloadMinutes}분마다로 설정했습니다. (최신 방송·API 자동 반영)`
-        : '자동 새로고침 타이머를 껐습니다. (수동 새로고침만 사용)');
-    }
-
-    function updateAutoReloadUi() {
-      const lbl = document.getElementById('autoReloadLabel');
-      const btn = document.getElementById('autoReloadBtn');
-      if (!lbl) return;
-      if (isAutoRefreshRunning) {
-        lbl.textContent = '갱신중';
-        if (btn) btn.classList.remove('opacity-60');
-        return;
-      }
-      if (autoReloadMinutes <= 0) {
-        lbl.textContent = '꺼짐';
-        if (btn) btn.classList.add('opacity-60');
-        return;
-      }
-      if (btn) btn.classList.remove('opacity-60');
-      const mm = Math.floor(Math.max(0, autoReloadRemainingSec) / 60);
-      const ss = Math.max(0, autoReloadRemainingSec) % 60;
-      lbl.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    // ---- LIVE 시작·종료 상태 변화 알림 (백그라운드 무음 갱신 & 수동 새로고침 공통) ----
+    function snapshotLiveStates(list) {
+      return (list || []).map(c => ({
+        id: c.id,
+        name: c.name,
+        isLiveNow: c.isLiveNow,
+        broadcastDate: c.broadcastDate,
+        concurrentViewers: c.concurrentViewers,
+        duration: c.duration
+      }));
     }
 
     function notifyLiveTransitions(prevList, nextList) {
@@ -2121,47 +2056,6 @@
       if (ended.length) {
         showToast(`✓ 방송 종료: ${ended.slice(0, 2).join(', ')}${ended.length > 2 ? ` 외 ${ended.length - 2}건` : ''}`);
       }
-    }
-
-    async function runTimerAutoRefresh() {
-      if (isAutoRefreshRunning) return;
-      isAutoRefreshRunning = true;
-      updateAutoReloadUi();
-      const spinner = document.getElementById('checkSpinner');
-      if (spinner) spinner.classList.add('animate-spin');
-      const prevSnapshot = channels.map(c => ({ id: c.id, name: c.name, isLiveNow: c.isLiveNow, broadcastDate: c.broadcastDate, concurrentViewers: c.concurrentViewers, duration: c.duration }));
-      const sy = window.scrollY;
-      try {
-        if (getYtApiKey()) {
-          await checkUpdates(false);
-        } else {
-          await silentRefreshRemoteData(true);
-        }
-        notifyLiveTransitions(prevSnapshot, channels);
-        if (!isAnyModalOpen()) window.scrollTo(0, sy);
-      } catch {} finally {
-        isAutoRefreshRunning = false;
-        if (spinner) spinner.classList.remove('animate-spin');
-        resetAutoReloadCountdown();
-      }
-    }
-
-    function tickAutoReload() {
-      if (autoReloadMinutes <= 0 || isAutoRefreshRunning) return;
-      autoReloadRemainingSec -= 1;
-      if (autoReloadRemainingSec <= 0) {
-        const activeEl = document.activeElement;
-        const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
-        if (document.hidden || isAnyModalOpen() || isTyping || isDraggingCard) {
-          // 모달·입력·드래그 중이거나 백그라운드 탭이면 방해하지 않고 30초 유예
-          autoReloadRemainingSec = 30;
-          updateAutoReloadUi();
-          return;
-        }
-        runTimerAutoRefresh();
-        return;
-      }
-      updateAutoReloadUi();
     }
 
     function getMetricsSyncTimestampMs() {
@@ -2251,7 +2145,6 @@
       if (clockEl) {
         clockEl.textContent = `${getPart('month')}/${getPart('day')}(${getPart('weekday')}) ${getPart('hour')}:${getPart('minute')} KST`;
       }
-      tickAutoReload();
       if (now.getSeconds() === 0) {
         updateSyncTimeDisplay();
         const prevKey = lastSmartSlotKey;
@@ -3416,7 +3309,7 @@
 
     async function silentRefreshRemoteData(forceNow = false) {
       if (!forceNow) {
-        if (document.hidden || isAnyModalOpen()) return;
+        if (document.hidden || isAnyModalOpen() || isDraggingCard) return;
         const activeEl = document.activeElement;
         if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
       }
@@ -3443,12 +3336,14 @@
         const nextSig = computeDataSignature(nextChannels || channels, nextAnalytics || analyticsData);
         if (nextSig !== lastDataSignature) {
           const sy = window.scrollY;
+          const prevSnapshot = snapshotLiveStates(channels);
           if (nextChannels) { channels = nextChannels; saveChannels(); cachedBriefingText = ''; }
           if (nextAnalytics) analyticsData = nextAnalytics;
           lastDataSignature = nextSig;
           applySmartSlotCollapse(false);
           updateSyncTimeDisplay();
           renderAll();
+          if (nextChannels) notifyLiveTransitions(prevSnapshot, channels);
           window.scrollTo(0, sy);
         } else {
           updateSyncTimeDisplay();
@@ -3473,11 +3368,7 @@
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && autoDetectEnabled && (Date.now() - lastRemoteFetchMs >= 45 * 1000)) {
-        if (autoReloadMinutes > 0 && autoReloadRemainingSec <= 30) {
-          runTimerAutoRefresh();
-        } else {
-          silentRefreshRemoteData();
-        }
+        silentRefreshRemoteData();
       }
     });
     window.addEventListener('online', () => {
@@ -3923,11 +3814,11 @@
         hour12: false
       });
       const ytKey = getYtApiKey();
+      const prevLiveSnapshot = snapshotLiveStates(channels);
 
       if (!ytKey) {
         if (isManual) {
           showRefreshOverlay('최신 목록을 불러오는 중...', true);
-          resetAutoReloadCountdown();
         }
         try {
           if (isManual) {
@@ -3935,6 +3826,7 @@
             applySmartSlotCollapse(false);
             updateSyncTimeDisplay();
             renderAll();
+            notifyLiveTransitions(prevLiveSnapshot, channels);
             showRefreshOverlay(ok ? '최신 상태로 새로고침되었습니다' : '저장된 목록을 확인했습니다', false, 900);
           } else {
             updateSyncTimeDisplay();
@@ -3946,7 +3838,7 @@
         return;
       }
 
-      if (isManual) { showRefreshOverlay('최신 방송을 확인하는 중...', true); resetAutoReloadCountdown(); }
+      if (isManual) showRefreshOverlay('최신 방송을 확인하는 중...', true);
       try {
         await resolveMissingChannelIds(ytKey);
 
@@ -4191,6 +4083,7 @@
           applySmartSlotCollapse(false);
           saveChannels();
           renderAll();
+          notifyLiveTransitions(prevLiveSnapshot, channels);
           if (updatedCount > 0) {
             if (isManual) showRefreshOverlay(`${updatedCount}개 채널 업데이트 완료`, false, 1050);
             else showToast(`${updatedCount}개 채널 업데이트 완료`);
