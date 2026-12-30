@@ -289,7 +289,33 @@
       </div>
     </section>
 
-    <!-- (2) 일간 · 주간 · 월간 조회수 TOP 10 (접기/펼치기 · 하단 배치) -->
+    <!-- (2) 출연진 동향 (접기/펼치기 · 하단 배치: 누가 어디에 몇 군데 출연하는지) -->
+    <section id="panelistsSection" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div onclick="togglePanelCollapse('panelists')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="text-sm">👥</span>
+          <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">출연진 동향</h2>
+          <div class="flex flex-wrap items-center bg-slate-200/70 dark:bg-slate-800 rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
+            <button type="button" id="btnPanelFilterAll" onclick="setPanelistTrendFilter('all')" class="px-2 py-0.5 rounded-md font-bold transition">전체</button>
+            <button type="button" id="btnPanelFilterMulti" onclick="setPanelistTrendFilter('multi')" class="px-2 py-0.5 rounded-md font-medium transition">2곳 이상</button>
+            <button type="button" id="btnPanelFilterMorning" onclick="setPanelistTrendFilter('morning')" class="px-2 py-0.5 rounded-md font-medium transition">☀️ 아침</button>
+            <button type="button" id="btnPanelFilterNoon" onclick="setPanelistTrendFilter('noon')" class="px-2 py-0.5 rounded-md font-medium transition">🌤️ 낮</button>
+            <button type="button" id="btnPanelFilterEvening" onclick="setPanelistTrendFilter('evening')" class="px-2 py-0.5 rounded-md font-medium transition">🌆 저녁</button>
+            <button type="button" id="btnPanelFilterWeekend" onclick="setPanelistTrendFilter('weekend')" class="px-2 py-0.5 rounded-md font-medium transition">📅 주말</button>
+          </div>
+          <span id="panelistsScopeBadge" class="text-[10px] font-mono text-slate-400 tabular-nums"></span>
+          <span id="panelistsPreview" class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium truncate max-w-md hidden lg:inline"></span>
+        </div>
+        <span id="panelistsChevron" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 select-none shrink-0">접기 ▲</span>
+      </div>
+      <div id="panelistsBody" class="p-4 space-y-3">
+        <div id="panelistsSummaryBanner" class="px-3.5 py-2.5 rounded-lg bg-gradient-to-r from-indigo-50/80 via-blue-50/60 to-slate-50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900 border border-indigo-200/70 dark:border-indigo-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+        <div id="panelistsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="panelistsMoreWrap" class="hidden pt-1 text-center"></div>
+      </div>
+    </section>
+
+    <!-- (3) 일간 · 주간 · 월간 조회수 TOP 10 (접기/펼치기 · 하단 배치) -->
     <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div onclick="togglePanelCollapse('top10')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
@@ -1433,7 +1459,9 @@
     let channels = [];
     let analyticsData = null;
     let top10Period = 'daily';
-    let panelCollapsed = { heatbar: false, top10: false, trends: false };
+    let panelCollapsed = { heatbar: false, panelists: false, top10: false, trends: false };
+    let panelistTrendFilter = 'all';
+    let panelistTrendExpanded = false;
     let pinnedIds = new Set();
     let customOrderMap = {}; // { morning: [...], noon: [...], evening: [...], weekend: [...], latest: [...] }
     let draggedChannelId = null;
@@ -1889,15 +1917,19 @@
       '문화','외교','안보','토론','브리핑','연구소','위원회','총회','선언','공장','시점','인터뷰'
     ];
 
-    const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|MZ)\\s*){0,2}';
-    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|변호사|기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|수석대변인|대변인|당대표|원내대표|대표이사|대표|원장|부원장|이사장|본부장|센터장|실장|처장|관장|회장|부회장|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|개그맨|배우|가수|패널';
+    const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|MZ)\\s*){0,2}';
+    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|변호사|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|원장|부원장|이사장|상무이사|전무이사|이사|본부장|센터장|실장|처장|관장|회장|부회장|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|개그맨|배우|가수|패널';
     const ROLE_ANY_JS_RE = new RegExp(`(?:${ROLE_WORDS_JS})`);
     const NICK_ALT_JS = '거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도';
     const PLAIN_NAME_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,18}\\))?$`);
-    const CAST_ITEM_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,20}\\))?(?:\\s+(?:전|현|신임|前|現))?(?:\\s+[가-힣A-Za-z0-9·ㆍ&()\\/\\-]+){0,5}?\\s*${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
+    const CAST_ITEM_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,20}\\))?(?:\\s*,\\s*|\\s+)(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9·ㆍ&()\\/\\-]+\\s+){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
+    const CAST_COMMA_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*,\\s*(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9·ㆍ&()\\/\\-]+\\s*){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
+    const CAST_DIRECT_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
     const INLINE_TRAILING_CAST_JS_RE = new RegExp(`\\s+[-–—]\\s+([가-힣]{2,4})(?:\\s+(?:전|현|신임|前|現))?(?:\\s+[가-힣A-Za-z0-9·]+){0,4}?\\s+${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
-    const LEADING_DECOR_JS_RE = /^[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺\-\*\s]+/;
+    const LEADING_DECOR_JS_RE = /^(?:[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+/;
     const CAST_LABEL_JS_RE = /^(?:출연진?|패널|게스트|초대석|전화연결|대담)\s*[:：]\s*(.+)$/;
+    const LEADING_BRACKET_TAG_JS_RE = /^[\[\(【<〈]([^\]\)】>〉]{1,28})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$/;
+    const SENTENCE_PUNCT_JS_RE = /[?!"“”‘’…⋯]/;
 
     function getHostNameSet(host = '', channelName = '') {
       const s = new Set();
@@ -1935,6 +1967,21 @@
       return true;
     }
 
+    function matchSingleCastItemJs(seg, hostNames = null) {
+      const s = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').trim();
+      if (!s) return { matched: false, name: null };
+      if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { matched: true, name: null };
+      for (const pat of [CAST_COMMA_ROLE_JS_RE, CAST_ITEM_ROLE_JS_RE, CAST_DIRECT_ROLE_JS_RE]) {
+        const m = s.match(pat);
+        if (m) {
+          const cand = normalizePanelNameJs(m[1]);
+          if (isValidPanelNameJs(cand, hostNames)) return { matched: true, name: cand };
+          if (hostNames && hostNames.has(cand)) return { matched: true, name: null };
+        }
+      }
+      return { matched: false, name: null };
+    }
+
     function parsePlainNameListJs(chunk, hostNames = null) {
       const parts = String(chunk || '')
         .split(/[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])/)
@@ -1969,19 +2016,15 @@
           if (isValidPanelNameJs(cand, hostNames)) found.push(cand);
           continue;
         }
-        const mItem = p.match(CAST_ITEM_ROLE_JS_RE);
-        if (mItem) {
-          const cand = normalizePanelNameJs(mItem[1]);
-          if (isValidPanelNameJs(cand, hostNames)) found.push(cand);
-          continue;
-        }
+        const single = matchSingleCastItemJs(p, hostNames);
+        if (single.matched && single.name) found.push(single.name);
       }
       return found;
     }
 
-    function parseCastLineJs(rawLine, hostNames = null) {
+    function parseCastLineJs(rawLine, hostNames = null, depth = 0) {
       const raw = String(rawLine || '').trim();
-      if (!raw) return { isCast: false, names: [] };
+      if (!raw || depth > 2) return { isCast: false, names: [] };
       const startedWithArrow = /^[▷▶►]/.test(raw);
       let s = raw.replace(LEADING_DECOR_JS_RE, '').trim();
       s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
@@ -1990,15 +2033,43 @@
 
       if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { isCast: true, names: [] };
 
+      // 1) 선행 코너 대괄호('[뉴스 브리핑] 김유나, 국민일보 기자', '[당당 토론1] 이용우, ... vs 박충권, ...')
+      const mBt = s.match(LEADING_BRACKET_TAG_JS_RE);
+      if (mBt) {
+        const restBt = mBt[2].trim();
+        if (restBt) {
+          const subBt = parseCastLineJs(restBt, hostNames, depth + 1);
+          if (subBt.isCast) return subBt;
+        }
+      }
+
+      // 2) 명시적 출연진 라벨
       const mLbl = s.match(CAST_LABEL_JS_RE);
       if (mLbl) {
         const after = mLbl[1].trim();
-        const sub = parseCastLineJs(after, hostNames);
+        const sub = parseCastLineJs(after, hostNames, depth + 1);
         const names = sub.names.length ? sub.names : extractNamesFromBracketJs(after, hostNames);
         return { isCast: true, names };
       }
 
-      // 뉴스공장 등 '▷ 이름 / 소속·직함' -> 왼쪽만 이름 추출, 오른쪽 소속/직함은 절대 재스캔 안 함!
+      // 3) '코너명 : 출연진 목록' (매불쇼, 장르만 여의도 등)
+      const mColon = s.match(/^([^:：]{2,26})\s*[:：]\s*(.+)$/);
+      if (mColon) {
+        const leftC = mColon[1].trim();
+        const rightC = mColon[2].trim();
+        if (/(광고|협찬|핫딜)/.test(leftC)) return { isCast: true, names: [] };
+        if (rightC && leftC.length <= 22 && !SENTENCE_PUNCT_JS_RE.test(leftC)) {
+          const subRc = parseCastLineJs(rightC, hostNames, depth + 1);
+          if (subRc.isCast) return subRc;
+          const rn = parsePlainNameListJs(rightC, hostNames);
+          if (rn.allValid) return { isCast: true, names: rn.names };
+          if (!SENTENCE_PUNCT_JS_RE.test(rightC) && /^[가-힣A-Za-z0-9]{2,8}$/.test(rightC)) {
+            return { isCast: true, names: [] };
+          }
+        }
+      }
+
+      // 4) 뉴스공장 등 '▷ 이름 / 소속·직함'
       const slashIdx = s.indexOf('/');
       if (slashIdx !== -1) {
         const leftS = s.slice(0, slashIdx).trim();
@@ -2014,45 +2085,70 @@
         }
       }
 
-      if (TOPIC_SIGNAL_JS_RE.test(s) && !startedWithArrow) return { isCast: false, names: [] };
+      if (SENTENCE_PUNCT_JS_RE.test(s) && !startedWithArrow) return { isCast: false, names: [] };
 
-      // 시선집중/정치쇼/뉴스명당/뉴스쇼 등 '- 이름 소속 직함' 또는 쉼표 나열
+      // 5) 'vs' 대결 토론 양식 (전격시사)
+      if (/\s+(?:vs\.?|VS\.?|Vs\.?)\s+/.test(s)) {
+        const vsParts = s.split(/\s+(?:vs\.?|VS\.?|Vs\.?)\s+/).map(x => x.trim()).filter(Boolean);
+        const vsNames = [];
+        let vsOk = 0;
+        for (const vp of vsParts) {
+          const resV = matchSingleCastItemJs(vp, hostNames);
+          if (resV.matched) {
+            if (resV.name) vsNames.push(resV.name);
+            vsOk++;
+          }
+        }
+        if (vsOk === vsParts.length && vsOk >= 2) return { isCast: true, names: vsNames };
+      }
+
+      // 6) 단일 '이름, 소속 직함' 또는 '이름 소속 직함' (전격시사, 시선집중, 정치쇼)
+      const resSingle = matchSingleCastItemJs(s, hostNames);
+      if (resSingle.matched) return { isCast: true, names: resSingle.name ? [resSingle.name] : [] };
+
+      // 7) '·'로 연결된 다수 출연진 양식 (장르만 여의도)
+      if (s.includes('·')) {
+        const dotParts = s.split('·').map(dp => dp.trim()).filter(Boolean);
+        if (dotParts.length >= 2) {
+          const dotNames = [];
+          let dotOk = 0;
+          for (const dp of dotParts) {
+            const resD = matchSingleCastItemJs(dp, hostNames);
+            if (resD.matched) {
+              if (resD.name) dotNames.push(resD.name);
+              dotOk++;
+            } else {
+              const pn = parsePlainNameListJs(dp, hostNames);
+              if (pn.allValid) { dotNames.push(...pn.names); dotOk++; }
+            }
+          }
+          if (dotOk === dotParts.length) return { isCast: true, names: dotNames };
+        }
+      }
+
+      // 8) X / × 연결 순수 이름 나열 (매불쇼)
+      if (/[Xx×]/.test(s)) {
+        const xn = parsePlainNameListJs(s, hostNames);
+        if (xn.allValid && xn.names.length >= 2) return { isCast: true, names: xn.names };
+      }
+
+      // 9) 쉼표/&, '및'으로 나뉜 항목
       const segs = s.split(/[,&]|\s+및\s+/).map(x => x.trim()).filter(Boolean);
       if (segs.length) {
         const extracted = [];
         let matchedSegs = 0;
         for (const seg of segs) {
-          const segC = seg.replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').trim();
-          if (!segC) continue;
-          if (/^(?:더\s*)?막내\s*작가$/.test(segC)) { matchedSegs++; continue; }
-          const mItem = segC.match(CAST_ITEM_ROLE_JS_RE);
-          if (mItem) {
-            const cand = normalizePanelNameJs(mItem[1]);
-            if (isValidPanelNameJs(cand, hostNames)) { extracted.push(cand); matchedSegs++; continue; }
-            if (hostNames && hostNames.has(cand)) { matchedSegs++; continue; }
+          const resS = matchSingleCastItemJs(seg, hostNames);
+          if (resS.matched) {
+            if (resS.name) extracted.push(resS.name);
+            matchedSegs++;
+            continue;
           }
-          const sub = parsePlainNameListJs(segC, hostNames);
+          const sub = parsePlainNameListJs(seg, hostNames);
           if (sub.allValid && (startedWithArrow || sub.names.length >= 2 || segs.length >= 2)) {
             extracted.push(...sub.names);
             matchedSegs++;
             continue;
-          }
-          if (segC.includes('·')) {
-            const dotParts = segC.split('·').map(dp => dp.trim()).filter(Boolean);
-            const dotNames = [];
-            let dotOk = 0;
-            for (const dp of dotParts) {
-              const mDp = dp.match(CAST_ITEM_ROLE_JS_RE);
-              if (mDp) {
-                const cand = normalizePanelNameJs(mDp[1]);
-                if (isValidPanelNameJs(cand, hostNames)) { dotNames.push(cand); dotOk++; }
-              }
-            }
-            if (dotOk === dotParts.length && dotOk >= 1) {
-              extracted.push(...dotNames);
-              matchedSegs++;
-              continue;
-            }
           }
         }
         if (matchedSegs === segs.length && matchedSegs > 0) {
@@ -2172,10 +2268,10 @@
     }
 
     // ---- 주제 핵심 내용 정제 (코너명·부수·출연진 소개 줄 완전 제거) ----
-    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|MC)\s*[:：])/i;
+    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
     const BRIEFING_PART_ONLY_RE = /^[◎◈○●◉■□▪▫▶▷►◆◇★☆\-\*\s]*[\[\(【<〈]?(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?[\]\)】>〉]?\s*[:：\-–|]?\s*(?:\(\d{1,2}:\d{2}[^)]*\))?\s*$/;
     const BRIEFING_BARE_BRACKET_RE = /^[\[\(【<〈][^\]\)】>〉]{1,42}[\]\)】>〉]$/;
-    const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*)$/i;
+    const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
     const BRIEFING_STATION_INTRO_RE = /^(?:MBC|KBS|SBS|CBS|YTN|BBS|CPBC)\s*(?:표준\s*FM|러브\s*FM|1?\s*라디오)?\s*[〈<\[「]?[가-힣A-Za-z0-9#\s·]{2,25}[〉>\]」]?\s*(?:생방송|라이브|LIVE|풀영상|\d{4}년?\s*\d{1,2}월\s*\d{1,2}일.*방송)?$/i;
     const TOPIC_SIGNAL_JS_RE = /([?!"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|경제|부동산|물가|환율|금리|투입|요금|올려야|대전환|흥행|스크린|참여작|풍경|구금|사태|반란|정권교체|공습|알고리즘|위험성|반응은)/;
 
@@ -2207,7 +2303,7 @@
       s = s.replace(/^\[\d+(?:[-~·]\d+)?부\]\s*/, '').trim();
       s = s.replace(/^[\[\(【<〈][^\]\)】>〉]{1,24}[\]\)】>〉]\s*[:：\-–|]?\s*/, '').trim();
       s = s.replace(INLINE_TRAILING_CAST_JS_RE, '').trim();
-      s = s.replace(/^\d{1,2}\.\s*/, '').trim();
+      s = s.replace(/^\d{1,2}(?:-\d{1,2})?\.\s*/, '').trim();
       s = s.replace(/\s*—\s*♬[^—]+/g, '').trim();
       return s;
     }
@@ -3240,6 +3336,7 @@
     function applyPanelCollapseUi() {
       const map = [
         ['heatbar', 'heatbarBody', 'heatbarChevron'],
+        ['panelists', 'panelistsBody', 'panelistsChevron'],
         ['top10', 'top10Body', 'top10Chevron'],
         ['trends', 'trendsBody', 'trendsChevron']
       ];
@@ -3757,35 +3854,184 @@
 
     }
 
+    function setPanelistTrendFilter(mode) {
+      panelistTrendFilter = mode;
+      panelistTrendExpanded = false;
+      if (panelCollapsed.panelists) {
+        panelCollapsed.panelists = false;
+        try { localStorage.setItem('sisa_radar_v7_panel_collapse', JSON.stringify(panelCollapsed)); } catch {}
+        applyPanelCollapseUi();
+      }
+      renderPanelistRadar();
+    }
+
+    function togglePanelistTrendExpand() {
+      panelistTrendExpanded = !panelistTrendExpanded;
+      renderPanelistRadar();
+    }
+
+    function focusPanelistFromTrend(name) {
+      togglePanelist(name);
+      const target = document.getElementById('filterTabs') || document.querySelector('main');
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function renderPanelistRadar() {
-      const radarEl = document.getElementById('panelistRadar');
-      if (!radarEl) return;
-      const counts = new Map();
+      const gridEl = document.getElementById('panelistsGrid');
+      if (!gridEl) return;
+
+      // 필터 버튼 활성 상태 갱신
+      const btnMap = {
+        all: 'btnPanelFilterAll',
+        multi: 'btnPanelFilterMulti',
+        morning: 'btnPanelFilterMorning',
+        noon: 'btnPanelFilterNoon',
+        evening: 'btnPanelFilterEvening',
+        weekend: 'btnPanelFilterWeekend'
+      };
+      Object.entries(btnMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = panelistTrendFilter === k
+          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      const slotMetaMap = Object.fromEntries(TIME_SLOTS.map(s => [s.id, s]));
+      const slotOrder = { morning: 0, noon: 1, evening: 2, weekend: 3 };
+
+      // 전체 채널에서 출연진별 출연 방송 집계
+      const allMap = new Map();
       channels.forEach(ch => {
-        getCleanPanels(ch).forEach(name => {
-          if (name) counts.set(name, (counts.get(name) || 0) + 1);
+        const ps = getCleanPanels(ch);
+        ps.forEach(name => {
+          if (!allMap.has(name)) {
+            allMap.set(name, { name, shows: [], showIds: new Set(), latestTs: 0 });
+          }
+          const rec = allMap.get(name);
+          if (!rec.showIds.has(ch.id)) {
+            rec.showIds.add(ch.id);
+            rec.shows.push(ch);
+            const ts = Date.parse(ch.videoPublishedAt || ch.updatedAt || ch.broadcastDate || 0) || 0;
+            if (ts > rec.latestTs) rec.latestTs = ts;
+          }
         });
       });
 
-      const multi = [...counts.entries()]
-        .filter(([, c]) => c >= 2)
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const allEntries = [...allMap.values()].map(rec => {
+        rec.shows.sort((a, b) => (slotOrder[a.slot] ?? 9) - (slotOrder[b.slot] ?? 9));
+        return rec;
+      }).sort((a, b) => b.shows.length - a.shows.length || b.latestTs - a.latestTs || a.name.localeCompare(b.name, 'ko'));
 
-      document.getElementById('panelistRadar').innerHTML = multi.map(([name, cnt]) => {
-        const active = activePanelist === name;
+      const multiAll = allEntries.filter(x => x.shows.length >= 2);
+
+      // 현재 탭 필터 적용
+      let filtered = allEntries;
+      if (panelistTrendFilter === 'multi') {
+        filtered = multiAll;
+      } else if (['morning', 'noon', 'evening', 'weekend'].includes(panelistTrendFilter)) {
+        filtered = allEntries
+          .map(rec => ({
+            ...rec,
+            shows: rec.shows.filter(s => s.slot === panelistTrendFilter)
+          }))
+          .filter(rec => rec.shows.length > 0)
+          .sort((a, b) => b.shows.length - a.shows.length || b.latestTs - a.latestTs || a.name.localeCompare(b.name, 'ko'));
+      }
+
+      // 헤더 배지 & 프리뷰 갱신
+      const scopeEl = document.getElementById('panelistsScopeBadge');
+      if (scopeEl) {
+        scopeEl.textContent = `총 ${allEntries.length}명 · 다회 출연 ${multiAll.length}명`;
+      }
+      const previewEl = document.getElementById('panelistsPreview');
+      if (previewEl) {
+        if (multiAll.length) {
+          previewEl.textContent = `최다: ${multiAll.slice(0, 3).map(x => `${x.name}(${x.shows.length}곳)`).join(' · ')}`;
+        } else if (allEntries.length) {
+          previewEl.textContent = `출연: ${allEntries.slice(0, 4).map(x => x.name).join(' · ')}`;
+        } else {
+          previewEl.textContent = '';
+        }
+      }
+
+      // 상단 요약 배너 (다회 출연자 하이라이트 칩)
+      const bannerEl = document.getElementById('panelistsSummaryBanner');
+      if (bannerEl) {
+        if (multiAll.length) {
+          const chipsHtml = multiAll.slice(0, 10).map(x => {
+            const isAct = activePanelist === x.name;
+            return `<button type="button" onclick="focusPanelistFromTrend('${escapeJsSingle(x.name)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${
+              isAct
+                ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
+                : 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/60'
+            }"><span>${escapeHtml(x.name)}</span><span class="font-mono text-[10px] opacity-80">${x.shows.length}곳</span></button>`;
+          }).join(' ');
+          bannerEl.innerHTML = `<div class="flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900 dark:text-indigo-200 mr-1">🔥 다회 출연(겹치기):</span>${chipsHtml}<span class="text-[10px] text-slate-400 ml-auto hidden sm:inline">이름 클릭 시 해당 출연진 방송만 모아보기</span></div>`;
+        } else {
+          bannerEl.innerHTML = `💡 현재 <strong>${channels.length}개 프로그램</strong>에서 총 <strong>${allEntries.length}명</strong>의 출연진이 집계되었습니다. 이름 클릭 시 해당 출연진 방송만 필터링됩니다.`;
+        }
+      }
+
+      // 카드 리스트 렌더링
+      const moreWrap = document.getElementById('panelistsMoreWrap');
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-3">${panelistTrendFilter === 'multi' ? '현재 2곳 이상 중복 출연한 패널이 없습니다.' : '해당 조건의 출연진 정보가 없습니다.'}</p>`;
+        if (moreWrap) moreWrap.classList.add('hidden');
+        return;
+      }
+
+      const limit = 18;
+      const visible = panelistTrendExpanded ? filtered : filtered.slice(0, limit);
+
+      gridEl.innerHTML = visible.map((rec, idx) => {
+        const cnt = rec.shows.length;
+        const isAct = activePanelist === rec.name;
+        const countBadgeCls = cnt >= 3
+          ? 'bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+          : cnt === 2
+            ? 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        const rankCls = idx < 3 && cnt >= 2
+          ? 'bg-indigo-600 text-white'
+          : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+        const showsHtml = rec.shows.map(ch => {
+          const sm = slotMetaMap[ch.slot] || TIME_SLOTS[0];
+          const liveDot = isChannelLive(ch) ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>' : '';
+          return `<button type="button" onclick="event.stopPropagation(); openDetailModal('${escapeJsSingle(ch.id)}')" title="${escapeHtml(ch.title || ch.name)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 hover:border-blue-400 dark:hover:border-blue-500 text-[11px] text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition max-w-full"><span class="text-[10px] shrink-0">${sm.icon}</span>${liveDot}<span class="truncate">${escapeHtml(ch.name)}</span></button>`;
+        }).join('');
+
         return `
-          <button onclick="togglePanelist('${escapeJsSingle(name)}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition ${
-            active
-              ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
-              : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+          <div onclick="focusPanelistFromTrend('${escapeJsSingle(rec.name)}')" class="p-3 rounded-xl border cursor-pointer transition space-y-2 ${
+            isAct
+              ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-400 ring-1 ring-indigo-400/60'
+              : 'bg-slate-50/60 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
           }">
-            <span>${name}</span>
-            <span class="font-mono text-[10px] font-bold px-1 rounded ${
-              active ? 'bg-white/20 dark:bg-black/15' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
-            }">${cnt}</span>
-          </button>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-md font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0 ${rankCls}">${idx + 1}</span>
+                <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(rec.name)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold tabular-nums shrink-0 ${countBadgeCls}">${cnt}곳 출연</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${showsHtml}</div>
+          </div>
         `;
       }).join('');
+
+      if (moreWrap) {
+        if (filtered.length > limit) {
+          moreWrap.classList.remove('hidden');
+          moreWrap.innerHTML = `<button type="button" onclick="togglePanelistTrendExpand()" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">${
+            panelistTrendExpanded ? '접기 ▲' : `전체 출연진 더보기 (+${filtered.length - limit}명) ▾`
+          }</button>`;
+        } else {
+          moreWrap.classList.add('hidden');
+        }
+      }
     }
 
     function renderFilterTabs() {
