@@ -1,14 +1,14 @@
 {
   "parserVersion": 2,
-  "updatedAt": "2026-12-30T13:33:15.864294+09:00",
+  "updatedAt": "2026-12-30T13:35:37.670916+09:00",
   "dailyScope": "오늘",
   "lastDiscoveryAt": "2026-12-30T02:37:47.729983+09:00",
   "lastBackfillDate": "2026-12-30",
   "lastClipScanAt": "2026-12-30T13:33:15.864294+09:00",
   "archiveStats": {
     "dailyCount": 28,
-    "weeklyCount": 256,
-    "monthlyCount": 680,
+    "weeklyCount": 255,
+    "monthlyCount": 677,
     "oldestDate": "2026-11-30",
     "newestDate": "2026-12-30",
     "top10Mode": "clip_only"
@@ -895,7 +895,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 101382,
+        "avgViews": 101400,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -944,7 +944,7 @@
         "prev23dCount": 12,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 178114,
+        "avgViews": 178184,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -979,7 +979,7 @@
         "prev23dCount": 25,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1093357,
+        "avgViews": 1093778,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1007,7 +1007,7 @@
         "prev23dCount": 15,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 129705,
+        "avgViews": 129735,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1119,7 +1119,7 @@
         "prev23dCount": 24,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 91690,
+        "avgViews": 92163,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1168,7 +1168,7 @@
         "prev23dCount": 14,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 776602,
+        "avgViews": 777079,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1202,6 +1202,48 @@
         ]
       },
       {
+        "name": "김완",
+        "role": "한겨레 기자",
+        "showCount": 4,
+        "episodeCount": 7,
+        "recent7dCount": 7,
+        "prev23dCount": 15,
+        "isRising": true,
+        "isRegular": true,
+        "avgViews": 83390,
+        "latestDate": "2026-12-28",
+        "shows": [
+          {
+            "id": "custom-1797906097774",
+            "name": "헬마라이브",
+            "slot": "noon",
+            "count": 3,
+            "latestDate": "2026-12-28"
+          },
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 2,
+            "latestDate": "2026-12-25"
+          },
+          {
+            "id": "mbc-helma",
+            "name": "웰컴투 헬마장",
+            "slot": "evening",
+            "count": 1,
+            "latestDate": "2026-12-24"
+          },
+          {
+            "id": "mbc-basasak",
+            "name": "MBC 뉴스바사삭",
+            "slot": "noon",
+            "count": 1,
+            "latestDate": "2026-12-23"
+          }
+        ]
+      },
+      {
         "name": "김종혁",
         "role": "전 국민의힘 최고위원",
         "showCount": 6,
@@ -1210,7 +1252,7 @@
         "prev23dCount": 21,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 154327,
+        "avgViews": 154331,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1322,7 +1364,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 577097,
+        "avgViews": 577621,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1363,48 +1405,6 @@
         ]
       },
       {
-        "name": "김완",
-        "role": "한겨레 기자",
-        "showCount": 4,
-        "episodeCount": 6,
-        "recent7dCount": 6,
-        "prev23dCount": 15,
-        "isRising": false,
-        "isRegular": true,
-        "avgViews": 83637,
-        "latestDate": "2026-12-28",
-        "shows": [
-          {
-            "id": "custom-1797906097774",
-            "name": "헬마라이브",
-            "slot": "noon",
-            "count": 3,
-            "latestDate": "2026-12-28"
-          },
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-25"
-          },
-          {
-            "id": "mbc-helma",
-            "name": "웰컴투 헬마장",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-24"
-          },
-          {
-            "id": "mbc-basasak",
-            "name": "MBC 뉴스바사삭",
-            "slot": "noon",
-            "count": 1,
-            "latestDate": "2026-12-23"
-          }
-        ]
-      },
-      {
         "name": "김수민",
         "role": "시사평론가",
         "showCount": 3,
@@ -1413,7 +1413,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 135680,
+        "avgViews": 135742,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1448,7 +1448,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 129271,
+        "avgViews": 129333,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1483,7 +1483,7 @@
         "prev23dCount": 6,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 54549,
+        "avgViews": 54566,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1567,7 +1567,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 65735,
+        "avgViews": 65736,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1609,7 +1609,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 155262,
+        "avgViews": 155260,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -1651,7 +1651,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1096410,
+        "avgViews": 1097070,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1672,7 +1672,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1693,7 +1693,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1714,7 +1714,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1735,7 +1735,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1756,7 +1756,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1777,7 +1777,7 @@
         "prev23dCount": 18,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1798,7 +1798,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1819,7 +1819,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1840,7 +1840,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 336408,
+        "avgViews": 336413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1861,7 +1861,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 96753,
+        "avgViews": 96791,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1879,7 +1879,7 @@
         "showCount": 4,
         "episodeCount": 4,
         "recent7dCount": 4,
-        "prev23dCount": 10,
+        "prev23dCount": 11,
         "isRising": false,
         "isRegular": true,
         "avgViews": 96643,
@@ -1921,7 +1921,7 @@
         "showCount": 4,
         "episodeCount": 4,
         "recent7dCount": 4,
-        "prev23dCount": 20,
+        "prev23dCount": 21,
         "isRising": false,
         "isRegular": true,
         "avgViews": 128089,
@@ -1966,7 +1966,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 582607,
+        "avgViews": 582629,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2008,7 +2008,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 448480,
+        "avgViews": 448479,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2050,7 +2050,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 127346,
+        "avgViews": 127349,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2092,7 +2092,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 856035,
+        "avgViews": 856823,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2127,7 +2127,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 791180,
+        "avgViews": 791966,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2162,7 +2162,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 106078,
+        "avgViews": 106169,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2197,7 +2197,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 219249,
+        "avgViews": 219252,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2232,7 +2232,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 79325,
+        "avgViews": 79323,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2295,7 +2295,7 @@
         "prev23dCount": 4,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 1121644,
+        "avgViews": 1121694,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2323,7 +2323,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1098336,
+        "avgViews": 1099128,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2357,6 +2357,27 @@
         ]
       },
       {
+        "name": "노재필",
+        "role": "MBC 기자",
+        "showCount": 1,
+        "episodeCount": 4,
+        "recent7dCount": 4,
+        "prev23dCount": 12,
+        "isRising": false,
+        "isRegular": true,
+        "avgViews": 94777,
+        "latestDate": "2026-12-28",
+        "shows": [
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 4,
+            "latestDate": "2026-12-28"
+          }
+        ]
+      },
+      {
         "name": "김의겸",
         "role": "더불어민주당 의원",
         "showCount": 3,
@@ -2365,7 +2386,7 @@
         "prev23dCount": 0,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 472782,
+        "avgViews": 472851,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2397,10 +2418,10 @@
         "showCount": 3,
         "episodeCount": 3,
         "recent7dCount": 3,
-        "prev23dCount": 4,
+        "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 151187,
+        "avgViews": 151257,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2435,7 +2456,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 107540,
+        "avgViews": 107542,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2470,7 +2491,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 66052,
+        "avgViews": 66132,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2502,7 +2523,7 @@
         "showCount": 3,
         "episodeCount": 3,
         "recent7dCount": 3,
-        "prev23dCount": 11,
+        "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
         "avgViews": 119782,
@@ -2540,7 +2561,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 102621,
+        "avgViews": 102626,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2575,7 +2596,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 78857,
+        "avgViews": 78862,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2645,7 +2666,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 87114,
+        "avgViews": 87116,
         "latestDate": "2026-12-26",
         "shows": [
           {
@@ -2680,7 +2701,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 542356,
+        "avgViews": 542478,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2708,7 +2729,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 198142,
+        "avgViews": 199165,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2764,7 +2785,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 118542,
+        "avgViews": 118568,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2792,7 +2813,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 48178,
+        "avgViews": 48174,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2820,7 +2841,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 5836,
+        "avgViews": 5812,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2840,44 +2861,30 @@
         ]
       },
       {
-        "name": "박순봉",
-        "role": "경향신문 기자",
-        "showCount": 1,
+        "name": "김은지",
+        "role": "시사IN 기자",
+        "showCount": 2,
         "episodeCount": 3,
         "recent7dCount": 3,
-        "prev23dCount": 5,
+        "prev23dCount": 4,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 194721,
-        "latestDate": "2026-12-30",
+        "avgViews": 78364,
+        "latestDate": "2026-12-28",
         "shows": [
           {
-            "id": "cbs-newsshow",
-            "name": "박성태의 뉴스쇼",
-            "slot": "morning",
-            "count": 3,
-            "latestDate": "2026-12-30"
-          }
-        ]
-      },
-      {
-        "name": "김유나",
-        "role": "국민일보 기자",
-        "showCount": 1,
-        "episodeCount": 3,
-        "recent7dCount": 3,
-        "prev23dCount": 0,
-        "isRising": true,
-        "isRegular": true,
-        "avgViews": 3141,
-        "latestDate": "2026-12-30",
-        "shows": [
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 2,
+            "latestDate": "2026-12-25"
+          },
           {
-            "id": "kbs-jeongyeok",
-            "name": "KBS 전격시사",
+            "id": "mbc-focus",
+            "name": "김종배의 시선집중",
             "slot": "morning",
-            "count": 3,
-            "latestDate": "2026-12-30"
+            "count": 1,
+            "latestDate": "2026-12-28"
           }
         ]
       }
@@ -2892,7 +2899,7 @@
         "prev23dCount": 29,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 137557,
+        "avgViews": 137556,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2962,7 +2969,7 @@
         "prev23dCount": 25,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1170695,
+        "avgViews": 1170798,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2990,7 +2997,7 @@
         "prev23dCount": 26,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 185619,
+        "avgViews": 185616,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -3060,7 +3067,7 @@
         "prev23dCount": 24,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 114267,
+        "avgViews": 114373,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3116,7 +3123,7 @@
         "prev23dCount": 21,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 162922,
+        "avgViews": 162923,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3172,7 +3179,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 108589,
+        "avgViews": 108594,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3279,19 +3286,19 @@
         "name": "서정욱",
         "role": "변호사",
         "showCount": 5,
-        "episodeCount": 24,
+        "episodeCount": 25,
         "recent7dCount": 4,
-        "prev23dCount": 20,
+        "prev23dCount": 21,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 142426,
+        "avgViews": 138022,
         "latestDate": "2026-12-29",
         "shows": [
           {
             "id": "mbc-highkick",
             "name": "이정민의 뉴스하이킥",
             "slot": "evening",
-            "count": 6,
+            "count": 7,
             "latestDate": "2026-12-28"
           },
           {
@@ -3333,7 +3340,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 395324,
+        "avgViews": 395323,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3361,7 +3368,7 @@
         "prev23dCount": 18,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 456362,
+        "avgViews": 456361,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3389,7 +3396,7 @@
         "prev23dCount": 15,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 129407,
+        "avgViews": 129417,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3444,6 +3451,48 @@
         ]
       },
       {
+        "name": "김완",
+        "role": "한겨레 기자",
+        "showCount": 4,
+        "episodeCount": 22,
+        "recent7dCount": 7,
+        "prev23dCount": 15,
+        "isRising": true,
+        "isRegular": true,
+        "avgViews": 95023,
+        "latestDate": "2026-12-28",
+        "shows": [
+          {
+            "id": "custom-1797906097774",
+            "name": "헬마라이브",
+            "slot": "noon",
+            "count": 14,
+            "latestDate": "2026-12-28"
+          },
+          {
+            "id": "mbc-basasak",
+            "name": "MBC 뉴스바사삭",
+            "slot": "noon",
+            "count": 4,
+            "latestDate": "2026-12-23"
+          },
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 2,
+            "latestDate": "2026-12-25"
+          },
+          {
+            "id": "mbc-helma",
+            "name": "웰컴투 헬마장",
+            "slot": "evening",
+            "count": 2,
+            "latestDate": "2026-12-24"
+          }
+        ]
+      },
+      {
         "name": "강기빈",
         "role": "",
         "showCount": 1,
@@ -3452,7 +3501,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 418059,
+        "avgViews": 418057,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3473,7 +3522,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 418059,
+        "avgViews": 418057,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3494,7 +3543,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 418059,
+        "avgViews": 418057,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3515,7 +3564,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 418059,
+        "avgViews": 418057,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3536,7 +3585,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 418059,
+        "avgViews": 418057,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3557,7 +3606,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 418059,
+        "avgViews": 418057,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3578,7 +3627,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 102326,
+        "avgViews": 102334,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3599,7 +3648,7 @@
         "prev23dCount": 14,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 941897,
+        "avgViews": 942056,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3654,48 +3703,6 @@
         ]
       },
       {
-        "name": "김완",
-        "role": "한겨레 기자",
-        "showCount": 4,
-        "episodeCount": 21,
-        "recent7dCount": 6,
-        "prev23dCount": 15,
-        "isRising": false,
-        "isRegular": true,
-        "avgViews": 95648,
-        "latestDate": "2026-12-28",
-        "shows": [
-          {
-            "id": "custom-1797906097774",
-            "name": "헬마라이브",
-            "slot": "noon",
-            "count": 14,
-            "latestDate": "2026-12-28"
-          },
-          {
-            "id": "mbc-basasak",
-            "name": "MBC 뉴스바사삭",
-            "slot": "noon",
-            "count": 4,
-            "latestDate": "2026-12-23"
-          },
-          {
-            "id": "mbc-helma",
-            "name": "웰컴투 헬마장",
-            "slot": "evening",
-            "count": 2,
-            "latestDate": "2026-12-24"
-          },
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-25"
-          }
-        ]
-      },
-      {
         "name": "채윤경",
         "role": "기자",
         "showCount": 1,
@@ -3704,7 +3711,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 415715,
+        "avgViews": 415714,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3725,7 +3732,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 141761,
+        "avgViews": 141776,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3816,7 +3823,7 @@
         "prev23dCount": 12,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 161586,
+        "avgViews": 161613,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3851,7 +3858,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 140427,
+        "avgViews": 140443,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3886,7 +3893,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 438841,
+        "avgViews": 438838,
         "latestDate": "2026-12-24",
         "shows": [
           {
@@ -3956,7 +3963,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1227322,
+        "avgViews": 1227517,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3977,7 +3984,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 760566,
+        "avgViews": 760763,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4033,7 +4040,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 228800,
+        "avgViews": 228801,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -4082,7 +4089,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1237406,
+        "avgViews": 1237604,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4095,6 +4102,125 @@
         ]
       },
       {
+        "name": "노재필",
+        "role": "MBC 기자",
+        "showCount": 1,
+        "episodeCount": 16,
+        "recent7dCount": 4,
+        "prev23dCount": 12,
+        "isRising": false,
+        "isRegular": true,
+        "avgViews": 123854,
+        "latestDate": "2026-12-28",
+        "shows": [
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 16,
+            "latestDate": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "name": "윤희웅",
+        "role": "오피니언즈 대표",
+        "showCount": 5,
+        "episodeCount": 15,
+        "recent7dCount": 4,
+        "prev23dCount": 11,
+        "isRising": false,
+        "isRegular": true,
+        "avgViews": 130942,
+        "latestDate": "2026-12-30",
+        "shows": [
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 7,
+            "latestDate": "2026-12-28"
+          },
+          {
+            "id": "sbs-politics",
+            "name": "김태현의 정치쇼",
+            "slot": "morning",
+            "count": 5,
+            "latestDate": "2026-12-29"
+          },
+          {
+            "id": "ytn-myungdang",
+            "name": "장성철의 뉴스명당",
+            "slot": "morning",
+            "count": 1,
+            "latestDate": "2026-12-30"
+          },
+          {
+            "id": "custom-1797906349780",
+            "name": "장르만 여의도",
+            "slot": "noon",
+            "count": 1,
+            "latestDate": "2026-12-30"
+          },
+          {
+            "id": "mbc-focus",
+            "name": "김종배의 시선집중",
+            "slot": "morning",
+            "count": 1,
+            "latestDate": "2026-12-18"
+          }
+        ]
+      },
+      {
+        "name": "조상호",
+        "role": "민주파출소장",
+        "showCount": 5,
+        "episodeCount": 15,
+        "recent7dCount": 3,
+        "prev23dCount": 12,
+        "isRising": false,
+        "isRegular": true,
+        "avgViews": 161292,
+        "latestDate": "2026-12-29",
+        "shows": [
+          {
+            "id": "minjoo-tv",
+            "name": "민주당TV #민티07",
+            "slot": "morning",
+            "count": 6,
+            "latestDate": "2026-12-29"
+          },
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 6,
+            "latestDate": "2026-12-28"
+          },
+          {
+            "id": "mbc-focus",
+            "name": "김종배의 시선집중",
+            "slot": "morning",
+            "count": 1,
+            "latestDate": "2026-12-24"
+          },
+          {
+            "id": "ytn-jeongmyeon",
+            "name": "이동형의 뉴스정면승부",
+            "slot": "evening",
+            "count": 1,
+            "latestDate": "2026-12-21"
+          },
+          {
+            "id": "custom-1797906349780",
+            "name": "장르만 여의도",
+            "slot": "noon",
+            "count": 1,
+            "latestDate": "2026-12-21"
+          }
+        ]
+      },
+      {
         "name": "조용근",
         "role": "한국군사문제연구원 군사전략연구실장",
         "showCount": 4,
@@ -4103,7 +4229,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 753466,
+        "avgViews": 753468,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4215,7 +4341,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1200314,
+        "avgViews": 1200315,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4235,104 +4361,6 @@
         ]
       },
       {
-        "name": "윤희웅",
-        "role": "오피니언즈 대표",
-        "showCount": 5,
-        "episodeCount": 14,
-        "recent7dCount": 4,
-        "prev23dCount": 10,
-        "isRising": false,
-        "isRegular": true,
-        "avgViews": 137986,
-        "latestDate": "2026-12-30",
-        "shows": [
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 6,
-            "latestDate": "2026-12-28"
-          },
-          {
-            "id": "sbs-politics",
-            "name": "김태현의 정치쇼",
-            "slot": "morning",
-            "count": 5,
-            "latestDate": "2026-12-29"
-          },
-          {
-            "id": "ytn-myungdang",
-            "name": "장성철의 뉴스명당",
-            "slot": "morning",
-            "count": 1,
-            "latestDate": "2026-12-30"
-          },
-          {
-            "id": "custom-1797906349780",
-            "name": "장르만 여의도",
-            "slot": "noon",
-            "count": 1,
-            "latestDate": "2026-12-30"
-          },
-          {
-            "id": "mbc-focus",
-            "name": "김종배의 시선집중",
-            "slot": "morning",
-            "count": 1,
-            "latestDate": "2026-12-18"
-          }
-        ]
-      },
-      {
-        "name": "조상호",
-        "role": "민주파출소장",
-        "showCount": 5,
-        "episodeCount": 14,
-        "recent7dCount": 3,
-        "prev23dCount": 11,
-        "isRising": false,
-        "isRegular": true,
-        "avgViews": 170509,
-        "latestDate": "2026-12-29",
-        "shows": [
-          {
-            "id": "minjoo-tv",
-            "name": "민주당TV #민티07",
-            "slot": "morning",
-            "count": 6,
-            "latestDate": "2026-12-29"
-          },
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 5,
-            "latestDate": "2026-12-28"
-          },
-          {
-            "id": "mbc-focus",
-            "name": "김종배의 시선집중",
-            "slot": "morning",
-            "count": 1,
-            "latestDate": "2026-12-24"
-          },
-          {
-            "id": "ytn-jeongmyeon",
-            "name": "이동형의 뉴스정면승부",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-21"
-          },
-          {
-            "id": "custom-1797906349780",
-            "name": "장르만 여의도",
-            "slot": "noon",
-            "count": 1,
-            "latestDate": "2026-12-21"
-          }
-        ]
-      },
-      {
         "name": "강찬호",
         "role": "중앙일보 논설위원",
         "showCount": 4,
@@ -4341,7 +4369,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 83367,
+        "avgViews": 83390,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4383,7 +4411,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 882620,
+        "avgViews": 882845,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4431,27 +4459,6 @@
         ]
       },
       {
-        "name": "노재필",
-        "role": "MBC 기자",
-        "showCount": 1,
-        "episodeCount": 14,
-        "recent7dCount": 3,
-        "prev23dCount": 11,
-        "isRising": false,
-        "isRegular": true,
-        "avgViews": 133388,
-        "latestDate": "2026-12-28",
-        "shows": [
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 14,
-            "latestDate": "2026-12-28"
-          }
-        ]
-      },
-      {
         "name": "거의없다",
         "role": "영화 유튜버",
         "showCount": 5,
@@ -4460,7 +4467,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 750048,
+        "avgViews": 750290,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4579,7 +4586,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 82906,
+        "avgViews": 82927,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4621,7 +4628,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 227957,
+        "avgViews": 227959,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4656,7 +4663,7 @@
         "prev23dCount": 6,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 68402,
+        "avgViews": 68409,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4712,7 +4719,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 247597,
+        "avgViews": 247599,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4754,7 +4761,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 150035,
+        "avgViews": 150036,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4796,7 +4803,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 643092,
+        "avgViews": 643094,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -4830,6 +4837,48 @@
         ]
       },
       {
+        "name": "김용남",
+        "role": "더불어민주당 정책위 상임부의장",
+        "showCount": 4,
+        "episodeCount": 11,
+        "recent7dCount": 2,
+        "prev23dCount": 9,
+        "isRising": false,
+        "isRegular": true,
+        "avgViews": 279160,
+        "latestDate": "2026-12-24",
+        "shows": [
+          {
+            "id": "custom-1797906349780",
+            "name": "장르만 여의도",
+            "slot": "noon",
+            "count": 4,
+            "latestDate": "2026-12-24"
+          },
+          {
+            "id": "cbs-newsshow",
+            "name": "박성태의 뉴스쇼",
+            "slot": "morning",
+            "count": 4,
+            "latestDate": "2026-12-24"
+          },
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 2,
+            "latestDate": "2026-12-15"
+          },
+          {
+            "id": "minjoo-tv",
+            "name": "민주당TV #민티07",
+            "slot": "morning",
+            "count": 1,
+            "latestDate": "2026-11-30"
+          }
+        ]
+      },
+      {
         "name": "김민하",
         "role": "시사평론가",
         "showCount": 3,
@@ -4838,7 +4887,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 218763,
+        "avgViews": 219041,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4873,7 +4922,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 280696,
+        "avgViews": 280698,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4908,7 +4957,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 234623,
+        "avgViews": 234622,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4978,7 +5027,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 785546,
+        "avgViews": 785547,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5075,48 +5124,6 @@
         ]
       },
       {
-        "name": "김용남",
-        "role": "더불어민주당 정책위 상임부의장",
-        "showCount": 4,
-        "episodeCount": 10,
-        "recent7dCount": 2,
-        "prev23dCount": 8,
-        "isRising": false,
-        "isRegular": true,
-        "avgViews": 301263,
-        "latestDate": "2026-12-24",
-        "shows": [
-          {
-            "id": "custom-1797906349780",
-            "name": "장르만 여의도",
-            "slot": "noon",
-            "count": 4,
-            "latestDate": "2026-12-24"
-          },
-          {
-            "id": "cbs-newsshow",
-            "name": "박성태의 뉴스쇼",
-            "slot": "morning",
-            "count": 4,
-            "latestDate": "2026-12-24"
-          },
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-15"
-          },
-          {
-            "id": "minjoo-tv",
-            "name": "민주당TV #민티07",
-            "slot": "morning",
-            "count": 1,
-            "latestDate": "2026-11-30"
-          }
-        ]
-      },
-      {
         "name": "김종일",
         "role": "시사저널 기자",
         "showCount": 3,
@@ -5125,7 +5132,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 51426,
+        "avgViews": 51427,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5160,7 +5167,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 175667,
+        "avgViews": 175675,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5300,7 +5307,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 258778,
+        "avgViews": 258777,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5398,7 +5405,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 337970,
+        "avgViews": 337962,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5428,6 +5435,41 @@
             "slot": "evening",
             "count": 1,
             "latestDate": "2026-12-03"
+          }
+        ]
+      },
+      {
+        "name": "이재영",
+        "role": "전 국민의힘 의원",
+        "showCount": 3,
+        "episodeCount": 8,
+        "recent7dCount": 3,
+        "prev23dCount": 5,
+        "isRising": true,
+        "isRegular": true,
+        "avgViews": 129159,
+        "latestDate": "2026-12-30",
+        "shows": [
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 6,
+            "latestDate": "2026-12-29"
+          },
+          {
+            "id": "cbs-newsshow",
+            "name": "박성태의 뉴스쇼",
+            "slot": "morning",
+            "count": 1,
+            "latestDate": "2026-12-30"
+          },
+          {
+            "id": "ytn-jeongmyeon",
+            "name": "이동형의 뉴스정면승부",
+            "slot": "evening",
+            "count": 1,
+            "latestDate": "2026-12-23"
           }
         ]
       },
@@ -5475,7 +5517,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 196236,
+        "avgViews": 196263,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5503,7 +5545,7 @@
         "prev23dCount": 4,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 1177748,
+        "avgViews": 1177774,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5531,7 +5573,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1156260,
+        "avgViews": 1156277,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5559,7 +5601,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 94975,
+        "avgViews": 94974,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5587,7 +5629,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1231304,
+        "avgViews": 1231305,
         "latestDate": "2026-12-25",
         "shows": [
           {
@@ -5615,7 +5657,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1239962,
+        "avgViews": 1239979,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5636,7 +5678,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1239962,
+        "avgViews": 1239979,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5678,7 +5720,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 94771,
+        "avgViews": 94772,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5720,7 +5762,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 335181,
+        "avgViews": 335193,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5762,7 +5804,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 146680,
+        "avgViews": 146682,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5804,7 +5846,7 @@
         "prev23dCount": 5,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 140420,
+        "avgViews": 140413,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5829,41 +5871,6 @@
             "latestDate": "2026-12-30"
           }
         ]
-      },
-      {
-        "name": "이재영",
-        "role": "전 국민의힘 의원",
-        "showCount": 3,
-        "episodeCount": 7,
-        "recent7dCount": 3,
-        "prev23dCount": 4,
-        "isRising": true,
-        "isRegular": true,
-        "avgViews": 139278,
-        "latestDate": "2026-12-30",
-        "shows": [
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 5,
-            "latestDate": "2026-12-29"
-          },
-          {
-            "id": "cbs-newsshow",
-            "name": "박성태의 뉴스쇼",
-            "slot": "morning",
-            "count": 1,
-            "latestDate": "2026-12-30"
-          },
-          {
-            "id": "ytn-jeongmyeon",
-            "name": "이동형의 뉴스정면승부",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-23"
-          }
-        ]
       }
     ],
     "stats": {
@@ -5873,8 +5880,8 @@
       "monthlyMulti": 80,
       "risingCount": 20,
       "regularCount": 80,
-      "episodes7d": 98,
-      "episodes30d": 367
+      "episodes7d": 99,
+      "episodes30d": 370
     }
   },
   "trends": {
@@ -5883,96 +5890,96 @@
         "label": "조희대",
         "channelCount": 14,
         "videoCount": 44,
-        "avgViews": 88040,
-        "totalViews": 3873761,
+        "avgViews": 88117,
+        "totalViews": 3877150,
         "perfPct": -26
       },
       {
         "label": "장동혁",
         "channelCount": 13,
         "videoCount": 43,
-        "avgViews": 89948,
-        "totalViews": 3867772,
+        "avgViews": 89955,
+        "totalViews": 3868079,
         "perfPct": -22
       },
       {
         "label": "김민석",
         "channelCount": 13,
         "videoCount": 40,
-        "avgViews": 75689,
-        "totalViews": 3027596,
-        "perfPct": -42
+        "avgViews": 75710,
+        "totalViews": 3028416,
+        "perfPct": -41
       },
       {
         "label": "이재명",
         "channelCount": 13,
         "videoCount": 37,
-        "avgViews": 75451,
-        "totalViews": 2791722,
-        "perfPct": -34
+        "avgViews": 75547,
+        "totalViews": 2795251,
+        "perfPct": -33
       },
       {
         "label": "탄핵",
         "channelCount": 11,
         "videoCount": 31,
-        "avgViews": 61038,
-        "totalViews": 1892197,
+        "avgViews": 61039,
+        "totalViews": 1892232,
         "perfPct": -44
       },
       {
         "label": "쿠바",
         "channelCount": 10,
         "videoCount": 20,
-        "avgViews": 169963,
-        "totalViews": 3399265,
+        "avgViews": 170128,
+        "totalViews": 3402566,
         "perfPct": -38
       },
       {
         "label": "트럼프",
         "channelCount": 9,
         "videoCount": 12,
-        "avgViews": 236464,
-        "totalViews": 2837570,
+        "avgViews": 236728,
+        "totalViews": 2840742,
         "perfPct": -29
       },
       {
         "label": "징계",
         "channelCount": 9,
         "videoCount": 15,
-        "avgViews": 72925,
-        "totalViews": 1093880,
+        "avgViews": 72928,
+        "totalViews": 1093927,
         "perfPct": -46
       },
       {
         "label": "탄핵심판",
         "channelCount": 8,
         "videoCount": 14,
-        "avgViews": 66248,
-        "totalViews": 927482,
+        "avgViews": 66289,
+        "totalViews": 928049,
         "perfPct": -14
       },
       {
         "label": "헌재",
         "channelCount": 8,
         "videoCount": 12,
-        "avgViews": 52981,
-        "totalViews": 635778,
+        "avgViews": 53270,
+        "totalViews": 639243,
         "perfPct": -31
       },
       {
         "label": "공습",
         "channelCount": 7,
         "videoCount": 9,
-        "avgViews": 144900,
-        "totalViews": 1304101,
+        "avgViews": 145241,
+        "totalViews": 1307175,
         "perfPct": -37
       },
       {
         "label": "한동훈",
         "channelCount": 7,
         "videoCount": 28,
-        "avgViews": 75682,
-        "totalViews": 2119102,
+        "avgViews": 75692,
+        "totalViews": 2119388,
         "perfPct": -24
       }
     ],
@@ -6033,8 +6040,8 @@
         "videoCount": 2,
         "clipCount": 1,
         "fullCount": 1,
-        "avgViews": 747143,
-        "totalViews": 1494287,
+        "avgViews": 747145,
+        "totalViews": 1494290,
         "perfPct": 71
       },
       {
@@ -6053,8 +6060,8 @@
         "videoCount": 14,
         "clipCount": 9,
         "fullCount": 5,
-        "avgViews": 72538,
-        "totalViews": 1015541,
+        "avgViews": 72535,
+        "totalViews": 1015494,
         "perfPct": 57
       }
     ],
@@ -6063,24 +6070,24 @@
         "label": "이재명",
         "channelCount": 15,
         "videoCount": 77,
-        "avgViews": 96310,
-        "totalViews": 7415934,
+        "avgViews": 96315,
+        "totalViews": 7416318,
         "perfPct": -6
       },
       {
         "label": "김민석",
         "channelCount": 11,
         "videoCount": 52,
-        "avgViews": 92386,
-        "totalViews": 4804109,
+        "avgViews": 92398,
+        "totalViews": 4804737,
         "perfPct": -27
       },
       {
         "label": "한동훈",
         "channelCount": 10,
         "videoCount": 58,
-        "avgViews": 88064,
-        "totalViews": 5107721,
+        "avgViews": 88070,
+        "totalViews": 5108075,
         "perfPct": -12
       },
       {
@@ -6088,23 +6095,23 @@
         "channelCount": 10,
         "videoCount": 49,
         "avgViews": 133389,
-        "totalViews": 6536071,
+        "totalViews": 6536072,
         "perfPct": 9
       },
       {
         "label": "장동혁",
         "channelCount": 8,
         "videoCount": 50,
-        "avgViews": 108763,
-        "totalViews": 5438180,
+        "avgViews": 108769,
+        "totalViews": 5438456,
         "perfPct": -21
       },
       {
         "label": "탄핵",
         "channelCount": 7,
         "videoCount": 19,
-        "avgViews": 134532,
-        "totalViews": 2556110,
+        "avgViews": 134531,
+        "totalViews": 2556097,
         "perfPct": 24
       },
       {
@@ -6119,8 +6126,8 @@
         "label": "트럼프",
         "channelCount": 7,
         "videoCount": 9,
-        "avgViews": 118679,
-        "totalViews": 1068118,
+        "avgViews": 118682,
+        "totalViews": 1068143,
         "perfPct": -35
       },
       {
@@ -6128,31 +6135,31 @@
         "channelCount": 6,
         "videoCount": 24,
         "avgViews": 107133,
-        "totalViews": 2571215,
+        "totalViews": 2571201,
         "perfPct": -8
       },
       {
         "label": "한국은행",
         "channelCount": 6,
         "videoCount": 11,
-        "avgViews": 100447,
-        "totalViews": 1104927,
+        "avgViews": 100446,
+        "totalViews": 1104914,
         "perfPct": -18
       },
       {
         "label": "정청래",
         "channelCount": 5,
         "videoCount": 14,
-        "avgViews": 127464,
-        "totalViews": 1784506,
+        "avgViews": 127483,
+        "totalViews": 1784768,
         "perfPct": -12
       },
       {
         "label": "조희대탄핵",
         "channelCount": 5,
         "videoCount": 14,
-        "avgViews": 77507,
-        "totalViews": 1085105,
+        "avgViews": 77508,
+        "totalViews": 1085120,
         "perfPct": 3
       }
     ],
@@ -6161,16 +6168,16 @@
         "label": "이재명",
         "channelCount": 9,
         "videoCount": 99,
-        "avgViews": 104385,
-        "totalViews": 10334143,
+        "avgViews": 104386,
+        "totalViews": 10334246,
         "perfPct": -8
       },
       {
         "label": "한동훈",
         "channelCount": 8,
         "videoCount": 80,
-        "avgViews": 101184,
-        "totalViews": 8094761,
+        "avgViews": 101185,
+        "totalViews": 8094872,
         "perfPct": -12
       },
       {
@@ -6178,48 +6185,48 @@
         "channelCount": 7,
         "videoCount": 45,
         "avgViews": 167362,
-        "totalViews": 7531309,
+        "totalViews": 7531301,
         "perfPct": -6
       },
       {
         "label": "선거",
         "channelCount": 5,
         "videoCount": 119,
-        "avgViews": 65570,
-        "totalViews": 7802901,
-        "perfPct": 1
+        "avgViews": 65573,
+        "totalViews": 7803237,
+        "perfPct": 0
       },
       {
         "label": "장동혁",
         "channelCount": 4,
         "videoCount": 37,
-        "avgViews": 193091,
-        "totalViews": 7144397,
-        "perfPct": -8
+        "avgViews": 193092,
+        "totalViews": 7144422,
+        "perfPct": -7
       },
       {
         "label": "윤석열",
         "channelCount": 4,
         "videoCount": 34,
-        "avgViews": 134953,
-        "totalViews": 4588411,
-        "perfPct": -22
+        "avgViews": 134954,
+        "totalViews": 4588461,
+        "perfPct": -20
       },
       {
         "label": "조국",
         "channelCount": 3,
         "videoCount": 22,
-        "avgViews": 42824,
-        "totalViews": 942136,
-        "perfPct": -32
+        "avgViews": 42825,
+        "totalViews": 942161,
+        "perfPct": -31
       },
       {
         "label": "트럼프",
         "channelCount": 3,
         "videoCount": 4,
-        "avgViews": 208141,
-        "totalViews": 832564,
-        "perfPct": -46
+        "avgViews": 208147,
+        "totalViews": 832589,
+        "perfPct": -45
       },
       {
         "label": "경제쇼",
@@ -6233,32 +6240,32 @@
         "label": "대선",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 79614,
-        "totalViews": 2069980,
+        "avgViews": 79617,
+        "totalViews": 2070066,
         "perfPct": 7
       },
       {
         "label": "김문수",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 79614,
-        "totalViews": 2069980,
+        "avgViews": 79617,
+        "totalViews": 2070066,
         "perfPct": 7
       },
       {
         "label": "빅텐트",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 79614,
-        "totalViews": 2069980,
+        "avgViews": 79617,
+        "totalViews": 2070066,
         "perfPct": 7
       },
       {
         "label": "이낙연",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 79614,
-        "totalViews": 2069980,
+        "avgViews": 79617,
+        "totalViews": 2070066,
         "perfPct": 7
       },
       {
@@ -6302,7 +6309,7 @@
       },
       {
         "channelName": "박성태의 뉴스쇼",
-        "viewCount": 149214,
+        "viewCount": 149416,
         "ytTags": [
           "손수호 변호사",
           "최민희",
@@ -6312,14 +6319,14 @@
       },
       {
         "channelName": "김태현의 정치쇼",
-        "viewCount": 145224,
+        "viewCount": 145583,
         "ytTags": [
           "김현정"
         ]
       },
       {
         "channelName": "이정민의 뉴스하이킥",
-        "viewCount": 113986,
+        "viewCount": 113994,
         "ytTags": [
           "선거",
           "한동훈",
@@ -6347,7 +6354,7 @@
       },
       {
         "channelName": "민주당TV #민티07",
-        "viewCount": 91905,
+        "viewCount": 92146,
         "ytTags": [
           "민주당티비",
           "이재명대통령",
@@ -6361,7 +6368,7 @@
       },
       {
         "channelName": "박재홍의 한판승부",
-        "viewCount": 88777,
+        "viewCount": 88792,
         "ytTags": [
           "FM98.1",
           "진중권",
@@ -6575,7 +6582,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "3:17:59",
       "isLiveNow": false,
-      "viewCount": 1182124,
+      "viewCount": 1182125,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -6681,7 +6688,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:46:57",
       "isLiveNow": false,
-      "viewCount": 131827,
+      "viewCount": 131820,
       "concurrentViewers": 0,
       "panels": [
         "박정하",
@@ -6744,7 +6751,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:27:46",
       "isLiveNow": false,
-      "viewCount": 175071,
+      "viewCount": 175077,
       "concurrentViewers": 0,
       "panels": [
         "이석현",
@@ -6803,7 +6810,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:26:56",
       "isLiveNow": false,
-      "viewCount": 40410,
+      "viewCount": 40417,
       "concurrentViewers": 0,
       "panels": [
         "박지원",
@@ -7106,7 +7113,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:02:33",
       "isLiveNow": false,
-      "viewCount": 52496,
+      "viewCount": 52492,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -7261,12 +7268,12 @@
       "channelName": "이정민의 뉴스하이킥",
       "broadcaster": "MBC 표준FM",
       "slot": "evening",
-      "videoType": "clip",
+      "videoType": "full",
       "title": "[뉴스하이킥] 최민희 재심 기각에 서정욱 \"당에 남아 김민석 퇴진 운동...새 지도부의 사면 노릴 수도?\" - 조상호&서정욱&윤희웅&노재필, MBC 261221 방송",
       "broadcastDate": "2026-12-21",
       "duration": "41:44",
       "isLiveNow": false,
-      "viewCount": 32324,
+      "viewCount": 32323,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -7317,7 +7324,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "2:11:52",
       "isLiveNow": false,
-      "viewCount": 117744,
+      "viewCount": 117734,
       "concurrentViewers": 0,
       "panels": [
         "조갑제",
@@ -7446,7 +7453,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:50:57",
       "isLiveNow": false,
-      "viewCount": 137102,
+      "viewCount": 137101,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -7620,7 +7627,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:23:24",
       "isLiveNow": false,
-      "viewCount": 77933,
+      "viewCount": 77926,
       "concurrentViewers": 0,
       "panels": [
         "김근식",
@@ -8076,7 +8083,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "2:56:22",
       "isLiveNow": false,
-      "viewCount": 388367,
+      "viewCount": 388304,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -8156,7 +8163,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "2:24:59",
       "isLiveNow": false,
-      "viewCount": 373136,
+      "viewCount": 373137,
       "concurrentViewers": 0,
       "panels": [
         "김민하",
@@ -8236,7 +8243,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "2:52:20",
       "isLiveNow": false,
-      "viewCount": 387970,
+      "viewCount": 387991,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -8311,7 +8318,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "3:16:26",
       "isLiveNow": false,
-      "viewCount": 407181,
+      "viewCount": 407179,
       "concurrentViewers": 0,
       "panels": [
         "금태섭",
@@ -8540,7 +8547,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "2:58:43",
       "isLiveNow": false,
-      "viewCount": 442388,
+      "viewCount": 442387,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -8613,7 +8620,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "3:05:10",
       "isLiveNow": false,
-      "viewCount": 467268,
+      "viewCount": 467262,
       "concurrentViewers": 0,
       "panels": [
         "정옥임",
@@ -8682,7 +8689,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "2:59:52",
       "isLiveNow": false,
-      "viewCount": 402459,
+      "viewCount": 402460,
       "concurrentViewers": 0,
       "panels": [
         "금태섭",
@@ -8989,7 +8996,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "3:01:17",
       "isLiveNow": false,
-      "viewCount": 523589,
+      "viewCount": 523586,
       "concurrentViewers": 0,
       "panels": [
         "정옥임",
@@ -9062,7 +9069,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "3:08:42",
       "isLiveNow": false,
-      "viewCount": 551445,
+      "viewCount": 551444,
       "concurrentViewers": 0,
       "panels": [
         "정광재",
@@ -9135,7 +9142,7 @@
       "broadcastDate": "2026-12-01",
       "duration": "2:59:40",
       "isLiveNow": false,
-      "viewCount": 496853,
+      "viewCount": 496852,
       "concurrentViewers": 0,
       "panels": [
         "고란",
@@ -9214,7 +9221,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "2:50:13",
       "isLiveNow": false,
-      "viewCount": 549952,
+      "viewCount": 549951,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -9441,7 +9448,7 @@
       "broadcastDate": "2026-11-25",
       "duration": "3:04:09",
       "isLiveNow": false,
-      "viewCount": 488936,
+      "viewCount": 488934,
       "concurrentViewers": 0,
       "panels": [
         "정광재",
@@ -9519,7 +9526,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:15:25",
       "isLiveNow": false,
-      "viewCount": 106906,
+      "viewCount": 106904,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -9604,7 +9611,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:14:50",
       "isLiveNow": false,
-      "viewCount": 97312,
+      "viewCount": 97314,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -9733,7 +9740,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:19:04",
       "isLiveNow": false,
-      "viewCount": 130669,
+      "viewCount": 130668,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -9776,7 +9783,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:46:10",
       "isLiveNow": false,
-      "viewCount": 132052,
+      "viewCount": 132047,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -9816,7 +9823,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:22:15",
       "isLiveNow": false,
-      "viewCount": 100620,
+      "viewCount": 100619,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -9945,7 +9952,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:11:12",
       "isLiveNow": false,
-      "viewCount": 128602,
+      "viewCount": 128601,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -9988,7 +9995,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "1:52:44",
       "isLiveNow": false,
-      "viewCount": 125815,
+      "viewCount": 125812,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -10032,7 +10039,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "1:19:49",
       "isLiveNow": false,
-      "viewCount": 110673,
+      "viewCount": 110670,
       "concurrentViewers": 0,
       "panels": [
         "김은지",
@@ -10075,7 +10082,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "1:15:04",
       "isLiveNow": false,
-      "viewCount": 146213,
+      "viewCount": 146215,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -10501,7 +10508,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:58:35",
       "isLiveNow": false,
-      "viewCount": 244669,
+      "viewCount": 244683,
       "concurrentViewers": 0,
       "panels": [
         "박원석",
@@ -10670,7 +10677,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:51:33",
       "isLiveNow": false,
-      "viewCount": 207677,
+      "viewCount": 207678,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -10824,7 +10831,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:39:29",
       "isLiveNow": false,
-      "viewCount": 177936,
+      "viewCount": 177937,
       "concurrentViewers": 0,
       "panels": [
         "박지원",
@@ -10986,7 +10993,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:40:02",
       "isLiveNow": false,
-      "viewCount": 194301,
+      "viewCount": 194302,
       "concurrentViewers": 0,
       "panels": [
         "이창민",
@@ -11187,7 +11194,7 @@
       "broadcastDate": "2026-12-01",
       "duration": "1:40:39",
       "isLiveNow": false,
-      "viewCount": 190304,
+      "viewCount": 190300,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -11292,7 +11299,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "1:39:16",
       "isLiveNow": false,
-      "viewCount": 160592,
+      "viewCount": 160590,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -11447,7 +11454,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:48:20",
       "isLiveNow": false,
-      "viewCount": 108329,
+      "viewCount": 108322,
       "concurrentViewers": 0,
       "panels": [
         "최종건",
@@ -11509,7 +11516,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:53:24",
       "isLiveNow": false,
-      "viewCount": 112368,
+      "viewCount": 112364,
       "concurrentViewers": 0,
       "panels": [
         "윤희웅",
@@ -11570,7 +11577,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:51:37",
       "isLiveNow": false,
-      "viewCount": 115697,
+      "viewCount": 115696,
       "concurrentViewers": 0,
       "panels": [
         "김영진",
@@ -11630,7 +11637,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:55:58",
       "isLiveNow": false,
-      "viewCount": 79001,
+      "viewCount": 78997,
       "concurrentViewers": 0,
       "panels": [
         "김영훈",
@@ -11753,7 +11760,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:49:02",
       "isLiveNow": false,
-      "viewCount": 125229,
+      "viewCount": 125227,
       "concurrentViewers": 0,
       "panels": [
         "전용기",
@@ -11815,7 +11822,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:28:23",
       "isLiveNow": false,
-      "viewCount": 198814,
+      "viewCount": 198795,
       "concurrentViewers": 0,
       "panels": [
         "김수민",
@@ -11876,7 +11883,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:28:05",
       "isLiveNow": false,
-      "viewCount": 185008,
+      "viewCount": 185005,
       "concurrentViewers": 0,
       "panels": [
         "강민우",
@@ -11978,7 +11985,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:28:53",
       "isLiveNow": false,
-      "viewCount": 164059,
+      "viewCount": 164050,
       "concurrentViewers": 0,
       "panels": [
         "이석현",
@@ -12039,7 +12046,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:28:45",
       "isLiveNow": false,
-      "viewCount": 176923,
+      "viewCount": 176888,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
@@ -12098,7 +12105,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:28:15",
       "isLiveNow": false,
-      "viewCount": 206619,
+      "viewCount": 206616,
       "concurrentViewers": 0,
       "panels": [
         "이석현",
@@ -12219,7 +12226,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:49:26",
       "isLiveNow": false,
-      "viewCount": 26073,
+      "viewCount": 26072,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -12334,7 +12341,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:43:21",
       "isLiveNow": false,
-      "viewCount": 25413,
+      "viewCount": 25412,
       "concurrentViewers": 0,
       "panels": [
         "박성준",
@@ -12393,7 +12400,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:46:21",
       "isLiveNow": false,
-      "viewCount": 37877,
+      "viewCount": 37884,
       "concurrentViewers": 0,
       "panels": [
         "김종혁",
@@ -12871,7 +12878,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:26:36",
       "isLiveNow": false,
-      "viewCount": 144064,
+      "viewCount": 144063,
       "concurrentViewers": 0,
       "panels": [
         "신현영",
@@ -14399,7 +14406,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "3:37:15",
       "isLiveNow": false,
-      "viewCount": 1084621,
+      "viewCount": 1084623,
       "concurrentViewers": 0,
       "panels": [
         "곽수산",
@@ -14449,7 +14456,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "3:56:41",
       "isLiveNow": false,
-      "viewCount": 1362835,
+      "viewCount": 1362838,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -15290,7 +15297,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:00:39",
       "isLiveNow": false,
-      "viewCount": 59005,
+      "viewCount": 59006,
       "concurrentViewers": 0,
       "panels": [
         "박원석",
@@ -15600,7 +15607,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:40:06",
       "isLiveNow": false,
-      "viewCount": 60165,
+      "viewCount": 60167,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -15646,7 +15653,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:23:20",
       "isLiveNow": false,
-      "viewCount": 102052,
+      "viewCount": 102050,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -16192,7 +16199,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "2:13:53",
       "isLiveNow": false,
-      "viewCount": 7329,
+      "viewCount": 7328,
       "concurrentViewers": 0,
       "panels": [
         "전호겸",
@@ -16340,7 +16347,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "2:14:09",
       "isLiveNow": false,
-      "viewCount": 16881,
+      "viewCount": 16882,
       "concurrentViewers": 0,
       "panels": [
         "권대중",
@@ -16390,7 +16397,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "2:12:27",
       "isLiveNow": false,
-      "viewCount": 5895,
+      "viewCount": 5893,
       "concurrentViewers": 0,
       "panels": [
         "박정호",
@@ -16827,7 +16834,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "2:01:11",
       "isLiveNow": false,
-      "viewCount": 5288,
+      "viewCount": 5289,
       "concurrentViewers": 0,
       "panels": [
         "김봉신",
@@ -16961,7 +16968,7 @@
       "channelName": "이정민의 뉴스하이킥",
       "broadcaster": "MBC 표준FM",
       "slot": "evening",
-      "videoType": "clip",
+      "videoType": "full",
       "title": "[뉴스하이킥] 논란 속 취임한 한준호...김종대가 짚은 행안부장관의 진짜 전문성은? - 김용남&곽우신&이재영&김종대, MBC 261215 방송",
       "broadcastDate": "2026-12-15",
       "duration": "41:40",
@@ -17015,7 +17022,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "51:26",
       "isLiveNow": false,
-      "viewCount": 28630,
+      "viewCount": 28632,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -17066,7 +17073,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:14:46",
       "isLiveNow": false,
-      "viewCount": 116088,
+      "viewCount": 116089,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -17243,7 +17250,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:15:57",
       "isLiveNow": false,
-      "viewCount": 171053,
+      "viewCount": 171059,
       "concurrentViewers": 0,
       "panels": [
         "곽우신",
@@ -17302,7 +17309,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "2:13:40",
       "isLiveNow": false,
-      "viewCount": 152957,
+      "viewCount": 152956,
       "concurrentViewers": 0,
       "panels": [
         "류제화",
@@ -17422,7 +17429,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:33:45",
       "isLiveNow": false,
-      "viewCount": 225401,
+      "viewCount": 225399,
       "concurrentViewers": 0,
       "panels": [
         "김수민",
@@ -17665,7 +17672,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:15:36",
       "isLiveNow": false,
-      "viewCount": 123135,
+      "viewCount": 123140,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -17717,7 +17724,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "1:15:36",
       "isLiveNow": false,
-      "viewCount": 118391,
+      "viewCount": 118392,
       "concurrentViewers": 0,
       "panels": [
         "김수민",
@@ -17835,7 +17842,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "1:15:40",
       "isLiveNow": false,
-      "viewCount": 90696,
+      "viewCount": 90695,
       "concurrentViewers": 0,
       "panels": [
         "김상욱",
@@ -17953,7 +17960,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "1:15:14",
       "isLiveNow": false,
-      "viewCount": 165687,
+      "viewCount": 165689,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -18069,7 +18076,7 @@
       "broadcastDate": "2026-11-26",
       "duration": "2:13:31",
       "isLiveNow": false,
-      "viewCount": 158847,
+      "viewCount": 158848,
       "concurrentViewers": 0,
       "panels": [
         "박영식",
@@ -20903,7 +20910,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "1:51:41",
       "isLiveNow": false,
-      "viewCount": 35065,
+      "viewCount": 35064,
       "concurrentViewers": 0,
       "panels": [
         "우재준",
@@ -21079,7 +21086,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:25:51",
       "isLiveNow": false,
-      "viewCount": 179626,
+      "viewCount": 179627,
       "concurrentViewers": 0,
       "panels": [
         "허성무",
@@ -21145,7 +21152,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:35:16",
       "isLiveNow": false,
-      "viewCount": 172259,
+      "viewCount": 172260,
       "concurrentViewers": 0,
       "panels": [
         "김윤",
@@ -23045,7 +23052,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "1:31:46",
       "isLiveNow": false,
-      "viewCount": 199603,
+      "viewCount": 199608,
       "concurrentViewers": 0,
       "panels": [
         "김대호",
@@ -23273,7 +23280,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:50:50",
       "isLiveNow": false,
-      "viewCount": 127207,
+      "viewCount": 127205,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -23343,7 +23350,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:50:53",
       "isLiveNow": false,
-      "viewCount": 105402,
+      "viewCount": 105400,
       "concurrentViewers": 0,
       "panels": [
         "박상수",
@@ -23549,7 +23556,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 156581,
+      "viewCount": 156582,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -23619,7 +23626,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 229793,
+      "viewCount": 229792,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -44042,7 +44049,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "3:15:52",
       "isLiveNow": false,
-      "viewCount": 1144190,
+      "viewCount": 1144193,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -44287,7 +44294,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:27:39",
       "isLiveNow": false,
-      "viewCount": 26052,
+      "viewCount": 26136,
       "concurrentViewers": 0,
       "panels": [
         "곽우신",
@@ -45551,7 +45558,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "45:10",
       "isLiveNow": false,
-      "viewCount": 45770,
+      "viewCount": 45768,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -45823,7 +45830,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:16:26",
       "isLiveNow": false,
-      "viewCount": 1045817,
+      "viewCount": 1045825,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -46252,7 +46259,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 102694,
+      "viewCount": 102701,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -46492,7 +46499,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:15:14",
       "isLiveNow": false,
-      "viewCount": 137516,
+      "viewCount": 137503,
       "concurrentViewers": 0,
       "panels": [
         "곽우신",
@@ -47302,7 +47309,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "3:23:32",
       "isLiveNow": false,
-      "viewCount": 1266393,
+      "viewCount": 1266399,
       "concurrentViewers": 0,
       "panels": [
         "하명진",
@@ -47537,7 +47544,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:29:40",
       "isLiveNow": false,
-      "viewCount": 54538,
+      "viewCount": 54540,
       "concurrentViewers": 0,
       "panels": [
         "강찬호",
@@ -47661,7 +47668,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:14:26",
       "isLiveNow": false,
-      "viewCount": 139406,
+      "viewCount": 139413,
       "concurrentViewers": 0,
       "panels": [
         "이훈기",
@@ -49100,7 +49107,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "50:51",
       "isLiveNow": false,
-      "viewCount": 39167,
+      "viewCount": 39169,
       "concurrentViewers": 0,
       "panels": [
         "현근택",
@@ -49663,7 +49670,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:50:55",
       "isLiveNow": false,
-      "viewCount": 141449,
+      "viewCount": 141441,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -50423,7 +50430,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "3:19:53",
       "isLiveNow": false,
-      "viewCount": 1152736,
+      "viewCount": 1152739,
       "concurrentViewers": 0,
       "panels": [
         "최서영",
@@ -50532,7 +50539,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "1:51:14",
       "isLiveNow": false,
-      "viewCount": 69066,
+      "viewCount": 69065,
       "concurrentViewers": 0,
       "panels": [
         "김재원",
@@ -51855,7 +51862,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "1:14:10",
       "isLiveNow": false,
-      "viewCount": 158202,
+      "viewCount": 158201,
       "concurrentViewers": 0,
       "panels": [
         "김수민",
@@ -51909,12 +51916,12 @@
       "channelName": "이정민의 뉴스하이킥",
       "broadcaster": "MBC 표준FM",
       "slot": "evening",
-      "videoType": "clip",
+      "videoType": "full",
       "title": "[뉴스하이킥] 최민희 녹취록 보도 비하인드부터 한동훈·장동혁의 '사랑과 전쟁'까지...여의도 기자 4인의 취재 비하인드! - 김완&김은지&정윤경&노재필, MBC 261225 방송",
       "broadcastDate": "2026-12-25",
       "duration": "43:06",
       "isLiveNow": false,
-      "viewCount": 81927,
+      "viewCount": 81910,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -52195,7 +52202,7 @@
       "broadcastDate": "2026-12-26",
       "duration": "1:31:18",
       "isLiveNow": false,
-      "viewCount": 162999,
+      "viewCount": 163007,
       "concurrentViewers": 0,
       "panels": [
         "김대호",
@@ -53526,7 +53533,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "3:17:54",
       "isLiveNow": false,
-      "viewCount": 1170518,
+      "viewCount": 1170536,
       "concurrentViewers": 0,
       "panels": [
         "박구용",
@@ -53653,7 +53660,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:49:44",
       "isLiveNow": false,
-      "viewCount": 101039,
+      "viewCount": 101110,
       "concurrentViewers": 0,
       "panels": [
         "김민석",
@@ -53905,7 +53912,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:04:13",
       "isLiveNow": false,
-      "viewCount": 131907,
+      "viewCount": 131912,
       "concurrentViewers": 0,
       "panels": [
         "김영호",
@@ -53967,7 +53974,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:40:41",
       "isLiveNow": false,
-      "viewCount": 4991,
+      "viewCount": 4996,
       "concurrentViewers": 0,
       "panels": [
         "최창렬",
@@ -55142,7 +55149,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "55:22",
       "isLiveNow": false,
-      "viewCount": 36280,
+      "viewCount": 36281,
       "concurrentViewers": 0,
       "panels": [
         "정구승",
@@ -55199,7 +55206,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "3:22:16",
       "isLiveNow": false,
-      "viewCount": 931882,
+      "viewCount": 931949,
       "concurrentViewers": 0,
       "panels": [
         "곽수산",
@@ -55610,7 +55617,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "2:15:21",
       "isLiveNow": false,
-      "viewCount": 12040,
+      "viewCount": 12038,
       "concurrentViewers": 0,
       "panels": [
         "최항섭",
@@ -56518,7 +56525,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "3:23:26",
       "isLiveNow": false,
-      "viewCount": 1097252,
+      "viewCount": 1097383,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -56576,7 +56583,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:55:55",
       "isLiveNow": false,
-      "viewCount": 191111,
+      "viewCount": 191114,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -56629,7 +56636,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:48:30",
       "isLiveNow": false,
-      "viewCount": 111755,
+      "viewCount": 111771,
       "concurrentViewers": 0,
       "panels": [
         "손솔",
@@ -56939,7 +56946,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:38:41",
       "isLiveNow": false,
-      "viewCount": 10489,
+      "viewCount": 10419,
       "concurrentViewers": 0,
       "panels": [
         "정은혜",
@@ -57897,7 +57904,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "3:12:53",
       "isLiveNow": false,
-      "viewCount": 350420,
+      "viewCount": 350445,
       "concurrentViewers": 0,
       "panels": [
         "성치훈",
@@ -58501,7 +58508,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "50:59",
       "isLiveNow": false,
-      "viewCount": 38325,
+      "viewCount": 38331,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -58558,7 +58565,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:33:01",
       "isLiveNow": false,
-      "viewCount": 51649,
+      "viewCount": 51653,
       "concurrentViewers": 0,
       "panels": [
         "김태헌",
@@ -58972,7 +58979,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:24:03",
       "isLiveNow": false,
-      "viewCount": 88777,
+      "viewCount": 88792,
       "concurrentViewers": 0,
       "panels": [
         "장예찬",
@@ -59035,7 +59042,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:50:54",
       "isLiveNow": false,
-      "viewCount": 113986,
+      "viewCount": 113994,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -59150,7 +59157,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:03:34",
       "isLiveNow": false,
-      "viewCount": 60017,
+      "viewCount": 60083,
       "concurrentViewers": 0,
       "panels": [
         "김재원",
@@ -59789,7 +59796,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "3:09:57",
       "isLiveNow": false,
-      "viewCount": 803699,
+      "viewCount": 806840,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -59851,7 +59858,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:49:53",
       "isLiveNow": false,
-      "viewCount": 149214,
+      "viewCount": 149416,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -59908,7 +59915,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:58:39",
       "isLiveNow": false,
-      "viewCount": 87382,
+      "viewCount": 87558,
       "concurrentViewers": 0,
       "panels": [
         "홍기원",
@@ -59969,7 +59976,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:28:40",
       "isLiveNow": false,
-      "viewCount": 145224,
+      "viewCount": 145583,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
@@ -60158,7 +60165,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:08:50",
       "isLiveNow": false,
-      "viewCount": 91905,
+      "viewCount": 92146,
       "concurrentViewers": 0,
       "panels": [
         "김태선",
@@ -60223,7 +60230,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:35:36",
       "isLiveNow": false,
-      "viewCount": 3220,
+      "viewCount": 3245,
       "concurrentViewers": 0,
       "panels": [
         "여선웅",
@@ -61003,12 +61010,12 @@
       "broadcaster": "유튜브 시사",
       "slot": "noon",
       "videoType": "full",
-      "title": "대법원장 탄핵심판 개시...헌재가 던진 질문은? │2026.12.30 Ep.809 LIVE🔴",
+      "title": "대법원장 탄핵심판 개시...헌재가 던진 질문은? │2026.12.30 Ep.809 다시보기",
       "broadcastDate": "2026-12-30",
-      "duration": "LIVE",
-      "isLiveNow": true,
+      "duration": "2:55:06",
+      "isLiveNow": false,
       "viewCount": 92343,
-      "concurrentViewers": 13502,
+      "concurrentViewers": 0,
       "panels": [
         "정광재",
         "장성철",
@@ -61347,7 +61354,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:08:35",
       "isLiveNow": false,
-      "viewCount": 31692,
+      "viewCount": 34762,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -61542,7 +61549,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:09:20",
       "isLiveNow": false,
-      "viewCount": 4991,
+      "viewCount": 5002,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
