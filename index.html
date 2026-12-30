@@ -2101,6 +2101,7 @@
     const CAST_LABEL_JS_RE = /^(?:출연진?|고정\s*패널|패널|게스트|초대석|전화\s*연결|화상\s*연결|스튜디오\s*출연?|대담)\s*[:：]\s*(.+)$/;
     const LEADING_BRACKET_TAG_JS_RE = /^[\[\(【<〈]([^\]\)】>〉]{1,28})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$/;
     const PART_PREFIX_JS_RE = /^(?:[\[\(【<〈]?\s*(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?\s*[\]\)】>〉]?)\s*[:：\-–|]?\s*(.+)$/;
+    const WEEKDAY_SCHEDULE_JS_RE = /^[■□▪▫▶▷►●○◎◈•◦📌📍🔊\-\*\s]*(?:[\(\[【<〈]\s*[월화수목금토일](?:\s*[,·ㆍ~/-]\s*[월화수목금토일])*\s*(?:요일)?\s*[\)\]】>〉]|[월화수목금토일](?:\s*[,·ㆍ~/-]\s*[월화수목금토일])*\s*요일\s*[:：\-–]|[월화수목금토일]\s*[\):：]|요일별\s*(?:고정\s*)?(?:출연진?|패널|코너|라인업|안내))/i;
     const SENTENCE_PUNCT_JS_RE = /[?!"“”‘’…⋯]/;
 
     function cleanRoleTextJs(raw) {
@@ -2429,7 +2430,7 @@
 
       for (const rawLine of String(desc || '').split('\n')) {
         const trimmed = rawLine.trim();
-        if (!trimmed || trimmed.startsWith('#') || BRIEFING_NOISE_RE.test(trimmed)) continue;
+        if (!trimmed || trimmed.startsWith('#') || BRIEFING_NOISE_RE.test(trimmed) || WEEKDAY_SCHEDULE_JS_RE.test(trimmed)) continue;
         const { isCast, names, roles: lineRoles } = parseCastLineJs(trimmed, hostNames);
         if (isCast) {
           names.forEach(n => addName(n, lineRoles[n] || ''));
@@ -2555,7 +2556,7 @@
     }
 
     // ---- 주제 핵심 내용 정제 (코너명·부수·출연진 소개 줄 완전 제거) ----
-    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
+    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
     const BRIEFING_PART_ONLY_RE = /^[◎◈○●◉■□▪▫▶▷►◆◇★☆\-\*\s]*[\[\(【<〈]?(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?[\]\)】>〉]?\s*[:：\-–|]?\s*(?:\(\d{1,2}:\d{2}[^)]*\))?\s*$/;
     const BRIEFING_BARE_BRACKET_RE = /^(?:\[[^\]]{1,42}\]|\([^)]{1,42}\)|【[^】]{1,42}】|<[^>]{1,42}>|〈[^〉]{1,42}〉)$/;
     const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|초대석|맞수|직감|본부|인사이드|인싸|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|배추\s*한판|맥\s*짚기|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
@@ -2563,7 +2564,9 @@
     const TOPIC_SIGNAL_JS_RE = /([?!"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|경제|부동산|물가|환율|금리|투입|요금|올려야|대전환|흥행|스크린|참여작|풍경|구금|사태|반란|정권교체|공습|알고리즘|위험성|반응은)/;
 
     function isNoiseOrHeaderLine(rawLine, channelName = '', hostNames = null) {
-      const rawStr = String(rawLine || '').replace(/#[가-힣A-Za-z0-9_]+/g, '').trim();
+      const origLine = String(rawLine || '').trim();
+      if (!origLine || WEEKDAY_SCHEDULE_JS_RE.test(origLine) || /^(?:\s*#[가-힣A-Za-z0-9_]+)+\s*$/.test(origLine)) return true;
+      const rawStr = origLine.replace(/(?:\s+#[가-힣A-Za-z0-9_]+)+\s*$/, '').trim();
       if (!rawStr || rawStr.length < 3) return true;
       if (BRIEFING_NOISE_RE.test(rawStr)) return true;
       if (parseCastLineJs(rawStr, hostNames).isCast) return true;
@@ -2584,7 +2587,7 @@
     }
 
     function cleanSingleLineForBriefing(rawLine) {
-      let s = String(rawLine || '').replace(/#[가-힣A-Za-z0-9_]+/g, '').trim();
+      let s = String(rawLine || '').replace(/(?:\s+#[가-힣A-Za-z0-9_]+)+\s*$/, '').trim();
       s = s.replace(LEADING_DECOR_JS_RE, '').trim();
       s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
       s = s.replace(/^\[\d+(?:[-~·]\d+)?부\]\s*/, '').trim();
@@ -3668,7 +3671,7 @@
       '정치뉴스','시사뉴스','시사토크','정치토크','뉴스분석','시사평론','정치평론','국회','정부','청와대','용산','대한민국','한국',
       '뉴스쇼','시선집중','정치쇼','뉴스명당','전격시사','아침저널','매불쇼','바사삭','한판승부','하이킥','정면승부','헬마장',
       '정치인싸','시사본부','시사천국','뉴스공장','겸손','겸손은힘들다','겸손방송국','겸손브리핑','겸손nsc','nsc','명랑사회','pick','생각',
-      '민티07','민주당tv','질문하는기자','댓꿀쇼','박성태앵커','오늘아침1라디오','성공예감이대호입니다','성공예감','신성원의오늘세계','오늘세계','세상의모든정보','라디오전국일주',
+      '민티07','민주당tv','질문하는기자','댓꿀쇼','오뉴완','바삭한인터뷰','점심시사','점심뉴스','mbc라디오시사','박성태앵커','오늘아침1라디오','성공예감이대호입니다','성공예감','신성원의오늘세계','오늘세계','세상의모든정보','라디오전국일주',
       '박성태의뉴스쇼','김종배의시선집중','김태현의정치쇼','장성철의뉴스명당','정혜승의아침저널','최욱의매불쇼','박재홍의한판승부',
       '이정민의뉴스하이킥','김준일의시사천국','정관용의시사본부','kbs전격시사','mbc라디오','kbs라디오','cbs라디오','sbs라디오',
       'ytn라디오','bbs라디오','cpbc라디오','표준fm','러브fm','보이는라디오','라디오','유튜브','방송','채널','프로그램','코너',
@@ -4973,7 +4976,7 @@
     }
 
     function parseDescriptionLocally(title, desc, host = '', channelName = '', apiTags = []) {
-      const genericTags = new Set(['구독','좋아요','알림설정','풀영상','풀버전','라이브','생방송','다시보기','하이라이트','유튜브','라디오','시사','뉴스','정치','오늘의뉴스','실시간','본방','full','live','shorts','쇼츠']);
+      const genericTags = new Set(['구독','좋아요','알림설정','풀영상','풀버전','라이브','생방송','다시보기','하이라이트','유튜브','라디오','시사','뉴스','정치','오늘의뉴스','실시간','본방','full','live','shorts','쇼츠','뉴스바사삭','바사삭','오뉴완','바삭한인터뷰','점심시사','점심뉴스','mbc','mbc라디오시사']);
       const pr = extractPanelsAndRolesJs(title, desc, host, channelName);
       const topics = extractCleanBriefingLines({ title, rawDescription: desc, host, name: channelName, topics: [] });
 

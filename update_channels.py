@@ -142,7 +142,7 @@ GENERIC_HASHTAGS = {
     "뉴스공장", "겸손", "겸손은힘들다", "겸손방송국", "겸손브리핑", "겸손nsc", "nsc", "명랑사회", "pick", "생각", "퍼니포", "백세위원회", "트렌드를읽어주마",
     "뉴스쇼", "박성태의뉴스쇼", "박성태앵커", "댓꿀쇼", "시선집중", "김종배의시선집중",
     "정치쇼", "김태현의정치쇼", "뉴스명당", "장성철의뉴스명당", "전격시사", "kbs전격시사", "민티07", "민주당tv",
-    "아침저널", "정혜승의아침저널", "매불쇼", "최욱의매불쇼", "뉴스바사삭", "바사삭", "질문하는기자",
+    "아침저널", "정혜승의아침저널", "매불쇼", "최욱의매불쇼", "뉴스바사삭", "바사삭", "오뉴완", "바삭한인터뷰", "점심시사", "점심뉴스", "mbc라디오시사", "질문하는기자",
     "시사천국", "김준일의시사천국", "뉴스하이킥", "이정민의뉴스하이킥", "한판승부", "박재홍의한판승부",
     "뉴스정면승부", "정면승부", "헬마장", "웰컴투헬마장", "정치인싸", "시사본부", "정관용의시사본부", "장르만여의도", "정영진",
     "오늘아침1라디오", "성공예감이대호입니다", "성공예감", "신성원의오늘세계", "오늘세계", "세상의모든정보", "라디오전국일주",
@@ -159,7 +159,7 @@ NOISE_LINE_RE = re.compile(
     r"유튜브\s*검색|팟빵|애플\s*팟캐스트|스포티파이|공식\s*계정|협찬|제작\s*지원|시청해\s*주셔서|함께해\s*주셔서|많은\s*(?:시청|청취|관심|참여)|"
     r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|[♬♪♫🎵🎶]|"
     r"표준\s*FM\s*\d|러브\s*FM\s*\d|FM\s*\d{2,3}\.\d|\d{2,3}\.\d\s*MHz|미니\s*앱|레인보우\s*앱|고릴라\s*앱|콩\s*앱|보이는\s*라디오\s*안내|"
-    r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|저녁)\s*\d{1,2}시|"
+    r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|"
     r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)",
     re.IGNORECASE,
 )
@@ -179,6 +179,15 @@ BARE_CORNER_LINE_RE = re.compile(
 )
 STATION_INTRO_LINE_RE = re.compile(
     r"^(?:(?:MBC|KBS|SBS|CBS|YTN|BBS|CPBC)\s*(?:표준\s*FM|러브\s*FM|1?\s*라디오)?\s*[〈<\[「]?(?:[가-힣A-Za-z0-9#\s·]{2,25})[〉>\]」]?\s*(?:생방송|라이브|LIVE|풀영상|\d{4}년?\s*\d{1,2}월\s*\d{1,2}일.*방송)?)$",
+    re.IGNORECASE,
+)
+WEEKDAY_SCHEDULE_LINE_RE = re.compile(
+    r"^[■□▪▫▶▷►●○◎◈•◦📌📍🔊\-\*\s]*(?:"
+    r"[\(\[【<〈]\s*[월화수목금토일](?:\s*[,·ㆍ~/-]\s*[월화수목금토일])*\s*(?:요일)?\s*[\)\]】>〉]"
+    r"|[월화수목금토일](?:\s*[,·ㆍ~/-]\s*[월화수목금토일])*\s*요일\s*[:：\-–]"
+    r"|[월화수목금토일]\s*[\):：]"
+    r"|요일별\s*(?:고정\s*)?(?:출연진?|패널|코너|라인업|안내)"
+    r")",
     re.IGNORECASE,
 )
 
@@ -641,7 +650,7 @@ def extract_panels_and_roles(title, desc, host="", channel_name=""):
                 merge_role(panel_roles, cn, role_txt)
 
     for raw_line in (desc or "").splitlines():
-        if not raw_line.strip() or raw_line.strip().startswith("#") or NOISE_LINE_RE.search(raw_line):
+        if not raw_line.strip() or raw_line.strip().startswith("#") or NOISE_LINE_RE.search(raw_line) or WEEKDAY_SCHEDULE_LINE_RE.match(raw_line):
             continue
         is_cast, names, roles = parse_cast_line(raw_line, host_names)
         if is_cast:
@@ -765,7 +774,11 @@ def parse_description_full(title, desc, host="", channel_name="", api_tags=None)
             continue
         if re.fullmatch(r"[\-=*_~·•━─═\s]{3,}", line):
             continue
-        line_no_hash = re.sub(r"#[가-힣A-Za-z0-9_]+", "", line).strip()
+        if WEEKDAY_SCHEDULE_LINE_RE.match(line):
+            continue
+        if re.fullmatch(r"(?:\s*#[가-힣A-Za-z0-9_]+)+\s*", line):
+            continue
+        line_no_hash = re.sub(r"(?:\s+#[가-힣A-Za-z0-9_]+)+\s*$", "", line).strip()
         if not line_no_hash or NOISE_LINE_RE.search(line_no_hash):
             continue
 
@@ -1378,7 +1391,9 @@ def clean_desc_for_briefing(raw_desc, channel_name=""):
     out = []
     seen = set()
     for line in (raw_desc or "").splitlines():
-        s = re.sub(r"#[가-힣A-Za-z0-9_]+", "", line).strip()
+        if WEEKDAY_SCHEDULE_LINE_RE.match(line) or re.fullmatch(r"(?:\s*#[가-힣A-Za-z0-9_]+)+\s*", line):
+            continue
+        s = re.sub(r"(?:\s+#[가-힣A-Za-z0-9_]+)+\s*$", "", line).strip()
         if not s or NOISE_LINE_RE.search(s):
             continue
         s = LEADING_DECOR_RE.sub("", s).strip()
