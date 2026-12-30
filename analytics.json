@@ -1,14 +1,14 @@
 {
   "parserVersion": 2,
-  "updatedAt": "2026-12-30T14:27:50.354667+09:00",
+  "updatedAt": "2026-12-30T15:16:37.416161+09:00",
   "dailyScope": "오늘",
   "lastDiscoveryAt": "2026-12-30T02:37:47.729983+09:00",
   "lastBackfillDate": "2026-12-30",
-  "lastClipScanAt": "2026-12-30T14:27:50.354667+09:00",
+  "lastClipScanAt": "2026-12-30T15:16:37.416161+09:00",
   "archiveStats": {
-    "dailyCount": 30,
-    "weeklyCount": 258,
-    "monthlyCount": 682,
+    "dailyCount": 31,
+    "weeklyCount": 259,
+    "monthlyCount": 683,
     "oldestDate": "2026-11-30",
     "newestDate": "2026-12-30",
     "top10Mode": "clip_only"
@@ -25,7 +25,7 @@
         "duration": "39:40",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 126185
+        "viewCount": 158026
       },
       {
         "videoId": "vPpO2MpJYoE",
@@ -37,7 +37,7 @@
         "duration": "22:24",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 75846
+        "viewCount": 86512
       },
       {
         "videoId": "DUhURHEiKuQ",
@@ -49,7 +49,7 @@
         "duration": "27:36",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 63826
+        "viewCount": 77780
       },
       {
         "videoId": "mqWCRW1xHhc",
@@ -61,7 +61,7 @@
         "duration": "42:56",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 46397
+        "viewCount": 63873
       },
       {
         "videoId": "iLh0iZ4nGFY",
@@ -73,7 +73,7 @@
         "duration": "22:40",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 31858
+        "viewCount": 35795
       },
       {
         "videoId": "6hnSDYeE2_g",
@@ -85,19 +85,7 @@
         "duration": "23:53",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 22393
-      },
-      {
-        "videoId": "vmbm0VOSOU0",
-        "channelId": "ytn-myungdang",
-        "channelName": "장성철의 뉴스명당",
-        "broadcaster": "YTN 라디오",
-        "title": "[뉴스명당] ‘민주당 80석 붕괴’ 시나리오... 민주당 80석이면 200석은 국민의힘 몫? #윤희웅 #김정현 #구민주 #장성철 261230",
-        "broadcastDate": "2026-12-30",
-        "duration": "17:31",
-        "isLiveNow": false,
-        "videoType": "clip",
-        "viewCount": 17694
+        "viewCount": 23378
       },
       {
         "videoId": "ah1_G90hSwE",
@@ -109,7 +97,19 @@
         "duration": "20:36",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 14514
+        "viewCount": 20302
+      },
+      {
+        "videoId": "vmbm0VOSOU0",
+        "channelId": "ytn-myungdang",
+        "channelName": "장성철의 뉴스명당",
+        "broadcaster": "YTN 라디오",
+        "title": "[뉴스명당] ‘민주당 80석 붕괴’ 시나리오... 민주당 80석이면 200석은 국민의힘 몫? #윤희웅 #김정현 #구민주 #장성철 261230",
+        "broadcastDate": "2026-12-30",
+        "duration": "17:31",
+        "isLiveNow": false,
+        "videoType": "clip",
+        "viewCount": 18659
       },
       {
         "videoId": "0u3X-Z0ztnk",
@@ -121,7 +121,7 @@
         "duration": "18:46",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 14414
+        "viewCount": 15246
       },
       {
         "videoId": "rlqZ8QN16vA",
@@ -133,7 +133,7 @@
         "duration": "25:40",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 12587
+        "viewCount": 13103
       }
     ],
     "weekly": [
@@ -147,7 +147,7 @@
         "duration": "38:16",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1137855
+        "viewCount": 1139591
       },
       {
         "videoId": "iXKnT_8-v8g",
@@ -159,7 +159,7 @@
         "duration": "37:38",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 641137
+        "viewCount": 641309
       },
       {
         "videoId": "gRWx1AY-hy4",
@@ -183,7 +183,7 @@
         "duration": "11:07",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 570469
+        "viewCount": 570702
       },
       {
         "videoId": "kwJqlHrR6-s",
@@ -207,7 +207,7 @@
         "duration": "16:05",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 521499
+        "viewCount": 522805
       },
       {
         "videoId": "vtWL7Q0oj7g",
@@ -219,7 +219,7 @@
         "duration": "25:48",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 449705
+        "viewCount": 449749
       },
       {
         "videoId": "gn7RE2w6W-A",
@@ -243,7 +243,7 @@
         "duration": "17:31",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 423464
+        "viewCount": 423551
       },
       {
         "videoId": "VZretX9Oev4",
@@ -255,7 +255,7 @@
         "duration": "29:56",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 416457
+        "viewCount": 416636
       }
     ],
     "monthly": [
@@ -269,7 +269,7 @@
         "duration": "1:45",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1625941
+        "viewCount": 1626506
       },
       {
         "videoId": "H2QN_AIavHE",
@@ -305,7 +305,7 @@
         "duration": "38:16",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1137855
+        "viewCount": 1139591
       },
       {
         "videoId": "eujeMalDHdE",
@@ -317,7 +317,7 @@
         "duration": "1:31",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 1091367
+        "viewCount": 1091539
       },
       {
         "videoId": "UXHcKdegHDs",
@@ -341,7 +341,7 @@
         "duration": "41:11",
         "isLiveNow": false,
         "videoType": "clip",
-        "viewCount": 906639
+        "viewCount": 906969
       },
       {
         "videoId": "MUYqM4INlJs",
@@ -846,7 +846,7 @@
         "prev23dCount": 1,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 117844,
+        "avgViews": 125491,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -895,7 +895,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 101427,
+        "avgViews": 101443,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -944,7 +944,7 @@
         "prev23dCount": 14,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 693149,
+        "avgViews": 701993,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -986,7 +986,7 @@
         "prev23dCount": 12,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 178975,
+        "avgViews": 179509,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1021,7 +1021,7 @@
         "prev23dCount": 25,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1099452,
+        "avgViews": 1103810,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1049,7 +1049,7 @@
         "prev23dCount": 15,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 130153,
+        "avgViews": 130465,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1105,7 +1105,7 @@
         "prev23dCount": 29,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 110499,
+        "avgViews": 110607,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1161,7 +1161,7 @@
         "prev23dCount": 24,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 95835,
+        "avgViews": 97607,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1210,7 +1210,7 @@
         "prev23dCount": 21,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 154508,
+        "avgViews": 154656,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1266,7 +1266,7 @@
         "prev23dCount": 26,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 198617,
+        "avgViews": 198649,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -1322,7 +1322,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 584047,
+        "avgViews": 588947,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1371,7 +1371,7 @@
         "prev23dCount": 15,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 83650,
+        "avgViews": 83676,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -1413,7 +1413,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 136335,
+        "avgViews": 136711,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1448,7 +1448,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 130613,
+        "avgViews": 133305,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1483,7 +1483,7 @@
         "prev23dCount": 6,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 54765,
+        "avgViews": 54922,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1525,7 +1525,7 @@
         "prev23dCount": 20,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 143788,
+        "avgViews": 143854,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1567,7 +1567,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 65739,
+        "avgViews": 65745,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1609,7 +1609,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 155299,
+        "avgViews": 155321,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -1651,7 +1651,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1105180,
+        "avgViews": 1111412,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1672,7 +1672,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1693,7 +1693,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1714,7 +1714,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1735,7 +1735,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1756,7 +1756,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1777,7 +1777,7 @@
         "prev23dCount": 18,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1798,7 +1798,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1819,7 +1819,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1840,7 +1840,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 356378,
+        "avgViews": 367384,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1861,7 +1861,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 97229,
+        "avgViews": 97527,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1882,7 +1882,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 121647,
+        "avgViews": 135454,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -1924,7 +1924,7 @@
         "prev23dCount": 20,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 128139,
+        "avgViews": 128158,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -1966,7 +1966,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 582922,
+        "avgViews": 583181,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2008,7 +2008,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 448604,
+        "avgViews": 448686,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2050,7 +2050,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 127379,
+        "avgViews": 127401,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2092,7 +2092,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 866461,
+        "avgViews": 873815,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2127,7 +2127,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 802452,
+        "avgViews": 810437,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2162,7 +2162,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 106985,
+        "avgViews": 107500,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2197,7 +2197,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 219367,
+        "avgViews": 219437,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2232,7 +2232,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 79335,
+        "avgViews": 79342,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2267,7 +2267,7 @@
         "prev23dCount": 11,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 212390,
+        "avgViews": 226029,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2295,7 +2295,7 @@
         "prev23dCount": 4,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 1122418,
+        "avgViews": 1123021,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2323,7 +2323,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1108877,
+        "avgViews": 1116337,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2365,7 +2365,7 @@
         "prev23dCount": 0,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 473894,
+        "avgViews": 474677,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2392,41 +2392,6 @@
         ]
       },
       {
-        "name": "이재영",
-        "role": "전 국민의힘 의원",
-        "showCount": 3,
-        "episodeCount": 3,
-        "recent7dCount": 3,
-        "prev23dCount": 4,
-        "isRising": true,
-        "isRegular": true,
-        "avgViews": 152256,
-        "latestDate": "2026-12-30",
-        "shows": [
-          {
-            "id": "cbs-newsshow",
-            "name": "박성태의 뉴스쇼",
-            "slot": "morning",
-            "count": 1,
-            "latestDate": "2026-12-30"
-          },
-          {
-            "id": "mbc-highkick",
-            "name": "이정민의 뉴스하이킥",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-29"
-          },
-          {
-            "id": "ytn-jeongmyeon",
-            "name": "이동형의 뉴스정면승부",
-            "slot": "evening",
-            "count": 1,
-            "latestDate": "2026-12-23"
-          }
-        ]
-      },
-      {
         "name": "정광재",
         "role": "동연정치연구소장",
         "showCount": 3,
@@ -2435,7 +2400,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 140508,
+        "avgViews": 158673,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2462,6 +2427,41 @@
         ]
       },
       {
+        "name": "이재영",
+        "role": "전 국민의힘 의원",
+        "showCount": 3,
+        "episodeCount": 3,
+        "recent7dCount": 3,
+        "prev23dCount": 4,
+        "isRising": true,
+        "isRegular": true,
+        "avgViews": 152977,
+        "latestDate": "2026-12-30",
+        "shows": [
+          {
+            "id": "cbs-newsshow",
+            "name": "박성태의 뉴스쇼",
+            "slot": "morning",
+            "count": 1,
+            "latestDate": "2026-12-30"
+          },
+          {
+            "id": "mbc-highkick",
+            "name": "이정민의 뉴스하이킥",
+            "slot": "evening",
+            "count": 1,
+            "latestDate": "2026-12-29"
+          },
+          {
+            "id": "ytn-jeongmyeon",
+            "name": "이동형의 뉴스정면승부",
+            "slot": "evening",
+            "count": 1,
+            "latestDate": "2026-12-23"
+          }
+        ]
+      },
+      {
         "name": "정구승",
         "role": "변호사",
         "showCount": 3,
@@ -2470,7 +2470,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 67010,
+        "avgViews": 67805,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2505,7 +2505,7 @@
         "prev23dCount": 11,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 119848,
+        "avgViews": 119886,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2540,7 +2540,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 102705,
+        "avgViews": 102776,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2575,7 +2575,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 78941,
+        "avgViews": 79030,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2610,7 +2610,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 275296,
+        "avgViews": 275319,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -2645,7 +2645,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 87114,
+        "avgViews": 87124,
         "latestDate": "2026-12-26",
         "shows": [
           {
@@ -2680,7 +2680,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 543647,
+        "avgViews": 544419,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2708,7 +2708,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 399923,
+        "avgViews": 413976,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2736,7 +2736,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 206821,
+        "avgViews": 210085,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2764,7 +2764,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 53194,
+        "avgViews": 53203,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2792,7 +2792,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 118628,
+        "avgViews": 118669,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2876,7 +2876,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 800497,
+        "avgViews": 814593,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2899,7 +2899,7 @@
         "prev23dCount": 29,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 137583,
+        "avgViews": 137606,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -2969,7 +2969,7 @@
         "prev23dCount": 25,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1172183,
+        "avgViews": 1173250,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -2997,7 +2997,7 @@
         "prev23dCount": 26,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 185625,
+        "avgViews": 185632,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -3067,7 +3067,7 @@
         "prev23dCount": 24,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 115205,
+        "avgViews": 115605,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3123,7 +3123,7 @@
         "prev23dCount": 21,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 162966,
+        "avgViews": 163001,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3179,7 +3179,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 108603,
+        "avgViews": 108609,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3235,7 +3235,7 @@
         "prev23dCount": 20,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 153882,
+        "avgViews": 153896,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3291,7 +3291,7 @@
         "prev23dCount": 20,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 142435,
+        "avgViews": 142439,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3340,7 +3340,7 @@
         "prev23dCount": 19,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 399488,
+        "avgViews": 401783,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3368,7 +3368,7 @@
         "prev23dCount": 18,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 460707,
+        "avgViews": 463102,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3396,7 +3396,7 @@
         "prev23dCount": 14,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 904038,
+        "avgViews": 907258,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3459,7 +3459,7 @@
         "prev23dCount": 15,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 129551,
+        "avgViews": 129651,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3522,7 +3522,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 422601,
+        "avgViews": 425105,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3543,7 +3543,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 422601,
+        "avgViews": 425105,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3564,7 +3564,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 422601,
+        "avgViews": 425105,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3585,7 +3585,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 422601,
+        "avgViews": 425105,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3606,7 +3606,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 422601,
+        "avgViews": 425105,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3627,7 +3627,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 422601,
+        "avgViews": 425105,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3648,7 +3648,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 102435,
+        "avgViews": 102504,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3669,7 +3669,7 @@
         "prev23dCount": 15,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 95653,
+        "avgViews": 95661,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -3711,7 +3711,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 420474,
+        "avgViews": 423097,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3732,7 +3732,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 142163,
+        "avgViews": 142972,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3781,7 +3781,7 @@
         "prev23dCount": 16,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 199233,
+        "avgViews": 199247,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -3823,7 +3823,7 @@
         "prev23dCount": 12,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 161933,
+        "avgViews": 162147,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3858,7 +3858,7 @@
         "prev23dCount": 14,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 140624,
+        "avgViews": 140737,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3893,7 +3893,7 @@
         "prev23dCount": 17,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 438862,
+        "avgViews": 438868,
         "latestDate": "2026-12-24",
         "shows": [
           {
@@ -3914,7 +3914,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 179475,
+        "avgViews": 179483,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -3963,7 +3963,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1229902,
+        "avgViews": 1231745,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -3984,7 +3984,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 763393,
+        "avgViews": 765393,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4040,7 +4040,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 228817,
+        "avgViews": 228821,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -4089,7 +4089,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 710658,
+        "avgViews": 713305,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4131,7 +4131,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1240041,
+        "avgViews": 1241917,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4152,7 +4152,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 82618,
+        "avgViews": 82635,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4194,7 +4194,7 @@
         "prev23dCount": 11,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 232938,
+        "avgViews": 236576,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4222,7 +4222,7 @@
         "prev23dCount": 13,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1200584,
+        "avgViews": 1200792,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4250,7 +4250,7 @@
         "prev23dCount": 12,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1054445,
+        "avgViews": 1057275,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4271,7 +4271,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 145131,
+        "avgViews": 149076,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4320,7 +4320,7 @@
         "prev23dCount": 11,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 170524,
+        "avgViews": 170534,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4369,7 +4369,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 83626,
+        "avgViews": 83775,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4411,7 +4411,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 885607,
+        "avgViews": 887716,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4446,7 +4446,7 @@
         "prev23dCount": 11,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 133392,
+        "avgViews": 133395,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -4467,7 +4467,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 753258,
+        "avgViews": 755525,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4516,7 +4516,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 210941,
+        "avgViews": 215133,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4551,7 +4551,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 130152,
+        "avgViews": 130156,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -4586,7 +4586,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 83146,
+        "avgViews": 83345,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4628,7 +4628,7 @@
         "prev23dCount": 10,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 228018,
+        "avgViews": 228062,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4663,7 +4663,7 @@
         "prev23dCount": 6,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 68500,
+        "avgViews": 68573,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4719,7 +4719,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 247661,
+        "avgViews": 247710,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4761,7 +4761,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 150058,
+        "avgViews": 150080,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4803,7 +4803,7 @@
         "prev23dCount": 7,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 643146,
+        "avgViews": 643181,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -4845,7 +4845,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 221130,
+        "avgViews": 222022,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -4880,7 +4880,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 280761,
+        "avgViews": 280815,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4915,7 +4915,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 234642,
+        "avgViews": 234655,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -4950,7 +4950,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 133718,
+        "avgViews": 133724,
         "latestDate": "2026-12-26",
         "shows": [
           {
@@ -4985,7 +4985,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 785586,
+        "avgViews": 785630,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5041,7 +5041,7 @@
         "prev23dCount": 1,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 115032,
+        "avgViews": 121915,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5090,7 +5090,7 @@
         "prev23dCount": 8,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 301297,
+        "avgViews": 301306,
         "latestDate": "2026-12-24",
         "shows": [
           {
@@ -5132,7 +5132,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 51427,
+        "avgViews": 51428,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5167,7 +5167,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 175694,
+        "avgViews": 175707,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5223,7 +5223,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 149924,
+        "avgViews": 149958,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5279,7 +5279,7 @@
         "prev23dCount": 9,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1036472,
+        "avgViews": 1036481,
         "latestDate": "2026-12-22",
         "shows": [
           {
@@ -5307,7 +5307,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 258785,
+        "avgViews": 258788,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5356,7 +5356,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 276388,
+        "avgViews": 276399,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5405,7 +5405,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 337986,
+        "avgViews": 337996,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5447,7 +5447,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 142092,
+        "avgViews": 142093,
         "latestDate": "2026-12-24",
         "shows": [
           {
@@ -5482,7 +5482,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 196633,
+        "avgViews": 196894,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5510,7 +5510,7 @@
         "prev23dCount": 4,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 1178135,
+        "avgViews": 1178449,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5538,7 +5538,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1156523,
+        "avgViews": 1156729,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5566,7 +5566,7 @@
         "prev23dCount": 5,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 94978,
+        "avgViews": 94979,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5594,7 +5594,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1231330,
+        "avgViews": 1231351,
         "latestDate": "2026-12-25",
         "shows": [
           {
@@ -5622,7 +5622,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1240216,
+        "avgViews": 1240423,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5643,7 +5643,7 @@
         "prev23dCount": 6,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1240216,
+        "avgViews": 1240423,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5664,7 +5664,7 @@
         "prev23dCount": 7,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 1273750,
+        "avgViews": 1273781,
         "latestDate": "2026-12-25",
         "shows": [
           {
@@ -5685,7 +5685,7 @@
         "prev23dCount": 2,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 94774,
+        "avgViews": 94778,
         "latestDate": "2026-12-29",
         "shows": [
           {
@@ -5727,7 +5727,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 335361,
+        "avgViews": 335509,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5769,7 +5769,7 @@
         "prev23dCount": 3,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 146703,
+        "avgViews": 146717,
         "latestDate": "2026-12-28",
         "shows": [
           {
@@ -5811,7 +5811,7 @@
         "prev23dCount": 5,
         "isRising": false,
         "isRegular": true,
-        "avgViews": 154529,
+        "avgViews": 162298,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5846,7 +5846,7 @@
         "prev23dCount": 4,
         "isRising": true,
         "isRegular": true,
-        "avgViews": 139736,
+        "avgViews": 140047,
         "latestDate": "2026-12-30",
         "shows": [
           {
@@ -5889,97 +5889,97 @@
       {
         "label": "조희대",
         "channelCount": 14,
-        "videoCount": 46,
-        "avgViews": 88442,
-        "totalViews": 4068332,
-        "perfPct": -26
+        "videoCount": 47,
+        "avgViews": 89317,
+        "totalViews": 4197924,
+        "perfPct": -25
       },
       {
         "label": "장동혁",
         "channelCount": 13,
         "videoCount": 43,
-        "avgViews": 91567,
-        "totalViews": 3937390,
-        "perfPct": -20
+        "avgViews": 92806,
+        "totalViews": 3990688,
+        "perfPct": -19
       },
       {
         "label": "이재명",
         "channelCount": 13,
         "videoCount": 37,
-        "avgViews": 79633,
-        "totalViews": 2946433,
-        "perfPct": -31
+        "avgViews": 81961,
+        "totalViews": 3032590,
+        "perfPct": -30
       },
       {
         "label": "김민석",
         "channelCount": 13,
         "videoCount": 41,
-        "avgViews": 77696,
-        "totalViews": 3185539,
-        "perfPct": -41
+        "avgViews": 80156,
+        "totalViews": 3286422,
+        "perfPct": -40
       },
       {
         "label": "탄핵",
         "channelCount": 11,
         "videoCount": 33,
-        "avgViews": 58778,
-        "totalViews": 1939682,
-        "perfPct": -46
+        "avgViews": 60038,
+        "totalViews": 1981256,
+        "perfPct": -45
       },
       {
         "label": "쿠바",
         "channelCount": 10,
         "videoCount": 20,
-        "avgViews": 177759,
-        "totalViews": 3555181,
+        "avgViews": 182495,
+        "totalViews": 3649918,
         "perfPct": -36
       },
       {
         "label": "트럼프",
         "channelCount": 9,
         "videoCount": 12,
-        "avgViews": 240717,
-        "totalViews": 2888609,
+        "avgViews": 243754,
+        "totalViews": 2925057,
         "perfPct": -28
       },
       {
         "label": "징계",
         "channelCount": 9,
         "videoCount": 15,
-        "avgViews": 75261,
-        "totalViews": 1128923,
+        "avgViews": 76571,
+        "totalViews": 1148575,
         "perfPct": -44
       },
       {
         "label": "탄핵심판",
         "channelCount": 8,
         "videoCount": 14,
-        "avgViews": 77150,
-        "totalViews": 1080110,
-        "perfPct": -7
+        "avgViews": 84008,
+        "totalViews": 1176113,
+        "perfPct": -2
       },
       {
         "label": "헌재",
         "channelCount": 8,
-        "videoCount": 12,
-        "avgViews": 64744,
-        "totalViews": 776931,
-        "perfPct": -25
+        "videoCount": 13,
+        "avgViews": 66506,
+        "totalViews": 864578,
+        "perfPct": -26
       },
       {
         "label": "공습",
         "channelCount": 7,
         "videoCount": 9,
-        "avgViews": 149817,
-        "totalViews": 1348360,
+        "avgViews": 153292,
+        "totalViews": 1379629,
         "perfPct": -36
       },
       {
         "label": "한동훈",
         "channelCount": 7,
         "videoCount": 28,
-        "avgViews": 76254,
-        "totalViews": 2135126,
+        "avgViews": 76647,
+        "totalViews": 2146128,
         "perfPct": -23
       }
     ],
@@ -5992,7 +5992,7 @@
         "fullCount": 0,
         "avgViews": 234529,
         "totalViews": 938118,
-        "perfPct": 292
+        "perfPct": 289
       },
       {
         "label": "중산층",
@@ -6000,9 +6000,9 @@
         "videoCount": 3,
         "clipCount": 3,
         "fullCount": 0,
-        "avgViews": 513260,
-        "totalViews": 1539780,
-        "perfPct": 280
+        "avgViews": 513370,
+        "totalViews": 1540110,
+        "perfPct": 278
       },
       {
         "label": "자영업자",
@@ -6010,9 +6010,9 @@
         "videoCount": 2,
         "clipCount": 2,
         "fullCount": 0,
-        "avgViews": 570139,
-        "totalViews": 1140278,
-        "perfPct": 80
+        "avgViews": 571690,
+        "totalViews": 1143381,
+        "perfPct": 81
       },
       {
         "label": "내란",
@@ -6022,7 +6022,7 @@
         "fullCount": 2,
         "avgViews": 560539,
         "totalViews": 1681617,
-        "perfPct": 79
+        "perfPct": 78
       },
       {
         "label": "고려대",
@@ -6040,8 +6040,8 @@
         "videoCount": 2,
         "clipCount": 1,
         "fullCount": 1,
-        "avgViews": 747208,
-        "totalViews": 1494416,
+        "avgViews": 747266,
+        "totalViews": 1494533,
         "perfPct": 71
       },
       {
@@ -6060,8 +6060,8 @@
         "videoCount": 14,
         "clipCount": 9,
         "fullCount": 5,
-        "avgViews": 73012,
-        "totalViews": 1022175,
+        "avgViews": 73438,
+        "totalViews": 1028133,
         "perfPct": 59
       }
     ],
@@ -6070,97 +6070,97 @@
         "label": "이재명",
         "channelCount": 15,
         "videoCount": 77,
-        "avgViews": 98322,
-        "totalViews": 7570838,
+        "avgViews": 99482,
+        "totalViews": 7660154,
         "perfPct": -5
       },
       {
         "label": "김민석",
         "channelCount": 11,
         "videoCount": 53,
-        "avgViews": 93458,
-        "totalViews": 4953279,
+        "avgViews": 95027,
+        "totalViews": 5036468,
         "perfPct": -27
       },
       {
         "label": "한동훈",
         "channelCount": 10,
         "videoCount": 58,
-        "avgViews": 88300,
-        "totalViews": 5121456,
+        "avgViews": 88475,
+        "totalViews": 5131585,
         "perfPct": -12
       },
       {
         "label": "조희대",
         "channelCount": 10,
         "videoCount": 51,
-        "avgViews": 130397,
-        "totalViews": 6650272,
+        "avgViews": 131648,
+        "totalViews": 6714093,
         "perfPct": 5
       },
       {
         "label": "장동혁",
         "channelCount": 8,
         "videoCount": 50,
-        "avgViews": 109769,
-        "totalViews": 5488473,
+        "avgViews": 110372,
+        "totalViews": 5518618,
         "perfPct": -20
       },
       {
         "label": "탄핵",
         "channelCount": 7,
         "videoCount": 21,
-        "avgViews": 122120,
-        "totalViews": 2564520,
+        "avgViews": 122356,
+        "totalViews": 2569480,
         "perfPct": 12
       },
       {
         "label": "김무성",
         "channelCount": 7,
         "videoCount": 9,
-        "avgViews": 158770,
-        "totalViews": 1428932,
+        "avgViews": 158958,
+        "totalViews": 1430623,
         "perfPct": 43
       },
       {
         "label": "트럼프",
         "channelCount": 7,
         "videoCount": 9,
-        "avgViews": 119503,
-        "totalViews": 1075528,
-        "perfPct": -35
+        "avgViews": 120094,
+        "totalViews": 1080846,
+        "perfPct": -34
       },
       {
         "label": "대학생",
         "channelCount": 6,
         "videoCount": 24,
-        "avgViews": 107209,
-        "totalViews": 2573034,
+        "avgViews": 107262,
+        "totalViews": 2574289,
         "perfPct": -8
       },
       {
         "label": "한국은행",
         "channelCount": 6,
         "videoCount": 11,
-        "avgViews": 100523,
-        "totalViews": 1105754,
-        "perfPct": -18
+        "avgViews": 100565,
+        "totalViews": 1106224,
+        "perfPct": -19
+      },
+      {
+        "label": "조희대탄핵",
+        "channelCount": 5,
+        "videoCount": 15,
+        "avgViews": 72570,
+        "totalViews": 1088558,
+        "perfPct": -4
       },
       {
         "label": "정청래",
         "channelCount": 5,
         "videoCount": 14,
-        "avgViews": 127663,
-        "totalViews": 1787291,
+        "avgViews": 127782,
+        "totalViews": 1788960,
         "perfPct": -12
-      },
-      {
-        "label": "조희대탄핵",
-        "channelCount": 5,
-        "videoCount": 14,
-        "avgViews": 77591,
-        "totalViews": 1086287,
-        "perfPct": 3
       }
     ],
     "topYtTags": [
@@ -6168,65 +6168,65 @@
         "label": "이재명",
         "channelCount": 9,
         "videoCount": 99,
-        "avgViews": 105822,
-        "totalViews": 10476463,
-        "perfPct": -7
+        "avgViews": 106799,
+        "totalViews": 10573118,
+        "perfPct": -6
       },
       {
         "label": "한동훈",
         "channelCount": 8,
         "videoCount": 80,
-        "avgViews": 101604,
-        "totalViews": 8128389,
+        "avgViews": 102027,
+        "totalViews": 8162207,
         "perfPct": -11
       },
       {
         "label": "김민석",
         "channelCount": 7,
         "videoCount": 45,
-        "avgViews": 169918,
-        "totalViews": 7646318,
-        "perfPct": -5
+        "avgViews": 171395,
+        "totalViews": 7712801,
+        "perfPct": -4
       },
       {
         "label": "선거",
         "channelCount": 5,
         "videoCount": 119,
-        "avgViews": 66178,
-        "totalViews": 7875298,
-        "perfPct": 1
+        "avgViews": 66768,
+        "totalViews": 7945457,
+        "perfPct": 2
       },
       {
         "label": "장동혁",
         "channelCount": 4,
         "videoCount": 37,
-        "avgViews": 196204,
-        "totalViews": 7259552,
+        "avgViews": 198008,
+        "totalViews": 7326311,
         "perfPct": -6
       },
       {
         "label": "윤석열",
         "channelCount": 4,
         "videoCount": 34,
-        "avgViews": 138171,
-        "totalViews": 4697834,
-        "perfPct": -20
+        "avgViews": 140340,
+        "totalViews": 4771574,
+        "perfPct": -19
       },
       {
         "label": "조국",
         "channelCount": 3,
         "videoCount": 22,
-        "avgViews": 43059,
-        "totalViews": 947301,
-        "perfPct": -32
+        "avgViews": 43725,
+        "totalViews": 961960,
+        "perfPct": -31
       },
       {
         "label": "트럼프",
         "channelCount": 3,
         "videoCount": 4,
-        "avgViews": 233606,
-        "totalViews": 934426,
-        "perfPct": -39
+        "avgViews": 247812,
+        "totalViews": 991249,
+        "perfPct": -36
       },
       {
         "label": "경제쇼",
@@ -6240,32 +6240,32 @@
         "label": "대선",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 80183,
-        "totalViews": 2084775,
+        "avgViews": 80530,
+        "totalViews": 2093791,
         "perfPct": 8
       },
       {
         "label": "김문수",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 80183,
-        "totalViews": 2084775,
+        "avgViews": 80530,
+        "totalViews": 2093791,
         "perfPct": 8
       },
       {
         "label": "빅텐트",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 80183,
-        "totalViews": 2084775,
+        "avgViews": 80530,
+        "totalViews": 2093791,
         "perfPct": 8
       },
       {
         "label": "이낙연",
         "channelCount": 2,
         "videoCount": 26,
-        "avgViews": 80183,
-        "totalViews": 2084775,
+        "avgViews": 80530,
+        "totalViews": 2093791,
         "perfPct": 8
       },
       {
@@ -6288,7 +6288,7 @@
     "channelTagSamples": [
       {
         "channelName": "장르만 여의도",
-        "viewCount": 191109,
+        "viewCount": 245481,
         "ytTags": [
           "윤석열",
           "이재명",
@@ -6316,7 +6316,7 @@
       },
       {
         "channelName": "박성태의 뉴스쇼",
-        "viewCount": 152283,
+        "viewCount": 154367,
         "ytTags": [
           "손수호 변호사",
           "최민희",
@@ -6333,14 +6333,14 @@
       },
       {
         "channelName": "김태현의 정치쇼",
-        "viewCount": 148830,
+        "viewCount": 150879,
         "ytTags": [
           "김현정"
         ]
       },
       {
         "channelName": "이정민의 뉴스하이킥",
-        "viewCount": 114123,
+        "viewCount": 114202,
         "ytTags": [
           "선거",
           "한동훈",
@@ -6354,7 +6354,7 @@
       },
       {
         "channelName": "민주당TV #민티07",
-        "viewCount": 94744,
+        "viewCount": 97069,
         "ytTags": [
           "민주당티비",
           "이재명대통령",
@@ -6368,7 +6368,7 @@
       },
       {
         "channelName": "김종배의 시선집중",
-        "viewCount": 89572,
+        "viewCount": 90867,
         "ytTags": [
           "선거",
           "엠비씨",
@@ -6381,8 +6381,8 @@
     "risingChannels": []
   },
   "aiBriefing": {
-    "text": "> 🕒 2026.12.30(수) 14:27 KST 기준 · 20개 프로그램 분석\n\n## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름\n\n**① 조희대 대법원장 탄핵심판 본격화와 헌재의 '숙제'**\n헌법재판소의 변론준비기일이 시작되면서 조희대 대법원장 탄핵 사유를 둘러싼 법리 공방이 전면에 부상했습니다. 헌재가 국회 측에 6가지 소추 사유를 구체화하고 입증 자료를 보완하라고 요구하자, 방송가에서는 이를 두고 '국회의 부실한 소추'라는 지적과 '헌재의 신중한 심리 절차'라는 해석이 팽팽하게 맞서고 있습니다. 특히 조희대 측이 대법관 증인 채택에 부정적인 입장을 보이며 사법 독립 침해를 주장하는 것에 대해 여야의 시각차가 뚜렷합니다.\n\n**② 김민석 '공천 가점' 발언과 야권 내 '탄핵 충성도' 논란**\n김민석 민주당 비서실장이 '탄핵 추진에 앞장서면 공천 가점을 주겠다'는 취지의 발언을 한 것을 두고 야권 내부에서도 거센 파장이 일고 있습니다. 비이재명계와 당내 중진들 사이에서 '시스템 공천 파괴'라는 우려와 함께 징계 청원이 제기되었으나 기각되면서 친청계의 반발이 거세지는 형국입니다. 방송에서는 이 사안을 이재명 대통령(가상)의 지지율 하락세와 맞물려 당내 결속력을 시험하는 중대 변수로 다루고 있습니다.\n\n**③ 장동혁 사퇴론과 보수 진영의 복귀 동력**\n장동혁 국민의힘 대표가 4박 5일간의 도보 행진을 마쳤음에도 당 안팎의 사퇴 압박은 더욱 거세지고 있습니다. 주호영 의원을 비롯한 중진들의 비대위 전환 요구와 한동훈 전 위원장의 복귀설, 김무성 전 의원의 '대사면령' 주장 등이 얽히며 보수 진영의 주도권 싸움이 격화되고 있습니다. 특히 장 대표가 '임기 완주'를 선언하며 사퇴론을 일축하자, 이를 둘러싼 보수 통합의 현실성 여부가 주요 쟁점으로 다뤄졌습니다.\n\n## 2. 프로그램별 주요 내용 · 출연진 정리\n\n*   **장르만 여의도 (정광재, 장성철 등):** 조희대 탄핵심판의 쟁점과 김민석 실장의 정면돌파 의지를 분석했습니다. 특히 이 대통령이 한준호 의원에게 '가짜뉴스 대응'을 지시하고 '돌멩이의 도움'을 호소한 배경을 지지층 결집 전략으로 풀이했습니다.\n*   **김어준의 겸손은힘들다 뉴스공장 (박주민, 주진우 등):** 헌재가 탄핵소추 사유의 보완을 요구한 배경을 집중 조명하며, 대법관 증인 채택 여부가 향후 재판의 핵심 분수령이 될 것으로 전망했습니다. 또한 트럼프의 쿠바 공습이 국제 질서에 미칠 파장을 분석했습니다.\n*   **박성태의 뉴스쇼 (김의겸, 김준일 등):** 국회 소추위원단이 준비 중인 승부수를 짚어보고, 서민금융 지원 확대 정책의 실효성을 점검했습니다. 쿠바 현지 상황을 연결해 공습 이후의 긴박한 분위기를 전달하기도 했습니다.\n*   **김종배의 시선집중 (홍기원, 유승민 등):** 파병 연장안 통과에 따른 우회 파병 우려를 집중 인터뷰하고, 장동혁 대표의 사퇴 거부 발언이 당내 갈등에 미칠 파장을 분석했습니다. 4년 만에 추진되는 직장인 소득세 감세 소식도 비중 있게 다뤘습니다.\n*   **MBC 뉴스바사삭 (장성철, 김도형):** 조희대 측이 이재명 선거법 재판의 신속 처리 경위에 대해 답변을 거부한 점을 꼬집었습니다. 김민석 실장의 가점 발언에 대한 정청래 의원의 견제구 등 당내 미묘한 기류를 상세히 전했습니다.\n*   **KBS 전격시사 (박충권, 이용우 등):** 공공기관의 지방 이전 반대 노조 움직임을 다루며 정부의 균형 발전 정책과 노동계의 충돌 지점을 분석했습니다. 한동훈 전 위원장의 복귀 의지와 당내 통합 방안을 두고 토론을 진행했습니다.\n\n## 3. 주목할 패널 · 핵심 발언 포인트\n\n- **장동혁 (국민의힘 대표):** \"뿌리처럼 흔들리지 않을 것이다. 싹은 말뚝을 못 박는다. 임기를 끝까지 채워 죗값을 치르게 하겠다.\"\n- **김민석 (더불어민주당 비서실장):** \"탄핵에 앞장서는 것은 당의 정체성을 지키는 일이다. 공천 가점 부여와 반대파 징계는 정당한 조치다.\"\n- **박주민 (더불어민주당 의원):** \"헌재의 보완 요구는 탄핵 사유가 부족해서가 아니라, 심리를 보다 정교하게 진행하기 위한 통상적인 절차일 뿐이다.\"\n- **김의겸 (더불어민주당 의원):** \"조희대 탄핵 인용을 기대하지만, 헌재의 보완 지시 등을 고려할 때 결과에 대해 그렇게까지 자신할 수만은 없는 상황이다.\"\n- **김무성 (전 의원):** \"보수 통합을 위해서는 한동훈, 이준석 등을 아우르는 대사면령이 필요하며, 장동혁 대표 체제로는 한계가 명확하다.\"\n- **장성철 (공론센터 소장):** \"이 대통령의 지지율이 호남과 40대에서도 하락하며 20%대 붕괴 위험에 처했다. '돌멩이' 호소만으로는 중도 확장이 불가능하다.\"",
-    "generatedAt": "2026-12-30T14:27:50.354667+09:00",
+    "text": "🕒 2026.12.30(수) 15:16 KST 기준 · 20개 프로그램 분석\n\n## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름\n\n- **조희대 대법원장 탄핵심판 첫 변론준비기일 개시:** 헌법재판소가 국회 측에 6개 탄핵 소추 사유를 구체화하라는 ‘숙제’를 내주며 본격적인 심리에 돌입했습니다. 방송가에서는 헌재가 사법부 독립 훼손 여부와 소추권 남용 가능성을 동시에 들여다보고 있다는 점에 주목하며, 향후 대법관 증인 채택 여부가 최대 분수령이 될 것으로 전망하고 있습니다.\n- **김민석 민주당 대표의 '공천 가점' 발언과 내부 갈등:** 탄핵 추진에 앞장선 의원에게 공천 가점을 주겠다는 김 대표의 발언이 당내외에서 거센 후폭풍을 일으키고 있습니다. 야권 일각에서는 '시스템 공천' 위배라는 비판이, 여권에서는 '탄핵의 정쟁화'라는 공세가 이어지는 가운데 민주당 지도부가 징계 청원을 기각하며 정면 돌파를 선택한 배경에 관심이 쏠립니다.\n- **장동혁 국민의힘 대표 사퇴론과 대통령의 '돌멩이' 결집:** 도보 행진을 마친 장 대표가 사퇴 요구를 일축하며 '임기 완주'를 선언한 가운데, 당내 비주류와 원로들의 압박이 거세지고 있습니다. 한편 이재명 대통령은 지지율 반등세 속에 SNS를 통해 \"돌멩이(핵심 지지층)의 도움이 필요하다\"며 결집을 호소했고, 이는 공공기관 지방 이전 등 핵심 과제 추진을 위한 동력 확보 차원으로 해석됩니다.\n\n## 2. 프로그램별 주요 내용 · 출연진 정리\n\n- **장르만 여의도 (정광재, 장성철 등):** 이재명 대통령의 지지율이 31.6%로 5주 만에 반등한 원인을 분석하고, 한준호 의원을 향한 대통령의 '가짜뉴스 대응' 지시가 지지층 결집에 미칠 영향을 논의했습니다.\n- **김어준의 겸손은힘들다 뉴스공장 (박주민, 홍사훈 등):** 헌재가 조희대 탄핵 사유 보완을 요구한 배경이 소추권 남용 여부를 심도 있게 검토하려는 의도인지 분석하고, 트럼프의 쿠바 공습이 국제 질서에 미칠 파장을 다뤘습니다.\n- **박성태의 뉴스쇼 (김의겸, 신진창 등):** 김의겸 의원은 조희대 탄핵 인용 가능성에 대해 \"자신할 수는 없다\"며 국회 소추단의 법리적 보완 필요성을 인정했고, 신진창 부위원장은 내년 31조 원 규모의 서민금융 지원 대책을 설명했습니다.\n- **김종배의 시선집중 (홍기원, 김성환 등):** 파병 연장안 통과에 따른 우회 파병 우려를 짚어보고, 김성환 장관은 녹색 대전환을 위해 10년간 1000조 원을 투입하는 정부의 에너지 정책 청사진을 공개했습니다.\n- **MBC 뉴스바사삭 (김도형, 장성철):** 장동혁 대표의 사퇴 거부 선언과 김민석 대표의 공천 가점 논란을 비교하며, 여야 지도부가 모두 내부 리더십 위기를 정면 돌파로 대응하고 있는 현 상황을 짚었습니다.\n- **KBS 전격시사 (김동아, 박충권 등):** 헌재의 재판관 회피 기각 결정과 탄핵 심판 진행 절차를 논의하고, 공공기관 노조가 지방 이전에 반대하며 연대 전선을 구축한 현장의 목소리를 전했습니다.\n\n## 3. 주목할 패널 · 핵심 발언 포인트\n\n- **김의겸 의원 (박성태의 뉴스쇼):** \"조희대 탄핵 인용 여부에 대해 그렇게까지 자신은 없다. 헌재가 요구한 사유 구체화가 소추단에게는 큰 시험대가 될 것이다.\"\n- **장동혁 대표 (김종배의 시선집중):** \"싹은 말뚝을 못 박는다. 당대표로서 흔들림 없이 임기를 채우며 내게 맡겨진 죗값이 있다면 달게 치르겠지만, 지금은 물러날 때가 아니다.\"\n- **김민석 대표 (장르만 여의도):** \"탄핵은 당의 명운이 걸린 일이다. 이에 헌신하는 의원들에게 가점을 주는 것은 책임 정치를 강화하는 방안 중 하나다.\"\n- **박주민 의원 (뉴스공장):** \"헌재가 계엄 당일 법원행정처 간부회의 상황을 확인 요청한 것은 조 대법원장의 대응이 적절했는지를 가리는 핵심 고리가 될 것이다.\"\n- **장성철 소장 (뉴스바사삭):** \"이 대통령의 '돌멩이' 발언은 전통적 지지층을 향한 강력한 SOS다. 지지율 30% 선 회복을 기점으로 국정 장악력을 다시 높이려는 전략이다.\"\n- **김성환 기후에너지환경부 장관 (시선집중):** \"녹색 대전환은 선택이 아닌 생존의 문제다. 10년간 1000조 투입은 우리 산업의 체질을 바꾸는 거대한 투자가 될 것이다.\"",
+    "generatedAt": "2026-12-30T15:16:37.416161+09:00",
     "model": "gemini-3-flash-preview",
     "channelCount": 20
   },
@@ -6584,7 +6584,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "3:17:59",
       "isLiveNow": false,
-      "viewCount": 1182125,
+      "viewCount": 1182219,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -6690,7 +6690,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:46:57",
       "isLiveNow": false,
-      "viewCount": 131827,
+      "viewCount": 131842,
       "concurrentViewers": 0,
       "panels": [
         "박정하",
@@ -6753,7 +6753,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:27:46",
       "isLiveNow": false,
-      "viewCount": 175071,
+      "viewCount": 175076,
       "concurrentViewers": 0,
       "panels": [
         "이석현",
@@ -7068,7 +7068,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "3:59:26",
       "isLiveNow": false,
-      "viewCount": 1180365,
+      "viewCount": 1180429,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -7275,7 +7275,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "41:44",
       "isLiveNow": false,
-      "viewCount": 32324,
+      "viewCount": 32328,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -7389,7 +7389,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:37:55",
       "isLiveNow": false,
-      "viewCount": 168233,
+      "viewCount": 168255,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -7455,7 +7455,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:50:57",
       "isLiveNow": false,
-      "viewCount": 137102,
+      "viewCount": 137116,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -7761,7 +7761,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:25:08",
       "isLiveNow": false,
-      "viewCount": 102016,
+      "viewCount": 102021,
       "concurrentViewers": 0,
       "panels": [
         "윤희석",
@@ -8395,7 +8395,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "2:59:33",
       "isLiveNow": false,
-      "viewCount": 461692,
+      "viewCount": 461710,
       "concurrentViewers": 0,
       "panels": [
         "김종혁",
@@ -8549,7 +8549,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "2:58:43",
       "isLiveNow": false,
-      "viewCount": 442388,
+      "viewCount": 442397,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -8921,7 +8921,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "2:58:42",
       "isLiveNow": false,
-      "viewCount": 411224,
+      "viewCount": 411230,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -9071,7 +9071,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "3:08:42",
       "isLiveNow": false,
-      "viewCount": 551445,
+      "viewCount": 551454,
       "concurrentViewers": 0,
       "panels": [
         "정광재",
@@ -9144,7 +9144,7 @@
       "broadcastDate": "2026-12-01",
       "duration": "2:59:40",
       "isLiveNow": false,
-      "viewCount": 496853,
+      "viewCount": 496861,
       "concurrentViewers": 0,
       "panels": [
         "고란",
@@ -9299,7 +9299,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "3:07:29",
       "isLiveNow": false,
-      "viewCount": 447456,
+      "viewCount": 447461,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -10339,7 +10339,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "3:11:35",
       "isLiveNow": false,
-      "viewCount": 1323582,
+      "viewCount": 1323656,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -10510,7 +10510,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:58:35",
       "isLiveNow": false,
-      "viewCount": 244683,
+      "viewCount": 244685,
       "concurrentViewers": 0,
       "panels": [
         "박원석",
@@ -10566,7 +10566,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:39:28",
       "isLiveNow": false,
-      "viewCount": 212335,
+      "viewCount": 212346,
       "concurrentViewers": 0,
       "panels": [
         "현근택",
@@ -10620,7 +10620,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:50:37",
       "isLiveNow": false,
-      "viewCount": 218192,
+      "viewCount": 218196,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -10679,7 +10679,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:51:33",
       "isLiveNow": false,
-      "viewCount": 207678,
+      "viewCount": 207677,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -10833,7 +10833,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:39:29",
       "isLiveNow": false,
-      "viewCount": 177937,
+      "viewCount": 177939,
       "concurrentViewers": 0,
       "panels": [
         "박지원",
@@ -10995,7 +10995,7 @@
       "broadcastDate": "2026-12-07",
       "duration": "1:40:02",
       "isLiveNow": false,
-      "viewCount": 194302,
+      "viewCount": 194305,
       "concurrentViewers": 0,
       "panels": [
         "이창민",
@@ -11041,7 +11041,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "2:04:47",
       "isLiveNow": false,
-      "viewCount": 199892,
+      "viewCount": 199894,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -11301,7 +11301,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "1:39:16",
       "isLiveNow": false,
-      "viewCount": 160590,
+      "viewCount": 160592,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -11409,7 +11409,7 @@
       "broadcastDate": "2026-11-25",
       "duration": "1:39:11",
       "isLiveNow": false,
-      "viewCount": 170712,
+      "viewCount": 170713,
       "concurrentViewers": 0,
       "panels": [
         "유인태",
@@ -11456,7 +11456,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:48:20",
       "isLiveNow": false,
-      "viewCount": 108329,
+      "viewCount": 108342,
       "concurrentViewers": 0,
       "panels": [
         "최종건",
@@ -11762,7 +11762,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:49:02",
       "isLiveNow": false,
-      "viewCount": 125229,
+      "viewCount": 125231,
       "concurrentViewers": 0,
       "panels": [
         "전용기",
@@ -11824,7 +11824,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:28:23",
       "isLiveNow": false,
-      "viewCount": 198814,
+      "viewCount": 198813,
       "concurrentViewers": 0,
       "panels": [
         "김수민",
@@ -11885,7 +11885,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "1:28:05",
       "isLiveNow": false,
-      "viewCount": 185008,
+      "viewCount": 185002,
       "concurrentViewers": 0,
       "panels": [
         "강민우",
@@ -11946,7 +11946,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "1:02:50",
       "isLiveNow": false,
-      "viewCount": 227070,
+      "viewCount": 227082,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -12048,7 +12048,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:28:45",
       "isLiveNow": false,
-      "viewCount": 176923,
+      "viewCount": 176926,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
@@ -12107,7 +12107,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:28:15",
       "isLiveNow": false,
-      "viewCount": 206619,
+      "viewCount": 206620,
       "concurrentViewers": 0,
       "panels": [
         "이석현",
@@ -12813,7 +12813,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:40:51",
       "isLiveNow": false,
-      "viewCount": 156238,
+      "viewCount": 156242,
       "concurrentViewers": 0,
       "panels": [
         "한정애",
@@ -13080,7 +13080,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:33:06",
       "isLiveNow": false,
-      "viewCount": 187898,
+      "viewCount": 187903,
       "concurrentViewers": 0,
       "panels": [
         "김동아",
@@ -13478,7 +13478,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:36:01",
       "isLiveNow": false,
-      "viewCount": 4664,
+      "viewCount": 4665,
       "concurrentViewers": 0,
       "panels": [
         "최창렬",
@@ -14408,7 +14408,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "3:37:15",
       "isLiveNow": false,
-      "viewCount": 1084654,
+      "viewCount": 1084675,
       "concurrentViewers": 0,
       "panels": [
         "곽수산",
@@ -14458,7 +14458,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "3:56:41",
       "isLiveNow": false,
-      "viewCount": 1362871,
+      "viewCount": 1362922,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -14634,7 +14634,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "3:40:56",
       "isLiveNow": false,
-      "viewCount": 1168181,
+      "viewCount": 1168182,
       "concurrentViewers": 0,
       "panels": [
         "곽수산",
@@ -14763,7 +14763,7 @@
       "broadcastDate": "2026-12-09",
       "duration": "2:31:21",
       "isLiveNow": false,
-      "viewCount": 1050833,
+      "viewCount": 1050846,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -14800,7 +14800,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "3:45:51",
       "isLiveNow": false,
-      "viewCount": 1119484,
+      "viewCount": 1119482,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -14883,7 +14883,7 @@
       "broadcastDate": "2026-12-04",
       "duration": "3:55:30",
       "isLiveNow": false,
-      "viewCount": 1145068,
+      "viewCount": 1145077,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -14932,7 +14932,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "3:40:30",
       "isLiveNow": false,
-      "viewCount": 969563,
+      "viewCount": 969564,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -14980,7 +14980,7 @@
       "broadcastDate": "2026-12-02",
       "duration": "2:25:55",
       "isLiveNow": false,
-      "viewCount": 961949,
+      "viewCount": 961969,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -15061,7 +15061,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "3:51:10",
       "isLiveNow": false,
-      "viewCount": 1134512,
+      "viewCount": 1134513,
       "concurrentViewers": 0,
       "panels": [
         "곽수산",
@@ -15109,7 +15109,7 @@
       "broadcastDate": "2026-11-27",
       "duration": "3:44:21",
       "isLiveNow": false,
-      "viewCount": 1101886,
+      "viewCount": 1101902,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -15201,7 +15201,7 @@
       "broadcastDate": "2026-11-25",
       "duration": "2:22:51",
       "isLiveNow": false,
-      "viewCount": 886894,
+      "viewCount": 886895,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -15609,7 +15609,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:40:06",
       "isLiveNow": false,
-      "viewCount": 60165,
+      "viewCount": 60168,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -15737,7 +15737,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:33:21",
       "isLiveNow": false,
-      "viewCount": 94770,
+      "viewCount": 94771,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -15918,7 +15918,7 @@
       "broadcastDate": "2026-12-03",
       "duration": "1:22:01",
       "isLiveNow": false,
-      "viewCount": 67089,
+      "viewCount": 67091,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -16010,7 +16010,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "1:25:46",
       "isLiveNow": false,
-      "viewCount": 121065,
+      "viewCount": 121066,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -16056,7 +16056,7 @@
       "broadcastDate": "2026-11-26",
       "duration": "1:20:26",
       "isLiveNow": false,
-      "viewCount": 86918,
+      "viewCount": 86919,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -16975,7 +16975,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "41:40",
       "isLiveNow": false,
-      "viewCount": 58130,
+      "viewCount": 58132,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -17252,7 +17252,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "1:15:57",
       "isLiveNow": false,
-      "viewCount": 171053,
+      "viewCount": 171064,
       "concurrentViewers": 0,
       "panels": [
         "곽우신",
@@ -17374,7 +17374,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "1:15:33",
       "isLiveNow": false,
-      "viewCount": 213749,
+      "viewCount": 213752,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -17962,7 +17962,7 @@
       "broadcastDate": "2026-11-30",
       "duration": "1:15:14",
       "isLiveNow": false,
-      "viewCount": 165687,
+      "viewCount": 165698,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -18078,7 +18078,7 @@
       "broadcastDate": "2026-11-26",
       "duration": "2:13:31",
       "isLiveNow": false,
-      "viewCount": 158847,
+      "viewCount": 158849,
       "concurrentViewers": 0,
       "panels": [
         "박영식",
@@ -18251,7 +18251,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "45:16",
       "isLiveNow": false,
-      "viewCount": 202452,
+      "viewCount": 202487,
       "concurrentViewers": 0,
       "panels": [
         "강수영",
@@ -23054,7 +23054,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "1:31:46",
       "isLiveNow": false,
-      "viewCount": 199608,
+      "viewCount": 199620,
       "concurrentViewers": 0,
       "panels": [
         "김대호",
@@ -23111,7 +23111,7 @@
       "broadcastDate": "2026-12-12",
       "duration": "1:30:34",
       "isLiveNow": false,
-      "viewCount": 178772,
+      "viewCount": 178775,
       "concurrentViewers": 0,
       "panels": [
         "김대호",
@@ -23225,7 +23225,7 @@
       "broadcastDate": "2026-11-28",
       "duration": "1:31:17",
       "isLiveNow": false,
-      "viewCount": 192113,
+      "viewCount": 192112,
       "concurrentViewers": 0,
       "panels": [
         "김대호",
@@ -23558,7 +23558,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 156581,
+      "viewCount": 156583,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -23768,7 +23768,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:50:57",
       "isLiveNow": false,
-      "viewCount": 163176,
+      "viewCount": 163179,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -24556,7 +24556,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "12:08",
       "isLiveNow": false,
-      "viewCount": 41032,
+      "viewCount": 41037,
       "concurrentViewers": 0,
       "panels": [
         "김근식",
@@ -25096,7 +25096,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "37:39",
       "isLiveNow": false,
-      "viewCount": 280383,
+      "viewCount": 280430,
       "concurrentViewers": 0,
       "panels": [
         "채윤경",
@@ -25161,7 +25161,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "44:51",
       "isLiveNow": false,
-      "viewCount": 568435,
+      "viewCount": 568772,
       "concurrentViewers": 0,
       "panels": [
         "김상현",
@@ -25228,7 +25228,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "37:28",
       "isLiveNow": false,
-      "viewCount": 435114,
+      "viewCount": 435166,
       "concurrentViewers": 0,
       "panels": [
         "박정재",
@@ -25293,7 +25293,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:45",
       "isLiveNow": false,
-      "viewCount": 101693,
+      "viewCount": 101697,
       "concurrentViewers": 0,
       "panels": [
         "선공개"
@@ -25429,7 +25429,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "15:52",
       "isLiveNow": false,
-      "viewCount": 599453,
+      "viewCount": 599905,
       "concurrentViewers": 0,
       "panels": [
         "강기빈",
@@ -25525,7 +25525,7 @@
       "broadcastDate": "2026-12-19",
       "duration": "30:07",
       "isLiveNow": false,
-      "viewCount": 335478,
+      "viewCount": 335543,
       "concurrentViewers": 0,
       "panels": [
         "김현우",
@@ -25662,7 +25662,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "42:37",
       "isLiveNow": false,
-      "viewCount": 520570,
+      "viewCount": 520652,
       "concurrentViewers": 0,
       "panels": [
         "라이너",
@@ -27023,7 +27023,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "1:35",
       "isLiveNow": false,
-      "viewCount": 41653,
+      "viewCount": 41675,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -27284,7 +27284,7 @@
       "broadcastDate": "2026-12-12",
       "duration": "30:56",
       "isLiveNow": false,
-      "viewCount": 53404,
+      "viewCount": 53414,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -27332,7 +27332,7 @@
       "broadcastDate": "2026-12-11",
       "duration": "1:53",
       "isLiveNow": false,
-      "viewCount": 212877,
+      "viewCount": 212879,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -28221,7 +28221,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:59",
       "isLiveNow": false,
-      "viewCount": 35890,
+      "viewCount": 35893,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -36138,7 +36138,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:45",
       "isLiveNow": false,
-      "viewCount": 1625941,
+      "viewCount": 1626506,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -36175,7 +36175,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "41:11",
       "isLiveNow": false,
-      "viewCount": 906639,
+      "viewCount": 906969,
       "concurrentViewers": 0,
       "panels": [
         "박상인",
@@ -36214,7 +36214,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "40:42",
       "isLiveNow": false,
-      "viewCount": 388540,
+      "viewCount": 388674,
       "concurrentViewers": 0,
       "panels": [
         "정재훈",
@@ -36269,7 +36269,7 @@
       "broadcastDate": "2026-12-17",
       "duration": "41:55",
       "isLiveNow": false,
-      "viewCount": 457396,
+      "viewCount": 457426,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -36366,7 +36366,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "40:06",
       "isLiveNow": false,
-      "viewCount": 462628,
+      "viewCount": 462674,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -36414,7 +36414,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "27:13",
       "isLiveNow": false,
-      "viewCount": 290680,
+      "viewCount": 290700,
       "concurrentViewers": 0,
       "panels": [
         "박광일"
@@ -36454,7 +36454,7 @@
       "broadcastDate": "2026-12-10",
       "duration": "1:31",
       "isLiveNow": false,
-      "viewCount": 1091367,
+      "viewCount": 1091539,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -36537,7 +36537,7 @@
       "broadcastDate": "2026-12-08",
       "duration": "43:57",
       "isLiveNow": false,
-      "viewCount": 648213,
+      "viewCount": 648277,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -37786,7 +37786,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "15:30",
       "isLiveNow": false,
-      "viewCount": 57662,
+      "viewCount": 57668,
       "concurrentViewers": 0,
       "panels": [
         "박정환",
@@ -38245,7 +38245,7 @@
       "broadcastDate": "2026-12-21",
       "duration": "10:38",
       "isLiveNow": false,
-      "viewCount": 17426,
+      "viewCount": 17437,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -38323,7 +38323,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "17:59",
       "isLiveNow": false,
-      "viewCount": 434494,
+      "viewCount": 434577,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -38409,7 +38409,7 @@
       "broadcastDate": "2026-12-18",
       "duration": "26:15",
       "isLiveNow": false,
-      "viewCount": 58814,
+      "viewCount": 58816,
       "concurrentViewers": 0,
       "panels": [
         "박상수",
@@ -38698,7 +38698,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "17:59",
       "isLiveNow": false,
-      "viewCount": 84839,
+      "viewCount": 84838,
       "concurrentViewers": 0,
       "panels": [
         "성일광"
@@ -38743,7 +38743,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "19:22",
       "isLiveNow": false,
-      "viewCount": 16762,
+      "viewCount": 16763,
       "concurrentViewers": 0,
       "panels": [
         "강정수"
@@ -38788,7 +38788,7 @@
       "broadcastDate": "2026-12-16",
       "duration": "25:03",
       "isLiveNow": false,
-      "viewCount": 33420,
+      "viewCount": 33421,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -38978,7 +38978,7 @@
       "broadcastDate": "2026-12-15",
       "duration": "10:54",
       "isLiveNow": false,
-      "viewCount": 9050,
+      "viewCount": 9051,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -39070,7 +39070,7 @@
       "broadcastDate": "2026-12-14",
       "duration": "19:36",
       "isLiveNow": false,
-      "viewCount": 187547,
+      "viewCount": 187552,
       "concurrentViewers": 0,
       "panels": [
         "김기표"
@@ -43208,7 +43208,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "43:31",
       "isLiveNow": false,
-      "viewCount": 200008,
+      "viewCount": 200045,
       "concurrentViewers": 0,
       "panels": [
         "김준형",
@@ -43256,7 +43256,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "28:08",
       "isLiveNow": false,
-      "viewCount": 44193,
+      "viewCount": 44205,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -43354,7 +43354,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "1:31",
       "isLiveNow": false,
-      "viewCount": 447488,
+      "viewCount": 447497,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -43406,7 +43406,7 @@
       "broadcastDate": "2026-12-22",
       "duration": "2:13",
       "isLiveNow": false,
-      "viewCount": 404902,
+      "viewCount": 404986,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -43985,7 +43985,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:30:16",
       "isLiveNow": false,
-      "viewCount": 153671,
+      "viewCount": 153697,
       "concurrentViewers": 0,
       "panels": [
         "이용우",
@@ -44051,7 +44051,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "3:15:52",
       "isLiveNow": false,
-      "viewCount": 1144203,
+      "viewCount": 1144303,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -44107,7 +44107,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:47:43",
       "isLiveNow": false,
-      "viewCount": 113826,
+      "viewCount": 113908,
       "concurrentViewers": 0,
       "panels": [
         "박성준",
@@ -44980,7 +44980,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "30:49",
       "isLiveNow": false,
-      "viewCount": 169334,
+      "viewCount": 169338,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -45297,7 +45297,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "24:56",
       "isLiveNow": false,
-      "viewCount": 117322,
+      "viewCount": 117327,
       "concurrentViewers": 0,
       "panels": [
         "이재오",
@@ -45349,7 +45349,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "21:14",
       "isLiveNow": false,
-      "viewCount": 230732,
+      "viewCount": 230906,
       "concurrentViewers": 0,
       "panels": [
         "유인태",
@@ -45389,7 +45389,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:17:14",
       "isLiveNow": false,
-      "viewCount": 97408,
+      "viewCount": 97428,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -45791,7 +45791,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:16:46",
       "isLiveNow": false,
-      "viewCount": 67517,
+      "viewCount": 67527,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -45832,7 +45832,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:16:26",
       "isLiveNow": false,
-      "viewCount": 1045927,
+      "viewCount": 1046040,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -46132,7 +46132,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "2:07",
       "isLiveNow": false,
-      "viewCount": 19768,
+      "viewCount": 19795,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -46261,7 +46261,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 102694,
+      "viewCount": 102721,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -46397,7 +46397,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "38:16",
       "isLiveNow": false,
-      "viewCount": 1137855,
+      "viewCount": 1139591,
       "concurrentViewers": 0,
       "panels": [
         "이장원",
@@ -46465,7 +46465,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "10:37",
       "isLiveNow": false,
-      "viewCount": 18104,
+      "viewCount": 18124,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -46613,7 +46613,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:49",
       "isLiveNow": false,
-      "viewCount": 22932,
+      "viewCount": 22992,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -46666,7 +46666,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "25:42",
       "isLiveNow": false,
-      "viewCount": 131545,
+      "viewCount": 131611,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -46708,7 +46708,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "25:48",
       "isLiveNow": false,
-      "viewCount": 449705,
+      "viewCount": 449749,
       "concurrentViewers": 0,
       "panels": [
         "김유정",
@@ -46823,7 +46823,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "20:06",
       "isLiveNow": false,
-      "viewCount": 133480,
+      "viewCount": 133502,
       "concurrentViewers": 0,
       "panels": [
         "김유정",
@@ -46886,7 +46886,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "28:25",
       "isLiveNow": false,
-      "viewCount": 78552,
+      "viewCount": 78577,
       "concurrentViewers": 0,
       "panels": [
         "곽우신"
@@ -47032,7 +47032,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "19:15",
       "isLiveNow": false,
-      "viewCount": 221570,
+      "viewCount": 221655,
       "concurrentViewers": 0,
       "panels": [
         "김승주"
@@ -47077,7 +47077,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "17:56",
       "isLiveNow": false,
-      "viewCount": 152716,
+      "viewCount": 152763,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -47179,7 +47179,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "1:42",
       "isLiveNow": false,
-      "viewCount": 120652,
+      "viewCount": 120654,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -47273,7 +47273,7 @@
       "broadcastDate": "2026-12-23",
       "duration": "42:43",
       "isLiveNow": false,
-      "viewCount": 54055,
+      "viewCount": 54077,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -47311,7 +47311,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "3:23:32",
       "isLiveNow": false,
-      "viewCount": 1266660,
+      "viewCount": 1266926,
       "concurrentViewers": 0,
       "panels": [
         "하명진",
@@ -47364,7 +47364,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:41:59",
       "isLiveNow": false,
-      "viewCount": 216238,
+      "viewCount": 216242,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -47485,7 +47485,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:30:17",
       "isLiveNow": false,
-      "viewCount": 196977,
+      "viewCount": 196985,
       "concurrentViewers": 0,
       "panels": [
         "하어영",
@@ -47546,7 +47546,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:29:40",
       "isLiveNow": false,
-      "viewCount": 54560,
+      "viewCount": 54569,
       "concurrentViewers": 0,
       "panels": [
         "강찬호",
@@ -47670,7 +47670,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:14:26",
       "isLiveNow": false,
-      "viewCount": 139422,
+      "viewCount": 139434,
       "concurrentViewers": 0,
       "panels": [
         "이훈기",
@@ -47736,7 +47736,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:39:21",
       "isLiveNow": false,
-      "viewCount": 7078,
+      "viewCount": 7080,
       "concurrentViewers": 0,
       "panels": [
         "조용술",
@@ -48080,7 +48080,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "27:57",
       "isLiveNow": false,
-      "viewCount": 203774,
+      "viewCount": 203804,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -48357,7 +48357,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:01:35",
       "isLiveNow": false,
-      "viewCount": 254033,
+      "viewCount": 254159,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -48698,7 +48698,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "3:04:20",
       "isLiveNow": false,
-      "viewCount": 433263,
+      "viewCount": 433333,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -48775,7 +48775,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "16:18",
       "isLiveNow": false,
-      "viewCount": 32266,
+      "viewCount": 32331,
       "concurrentViewers": 0,
       "panels": [
         "김근식",
@@ -48819,7 +48819,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "29:56",
       "isLiveNow": false,
-      "viewCount": 416457,
+      "viewCount": 416636,
       "concurrentViewers": 0,
       "panels": [
         "김용남",
@@ -48936,7 +48936,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:16:45",
       "isLiveNow": false,
-      "viewCount": 102623,
+      "viewCount": 102727,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -49166,7 +49166,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "2:14",
       "isLiveNow": false,
-      "viewCount": 173823,
+      "viewCount": 174046,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -49206,7 +49206,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:23:31",
       "isLiveNow": false,
-      "viewCount": 69971,
+      "viewCount": 70004,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -49423,7 +49423,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "3:46:25",
       "isLiveNow": false,
-      "viewCount": 1313621,
+      "viewCount": 1313865,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -49742,7 +49742,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "37:38",
       "isLiveNow": false,
-      "viewCount": 641137,
+      "viewCount": 641309,
       "concurrentViewers": 0,
       "panels": [
         "강기빈",
@@ -49899,7 +49899,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "36:37",
       "isLiveNow": false,
-      "viewCount": 64257,
+      "viewCount": 64275,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -49997,7 +49997,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "51:49",
       "isLiveNow": false,
-      "viewCount": 72460,
+      "viewCount": 72487,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -50048,7 +50048,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "18:42",
       "isLiveNow": false,
-      "viewCount": 127893,
+      "viewCount": 127951,
       "concurrentViewers": 0,
       "panels": [
         "손솔"
@@ -50091,7 +50091,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "19:01",
       "isLiveNow": false,
-      "viewCount": 220594,
+      "viewCount": 220659,
       "concurrentViewers": 0,
       "panels": [
         "곽상준"
@@ -50133,7 +50133,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "1:53",
       "isLiveNow": false,
-      "viewCount": 94895,
+      "viewCount": 94924,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -50249,7 +50249,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "17:31",
       "isLiveNow": false,
-      "viewCount": 423464,
+      "viewCount": 423551,
       "concurrentViewers": 0,
       "panels": [
         "성치훈",
@@ -50312,7 +50312,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "42:42",
       "isLiveNow": false,
-      "viewCount": 53722,
+      "viewCount": 53745,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -50432,7 +50432,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "3:19:53",
       "isLiveNow": false,
-      "viewCount": 1152918,
+      "viewCount": 1153086,
       "concurrentViewers": 0,
       "panels": [
         "최서영",
@@ -50603,7 +50603,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "1:28:44",
       "isLiveNow": false,
-      "viewCount": 138532,
+      "viewCount": 138598,
       "concurrentViewers": 0,
       "panels": [
         "강민우",
@@ -50928,7 +50928,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "28:55",
       "isLiveNow": false,
-      "viewCount": 50626,
+      "viewCount": 50649,
       "concurrentViewers": 0,
       "panels": [
         "강민우",
@@ -51350,7 +51350,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "16:33",
       "isLiveNow": false,
-      "viewCount": 92838,
+      "viewCount": 92842,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -51425,7 +51425,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "43:09",
       "isLiveNow": false,
-      "viewCount": 159001,
+      "viewCount": 159015,
       "concurrentViewers": 0,
       "panels": [
         "이상민",
@@ -51471,7 +51471,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "16:04",
       "isLiveNow": false,
-      "viewCount": 111745,
+      "viewCount": 111774,
       "concurrentViewers": 0,
       "panels": [
         "고란"
@@ -51595,7 +51595,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "32:40",
       "isLiveNow": false,
-      "viewCount": 170886,
+      "viewCount": 170935,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -51632,7 +51632,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "18:01",
       "isLiveNow": false,
-      "viewCount": 66250,
+      "viewCount": 66302,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -51674,7 +51674,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "1:33",
       "isLiveNow": false,
-      "viewCount": 35792,
+      "viewCount": 35797,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -51717,7 +51717,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "8:38",
       "isLiveNow": false,
-      "viewCount": 6108,
+      "viewCount": 6109,
       "concurrentViewers": 0,
       "panels": [
         "정재홍"
@@ -51755,7 +51755,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "1:45",
       "isLiveNow": false,
-      "viewCount": 25959,
+      "viewCount": 26009,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -51923,7 +51923,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "43:06",
       "isLiveNow": false,
-      "viewCount": 81927,
+      "viewCount": 81928,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -51974,7 +51974,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "38:51",
       "isLiveNow": false,
-      "viewCount": 280889,
+      "viewCount": 281224,
       "concurrentViewers": 0,
       "panels": [
         "라이너",
@@ -52021,7 +52021,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "24:02",
       "isLiveNow": false,
-      "viewCount": 117046,
+      "viewCount": 117078,
       "concurrentViewers": 0,
       "panels": [
         "김수민"
@@ -52078,7 +52078,7 @@
       "broadcastDate": "2026-12-25",
       "duration": "24:22",
       "isLiveNow": false,
-      "viewCount": 312996,
+      "viewCount": 313024,
       "concurrentViewers": 0,
       "panels": [
         "이동학",
@@ -52204,7 +52204,7 @@
       "broadcastDate": "2026-12-26",
       "duration": "1:31:18",
       "isLiveNow": false,
-      "viewCount": 163007,
+      "viewCount": 163024,
       "concurrentViewers": 0,
       "panels": [
         "김대호",
@@ -52261,7 +52261,7 @@
       "broadcastDate": "2026-12-26",
       "duration": "1:43",
       "isLiveNow": false,
-      "viewCount": 137725,
+      "viewCount": 137818,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -52393,7 +52393,7 @@
       "broadcastDate": "2026-12-24",
       "duration": "13:48",
       "isLiveNow": false,
-      "viewCount": 100772,
+      "viewCount": 100828,
       "concurrentViewers": 0,
       "panels": [
         "강기빈",
@@ -52587,7 +52587,7 @@
       "broadcastDate": "2026-12-26",
       "duration": "1:53",
       "isLiveNow": false,
-      "viewCount": 76217,
+      "viewCount": 76323,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -52786,7 +52786,7 @@
       "broadcastDate": "2026-12-26",
       "duration": "11:07",
       "isLiveNow": false,
-      "viewCount": 570469,
+      "viewCount": 570702,
       "concurrentViewers": 0,
       "panels": [
         "강기빈",
@@ -53096,7 +53096,7 @@
       "broadcastDate": "2026-12-27",
       "duration": "2:27",
       "isLiveNow": false,
-      "viewCount": 27914,
+      "viewCount": 27979,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -53173,7 +53173,7 @@
       "broadcastDate": "2026-12-27",
       "duration": "13:37",
       "isLiveNow": false,
-      "viewCount": 107880,
+      "viewCount": 107980,
       "concurrentViewers": 0,
       "panels": [
         "강기빈",
@@ -53490,7 +53490,7 @@
       "broadcastDate": "2026-12-27",
       "duration": "1:57:09",
       "isLiveNow": false,
-      "viewCount": 126909,
+      "viewCount": 126925,
       "concurrentViewers": 0,
       "panels": [
         "서정빈"
@@ -53535,7 +53535,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "3:17:54",
       "isLiveNow": false,
-      "viewCount": 1170917,
+      "viewCount": 1171268,
       "concurrentViewers": 0,
       "panels": [
         "박구용",
@@ -53662,7 +53662,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:49:44",
       "isLiveNow": false,
-      "viewCount": 101135,
+      "viewCount": 101153,
       "concurrentViewers": 0,
       "panels": [
         "김민석",
@@ -53722,7 +53722,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:28:32",
       "isLiveNow": false,
-      "viewCount": 197239,
+      "viewCount": 197241,
       "concurrentViewers": 0,
       "panels": [
         "김수민",
@@ -53914,7 +53914,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:04:13",
       "isLiveNow": false,
-      "viewCount": 131937,
+      "viewCount": 131938,
       "concurrentViewers": 0,
       "panels": [
         "김영호",
@@ -54084,7 +54084,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "13:05",
       "isLiveNow": false,
-      "viewCount": 6272,
+      "viewCount": 6334,
       "concurrentViewers": 0,
       "panels": [
         "유경선"
@@ -54380,7 +54380,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "31:51",
       "isLiveNow": false,
-      "viewCount": 244229,
+      "viewCount": 244622,
       "concurrentViewers": 0,
       "panels": [
         "김무성"
@@ -54431,7 +54431,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "10:20",
       "isLiveNow": false,
-      "viewCount": 6852,
+      "viewCount": 6854,
       "concurrentViewers": 0,
       "panels": [
         "오재호"
@@ -54469,7 +54469,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "17:25",
       "isLiveNow": false,
-      "viewCount": 275601,
+      "viewCount": 276048,
       "concurrentViewers": 0,
       "panels": [
         "윤기찬",
@@ -54636,7 +54636,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "3:06:31",
       "isLiveNow": false,
-      "viewCount": 416685,
+      "viewCount": 416767,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -54711,7 +54711,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "21:17",
       "isLiveNow": false,
-      "viewCount": 159006,
+      "viewCount": 159180,
       "concurrentViewers": 0,
       "panels": [
         "윤희석",
@@ -54755,7 +54755,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "16:05",
       "isLiveNow": false,
-      "viewCount": 521499,
+      "viewCount": 522805,
       "concurrentViewers": 0,
       "panels": [
         "박원석",
@@ -54835,7 +54835,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "43:14",
       "isLiveNow": false,
-      "viewCount": 245875,
+      "viewCount": 246036,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -54878,7 +54878,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "17:56",
       "isLiveNow": false,
-      "viewCount": 21429,
+      "viewCount": 21474,
       "concurrentViewers": 0,
       "panels": [
         "박지원"
@@ -54922,7 +54922,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:15:28",
       "isLiveNow": false,
-      "viewCount": 129762,
+      "viewCount": 129793,
       "concurrentViewers": 0,
       "panels": [
         "김완",
@@ -54965,7 +54965,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "28:45",
       "isLiveNow": false,
-      "viewCount": 132398,
+      "viewCount": 132467,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -55151,7 +55151,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "55:22",
       "isLiveNow": false,
-      "viewCount": 36315,
+      "viewCount": 36343,
       "concurrentViewers": 0,
       "panels": [
         "정구승",
@@ -55208,7 +55208,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "3:22:16",
       "isLiveNow": false,
-      "viewCount": 932743,
+      "viewCount": 933425,
       "concurrentViewers": 0,
       "panels": [
         "곽수산",
@@ -55254,7 +55254,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:30",
       "isLiveNow": false,
-      "viewCount": 34334,
+      "viewCount": 34390,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -55306,7 +55306,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:48",
       "isLiveNow": false,
-      "viewCount": 110016,
+      "viewCount": 110490,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -55346,7 +55346,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:41",
       "isLiveNow": false,
-      "viewCount": 72011,
+      "viewCount": 72358,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -55676,7 +55676,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:50:56",
       "isLiveNow": false,
-      "viewCount": 142481,
+      "viewCount": 142500,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -55746,7 +55746,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:51",
       "isLiveNow": false,
-      "viewCount": 19941,
+      "viewCount": 19989,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -55939,7 +55939,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:03:23",
       "isLiveNow": false,
-      "viewCount": 56370,
+      "viewCount": 56440,
       "concurrentViewers": 0,
       "panels": [
         "장성철",
@@ -55993,7 +55993,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:33",
       "isLiveNow": false,
-      "viewCount": 366459,
+      "viewCount": 367099,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -56044,7 +56044,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "37:17",
       "isLiveNow": false,
-      "viewCount": 301673,
+      "viewCount": 302741,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -56083,7 +56083,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "21:23",
       "isLiveNow": false,
-      "viewCount": 121870,
+      "viewCount": 121934,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -56144,7 +56144,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "26:38",
       "isLiveNow": false,
-      "viewCount": 62025,
+      "viewCount": 62169,
       "concurrentViewers": 0,
       "panels": [
         "노영희",
@@ -56205,7 +56205,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "19:02",
       "isLiveNow": false,
-      "viewCount": 71357,
+      "viewCount": 72041,
       "concurrentViewers": 0,
       "panels": [
         "박주민"
@@ -56250,7 +56250,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "32:57",
       "isLiveNow": false,
-      "viewCount": 18953,
+      "viewCount": 18959,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -56301,7 +56301,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "18:42",
       "isLiveNow": false,
-      "viewCount": 55332,
+      "viewCount": 56462,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -56352,7 +56352,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "43:07",
       "isLiveNow": false,
-      "viewCount": 17309,
+      "viewCount": 17357,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -56403,7 +56403,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "18:43",
       "isLiveNow": false,
-      "viewCount": 19839,
+      "viewCount": 19840,
       "concurrentViewers": 0,
       "panels": [
         "양향자"
@@ -56448,7 +56448,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:38",
       "isLiveNow": false,
-      "viewCount": 64585,
+      "viewCount": 64833,
       "concurrentViewers": 0,
       "panels": [
         "조상호",
@@ -56489,7 +56489,7 @@
       "broadcastDate": "2026-12-28",
       "duration": "1:40",
       "isLiveNow": false,
-      "viewCount": 28543,
+      "viewCount": 28549,
       "concurrentViewers": 0,
       "panels": [
         "조상호"
@@ -56527,7 +56527,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "3:23:26",
       "isLiveNow": false,
-      "viewCount": 1099106,
+      "viewCount": 1100493,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -56585,7 +56585,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:55:55",
       "isLiveNow": false,
-      "viewCount": 191250,
+      "viewCount": 191372,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -56638,7 +56638,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:48:30",
       "isLiveNow": false,
-      "viewCount": 111901,
+      "viewCount": 112013,
       "concurrentViewers": 0,
       "panels": [
         "손솔",
@@ -56701,7 +56701,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:27:16",
       "isLiveNow": false,
-      "viewCount": 130154,
+      "viewCount": 130272,
       "concurrentViewers": 0,
       "panels": [
         "이석현",
@@ -56760,7 +56760,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:25:36",
       "isLiveNow": false,
-      "viewCount": 39610,
+      "viewCount": 39666,
       "concurrentViewers": 0,
       "panels": [
         "윤상현",
@@ -56884,7 +56884,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:05:07",
       "isLiveNow": false,
-      "viewCount": 115327,
+      "viewCount": 115422,
       "concurrentViewers": 0,
       "panels": [
         "김주영",
@@ -57070,7 +57070,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "5:27",
       "isLiveNow": false,
-      "viewCount": 2732,
+      "viewCount": 2765,
       "concurrentViewers": 0,
       "panels": [
         "유승민"
@@ -57119,7 +57119,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "15:40",
       "isLiveNow": false,
-      "viewCount": 70129,
+      "viewCount": 70440,
       "concurrentViewers": 0,
       "panels": [
         "손솔"
@@ -57169,7 +57169,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "16:01",
       "isLiveNow": false,
-      "viewCount": 14332,
+      "viewCount": 14357,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -57260,7 +57260,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "22:45",
       "isLiveNow": false,
-      "viewCount": 46586,
+      "viewCount": 46911,
       "concurrentViewers": 0,
       "panels": [
         "윤상현"
@@ -57422,7 +57422,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "23:42",
       "isLiveNow": false,
-      "viewCount": 182128,
+      "viewCount": 183417,
       "concurrentViewers": 0,
       "panels": [
         "박정훈"
@@ -57470,7 +57470,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "29:40",
       "isLiveNow": false,
-      "viewCount": 137884,
+      "viewCount": 139391,
       "concurrentViewers": 0,
       "panels": [
         "조용근",
@@ -57572,7 +57572,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "14:59",
       "isLiveNow": false,
-      "viewCount": 13181,
+      "viewCount": 13256,
       "concurrentViewers": 0,
       "panels": [
         "우재준"
@@ -57622,7 +57622,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "19:45",
       "isLiveNow": false,
-      "viewCount": 117559,
+      "viewCount": 118155,
       "concurrentViewers": 0,
       "panels": [
         "김종혁",
@@ -57675,7 +57675,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "27:40",
       "isLiveNow": false,
-      "viewCount": 83148,
+      "viewCount": 83307,
       "concurrentViewers": 0,
       "panels": [
         "김종혁",
@@ -57840,7 +57840,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:22:30",
       "isLiveNow": false,
-      "viewCount": 60872,
+      "viewCount": 61197,
       "concurrentViewers": 0,
       "panels": [
         "장성철",
@@ -57906,7 +57906,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "3:12:53",
       "isLiveNow": false,
-      "viewCount": 351066,
+      "viewCount": 351574,
       "concurrentViewers": 0,
       "panels": [
         "성치훈",
@@ -57983,7 +57983,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:17:56",
       "isLiveNow": false,
-      "viewCount": 128683,
+      "viewCount": 128979,
       "concurrentViewers": 0,
       "panels": [
         "박성민"
@@ -58025,7 +58025,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "38:21",
       "isLiveNow": false,
-      "viewCount": 90578,
+      "viewCount": 91453,
       "concurrentViewers": 0,
       "panels": [
         "하상섭"
@@ -58071,7 +58071,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "10:07",
       "isLiveNow": false,
-      "viewCount": 12254,
+      "viewCount": 12445,
       "concurrentViewers": 0,
       "panels": [
         "김유진"
@@ -58109,7 +58109,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "16:15",
       "isLiveNow": false,
-      "viewCount": 18506,
+      "viewCount": 18555,
       "concurrentViewers": 0,
       "panels": [
         "정광재",
@@ -58153,7 +58153,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "33:17",
       "isLiveNow": false,
-      "viewCount": 202588,
+      "viewCount": 203304,
       "concurrentViewers": 0,
       "panels": [
         "김준일",
@@ -58203,7 +58203,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:34",
       "isLiveNow": false,
-      "viewCount": 42258,
+      "viewCount": 42928,
       "concurrentViewers": 0,
       "panels": [
         "우재준"
@@ -58242,7 +58242,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:14",
       "isLiveNow": false,
-      "viewCount": 63932,
+      "viewCount": 64847,
       "concurrentViewers": 0,
       "panels": [
         "손솔"
@@ -58281,7 +58281,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "15:44",
       "isLiveNow": false,
-      "viewCount": 69172,
+      "viewCount": 69457,
       "concurrentViewers": 0,
       "panels": [
         "배현진"
@@ -58325,7 +58325,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "41:55",
       "isLiveNow": false,
-      "viewCount": 350695,
+      "viewCount": 352917,
       "concurrentViewers": 0,
       "panels": [
         "윤태곤",
@@ -58373,7 +58373,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "28:32",
       "isLiveNow": false,
-      "viewCount": 19523,
+      "viewCount": 19627,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -58419,7 +58419,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "21:38",
       "isLiveNow": false,
-      "viewCount": 32970,
+      "viewCount": 33743,
       "concurrentViewers": 0,
       "panels": [
         "조갑제"
@@ -58464,7 +58464,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "3:55:21",
       "isLiveNow": false,
-      "viewCount": 1023353,
+      "viewCount": 1026134,
       "concurrentViewers": 0,
       "panels": [
         "민동기",
@@ -58510,7 +58510,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "50:59",
       "isLiveNow": false,
-      "viewCount": 38615,
+      "viewCount": 38919,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -58567,7 +58567,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:33:01",
       "isLiveNow": false,
-      "viewCount": 51757,
+      "viewCount": 52145,
       "concurrentViewers": 0,
       "panels": [
         "김태헌",
@@ -58601,7 +58601,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:41",
       "isLiveNow": false,
-      "viewCount": 15500,
+      "viewCount": 15618,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -58635,7 +58635,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "12:53",
       "isLiveNow": false,
-      "viewCount": 13576,
+      "viewCount": 13624,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -58692,7 +58692,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "13:20",
       "isLiveNow": false,
-      "viewCount": 7370,
+      "viewCount": 7401,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -58786,7 +58786,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:16",
       "isLiveNow": false,
-      "viewCount": 9904,
+      "viewCount": 10056,
       "concurrentViewers": 0,
       "panels": [
         "유승균",
@@ -58831,7 +58831,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:24",
       "isLiveNow": false,
-      "viewCount": 26686,
+      "viewCount": 27017,
       "concurrentViewers": 0,
       "panels": [
         "유승균",
@@ -58872,7 +58872,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "16:39",
       "isLiveNow": false,
-      "viewCount": 13071,
+      "viewCount": 13157,
       "concurrentViewers": 0,
       "panels": [
         "서용주",
@@ -58981,7 +58981,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:24:03",
       "isLiveNow": false,
-      "viewCount": 89028,
+      "viewCount": 89230,
       "concurrentViewers": 0,
       "panels": [
         "장예찬",
@@ -59044,7 +59044,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "1:50:54",
       "isLiveNow": false,
-      "viewCount": 114123,
+      "viewCount": 114202,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -59114,7 +59114,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "11:52",
       "isLiveNow": false,
-      "viewCount": 18418,
+      "viewCount": 18793,
       "concurrentViewers": 0,
       "panels": [
         "김태헌",
@@ -59155,11 +59155,11 @@
       "broadcaster": "MBC 라디오 유튜브",
       "slot": "evening",
       "videoType": "full",
-      "title": "[헬마장] 올해 힘들었다고요? 이때 태어났으면 죽었어요😱 역사가들이 꼽은 인류 역사상 최악의 한해는? | 김재원•임동현 | 웰컴투 헬마장 | 헬마우스 | MBC 261229 방송",
+      "title": "[헬마장] 올해 힘들었다고요? 이때 태어났으면 죽었어요😱 역사가들이 꼽은 역사상 최악의 한해는? | 김재원 • 임동현 | 웰컴투 헬마장 | 헬마우스 | MBC 261229 방송",
       "broadcastDate": "2026-12-29",
       "duration": "1:03:34",
       "isLiveNow": false,
-      "viewCount": 61217,
+      "viewCount": 62252,
       "concurrentViewers": 0,
       "panels": [
         "김재원",
@@ -59193,13 +59193,13 @@
         "죽었어요",
         "역사가들",
         "꼽은",
-        "인류",
         "역사상",
         "최악",
         "한해",
         "헬마우스",
         "헬마",
-        "재원쌤"
+        "재원쌤",
+        "역사"
       ]
     },
     "9PE6G_ShJOA": {
@@ -59213,7 +59213,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "32:27",
       "isLiveNow": false,
-      "viewCount": 9059,
+      "viewCount": 9072,
       "concurrentViewers": 0,
       "panels": [
         "윤준호",
@@ -59255,7 +59255,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "36:59",
       "isLiveNow": false,
-      "viewCount": 5595,
+      "viewCount": 5666,
       "concurrentViewers": 0,
       "panels": [
         "장성철",
@@ -59321,7 +59321,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:12",
       "isLiveNow": false,
-      "viewCount": 101170,
+      "viewCount": 103763,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -59374,7 +59374,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "35:38",
       "isLiveNow": false,
-      "viewCount": 105781,
+      "viewCount": 106964,
       "concurrentViewers": 0,
       "panels": [
         "이기인"
@@ -59431,7 +59431,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "18:54",
       "isLiveNow": false,
-      "viewCount": 86813,
+      "viewCount": 88029,
       "concurrentViewers": 0,
       "panels": [
         "장윤미",
@@ -59494,7 +59494,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "29:12",
       "isLiveNow": false,
-      "viewCount": 61254,
+      "viewCount": 61810,
       "concurrentViewers": 0,
       "panels": [
         "장윤미",
@@ -59557,7 +59557,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "18:39",
       "isLiveNow": false,
-      "viewCount": 27630,
+      "viewCount": 28690,
       "concurrentViewers": 0,
       "panels": [
         "김건우"
@@ -59602,7 +59602,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "18:53",
       "isLiveNow": false,
-      "viewCount": 145835,
+      "viewCount": 148256,
       "concurrentViewers": 0,
       "panels": [
         "김정환"
@@ -59647,7 +59647,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "31:01",
       "isLiveNow": false,
-      "viewCount": 11650,
+      "viewCount": 11749,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -59696,7 +59696,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "20:56",
       "isLiveNow": false,
-      "viewCount": 179437,
+      "viewCount": 181181,
       "concurrentViewers": 0,
       "panels": [
         "한민수",
@@ -59745,7 +59745,7 @@
       "broadcastDate": "2026-12-29",
       "duration": "2:01",
       "isLiveNow": false,
-      "viewCount": 11727,
+      "viewCount": 12015,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -59798,7 +59798,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "3:09:57",
       "isLiveNow": false,
-      "viewCount": 845016,
+      "viewCount": 874071,
       "concurrentViewers": 0,
       "panels": [
         "김예니",
@@ -59860,7 +59860,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:49:53",
       "isLiveNow": false,
-      "viewCount": 152283,
+      "viewCount": 154367,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -59917,7 +59917,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:58:39",
       "isLiveNow": false,
-      "viewCount": 89572,
+      "viewCount": 90867,
       "concurrentViewers": 0,
       "panels": [
         "홍기원",
@@ -59978,7 +59978,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:28:40",
       "isLiveNow": false,
-      "viewCount": 148830,
+      "viewCount": 150879,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
@@ -60037,7 +60037,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:27:15",
       "isLiveNow": false,
-      "viewCount": 22847,
+      "viewCount": 23566,
       "concurrentViewers": 0,
       "panels": [
         "윤희웅",
@@ -60167,7 +60167,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:08:50",
       "isLiveNow": false,
-      "viewCount": 94744,
+      "viewCount": 97069,
       "concurrentViewers": 0,
       "panels": [
         "김태선",
@@ -60232,7 +60232,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:35:36",
       "isLiveNow": false,
-      "viewCount": 3494,
+      "viewCount": 3661,
       "concurrentViewers": 0,
       "panels": [
         "여선웅",
@@ -60298,7 +60298,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "5:18",
       "isLiveNow": false,
-      "viewCount": 3073,
+      "viewCount": 3416,
       "concurrentViewers": 0,
       "panels": [
         "유승민"
@@ -60347,7 +60347,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "16:24",
       "isLiveNow": false,
-      "viewCount": 1840,
+      "viewCount": 2003,
       "concurrentViewers": 0,
       "panels": [
         "홍기원"
@@ -60397,7 +60397,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "16:29",
       "isLiveNow": false,
-      "viewCount": 9644,
+      "viewCount": 10180,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -60443,7 +60443,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "17:31",
       "isLiveNow": false,
-      "viewCount": 17694,
+      "viewCount": 18659,
       "concurrentViewers": 0,
       "panels": [
         "윤희웅",
@@ -60496,7 +60496,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "18:46",
       "isLiveNow": false,
-      "viewCount": 14414,
+      "viewCount": 15246,
       "concurrentViewers": 0,
       "panels": [
         "윤희웅",
@@ -60549,7 +60549,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "25:15",
       "isLiveNow": false,
-      "viewCount": 1179,
+      "viewCount": 1208,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -60661,7 +60661,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "22:18",
       "isLiveNow": false,
-      "viewCount": 8012,
+      "viewCount": 8510,
       "concurrentViewers": 0,
       "panels": [
         "김성환"
@@ -60711,7 +60711,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "23:53",
       "isLiveNow": false,
-      "viewCount": 22393,
+      "viewCount": 23378,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
@@ -60758,7 +60758,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "22:40",
       "isLiveNow": false,
-      "viewCount": 31858,
+      "viewCount": 35795,
       "concurrentViewers": 0,
       "panels": [
         "김영배",
@@ -60811,7 +60811,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "39:00",
       "isLiveNow": false,
-      "viewCount": 1358,
+      "viewCount": 1404,
       "concurrentViewers": 0,
       "panels": [
         "이용우",
@@ -60873,7 +60873,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "8:28",
       "isLiveNow": false,
-      "viewCount": 4888,
+      "viewCount": 5637,
       "concurrentViewers": 0,
       "panels": [
         "정호현"
@@ -60911,7 +60911,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "39:40",
       "isLiveNow": false,
-      "viewCount": 126185,
+      "viewCount": 158026,
       "concurrentViewers": 0,
       "panels": [
         "임재성",
@@ -60963,7 +60963,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "25:40",
       "isLiveNow": false,
-      "viewCount": 12587,
+      "viewCount": 13103,
       "concurrentViewers": 0,
       "panels": [
         "김영배",
@@ -61016,7 +61016,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:55:04",
       "isLiveNow": false,
-      "viewCount": 191109,
+      "viewCount": 245481,
       "concurrentViewers": 0,
       "panels": [
         "정광재",
@@ -61091,7 +61091,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "27:36",
       "isLiveNow": false,
-      "viewCount": 63826,
+      "viewCount": 77780,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -61135,7 +61135,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "22:24",
       "isLiveNow": false,
-      "viewCount": 75846,
+      "viewCount": 86512,
       "concurrentViewers": 0,
       "panels": [
         "하헌기",
@@ -61179,7 +61179,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "21:12",
       "isLiveNow": false,
-      "viewCount": 3606,
+      "viewCount": 3983,
       "concurrentViewers": 0,
       "panels": [
         "김영훈"
@@ -61223,7 +61223,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "15:19",
       "isLiveNow": false,
-      "viewCount": 542,
+      "viewCount": 619,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -61252,7 +61252,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "20:36",
       "isLiveNow": false,
-      "viewCount": 14514,
+      "viewCount": 20302,
       "concurrentViewers": 0,
       "panels": [
         "배종찬",
@@ -61304,7 +61304,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "28:38",
       "isLiveNow": false,
-      "viewCount": 1800,
+      "viewCount": 2443,
       "concurrentViewers": 0,
       "panels": [
         "여선웅",
@@ -61356,7 +61356,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "1:08:35",
       "isLiveNow": false,
-      "viewCount": 57438,
+      "viewCount": 67131,
       "concurrentViewers": 0,
       "panels": [
         "강성필",
@@ -61399,7 +61399,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "10:38",
       "isLiveNow": false,
-      "viewCount": 3297,
+      "viewCount": 5042,
       "concurrentViewers": 0,
       "panels": [
         "장성철",
@@ -61465,7 +61465,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "24:53",
       "isLiveNow": false,
-      "viewCount": 9116,
+      "viewCount": 10940,
       "concurrentViewers": 0,
       "panels": [
         "김의겸"
@@ -61503,7 +61503,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "42:56",
       "isLiveNow": false,
-      "viewCount": 46397,
+      "viewCount": 63873,
       "concurrentViewers": 0,
       "panels": [
         "강찬호",
@@ -61549,9 +61549,9 @@
       "videoType": "full",
       "title": "[FULL](김도형X장성철) 조희대 탄핵 첫 공방.. 헌재, 양측에 송곳 질문 / 김민석 ‘공천 가점’ 논란 / 장동혁 “임기 채울 것” 완주 선언 261230 뉴스바사삭 MBC",
       "broadcastDate": "2026-12-30",
-      "duration": "1:09:20",
+      "duration": "52:32",
       "isLiveNow": false,
-      "viewCount": 9357,
+      "viewCount": 23394,
       "concurrentViewers": 0,
       "panels": [
         "김도형",
@@ -61608,7 +61608,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "32:00",
       "isLiveNow": false,
-      "viewCount": 2423,
+      "viewCount": 3790,
       "concurrentViewers": 0,
       "panels": [
         "신진창"
@@ -61646,7 +61646,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:13",
       "isLiveNow": false,
-      "viewCount": 5806,
+      "viewCount": 8364,
       "concurrentViewers": 0,
       "panels": [
         "김성환"
@@ -61685,7 +61685,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:55",
       "isLiveNow": false,
-      "viewCount": 3819,
+      "viewCount": 5789,
       "concurrentViewers": 0,
       "panels": [
         "김성환"
@@ -61725,7 +61725,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:59",
       "isLiveNow": false,
-      "viewCount": 3271,
+      "viewCount": 5104,
       "concurrentViewers": 0,
       "panels": [
         "김성환"
@@ -61765,7 +61765,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:51",
       "isLiveNow": false,
-      "viewCount": 1985,
+      "viewCount": 3079,
       "concurrentViewers": 0,
       "panels": [
         "홍기원"
@@ -61805,8 +61805,8 @@
       "broadcastDate": "2026-12-30",
       "duration": "LIVE",
       "isLiveNow": true,
-      "viewCount": 64517,
-      "concurrentViewers": 54833,
+      "viewCount": 103782,
+      "concurrentViewers": 79909,
       "panels": [
         "민동기",
         "김준형",
@@ -61842,7 +61842,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:07",
       "isLiveNow": false,
-      "viewCount": 1830,
+      "viewCount": 2492,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -61885,7 +61885,7 @@
       "broadcastDate": "2026-12-30",
       "duration": "2:19",
       "isLiveNow": false,
-      "viewCount": 1769,
+      "viewCount": 2898,
       "concurrentViewers": 0,
       "panels": [],
       "panelRoles": {},
@@ -61913,6 +61913,53 @@
         "아래",
         "링크",
         "확인하세요"
+      ]
+    },
+    "FiXegRejmzs": {
+      "videoId": "FiXegRejmzs",
+      "channelKey": "custom-1797906097774",
+      "channelName": "헬마라이브",
+      "broadcaster": "유튜브 시사",
+      "slot": "noon",
+      "videoType": "clip",
+      "title": "조희대 1차 방어선, 헌재 심리 첫날 무너졌다",
+      "broadcastDate": "2026-12-30",
+      "duration": "1:40",
+      "isLiveNow": false,
+      "viewCount": 1488,
+      "concurrentViewers": 0,
+      "panels": [],
+      "panelRoles": {},
+      "hashtags": [
+        "헬마우스",
+        "김민하평론가",
+        "조희대대법원장",
+        "조희대탄핵",
+        "준비기일",
+        "헌법재판소"
+      ],
+      "ytTags": [
+        "헬마우스",
+        "김민하 평론가",
+        "조희대 대법원장",
+        "조희대 탄핵",
+        "준비기일",
+        "헌법재판소"
+      ],
+      "keywords": [
+        "조희대",
+        "방어선",
+        "헌재",
+        "심리",
+        "첫날",
+        "무너졌다",
+        "헬마우스",
+        "김민하평론",
+        "조희대대법원장",
+        "조희대탄핵",
+        "준비기일",
+        "헌법재판소",
+        "의견"
       ]
     }
   }
