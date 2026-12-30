@@ -10,7 +10,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
-PARSER_VERSION = 5
+PARSER_VERSION = 6
 BRIEFING_VERSION = 3
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7)", re.IGNORECASE)
@@ -222,7 +222,7 @@ NOISE_LINE_RE = re.compile(
     r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|[♬♪♫🎵🎶]|"
     r"표준\s*FM\s*\d|러브\s*FM\s*\d|FM\s*\d{2,3}\.\d|\d{2,3}\.\d\s*MHz|미니\s*앱|레인보우\s*앱|고릴라\s*앱|콩\s*앱|보이는\s*라디오\s*안내|"
     r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|"
-    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|본\s*영상은.*(?:협찬|광고)|유료\s*(?:협찬\s*)?광고|협찬\s*광고를?\s*포함|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)",
+    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|본\s*영상은.*(?:협찬|광고)|유료\s*(?:협찬\s*)?광고|협찬\s*광고를?\s*포함|^[^가-힣A-Za-z0-9\n]{0,8}(?:방송|일시|시간|장소|제작진?|연출|조연출|PD|AD|FD|CP|EP|TD|CG|프로듀서|작가|구성|기술|음향|촬영|편집|디자인|디자이너|카메라|오퍼레이터|오퍼|엔지니어|자막|기획|스태프|스탭|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)",
     re.IGNORECASE,
 )
 
@@ -250,6 +250,29 @@ WEEKDAY_SCHEDULE_LINE_RE = re.compile(
     r"|[월화수목금토일]\s*[\):：]"
     r"|요일별\s*(?:고정\s*)?(?:출연진?|패널|코너|라인업|안내)"
     r")",
+    re.IGNORECASE,
+)
+
+STAFF_SECTION_HEADER_RE = re.compile(
+    r"^[\[\(【<〈■□▪▫▶▷►●○◎◈•◦◆◇★☆🎥🎬📹📝🗒️🗒🎙️🎧💻⚙️🔧\-\*\s]*"
+    r"(?:제작진?|제작\s*참여|스태프|스탭|크레딧|STAFF|CREDITS?)"
+    r"[\]\)】>〉\s:：\-–]*$",
+    re.IGNORECASE,
+)
+NON_STAFF_SECTION_HEADER_RE = re.compile(
+    r"^[\[\(【<〈■□▪▫▶▷►●○◎◈•◦\-\*\s]*"
+    r"(?:출연진?|패널|게스트|타임라인|목차|코너|주제|오늘의|1부|2부|3부|4부|진행\s*순서|인터뷰|토론)",
+    re.IGNORECASE,
+)
+STAFF_ROLE_LABEL_RE = re.compile(
+    r"^[^가-힣A-Za-z0-9\n]{0,10}"
+    r"(?:(?:메인|서브|막내|구성|보조|책임|총괄|영상|촬영|편집|기술|음향|조명|미술|그래픽|자막|디지털|유튜브|라디오|현장|생방|라이브|방송|연출)?\s*"
+    r"(?:PD|AD|FD|CP|EP|TD|CG|MD|프로듀서|연출|조연출|작가|구성|기술|음향|촬영|편집|디자인|디자이너|카메라|오퍼레이터|오퍼|엔지니어|자막|기획|제작진?|스태프|스탭|진행자?))"
+    r"(?:\s*\([^)]{1,12}\))?\s*(?:[:：|]|(?=\s+[가-힣]{2,4}(?:\s*[,·•ㆍ]|\s*$)))",
+    re.IGNORECASE,
+)
+STAFF_COLON_KEY_RE = re.compile(
+    r"(?:\b(?:PD|AD|FD|CP|EP|TD|CG|MD)\b|프로듀서|연출|조연출|작가|구성|기술|음향|촬영|편집|디자인|디자이너|카메라|오퍼레이터|오퍼|엔지니어|자막|기획|제작진?|스태프|스탭|진행자?)",
     re.IGNORECASE,
 )
 
@@ -549,7 +572,7 @@ def parse_cast_line(raw_line, host_names=None, depth=0):
     if m_colon:
         left_c = m_colon.group(1).strip()
         right_c = m_colon.group(2).strip()
-        if re.search(r"(광고|협찬|핫딜)", left_c):
+        if re.search(r"(광고|협찬|핫딜)", left_c) or STAFF_COLON_KEY_RE.search(left_c):
             return True, [], {}
         if right_c and len(left_c) <= 22 and not SENTENCE_PUNCT_RE.search(left_c):
             is_rc, names_rc, roles_rc = parse_cast_line(right_c, host_names, depth + 1)
@@ -745,8 +768,27 @@ def extract_panels_and_roles(title, desc, host="", channel_name=""):
             if role_adj:
                 merge_role(panel_roles, cn, role_adj)
 
+    in_staff_section = False
+    staff_lines_seen = 0
     for raw_line in (desc or "").splitlines():
-        if not raw_line.strip() or raw_line.strip().startswith("#") or NOISE_LINE_RE.search(raw_line) or WEEKDAY_SCHEDULE_LINE_RE.match(raw_line):
+        st = raw_line.strip()
+        if not st:
+            if in_staff_section and staff_lines_seen > 0:
+                in_staff_section = False
+                staff_lines_seen = 0
+            continue
+        if STAFF_SECTION_HEADER_RE.match(st):
+            in_staff_section = True
+            staff_lines_seen = 0
+            continue
+        if in_staff_section:
+            if NON_STAFF_SECTION_HEADER_RE.match(st) or st.startswith("#"):
+                in_staff_section = False
+                staff_lines_seen = 0
+            else:
+                staff_lines_seen += 1
+                continue
+        if st.startswith("#") or STAFF_ROLE_LABEL_RE.match(st) or NOISE_LINE_RE.search(st) or WEEKDAY_SCHEDULE_LINE_RE.match(st):
             continue
         is_cast, names, roles = parse_cast_line(raw_line, host_names)
         if is_cast:
@@ -881,8 +923,26 @@ def parse_description_full(title, desc, host="", channel_name="", api_tags=None)
     topics = []
     seen = set()
 
+    in_staff_section = False
+    staff_lines_seen = 0
     for line in raw_lines:
         if not line:
+            if in_staff_section and staff_lines_seen > 0:
+                in_staff_section = False
+                staff_lines_seen = 0
+            continue
+        if STAFF_SECTION_HEADER_RE.match(line):
+            in_staff_section = True
+            staff_lines_seen = 0
+            continue
+        if in_staff_section:
+            if NON_STAFF_SECTION_HEADER_RE.match(line) or line.startswith("#"):
+                in_staff_section = False
+                staff_lines_seen = 0
+            else:
+                staff_lines_seen += 1
+                continue
+        if STAFF_ROLE_LABEL_RE.match(line):
             continue
         if re.fullmatch(r"[\-=*_~·•━─═\s]{3,}", line):
             continue
@@ -1919,18 +1979,35 @@ def generate_server_ai_briefing(channels, now_dt, archive_map=None):
     return None
 
 
-def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", ai_briefing=None, search_fallback_meta=None):
+def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", last_90d_backfill_date="", ai_briefing=None, search_fallback_meta=None):
     now_dt = datetime.now(KST)
     d_today = today_kst
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
     d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
-    d_keep = (now_dt - timedelta(days=35)).strftime("%Y-%m-%d")
+    d_rich_keep = (now_dt - timedelta(days=35)).strftime("%Y-%m-%d")
+    d_keep = (now_dt - timedelta(days=105)).strftime("%Y-%m-%d")
     d_recent = (now_dt - timedelta(days=3)).strftime("%Y-%m-%d")
 
     kept = {}
     for vid, rec in archive_map.items():
-        if (rec.get("broadcastDate") or "") >= d_keep:
+        bdate = rec.get("broadcastDate") or ""
+        if bdate < d_keep:
+            continue
+        if bdate >= d_rich_keep:
             kept[vid] = rec
+        else:
+            # 35일 초과 105일 이내 기록은 3개월 채널 증감 분석용 경량 필드만 유지해 analytics.json 용량 절약
+            kept[vid] = {
+                "videoId": rec.get("videoId") or vid,
+                "channelKey": rec.get("channelKey") or "",
+                "channelName": rec.get("channelName") or "",
+                "broadcaster": rec.get("broadcaster") or "",
+                "slot": rec.get("slot") or "morning",
+                "videoType": rec.get("videoType") or "full",
+                "broadcastDate": bdate,
+                "isLiveNow": False,
+                "viewCount": int(rec.get("viewCount") or 0),
+            }
 
     all_recs = list(kept.values())
 
@@ -2346,12 +2423,169 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         },
     }
 
+    # ---- 채널별 조회수 성장·하락 분석 (라이브·풀영상 vs 클립 분리 / 2주·1개월·3개월) ----
+    def compute_channel_growth_mode(target_mode):
+        # target_mode: "live" (videoType != "clip") | "clip" (videoType == "clip")
+        mode_recs = []
+        for r in all_recs:
+            if r.get("isLiveNow"):
+                continue
+            vc = int(r.get("viewCount") or 0)
+            if vc <= 0:
+                continue
+            is_clip = (r.get("videoType") == "clip")
+            if (target_mode == "clip") != is_clip:
+                continue
+            bdate = r.get("broadcastDate") or ""
+            if not bdate:
+                continue
+            mode_recs.append(r)
+
+        # 오늘(미완료 당일) 영상은 평균 왜곡 방지를 위해 비교 집계에서 제외 (어제까지 확정된 영상 기준)
+        completed_recs = [r for r in mode_recs if (r.get("broadcastDate") or "") < d_today]
+        if len(completed_recs) < 5:
+            completed_recs = mode_recs
+
+        all_dates = sorted([r.get("broadcastDate") for r in completed_recs if r.get("broadcastDate")])
+        oldest_d = all_dates[0] if all_dates else ""
+        newest_d = all_dates[-1] if all_dates else ""
+        span_days = 0
+        if oldest_d and newest_d:
+            try:
+                span_days = (datetime.strptime(newest_d, "%Y-%m-%d") - datetime.strptime(oldest_d, "%Y-%m-%d")).days + 1
+            except Exception:
+                span_days = 0
+
+        period_specs = [
+            ("2w", 7, 14, "최근 7일 vs 직전 7일", "최근 7일", "직전 7일"),
+            ("1m", 14, 30, "최근 2주 vs 이전 2주 (1개월)", "최근 14일", "이전 16일"),
+            ("3m", 30, 90, "최근 1개월 vs 이전 2개월 (3개월)", "최근 30일", "이전 60일"),
+        ]
+
+        periods_out = {}
+        for pkey, rec_days, total_days, plabel, rlabel, blabel in period_specs:
+            d_rec_start = (now_dt - timedelta(days=rec_days)).strftime("%Y-%m-%d")
+            d_prev_start = (now_dt - timedelta(days=total_days)).strftime("%Y-%m-%d")
+
+            ch_buckets = {}
+            for ch in channels:
+                cid_k = ch.get("id") or ""
+                if not cid_k:
+                    continue
+                ch_buckets[cid_k] = {
+                    "id": cid_k,
+                    "name": ch.get("name") or cid_k,
+                    "broadcaster": ch.get("broadcaster") or "",
+                    "slot": ch.get("slot") or "morning",
+                    "channelAvatar": ch.get("channelAvatar") or "",
+                    "recentViews": [],
+                    "prevViews": [],
+                }
+
+            for r in completed_recs:
+                bdate = r.get("broadcastDate") or ""
+                if bdate < d_prev_start:
+                    continue
+                ck = r.get("channelKey") or ""
+                if not ck:
+                    continue
+                b = ch_buckets.get(ck)
+                if not b:
+                    ch_meta = ch_meta_by_id.get(ck) or {}
+                    b = {
+                        "id": ck,
+                        "name": ch_meta.get("name") or r.get("channelName") or ck,
+                        "broadcaster": ch_meta.get("broadcaster") or r.get("broadcaster") or "",
+                        "slot": ch_meta.get("slot") or r.get("slot") or "morning",
+                        "channelAvatar": ch_meta.get("channelAvatar") or "",
+                        "recentViews": [],
+                        "prevViews": [],
+                    }
+                    ch_buckets[ck] = b
+                vc = int(r.get("viewCount") or 0)
+                if bdate >= d_rec_start:
+                    b["recentViews"].append(vc)
+                else:
+                    b["prevViews"].append(vc)
+
+            rows = []
+            for b in ch_buckets.values():
+                rcnt = len(b["recentViews"])
+                pcnt = len(b["prevViews"])
+                if rcnt == 0 and pcnt == 0:
+                    continue
+                r_avg = int(round(sum(b["recentViews"]) / rcnt)) if rcnt > 0 else 0
+                p_avg = int(round(sum(b["prevViews"]) / pcnt)) if pcnt > 0 else 0
+                r_tot = sum(b["recentViews"])
+                p_tot = sum(b["prevViews"])
+                if rcnt >= 1 and pcnt >= 1 and p_avg > 0:
+                    pct = round(((r_avg - p_avg) / p_avg) * 100.0, 1)
+                    status = "up" if pct >= 5.0 else ("down" if pct <= -5.0 else "flat")
+                else:
+                    pct = None
+                    status = "collecting"
+                rows.append({
+                    "id": b["id"],
+                    "name": b["name"],
+                    "broadcaster": b["broadcaster"],
+                    "slot": b["slot"],
+                    "channelAvatar": b["channelAvatar"],
+                    "recentAvg": r_avg,
+                    "prevAvg": p_avg,
+                    "recentCount": rcnt,
+                    "prevCount": pcnt,
+                    "recentTotal": r_tot,
+                    "prevTotal": p_tot,
+                    "changePct": pct,
+                    "status": status,
+                })
+
+            valid_rows = [x for x in rows if x["changePct"] is not None]
+            collecting_rows = [x for x in rows if x["changePct"] is None]
+            valid_rows.sort(key=lambda x: (x["changePct"], x["recentAvg"]), reverse=True)
+            collecting_rows.sort(key=lambda x: (x["recentAvg"], x["prevAvg"]), reverse=True)
+            ordered_rows = valid_rows + collecting_rows
+
+            up_cnt = sum(1 for x in valid_rows if x["status"] == "up")
+            flat_cnt = sum(1 for x in valid_rows if x["status"] == "flat")
+            down_cnt = sum(1 for x in valid_rows if x["status"] == "down")
+            avg_pct = round(sum(x["changePct"] for x in valid_rows) / len(valid_rows), 1) if valid_rows else None
+            top_riser = valid_rows[0] if (valid_rows and valid_rows[0]["changePct"] > 0) else None
+            top_faller = valid_rows[-1] if (valid_rows and valid_rows[-1]["changePct"] < 0) else None
+
+            periods_out[pkey] = {
+                "meta": {
+                    "periodLabel": plabel,
+                    "recentLabel": rlabel,
+                    "prevLabel": blabel,
+                    "oldestDate": oldest_d,
+                    "newestDate": newest_d,
+                    "spanDays": span_days,
+                    "totalVideos": len(completed_recs),
+                    "upCount": up_cnt,
+                    "flatCount": flat_cnt,
+                    "downCount": down_cnt,
+                    "collectingCount": len(collecting_rows),
+                    "avgChangePct": avg_pct,
+                    "topRiser": ({"id": top_riser["id"], "name": top_riser["name"], "changePct": top_riser["changePct"], "recentAvg": top_riser["recentAvg"], "prevAvg": top_riser["prevAvg"]} if top_riser else None),
+                    "topFaller": ({"id": top_faller["id"], "name": top_faller["name"], "changePct": top_faller["changePct"], "recentAvg": top_faller["recentAvg"], "prevAvg": top_faller["prevAvg"]} if top_faller else None),
+                },
+                "channels": ordered_rows,
+            }
+        return periods_out
+
+    channel_growth_payload = {
+        "live": compute_channel_growth_mode("live"),
+        "clip": compute_channel_growth_mode("clip"),
+    }
+
     return {
         "parserVersion": PARSER_VERSION,
         "updatedAt": now_iso,
         "dailyScope": daily_scope,
         "lastDiscoveryAt": last_discovery_at,
         "lastBackfillDate": last_backfill_date,
+        "last90dBackfillDate": last_90d_backfill_date,
         "lastClipScanAt": last_clip_scan_at,
         "searchFallbackMeta": search_fallback_meta or {},
         "archiveStats": archive_stats,
@@ -2361,12 +2595,11 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             "monthly": make_top10(monthly_clips),
         },
         "panelists": panelists_payload,
+        "channelGrowth": channel_growth_payload,
         "trends": {
             "hotYamas": hot_yamas,
             "highViewKeywords": high_view_keywords,
             "topHashtags": top_hashtags,
-            "topYtTags": top_yt_tags,
-            "channelTagSamples": channel_tag_samples[:8],
             "risingChannels": rising_channels or [],
         },
         "aiBriefing": ai_briefing,
@@ -2443,6 +2676,7 @@ def main():
     prev_rising = []
     last_discovery_at = ""
     last_backfill_date = ""
+    last_90d_backfill_date = ""
     last_clip_scan_at = ""
     prev_ai_briefing = None
     prev_parser_version = 0
@@ -2457,6 +2691,7 @@ def main():
                     prev_rising = ((prev_analytics.get("trends") or {}).get("risingChannels")) or []
                     last_discovery_at = prev_analytics.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev_analytics.get("lastBackfillDate") or ""
+                    last_90d_backfill_date = prev_analytics.get("last90dBackfillDate") or ""
                     last_clip_scan_at = prev_analytics.get("lastClipScanAt") or ""
                     prev_ai_briefing = prev_analytics.get("aiBriefing")
                     prev_parser_version = int(prev_analytics.get("parserVersion") or 0)
@@ -2554,10 +2789,18 @@ def main():
     today_kst = now_dt.strftime("%Y-%m-%d")
     now_iso = now_dt.isoformat()
 
-    # 하루 1회(또는 클립 아카이브가 적을 때) 2페이지(100개)까지 훑어 30일치 확보
+    # 하루 1회 2페이지(100개), 주 1회(또는 최초 90일 백필 미실행 시) 3페이지(150개)까지 훑어 1개월·3개월 비교 데이터 확보
     clip_count_prev = sum(1 for r in archive_map.values() if r.get("videoType") == "clip")
-    need_deep_backfill = (last_backfill_date != today_kst) or (len(archive_map) < 100) or (clip_count_prev < 30)
-    pages_per_tier = 2 if need_deep_backfill else 1
+    need_90d_backfill = not bool(last_90d_backfill_date)
+    if not need_90d_backfill and last_90d_backfill_date:
+        try:
+            d90_dt = datetime.strptime(last_90d_backfill_date, "%Y-%m-%d").replace(tzinfo=KST)
+            if (now_dt - d90_dt).days >= 7:
+                need_90d_backfill = True
+        except Exception:
+            need_90d_backfill = True
+    need_deep_backfill = need_90d_backfill or (last_backfill_date != today_kst) or (len(archive_map) < 100) or (clip_count_prev < 30)
+    pages_per_tier = 3 if need_90d_backfill else (2 if need_deep_backfill else 1)
 
     # 업로드(UU) 클립 스캔은 할당량 절약을 위해 35분 쿨다운 적용 (하루 ~25회, 1유닛×고유채널)
     need_clip_scan = need_deep_backfill or not last_clip_scan_at
@@ -2696,7 +2939,7 @@ def main():
                 # 이미 오늘 날짜의 진짜 풀영상을 앞 티어(PL/UULV)에서 찾았다면, 추가 UU 호출 생략해 API 절약
                 if tier == "uploads" and best_score is not None and best_score[1] >= today_kst and best_score[2] >= 2 and not is_empty_channel:
                     continue
-                tier_pages = 2 if (need_deep_backfill or (tier == "uploads" and (best_score is None or best_score[1] < today_kst))) else 1
+                tier_pages = pages_per_tier if (need_deep_backfill or (tier == "uploads" and (best_score is None or best_score[1] < today_kst))) else 1
                 items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=tier_pages)
                 for item_v in items:
                     if is_full_archive_video(item_v, ch, tier, now_dt=now_dt):
@@ -2870,6 +3113,8 @@ def main():
                         pass
                     archive_map[vid]["concurrentViewers"] = int(ld.get("concurrentViewers") or 0) if live_now else 0
         last_backfill_date = today_kst
+        if need_90d_backfill:
+            last_90d_backfill_date = today_kst
 
     # 5단계: 채널 프로필 이미지(아바타) 배치 조회 (누락 채널 또는 하루 1회 1유닛)
     avatar_cids = [
@@ -2918,6 +3163,7 @@ def main():
             rising_channels=rising_channels,
             last_discovery_at=last_discovery_at,
             last_backfill_date=last_backfill_date,
+            last_90d_backfill_date=last_90d_backfill_date,
             last_clip_scan_at=last_clip_scan_at,
             ai_briefing=ai_briefing_obj,
             search_fallback_meta=search_fallback_meta,

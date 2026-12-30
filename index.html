@@ -219,22 +219,26 @@
           <span id="pageTabLiveCount" class="font-mono text-[11px] opacity-80 tabular-nums"></span>
         </button>
         <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
+        <button type="button" id="pageTabTop10" onclick="setPageTab('top10')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
+          <span>🏆</span><span>클립 탑텐</span>
+        </button>
+        <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
         <button type="button" id="pageTabIssues" onclick="setPageTab('issues')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
           <span>🎯</span><span>핵심 이슈</span>
           <span id="pageTabIssuesCount" class="font-mono text-[11px] opacity-75 tabular-nums"></span>
         </button>
         <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
         <button type="button" id="pageTabPanelists" onclick="setPageTab('panelists')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
-          <span>👥</span><span>출연진 동향</span>
+          <span>👥</span><span>출연진</span>
           <span id="pageTabPanelistsCount" class="font-mono text-[11px] opacity-75 tabular-nums"></span>
-        </button>
-        <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
-        <button type="button" id="pageTabTop10" onclick="setPageTab('top10')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
-          <span>🏆</span><span>클립 TOP 10</span>
         </button>
         <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
         <button type="button" id="pageTabTrends" onclick="setPageTab('trends')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
           <span>📈</span><span>트렌드</span>
+        </button>
+        <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
+        <button type="button" id="pageTabGrowth" onclick="setPageTab('growth')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
+          <span>📊</span><span>채널 분석</span>
         </button>
       </nav>
     </div>
@@ -392,7 +396,7 @@
         <div class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span class="text-sm">🏆</span>
-            <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">클립 조회수 TOP 10</h2>
+            <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">클립 탑텐</h2>
             <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 rounded-lg p-0.5 text-[11px]">
               <button type="button" id="btnTop10Daily" onclick="setTop10Period('daily')" class="px-2 py-0.5 rounded-md font-semibold transition">일간</button>
               <button type="button" id="btnTop10Weekly" onclick="setTop10Period('weekly')" class="px-2 py-0.5 rounded-md font-medium transition">주간</button>
@@ -421,7 +425,7 @@
         <div id="trendsBody" class="p-4 space-y-4">
           <div id="trendsSummaryBanner" class="px-3.5 py-2.5 rounded-lg bg-gradient-to-r from-amber-50 via-orange-50/60 to-blue-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-blue-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="p-3.5 rounded-xl bg-rose-50/40 dark:bg-rose-950/15 border border-rose-200/70 dark:border-rose-900/40 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="text-xs font-bold text-slate-900 dark:text-white">🔥 조회수 잘 나오는 주제</h3>
@@ -437,16 +441,62 @@
               </div>
               <div id="trendPopularHashtags" class="flex flex-wrap gap-1.5"></div>
             </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
-            <div class="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-bold text-slate-900 dark:text-white">🏷️ 유튜브 영상 태그(Tags) 분석</h3>
-                <span class="text-[10px] text-slate-400">채널들이 넣은 숨은 태그</span>
-              </div>
-              <div id="trendYtTags" class="flex flex-wrap gap-1.5"></div>
-              <div id="trendChannelTagSamples" class="pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-1.5"></div>
+    <!-- ==================== TAB 6: 📊 채널 분석 (라이브/클립 증감률) ==================== -->
+    <div id="tabPaneGrowth" class="hidden space-y-4">
+      <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="text-sm">📊</span>
+            <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">채널 성장 · 증감 분석</h2>
+            <!-- 라이브 / 클립 분리 토글 -->
+            <div class="flex items-center bg-slate-200/80 dark:bg-slate-800 rounded-lg p-0.5 text-[11px]">
+              <button type="button" id="btnGrowthModeLive" onclick="setGrowthMode('live')" class="px-2.5 py-0.5 rounded-md font-bold transition">📺 라이브·풀영상</button>
+              <button type="button" id="btnGrowthModeClip" onclick="setGrowthMode('clip')" class="px-2.5 py-0.5 rounded-md font-medium transition">✂️ 클립</button>
+            </div>
+            <!-- 기간 토글 (2주 / 1개월 / 3개월) -->
+            <div class="flex items-center bg-emerald-100/80 dark:bg-emerald-950/60 rounded-lg p-0.5 text-[11px]">
+              <button type="button" id="btnGrowthPeriod2w" onclick="setGrowthPeriod('2w')" class="px-2 py-0.5 rounded-md font-medium transition">2주</button>
+              <button type="button" id="btnGrowthPeriod1m" onclick="setGrowthPeriod('1m')" class="px-2 py-0.5 rounded-md font-bold transition">1개월</button>
+              <button type="button" id="btnGrowthPeriod3m" onclick="setGrowthPeriod('3m')" class="px-2 py-0.5 rounded-md font-medium transition">3개월</button>
             </div>
           </div>
+          <span id="growthScopeBadge" class="text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums"></span>
+        </div>
+
+        <div class="p-3.5 sm:p-4 space-y-3.5">
+          <!-- 필터 & 정렬 바 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+            <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-1.5">
+              <button type="button" id="btnGrowthFilterAll" onclick="setGrowthFilter('all')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-bold transition">전체</button>
+              <button type="button" id="btnGrowthFilterUp" onclick="setGrowthFilter('up')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">🔺 상승</button>
+              <button type="button" id="btnGrowthFilterFlat" onclick="setGrowthFilter('flat')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">➖ 보합</button>
+              <button type="button" id="btnGrowthFilterDown" onclick="setGrowthFilter('down')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">🔻 하락</button>
+              <span class="h-3.5 w-px bg-slate-200 dark:bg-slate-700 mx-0.5 shrink-0"></span>
+              <button type="button" id="btnGrowthFilterMorning" onclick="setGrowthFilter('morning')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">☀️ 아침</button>
+              <button type="button" id="btnGrowthFilterNoon" onclick="setGrowthFilter('noon')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">🌤️ 낮</button>
+              <button type="button" id="btnGrowthFilterEvening" onclick="setGrowthFilter('evening')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">🌆 저녁</button>
+              <button type="button" id="btnGrowthFilterWeekend" onclick="setGrowthFilter('weekend')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">📅 주말</button>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 self-start sm:self-auto shrink-0">
+              <button type="button" id="btnGrowthSortDesc" onclick="setGrowthSort('desc')" class="px-2 py-0.5 rounded-md font-bold transition">상승순</button>
+              <button type="button" id="btnGrowthSortAsc" onclick="setGrowthSort('asc')" class="px-2 py-0.5 rounded-md font-medium transition">하락순</button>
+              <button type="button" id="btnGrowthSortViews" onclick="setGrowthSort('views')" class="px-2 py-0.5 rounded-md font-medium transition">평균조회순</button>
+            </div>
+          </div>
+
+          <!-- 요약 배너 (기준 안내) -->
+          <div id="growthInfoBanner" class="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+
+          <!-- 상위 KPI 카드 3종 -->
+          <div id="growthSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+          <!-- 채널별 증감률 리스트 -->
+          <div id="growthList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
         </div>
       </section>
     </div>
@@ -489,7 +539,6 @@
             <h3 id="detailTitle" class="text-base font-bold text-slate-900 dark:text-white leading-snug"></h3>
             <div class="flex flex-wrap items-center gap-2 mt-1">
               <p id="detailMeta" class="text-xs text-slate-500 dark:text-slate-400 font-mono"></p>
-              <span id="detailSyncHint" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-300"></span>
             </div>
             <p id="detailLiveNote" class="hidden mt-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-md border border-amber-200/80 dark:border-amber-800/60"></p>
           </div>
@@ -528,12 +577,6 @@
         <div id="detailHashtagsWrap" class="hidden">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">설명글 해시태그</h4>
           <div id="detailHashtags" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <!-- YouTube Hidden Tags (snippet.tags) -->
-        <div id="detailYtTagsWrap" class="hidden">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">🏷️ 유튜브 영상 태그 (Tags)</h4>
-          <div id="detailYtTags" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- Top Comments Highlight -->
@@ -1635,7 +1678,11 @@
     let swRegistrationRef = null;
     let lastDataSignature = '';
     let browserMetricsSyncedAt = 0;
-    let activePageTab = 'live'; // 'live' | 'issues' | 'panelists' | 'top10' | 'trends'
+    let activePageTab = 'live'; // 'live' | 'top10' | 'issues' | 'panelists' | 'trends' | 'growth'
+    let growthMode = 'live'; // 'live' | 'clip'
+    let growthPeriod = '1m'; // '2w' | '1m' | '3m'
+    let growthFilter = 'all'; // 'all' | 'up' | 'flat' | 'down' | 'morning' | 'noon' | 'evening' | 'weekend'
+    let growthSort = 'desc'; // 'desc' | 'asc' | 'views'
     let manualSlotOverrides = {}; // { morning: true/false, ... }
     let lastSmartSlotKey = '';
     let isDraggingCard = false;
@@ -1920,7 +1967,7 @@
 
     // ---- 메인 5탭 전환 (잡지사 편집국 스타일) ----
     function setPageTab(tabId, shouldScrollTop = false) {
-      if (!['live', 'issues', 'panelists', 'top10', 'trends'].includes(tabId)) tabId = 'live';
+      if (!['live', 'top10', 'issues', 'panelists', 'trends', 'growth'].includes(tabId)) tabId = 'live';
       activePageTab = tabId;
       renderPageTabs();
       if (shouldScrollTop) {
@@ -1931,10 +1978,11 @@
     function renderPageTabs() {
       const map = [
         ['live', 'pageTabLive', 'tabPaneLive'],
+        ['top10', 'pageTabTop10', 'tabPaneTop10'],
         ['issues', 'pageTabIssues', 'tabPaneIssues'],
         ['panelists', 'pageTabPanelists', 'tabPanePanelists'],
-        ['top10', 'pageTabTop10', 'tabPaneTop10'],
-        ['trends', 'pageTabTrends', 'tabPaneTrends']
+        ['trends', 'pageTabTrends', 'tabPaneTrends'],
+        ['growth', 'pageTabGrowth', 'tabPaneGrowth']
       ];
       map.forEach(([id, btnId, paneId]) => {
         const btn = document.getElementById(btnId);
@@ -2517,6 +2565,10 @@
     const LEADING_BRACKET_TAG_JS_RE = /^[\[\(【<〈]([^\]\)】>〉]{1,28})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$/;
     const PART_PREFIX_JS_RE = /^(?:[\[\(【<〈]?\s*(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?\s*[\]\)】>〉]?)\s*[:：\-–|]?\s*(.+)$/;
     const WEEKDAY_SCHEDULE_JS_RE = /^[■□▪▫▶▷►●○◎◈•◦📌📍🔊\-\*\s]*(?:[\(\[【<〈]\s*[월화수목금토일](?:\s*[,·ㆍ~/-]\s*[월화수목금토일])*\s*(?:요일)?\s*[\)\]】>〉]|[월화수목금토일](?:\s*[,·ㆍ~/-]\s*[월화수목금토일])*\s*요일\s*[:：\-–]|[월화수목금토일]\s*[\):：]|요일별\s*(?:고정\s*)?(?:출연진?|패널|코너|라인업|안내))/i;
+    const STAFF_SECTION_HEADER_JS_RE = /^[\[\(【<〈■□▪▫▶▷►●○◎◈•◦◆◇★☆🎥🎬📹📝🗒️🗒🎙️🎧💻⚙️🔧\-\*\s]*(?:제작진?|제작\s*참여|스태프|스탭|크레딧|STAFF|CREDITS?)[\]\)】>〉\s:：\-–]*$/i;
+    const NON_STAFF_SECTION_HEADER_JS_RE = /^[\[\(【<〈■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:출연진?|패널|게스트|타임라인|목차|코너|주제|오늘의|1부|2부|3부|4부|진행\s*순서|인터뷰|토론)/i;
+    const STAFF_ROLE_LABEL_JS_RE = /^[^가-힣A-Za-z0-9\n]{0,10}(?:(?:메인|서브|막내|구성|보조|책임|총괄|영상|촬영|편집|기술|음향|조명|미술|그래픽|자막|디지털|유튜브|라디오|현장|생방|라이브|방송|연출)?\s*(?:PD|AD|FD|CP|EP|TD|CG|MD|프로듀서|연출|조연출|작가|구성|기술|음향|촬영|편집|디자인|디자이너|카메라|오퍼레이터|오퍼|엔지니어|자막|기획|제작진?|스태프|스탭|진행자?))(?:\s*\([^)]{1,12}\))?\s*(?:[:：|]|(?=\s+[가-힣]{2,4}(?:\s*[,·•ㆍ]|\s*$)))/i;
+    const STAFF_COLON_KEY_JS_RE = /(?:\b(?:PD|AD|FD|CP|EP|TD|CG|MD)\b|프로듀서|연출|조연출|작가|구성|기술|음향|촬영|편집|디자인|디자이너|카메라|오퍼레이터|오퍼|엔지니어|자막|기획|제작진?|스태프|스탭|진행자?)/i;
     const SENTENCE_PUNCT_JS_RE = /[?!"“”‘’…⋯]/;
 
     function cleanRoleTextJs(raw) {
@@ -2685,7 +2737,7 @@
       if (mColon) {
         const leftC = mColon[1].trim();
         const rightC = mColon[2].trim();
-        if (/(광고|협찬|핫딜)/.test(leftC)) return { isCast: true, names: [], roles: {} };
+        if (/(광고|협찬|핫딜)/.test(leftC) || STAFF_COLON_KEY_JS_RE.test(leftC)) return { isCast: true, names: [], roles: {} };
         if (rightC && leftC.length <= 22 && !SENTENCE_PUNCT_JS_RE.test(leftC)) {
           const subRc = parseCastLineJs(rightC, hostNames, depth + 1);
           if (subRc.isCast) return subRc;
@@ -2850,9 +2902,29 @@
         }
       };
 
+      let inStaffSection = false;
+      let staffLinesSeen = 0;
       for (const rawLine of String(desc || '').split('\n')) {
         const trimmed = rawLine.trim();
-        if (!trimmed || trimmed.startsWith('#') || BRIEFING_NOISE_RE.test(trimmed) || WEEKDAY_SCHEDULE_JS_RE.test(trimmed)) continue;
+        if (!trimmed) {
+          if (inStaffSection && staffLinesSeen > 0) { inStaffSection = false; staffLinesSeen = 0; }
+          continue;
+        }
+        if (STAFF_SECTION_HEADER_JS_RE.test(trimmed)) {
+          inStaffSection = true;
+          staffLinesSeen = 0;
+          continue;
+        }
+        if (inStaffSection) {
+          if (NON_STAFF_SECTION_HEADER_JS_RE.test(trimmed) || trimmed.startsWith('#')) {
+            inStaffSection = false;
+            staffLinesSeen = 0;
+          } else {
+            staffLinesSeen += 1;
+            continue;
+          }
+        }
+        if (trimmed.startsWith('#') || STAFF_ROLE_LABEL_JS_RE.test(trimmed) || BRIEFING_NOISE_RE.test(trimmed) || WEEKDAY_SCHEDULE_JS_RE.test(trimmed)) continue;
         const { isCast, names, roles: lineRoles } = parseCastLineJs(trimmed, hostNames);
         if (isCast) {
           names.forEach(n => addName(n, lineRoles[n] || ''));
@@ -2997,7 +3069,7 @@
     }
 
     // ---- 주제 핵심 내용 정제 (코너명·부수·출연진 소개 줄 완전 제거) ----
-    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비|본\s*영상은.*(?:협찬|광고)|유료\s*(?:협찬\s*)?광고|협찬\s*광고를?\s*포함)/i;
+    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[^가-힣A-Za-z0-9\n]{0,10}(?:방송|일시|시간|장소|제작진?|연출|조연출|PD|AD|FD|CP|EP|TD|CG|MD|프로듀서|작가|구성|기술|음향|촬영|편집|디자인|디자이너|카메라|오퍼레이터|오퍼|엔지니어|자막|기획|스태프|스탭|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비|본\s*영상은.*(?:협찬|광고)|유료\s*(?:협찬\s*)?광고|협찬\s*광고를?\s*포함)/i;
     const BRIEFING_PART_ONLY_RE = /^[◎◈○●◉■□▪▫▶▷►◆◇★☆\-\*\s]*[\[\(【<〈]?(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?[\]\)】>〉]?\s*[:：\-–|]?\s*(?:\(\d{1,2}:\d{2}[^)]*\))?\s*$/;
     const BRIEFING_BARE_BRACKET_RE = /^(?:\[[^\]]{1,42}\]|\([^)]{1,42}\)|【[^】]{1,42}】|<[^>]{1,42}>|〈[^〉]{1,42}〉)$/;
     const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|초대석|맞수|직감|본부|인사이드|인싸|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|배추\s*한판|맥\s*짚기|상암동\s*한약방|정치\s*배치기|TK\s*향우회|머라카노!?|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
@@ -3054,9 +3126,24 @@
         out.push(c);
       };
 
-      // rawDescription이 있으면 설명글에서 핵심 주제 줄을 정밀 추출 (출연진/코너명 제거)
+      // rawDescription이 있으면 설명글에서 핵심 주제 줄을 정밀 추출 (출연진/코너명/제작 스탭 제거)
       if (ch?.rawDescription && ch.rawDescription.trim().length >= 15) {
-        String(ch.rawDescription).split('\n').forEach(pushLine);
+        let inStaff = false;
+        let staffCnt = 0;
+        for (const rl of String(ch.rawDescription).split('\n')) {
+          const st = rl.trim();
+          if (!st) {
+            if (inStaff && staffCnt > 0) { inStaff = false; staffCnt = 0; }
+            continue;
+          }
+          if (STAFF_SECTION_HEADER_JS_RE.test(st)) { inStaff = true; staffCnt = 0; continue; }
+          if (inStaff) {
+            if (NON_STAFF_SECTION_HEADER_JS_RE.test(st) || st.startsWith('#')) { inStaff = false; staffCnt = 0; }
+            else { staffCnt += 1; continue; }
+          }
+          if (STAFF_ROLE_LABEL_JS_RE.test(st)) continue;
+          pushLine(st);
+        }
       }
       if (!out.length) {
         (ch?.topics || []).forEach(pushLine);
@@ -4296,6 +4383,7 @@
       renderTop10();
       renderTrendAnalysis();
       renderPanelistRadar();
+      renderChannelGrowth();
       renderPageTabs();
       renderFilterTabs();
       renderViewButtons();
@@ -4396,6 +4484,7 @@
           renderTop10();
           renderTrendAnalysis();
           renderPanelistRadar();
+          renderChannelGrowth();
           updateSyncTimeDisplay();
           return true;
         }
@@ -4771,14 +4860,9 @@
 
       const sHigh = cleanList(serverTrends?.highViewKeywords);
       const sHash = cleanList(serverTrends?.topHashtags);
-      const sYt = cleanList(serverTrends?.topYtTags);
 
       const highViewKeywords = sHigh.length ? sHigh : localTrends.highViewKeywords;
       const topHashtags = sHash.length ? sHash : localTrends.topHashtags;
-      const topYtTags = sYt.length ? sYt : localTrends.topYtTags;
-      const channelTagSamples = ((serverTrends?.channelTagSamples?.length ? serverTrends.channelTagSamples : localTrends.channelTagSamples) || [])
-        .map(s => ({ ...s, ytTags: (s.ytTags || []).filter(t => !isNoiseTagOrCorner(t)) }))
-        .filter(s => s.ytTags.length);
 
       const previewEl = document.getElementById('trendsPreview');
       if (previewEl) {
@@ -4790,17 +4874,15 @@
       if (bannerEl) {
         const bestKw = highViewKeywords[0];
         const bestHash = topHashtags.slice(0, 2).map(x => `#${x.label}`).join(', ');
-        const bestYt = topYtTags.slice(0, 2).map(x => x.label).join(', ');
         const parts = [];
         if (bestKw) {
           const pctStr = bestKw.perfPct > 0 ? ` (+${bestKw.perfPct}%)` : '';
           parts.push(`강세 주제 <strong class="text-rose-600 dark:text-rose-400">‘${escapeHtml(bestKw.label)}’</strong>${bestKw.avgViews ? ` (${bestKw.channelCount}채널 · 평균 ${formatCompactNum(bestKw.avgViews)}회${pctStr})` : ''}`);
         }
         if (bestHash) parts.push(`인기 해시태그 <strong class="text-blue-700 dark:text-blue-300">${escapeHtml(bestHash)}</strong>`);
-        if (bestYt) parts.push(`유튜브 숨은 태그 <strong class="text-emerald-700 dark:text-emerald-300">${escapeHtml(bestYt)}</strong>`);
         bannerEl.innerHTML = parts.length
           ? `💡 풀영상+클립 통합 분석 · ${parts.join(' · ')}`
-          : '💡 GitHub Actions 싱크가 실행되면 풀영상과 클립을 통합 분석한 강세 주제·태그가 자동으로 채워집니다.';
+          : '💡 GitHub Actions 싱크가 실행되면 풀영상과 클립을 통합 분석한 강세 주제·해시태그가 자동으로 채워집니다.';
       }
 
       // 1) 조회수 잘 나오는 주제 (풀영상 + 클립, 영상당 대표 1주제)
@@ -4851,35 +4933,344 @@
           : '<p class="text-[11px] text-slate-400">수집된 해시태그가 없습니다.</p>';
       }
 
-      // 3) 유튜브 숨은 영상 태그
-      const ytEl = document.getElementById('trendYtTags');
-      if (ytEl) {
-        ytEl.innerHTML = topYtTags.length
-          ? topYtTags.slice(0, 10).map(t => `
-              <button type="button" onclick="toggleHashtag('${escapeJsSingle(t.label)}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-900 bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-[11px] font-semibold transition">
-                <span>${escapeHtml(t.label)}</span>
-                <span class="font-mono text-[10px] opacity-75">${t.channelCount}</span>
-              </button>
-            `).join('')
-          : '<p class="text-[11px] text-slate-400">Actions 싱크 후 유튜브 숨은 태그(Tags)가 표시됩니다.</p>';
-      }
+    }
 
-      const sampleEl = document.getElementById('trendChannelTagSamples');
-      if (sampleEl) {
-        if (channelTagSamples.length) {
-          sampleEl.classList.remove('hidden');
-          sampleEl.innerHTML = `<div class="text-[10px] font-bold text-slate-400 mb-1">상위 채널별 실제 유튜브 태그</div>` +
-            channelTagSamples.slice(0, 3).map(s => `
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-                <strong class="text-slate-800 dark:text-slate-100">${escapeHtml(s.channelName)}</strong>:
-                <span class="text-slate-500 dark:text-slate-400">${escapeHtml((s.ytTags || []).slice(0, 5).join(', '))}</span>
-              </div>
-            `).join('');
+    // ---- TAB 6: 📊 채널 분석 (라이브·풀영상 vs 클립 / 2주·1개월·3개월 증감률) ----
+    function setGrowthMode(mode) {
+      if (mode !== 'live' && mode !== 'clip') return;
+      growthMode = mode;
+      renderChannelGrowth();
+    }
+
+    function setGrowthPeriod(period) {
+      if (!['2w', '1m', '3m'].includes(period)) return;
+      growthPeriod = period;
+      renderChannelGrowth();
+    }
+
+    function setGrowthFilter(filter) {
+      growthFilter = filter;
+      renderChannelGrowth();
+    }
+
+    function setGrowthSort(sortKey) {
+      growthSort = sortKey;
+      renderChannelGrowth();
+    }
+
+    function computeLocalChannelGrowthFallback(mode, period) {
+      const archiveObj = analyticsData?.archive;
+      const todayStr = getTodayKstDate();
+      const nowMs = Date.now();
+      const cfgMap = {
+        '2w': { recDays: 7, totalDays: 14, periodLabel: '최근 7일 vs 직전 7일', recentLabel: '최근 7일', prevLabel: '직전 7일' },
+        '1m': { recDays: 14, totalDays: 30, periodLabel: '최근 2주 vs 이전 2주 (1개월)', recentLabel: '최근 14일', prevLabel: '이전 16일' },
+        '3m': { recDays: 30, totalDays: 90, periodLabel: '최근 1개월 vs 이전 2개월 (3개월)', recentLabel: '최근 30일', prevLabel: '이전 60일' }
+      };
+      const cfg = cfgMap[period] || cfgMap['1m'];
+      const fmtOffset = (days) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date(nowMs - days * 86400 * 1000));
+      const dRecStart = fmtOffset(cfg.recDays);
+      const dPrevStart = fmtOffset(cfg.totalDays);
+
+      const allRecs = archiveObj && typeof archiveObj === 'object' ? Object.values(archiveObj) : [];
+      const modeRecs = allRecs.filter(r => {
+        if (!r || r.isLiveNow) return false;
+        const vc = Number(r.viewCount || 0);
+        if (vc <= 0) return false;
+        const isClip = r.videoType === 'clip';
+        return (mode === 'clip') === isClip && Boolean(r.broadcastDate);
+      });
+      const completed = modeRecs.filter(r => r.broadcastDate < todayStr);
+      const pool = completed.length >= 5 ? completed : modeRecs;
+
+      const dates = pool.map(r => r.broadcastDate).sort();
+      const oldestDate = dates[0] || '';
+      const newestDate = dates[dates.length - 1] || '';
+      const spanDays = (oldestDate && newestDate)
+        ? Math.max(1, Math.round((Date.parse(newestDate) - Date.parse(oldestDate)) / 86400000) + 1)
+        : 0;
+
+      const chMap = new Map();
+      const chById = Object.fromEntries(channels.map(c => [c.id, c]));
+      channels.forEach(c => {
+        chMap.set(c.id, {
+          id: c.id, name: c.name, broadcaster: c.broadcaster || '', slot: c.slot || 'morning',
+          channelAvatar: c.channelAvatar || '', recentViews: [], prevViews: []
+        });
+      });
+
+      pool.forEach(r => {
+        if (r.broadcastDate < dPrevStart) return;
+        const ck = r.channelKey || '';
+        if (!ck) return;
+        if (!chMap.has(ck)) {
+          const cm = chById[ck] || {};
+          chMap.set(ck, {
+            id: ck, name: cm.name || r.channelName || ck, broadcaster: cm.broadcaster || r.broadcaster || '',
+            slot: cm.slot || r.slot || 'morning', channelAvatar: cm.channelAvatar || '', recentViews: [], prevViews: []
+          });
+        }
+        const b = chMap.get(ck);
+        const vc = Number(r.viewCount || 0);
+        if (r.broadcastDate >= dRecStart) b.recentViews.push(vc);
+        else b.prevViews.push(vc);
+      });
+
+      const rows = [];
+      chMap.forEach(b => {
+        const rcnt = b.recentViews.length;
+        const pcnt = b.prevViews.length;
+        if (rcnt === 0 && pcnt === 0) return;
+        const rTot = b.recentViews.reduce((s, x) => s + x, 0);
+        const pTot = b.prevViews.reduce((s, x) => s + x, 0);
+        const rAvg = rcnt ? Math.round(rTot / rcnt) : 0;
+        const pAvg = pcnt ? Math.round(pTot / pcnt) : 0;
+        let changePct = null;
+        let status = 'collecting';
+        if (rcnt >= 1 && pcnt >= 1 && pAvg > 0) {
+          changePct = Math.round(((rAvg - pAvg) / pAvg) * 1000) / 10;
+          status = changePct >= 5 ? 'up' : (changePct <= -5 ? 'down' : 'flat');
+        }
+        rows.push({
+          id: b.id, name: b.name, broadcaster: b.broadcaster, slot: b.slot, channelAvatar: b.channelAvatar,
+          recentAvg: rAvg, prevAvg: pAvg, recentCount: rcnt, prevCount: pcnt,
+          recentTotal: rTot, prevTotal: pTot, changePct, status
+        });
+      });
+
+      const valid = rows.filter(x => x.changePct !== null).sort((a, b) => b.changePct - a.changePct || b.recentAvg - a.recentAvg);
+      const collecting = rows.filter(x => x.changePct === null).sort((a, b) => b.recentAvg - a.recentAvg || b.prevAvg - a.prevAvg);
+      const avgChangePct = valid.length ? Math.round((valid.reduce((s, x) => s + x.changePct, 0) / valid.length) * 10) / 10 : null;
+      const topRiser = valid.length && valid[0].changePct > 0 ? valid[0] : null;
+      const topFaller = valid.length && valid[valid.length - 1].changePct < 0 ? valid[valid.length - 1] : null;
+
+      return {
+        meta: {
+          periodLabel: cfg.periodLabel, recentLabel: cfg.recentLabel, prevLabel: cfg.prevLabel,
+          oldestDate, newestDate, spanDays, totalVideos: pool.length,
+          upCount: valid.filter(x => x.status === 'up').length,
+          flatCount: valid.filter(x => x.status === 'flat').length,
+          downCount: valid.filter(x => x.status === 'down').length,
+          collectingCount: collecting.length,
+          avgChangePct, topRiser, topFaller
+        },
+        channels: [...valid, ...collecting]
+      };
+    }
+
+    function formatPctSigned(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return '-';
+      const n = Number(val);
+      return `${n > 0 ? '+' : ''}${n.toFixed(1)}%`;
+    }
+
+    function renderChannelGrowth() {
+      const listEl = document.getElementById('growthList');
+      if (!listEl) return;
+
+      // 1) 토글 버튼 활성 스타일
+      const modeMap = { live: 'btnGrowthModeLive', clip: 'btnGrowthModeClip' };
+      Object.entries(modeMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = growthMode === k
+          ? 'px-2.5 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+          : 'px-2.5 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      const periodMap = { '2w': 'btnGrowthPeriod2w', '1m': 'btnGrowthPeriod1m', '3m': 'btnGrowthPeriod3m' };
+      Object.entries(periodMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = growthPeriod === k
+          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md font-medium text-emerald-900/60 dark:text-emerald-200/70 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      const filterMap = {
+        all: 'btnGrowthFilterAll', up: 'btnGrowthFilterUp', flat: 'btnGrowthFilterFlat', down: 'btnGrowthFilterDown',
+        morning: 'btnGrowthFilterMorning', noon: 'btnGrowthFilterNoon', evening: 'btnGrowthFilterEvening', weekend: 'btnGrowthFilterWeekend'
+      };
+      Object.entries(filterMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = growthFilter === k
+          ? 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border border-slate-900 dark:border-slate-100 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold transition'
+          : 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition';
+      });
+
+      const sortMap = { desc: 'btnGrowthSortDesc', asc: 'btnGrowthSortAsc', views: 'btnGrowthSortViews' };
+      Object.entries(sortMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = growthSort === k
+          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      // 2) 서버 데이터 우선, 없으면 archive 기반 로컬 계산
+      const serverBlock = analyticsData?.channelGrowth?.[growthMode]?.[growthPeriod];
+      const block = (serverBlock && Array.isArray(serverBlock.channels))
+        ? serverBlock
+        : computeLocalChannelGrowthFallback(growthMode, growthPeriod);
+
+      const meta = block.meta || {};
+      const chById = Object.fromEntries(channels.map(c => [c.id, c]));
+      const slotMetaMap = Object.fromEntries(TIME_SLOTS.map(s => [s.id, s]));
+      const modeName = growthMode === 'clip' ? '클립 영상' : '라이브·풀영상';
+
+      // 헤더 범위 배지
+      const scopeEl = document.getElementById('growthScopeBadge');
+      if (scopeEl) {
+        if (meta.oldestDate && meta.newestDate) {
+          scopeEl.textContent = `${formatShortDate(meta.oldestDate).replace(/\([^)]*\)/, '')}~${formatShortDate(meta.newestDate).replace(/\([^)]*\)/, '')} · ${meta.spanDays || 0}일 누적`;
         } else {
-          sampleEl.classList.add('hidden');
+          scopeEl.textContent = '아카이브 수집 중';
         }
       }
 
+      // 기준 안내 배너
+      const infoEl = document.getElementById('growthInfoBanner');
+      if (infoEl) {
+        const minNeed = growthPeriod === '3m' ? 40 : (growthPeriod === '1m' ? 18 : 10);
+        const partialNote = (meta.spanDays > 0 && meta.spanDays < minNeed)
+          ? ` <span class="text-amber-600 dark:text-amber-400 font-semibold">(현재 ${meta.spanDays}일치 누적 중 · Actions 90일 백필 완료 후 자동 확장)</span>`
+          : '';
+        infoEl.innerHTML = `📌 <strong>${escapeHtml(modeName)}</strong> · <strong>${escapeHtml(meta.periodLabel || '')}</strong> · 어제까지 완료된 영상의 <strong>편당 평균 조회수</strong> 변화율 기준 (±5% 이내 보합)${partialNote}`;
+      }
+
+      // KPI 요약 카드 3종
+      const kpiEl = document.getElementById('growthSummaryCards');
+      if (kpiEl) {
+        const riser = meta.topRiser;
+        const faller = meta.topFaller;
+        const avgPct = meta.avgChangePct;
+        const avgColor = avgPct === null || avgPct === undefined
+          ? 'text-slate-500'
+          : (avgPct >= 5 ? 'text-rose-600 dark:text-rose-400' : (avgPct <= -5 ? 'text-blue-600 dark:text-blue-400' : 'text-slate-700 dark:text-slate-200'));
+
+        kpiEl.innerHTML = `
+          <div class="p-3 rounded-xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400 mb-1">🔺 최대 상승 채널</div>
+            ${riser ? `
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(riser.name)}</span>
+                <span class="font-mono text-sm font-extrabold text-rose-600 dark:text-rose-400 tabular-nums shrink-0">▲ ${formatPctSigned(riser.changePct)}</span>
+              </div>
+              <div class="mt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">평균 ${formatCompactNum(riser.prevAvg) || '0'} → ${formatCompactNum(riser.recentAvg) || '0'}회</div>
+            ` : '<p class="text-[11px] text-slate-400">상승 비교 데이터 수집 중</p>'}
+          </div>
+
+          <div class="p-3 rounded-xl border border-blue-200/80 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20">
+            <div class="text-[10px] font-bold text-blue-600 dark:text-blue-400 mb-1">🔻 최대 하락 채널</div>
+            ${faller ? `
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(faller.name)}</span>
+                <span class="font-mono text-sm font-extrabold text-blue-600 dark:text-blue-400 tabular-nums shrink-0">▼ ${formatPctSigned(faller.changePct)}</span>
+              </div>
+              <div class="mt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">평균 ${formatCompactNum(faller.prevAvg) || '0'} → ${formatCompactNum(faller.recentAvg) || '0'}회</div>
+            ` : '<p class="text-[11px] text-slate-400">하락 비교 데이터 없음</p>'}
+          </div>
+
+          <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">📊 전체 채널 평균 흐름</div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">상승 ${meta.upCount || 0} · 보합 ${meta.flatCount || 0} · 하락 ${meta.downCount || 0}</span>
+              <span class="font-mono text-sm font-extrabold tabular-nums ${avgColor}">${avgPct !== null && avgPct !== undefined ? formatPctSigned(avgPct) : '대기'}</span>
+            </div>
+            <div class="mt-1 text-[10px] text-slate-400 tabular-nums">비교 완료 ${(meta.upCount || 0) + (meta.flatCount || 0) + (meta.downCount || 0)}개${meta.collectingCount ? ` · 누적중 ${meta.collectingCount}개` : ''}</div>
+          </div>
+        `;
+      }
+
+      // 필터링 & 정렬
+      let rows = [...(block.channels || [])];
+      if (['up', 'flat', 'down'].includes(growthFilter)) {
+        rows = rows.filter(x => x.status === growthFilter);
+      } else if (['morning', 'noon', 'evening', 'weekend'].includes(growthFilter)) {
+        rows = rows.filter(x => x.slot === growthFilter);
+      }
+
+      if (growthSort === 'asc') {
+        const valid = rows.filter(x => x.changePct !== null).sort((a, b) => a.changePct - b.changePct);
+        const col = rows.filter(x => x.changePct === null).sort((a, b) => b.recentAvg - a.recentAvg);
+        rows = [...valid, ...col];
+      } else if (growthSort === 'views') {
+        rows.sort((a, b) => (b.recentAvg || b.prevAvg) - (a.recentAvg || a.prevAvg));
+      } else {
+        const valid = rows.filter(x => x.changePct !== null).sort((a, b) => b.changePct - a.changePct || b.recentAvg - a.recentAvg);
+        const col = rows.filter(x => x.changePct === null).sort((a, b) => b.recentAvg - a.recentAvg);
+        rows = [...valid, ...col];
+      }
+
+      if (!rows.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-6 text-center">해당 조건의 ${escapeHtml(modeName)} 데이터가 아직 없습니다. GitHub Actions 동기화 후 자동 누적됩니다.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.map((row, idx) => {
+        const chObj = chById[row.id] || row;
+        const sm = slotMetaMap[row.slot] || TIME_SLOTS[0];
+        const isUp = row.status === 'up';
+        const isDown = row.status === 'down';
+        const isCollecting = row.status === 'collecting';
+
+        const badgeCls = isUp
+          ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+          : isDown
+            ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
+            : isCollecting
+              ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+        const badgeText = isCollecting
+          ? '수집중'
+          : (isUp ? `▲ ${formatPctSigned(row.changePct)}` : isDown ? `▼ ${formatPctSigned(row.changePct)}` : `• ${formatPctSigned(row.changePct)}`);
+
+        const recentBarCls = isUp
+          ? 'bg-gradient-to-r from-rose-500 to-orange-400'
+          : isDown
+            ? 'bg-gradient-to-r from-blue-500 to-sky-400'
+            : 'bg-emerald-500';
+
+        const localMax = Math.max(row.recentAvg || 0, row.prevAvg || 0, 1);
+        const prevW = row.prevAvg > 0 ? Math.max(8, Math.round((row.prevAvg / localMax) * 100)) : 0;
+        const recW = row.recentAvg > 0 ? Math.max(8, Math.round((row.recentAvg / localMax) * 100)) : 0;
+        const clickAttr = chById[row.id] ? `onclick="openDetailModal('${escapeJsSingle(row.id)}')"` : '';
+
+        return `
+          <div ${clickAttr} class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 transition ${chById[row.id] ? 'cursor-pointer' : ''} space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-extrabold text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">${idx + 1}</span>
+                ${buildChannelAvatarHtml(chObj, 'w-6 h-6')}
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(row.name)}</div>
+                  <div class="text-[10px] text-slate-400 truncate">${sm.icon} ${escapeHtml(row.broadcaster || sm.label)}</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold tabular-nums shrink-0 ${badgeCls}">${badgeText}</span>
+            </div>
+
+            <div class="space-y-1.5 text-[11px] font-mono tabular-nums">
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-[10px] text-slate-400 shrink-0">${escapeHtml(meta.prevLabel || '이전')}</span>
+                <div class="flex-1 h-2 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bg-slate-400 dark:bg-slate-500 transition-all duration-300" style="width: ${prevW}%"></div>
+                </div>
+                <span class="w-24 text-right text-slate-500 dark:text-slate-400 shrink-0">${row.prevAvg > 0 ? `${formatCompactNum(row.prevAvg)}회` : '-'} <span class="text-[9px] opacity-75">(${row.prevCount}편)</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-[10px] font-bold text-slate-700 dark:text-slate-200 shrink-0">${escapeHtml(meta.recentLabel || '최근')}</span>
+                <div class="flex-1 h-2 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${recentBarCls} transition-all duration-300" style="width: ${recW}%"></div>
+                </div>
+                <span class="w-24 text-right font-bold text-slate-900 dark:text-white shrink-0">${row.recentAvg > 0 ? `${formatCompactNum(row.recentAvg)}회` : '-'} <span class="text-[9px] font-normal text-slate-400">(${row.recentCount}편)</span></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function setPanelistTrendPeriod(period) {
@@ -5410,16 +5801,10 @@
             ` : ''}
 
             <!-- Card Footer -->
-            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
-              <div class="flex items-center gap-2 min-w-0">
-                ${playlistUrl ? `<a href="${escapeHtml(playlistUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-violet-700 dark:text-violet-400 hover:underline shrink-0">📑 재생목록</a>` : ''}
-                <a href="${escapeHtml(streamsUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline truncate">📡 실시간 탭</a>
-              </div>
-              <div class="flex items-center gap-2.5 shrink-0">
-                <button data-admin-only onclick="openEpisodeModal('${escapeJsSingle(ch.id)}')" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">⚡ 갱신</button>
-                <button onclick="openMiniPopup('${ch.videoId}')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline">🗔 팝업</button>
-                <button onclick="openDetailModal('${ch.id}')" class="font-semibold text-slate-900 dark:text-white hover:underline">상세${(ch.dailyClips?.length || ch.extraClips?.length) ? ` · 클립 ${ch.dailyClips?.length || ch.extraClips?.length}` : ''}</button>
-              </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5 text-[11px]">
+              <button data-admin-only onclick="openEpisodeModal('${escapeJsSingle(ch.id)}')" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">⚡ 갱신</button>
+              <button onclick="openMiniPopup('${ch.videoId}')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline">🗔 팝업</button>
+              <button onclick="openDetailModal('${ch.id}')" class="font-semibold text-slate-900 dark:text-white hover:underline">상세${(ch.dailyClips?.length || ch.extraClips?.length) ? ` · 클립 ${ch.dailyClips?.length || ch.extraClips?.length}` : ''}</button>
             </div>
           </div>
         </article>
@@ -6230,7 +6615,6 @@
       document.getElementById('detailDuration').textContent = `FULL · ${ch.duration}`;
       document.getElementById('detailTitle').textContent = ch.title;
       document.getElementById('detailMeta').textContent = `${ch.schedule}${ch.host ? ` · 진행 ${ch.host}` : ''}${formatAudienceMetric(ch) ? ` · ${formatAudienceMetric(ch)}` : ''}`;
-      document.getElementById('detailSyncHint').textContent = getSyncHintLabel(ch);
 
       setDetailThumb(currentDetailVideoId);
 
@@ -6313,18 +6697,6 @@
           hashList.innerHTML = (ch.hashtags || []).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}'); closeDetailModal();" class="px-2 py-1 rounded-md bg-blue-50 dark:bg-blue-950/40 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">#${escapeHtml(tag)}</button>`).join('');
         } else {
           hashWrap.classList.add('hidden');
-        }
-      }
-
-      // 유튜브 영상 태그 (snippet.tags)
-      const ytWrap = document.getElementById('detailYtTagsWrap');
-      const ytList = document.getElementById('detailYtTags');
-      if (ytWrap && ytList) {
-        if ((ch.ytTags || []).length) {
-          ytWrap.classList.remove('hidden');
-          ytList.innerHTML = (ch.ytTags || []).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}'); closeDetailModal();" class="px-2 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition">${escapeHtml(tag)}</button>`).join('');
-        } else {
-          ytWrap.classList.add('hidden');
         }
       }
 
