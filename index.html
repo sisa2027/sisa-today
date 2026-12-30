@@ -1098,8 +1098,8 @@
         channelId: '',
         playlistId: '',
         syncMode: 'auto',
-        matchKeywords: ['뉴스명당'],
-        excludeKeywords: ['정면승부'],
+        matchKeywords: ['뉴스명당', '장성철', '🔵'],
+        excludeKeywords: ['정면승부', '이동형', '🟢'],
         title: '🔵 [FULL] 장성철의 뉴스명당 ㅣ 하정우 인터뷰 ㅣ 법률위원회(노영희·박상수·신인규·윤기찬) 261221 방송',
         panels: ['신현주', '하정우', '노영희', '박상수', '신인규', '윤기찬'],
         topics: [
@@ -1434,8 +1434,8 @@
         channelId: '',
         playlistId: '',
         syncMode: 'auto',
-        matchKeywords: ['정면승부'],
-        excludeKeywords: ['뉴스명당'],
+        matchKeywords: ['정면승부', '이동형', '🟢'],
+        excludeKeywords: ['뉴스명당', '장성철', '🔵', '슬기로운', '이슈&피플', '김준우'],
         title: "🟢[FULL] 하헌기X박지훈X기추자X서정욱 ★ 정청래에 '정신 나간 소리' 김민석 면전서 터진 호통",
         panels: ['박지훈', '서정욱', '하헌기', '기추자'],
         topics: [
@@ -1551,8 +1551,8 @@
         channelId: 'UC4Aa3OPkMenwTANpf0oWVRQ',
         channelUrl: 'https://www.youtube.com/playlist?list=PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6',
         playlistId: 'PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6',
-        syncMode: 'auto',
-        strictKeywordMatch: false,
+        syncMode: 'playlist',
+        strictKeywordMatch: true,
         minDurationSec: 1200,
         matchKeywords: ['주말뉴스쇼', '주말 뉴스쇼'],
         excludeKeywords: ['박성태', '김현정', '댓꿀쇼', '하이라이트', '클립', '쇼츠'],
@@ -2503,7 +2503,7 @@
     const CAST_COMMA_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*,\\s*((?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}[가-힣A-Za-z0-9]{0,12}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
     const CAST_DIRECT_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*(${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
     const INLINE_TRAILING_CAST_JS_RE = new RegExp(`\\s+[-–—]\\s+([가-힣]{2,4})\\s+((?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9·]+\\s+){0,4}[가-힣A-Za-z0-9]{0,10}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
-    const LEADING_DECOR_JS_RE = /^(?:[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+/;
+    const LEADING_DECOR_JS_RE = /^(?:[\ufffd\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+/;
     const CAST_LABEL_JS_RE = /^(?:출연진?|고정\s*패널|패널|게스트|초대석|전화\s*연결|화상\s*연결|스튜디오\s*출연?|대담)\s*[:：]\s*(.+)$/;
     const LEADING_BRACKET_TAG_JS_RE = /^[\[\(【<〈]([^\]\)】>〉]{1,28})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$/;
     const PART_PREFIX_JS_RE = /^(?:[\[\(【<〈]?\s*(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?\s*[\]\)】>〉]?)\s*[:：\-–|]?\s*(.+)$/;
@@ -2977,10 +2977,10 @@
     }
 
     // ---- 주제 핵심 내용 정제 (코너명·부수·출연진 소개 줄 완전 제거) ----
-    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
+    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비|본\s*영상은.*(?:협찬|광고)|유료\s*(?:협찬\s*)?광고|협찬\s*광고를?\s*포함)/i;
     const BRIEFING_PART_ONLY_RE = /^[◎◈○●◉■□▪▫▶▷►◆◇★☆\-\*\s]*[\[\(【<〈]?(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?[\]\)】>〉]?\s*[:：\-–|]?\s*(?:\(\d{1,2}:\d{2}[^)]*\))?\s*$/;
     const BRIEFING_BARE_BRACKET_RE = /^(?:\[[^\]]{1,42}\]|\([^)]{1,42}\)|【[^】]{1,42}】|<[^>]{1,42}>|〈[^〉]{1,42}〉)$/;
-    const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|초대석|맞수|직감|본부|인사이드|인싸|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|배추\s*한판|맥\s*짚기|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
+    const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|초대석|맞수|직감|본부|인사이드|인싸|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|배추\s*한판|맥\s*짚기|상암동\s*한약방|정치\s*배치기|TK\s*향우회|머라카노!?|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
     const BRIEFING_STATION_INTRO_RE = /^(?:MBC|KBS|SBS|CBS|YTN|BBS|CPBC)\s*(?:표준\s*FM|러브\s*FM|1?\s*라디오)?\s*[〈<\[「]?[가-힣A-Za-z0-9#\s·]{2,25}[〉>\]」]?\s*(?:생방송|라이브|LIVE|풀영상|\d{4}년?\s*\d{1,2}월\s*\d{1,2}일.*방송)?$/i;
     const TOPIC_SIGNAL_JS_RE = /([?!"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|경제|부동산|물가|환율|금리|투입|요금|올려야|대전환|흥행|스크린|참여작|풍경|구금|사태|반란|정권교체|공습|알고리즘|위험성|반응은)/;
 
@@ -3001,7 +3001,7 @@
       if (BRIEFING_STATION_INTRO_RE.test(s)) return true;
       if (BRIEFING_BARE_CORNER_RE.test(s) && !TOPIC_SIGNAL_JS_RE.test(s)) return true;
       if (hadCircle && s.length <= 22 && !TOPIC_SIGNAL_JS_RE.test(s)) return true;
-      if (/^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*[월화수목금토일]요일)?(?:\s*방송)?$/.test(s)) return true;
+      if (/^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*(?:\([월화수목금토일]\)|[월화수목금토일]요일))?/.test(s) && s.length < 52) return true;
       if (/^\d{1,2}\/\d{1,2}\s*\([월화수목금토일]\)/.test(s) && s.length < 40) return true;
       if (channelName && s.replace(/\s+/g, '') === String(channelName).replace(/\s+/g, '')) return true;
       return false;
@@ -3406,7 +3406,7 @@
     // =========================================================================
     // 7. 3-TIER YOUTUBE DATA API v3 SYNC ENGINE (PL -> UULV -> UU)
     // =========================================================================
-    const EXCLUDE_TITLE_RE = /(#shorts|쇼츠|숏츠|하이라이트)/i;
+    const EXCLUDE_TITLE_RE = /(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24\/7)/i;
     const FULL_TITLE_RE = /(FULL|풀영상|풀버전|생방송|LIVE|전체)/i;
 
     function parseIsoDurationToSec(iso) {
@@ -3558,12 +3558,27 @@
 
     const DEDICATED_CHANNEL_IDS = new Set(['maebulshow', 'bbs-morning', 'cbs-hanpan']);
     const HARD_EXCLUDE_BY_CHANNEL_JS = {
-      'cbs-newsshow': ['주말뉴스쇼', '주말 뉴스쇼'],
-      'cbs-weekend-newsshow': ['박성태', '김현정', '댓꿀쇼'],
-      'mbc-highkick': ['김치형', '주말김치형', '주말뉴스하이킥'],
-      'mbc-weekend-highkick': ['이정민', '시선집중', '바사삭', '헬마장', '정치인싸', '물음표'],
-      'mbc-questionmark': ['시선집중', '하이킥', '바사삭', '헬마장', '정치인싸']
+      'cbs-newsshow': ['주말뉴스쇼', '주말 뉴스쇼', '손수호의주말뉴스쇼'],
+      'cbs-weekend-newsshow': ['박성태', '김현정', '댓꿀쇼', '박성태의뉴스쇼'],
+      'mbc-highkick': ['김치형', '주말김치형', '주말뉴스하이킥', '김치형의뉴스하이킥'],
+      'mbc-weekend-highkick': ['이정민', '이정민의뉴스하이킥', '시선집중', '바사삭', '헬마장', '정치인싸', '물음표'],
+      'mbc-questionmark': ['시선집중', '하이킥', '바사삭', '헬마장', '정치인싸'],
+      'ytn-jeongmyeon': ['뉴스명당', '장성철', '🔵', '슬기로운', '이슈&피플', '김준우'],
+      'ytn-myungdang': ['정면승부', '이동형', '🟢']
     };
+    const DESC_MATCH_BY_CHANNEL_JS = {
+      'ytn-jeongmyeon': ['이동형의뉴스정면승부', '뉴스정면승부'],
+      'ytn-myungdang': ['장성철의뉴스명당', '뉴스명당'],
+      'cbs-asklive': ['이정주의질문하는기자', '질문하는기자'],
+      'cbs-weekend-newsshow': ['손수호의주말뉴스쇼', '주말뉴스쇼'],
+      'kbs-sisabonbu': ['정관용의시사본부'],
+      'mbc-weekend-highkick': ['김치형의뉴스하이킥'],
+      'mbc-questionmark': ['김경일의물음표']
+    };
+    const PURE_WEEKEND_SHOW_IDS_JS = new Set(['cbs-weekend-newsshow', 'kbs-sisabonbu', 'mbc-weekend-highkick', 'mbc-inssa']);
+    const PURE_WEEKDAY_SHARED_IDS_JS = new Set(['cbs-newsshow', 'mbc-highkick', 'ytn-myungdang', 'ytn-jeongmyeon']);
+    const WEEKDAY_TITLE_MARK_JS_RE = /(?:\(\s*[월화수목금]\s*\)|[월화수목금]요일)/;
+    const WEEKEND_TITLE_MARK_JS_RE = /(?:\(\s*[토일]\s*\)|[토일]요일)/;
     const MBC_RADIO_CHANNEL_ID = 'UCTTmtS2ljy1vyl_s-d_LEHQ';
 
     function getKstWeekdayAndMin() {
@@ -3597,12 +3612,20 @@
     function videoMatchesChannelJs(v, ch, tier) {
       if (v.snippet?.liveBroadcastContent === 'upcoming') return false;
       const title = v.snippet?.title || '';
+      const descHead = String(v.snippet?.description || '').slice(0, 400);
       const titleNorm = normMatchTextJs(title);
+      const descNorm = normMatchTextJs(descHead);
       if (EXCLUDE_TITLE_RE.test(title)) return false;
 
       const live = isVideoCurrentlyLive(v);
       const chId = ch.id || '';
       const ytCid = ch.channelId || '';
+
+      const hardExcl = HARD_EXCLUDE_BY_CHANNEL_JS[chId] || [];
+      if (hardExcl.some(he => titleNorm.includes(normMatchTextJs(he)))) return false;
+      if (hardExcl.some(he => normMatchTextJs(he).length >= 5 && descNorm.includes(normMatchTextJs(he)))) return false;
+      if (PURE_WEEKEND_SHOW_IDS_JS.has(chId) && WEEKDAY_TITLE_MARK_JS_RE.test(title)) return false;
+      if (PURE_WEEKDAY_SHARED_IDS_JS.has(chId) && WEEKEND_TITLE_MARK_JS_RE.test(title)) return false;
 
       // MBC 라디오 저녁 스트림 이어받기 (웰컴투 헬마장 -> 이정민의 뉴스하이킥)
       if (live && ytCid === MBC_RADIO_CHANNEL_ID) {
@@ -3616,19 +3639,24 @@
         }
       }
 
+      const { isWeekend } = getKstWeekdayAndMin();
+      if (chId === 'mbc-highkick' && isWeekend && live && !titleNorm.includes('이정민')) return false;
+      if (chId === 'mbc-weekend-highkick' && !isWeekend && live && !titleNorm.includes('김치형')) return false;
+
       const matchKws = [...((ch.matchKeywords && ch.matchKeywords.length) ? ch.matchKeywords : [ch.name.split(' ').pop()])];
       if (chId === 'cbs-asklive') matchKws.push('질문하는기자', '질문하는 기자');
+      if (chId === 'ytn-jeongmyeon') matchKws.push('정면승부', '이동형', '🟢');
+      if (chId === 'ytn-myungdang') matchKws.push('뉴스명당', '장성철', '🔵');
       const excludeKws = ch.excludeKeywords || [];
       let hasMatch = matchKws.some(mk => normMatchTextJs(mk) && titleNorm.includes(normMatchTextJs(mk)));
+      if (!hasMatch) {
+        const descKws = DESC_MATCH_BY_CHANNEL_JS[chId] || [];
+        if (descKws.some(dk => descNorm.includes(normMatchTextJs(dk)))) hasMatch = true;
+      }
       if (!hasMatch && chId === 'cbs-asklive' && titleNorm.includes('이정주')) {
         const secChk = parseIsoDurationToSec(v.contentDetails?.duration);
         if (live || secChk >= 1500) hasMatch = true;
       }
-      const hardExcl = HARD_EXCLUDE_BY_CHANNEL_JS[chId] || [];
-      if (hardExcl.some(he => titleNorm.includes(normMatchTextJs(he)))) return false;
-      const { isWeekend } = getKstWeekdayAndMin();
-      if (chId === 'mbc-highkick' && isWeekend && live && !titleNorm.includes('이정민')) return false;
-      if (chId === 'mbc-weekend-highkick' && !isWeekend && live && !titleNorm.includes('김치형')) return false;
 
       const hasExclude = excludeKws.some(ek => normMatchTextJs(ek) && titleNorm.includes(normMatchTextJs(ek)));
       if (hasExclude && !hasMatch) return false;
@@ -3985,7 +4013,7 @@
                 stateChanged = true;
               }
               ch.liveNote = '';
-            } else if ((isLiveNow || !isChannelLive(ch)) && (isLiveNow || !ch.videoId || candidateDate >= currentDate)) {
+            } else if ((EXCLUDE_TITLE_RE.test(ch.title || '') || (PURE_WEEKEND_SHOW_IDS_JS.has(ch.id) && WEEKDAY_TITLE_MARK_JS_RE.test(ch.title || ''))) || ((isLiveNow || !isChannelLive(ch)) && (isLiveNow || !ch.videoId || candidateDate >= currentDate))) {
               const wasEmpty = !ch.videoId;
               ch.isLiveNow = isLiveNow;
               ch.lastSyncSource = matchedSource;

@@ -10,9 +10,9 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
-PARSER_VERSION = 3
+PARSER_VERSION = 4
 
-EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트)", re.IGNORECASE)
+EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7)", re.IGNORECASE)
 SHORTS_ONLY_RE = re.compile(r"(#shorts|쇼츠|숏츠)", re.IGNORECASE)
 FULL_TITLE_RE = re.compile(r"(FULL|풀영상|풀버전|생방송|LIVE|전체)", re.IGNORECASE)
 CLIP_ONLY_EXCLUDE_WORDS = {"하이라이트", "클립"}
@@ -161,11 +161,11 @@ NOISE_LINE_RE = re.compile(
     r"오프닝\s*멘트|클로징\s*멘트|엔딩\s*곡|BGM|타임라인\s*안내|[♬♪♫🎵🎶]|"
     r"표준\s*FM\s*\d|러브\s*FM\s*\d|FM\s*\d{2,3}\.\d|\d{2,3}\.\d\s*MHz|미니\s*앱|레인보우\s*앱|고릴라\s*앱|콩\s*앱|보이는\s*라디오\s*안내|"
     r"다시\s*듣기|다시\s*보기\s*[:：]|매주\s*(?:월|평일|토)|평일\s*(?:오전|오후|아침|낮|저녁|밤)\s*\d{1,2}시|유튜브\s*라이브로|함께\s*하세요|"
-    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)",
+    r"^\s*※|본\s*방송의\s*(?:내용|입장|견해)|본\s*영상은.*(?:협찬|광고)|유료\s*(?:협찬\s*)?광고|협찬\s*광고를?\s*포함|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)",
     re.IGNORECASE,
 )
 
-LEADING_DECOR_RE = re.compile(r"^(?:[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+")
+LEADING_DECOR_RE = re.compile(r"^(?:[\ufffd\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+")
 PART_HEADER_RE = re.compile(
     r"^(?:[\[\(【<〈]?\s*(?:제\s*)?(\d+(?:\s*[-~·]\s*\d+)?\s*부)(?:\s*\([^)]*\))?\s*[\]\)】>〉]?)\s*[:：\-–|]?\s*(.*)$"
 )
@@ -175,7 +175,7 @@ FILLER_CHAPTER_RE = re.compile(
     re.IGNORECASE,
 )
 BARE_CORNER_LINE_RE = re.compile(
-    r"^(?:[\[\(【<]?\s*(?:뉴스\s*연구소|뉴스\s*브리핑|시사\s*브리핑|한판\s*브리핑|한판\s*직감|배추\s*한판|맥\s*짚기|거침없이\s*브리핑|뉴스왔당|겸손\s*pick(?:\s*하이라이트)?|김어준\s*생각|민티\s*Q|민티\s*GO!?|여의도\s*외전|여의도\s*숙려캠프|해장\s*토론|법률\s*위원회|데이터\s*천국|천국의\s*서재|여야\s*어때|사회\s*어때|언론\s*어때|사법\s*어때|스포츠\s*공장|겸손\s*NSC|퍼니포|백세\s*위원회|트렌드를\s*읽어주마|사이다\s*헤드라인|뉴스\s*원샷|직격\s*인터뷰|전격\s*인터뷰|집중\s*인터뷰|정치\s*토론|여야\s*맞수|뉴스\s*하이킥|하이킥\s*초대석|뉴스\s*본부|정치\s*인사이드|정치\s*인싸|팩트\s*천국|악마의\s*대변인들)\s*[\]\)】>]?)$",
+    r"^(?:[\[\(【<]?\s*(?:뉴스\s*연구소|뉴스\s*브리핑|시사\s*브리핑|한판\s*브리핑|한판\s*직감|배추\s*한판|맥\s*짚기|거침없이\s*브리핑|뉴스왔당|겸손\s*pick(?:\s*하이라이트)?|김어준\s*생각|민티\s*Q|민티\s*GO!?|여의도\s*외전|여의도\s*숙려캠프|해장\s*토론|법률\s*위원회|데이터\s*천국|천국의\s*서재|여야\s*어때|사회\s*어때|언론\s*어때|사법\s*어때|스포츠\s*공장|겸손\s*NSC|퍼니포|백세\s*위원회|트렌드를\s*읽어주마|사이다\s*헤드라인|뉴스\s*원샷|직격\s*인터뷰|전격\s*인터뷰|집중\s*인터뷰|정치\s*토론|여야\s*맞수|뉴스\s*하이킥|하이킥\s*초대석|뉴스\s*본부|정치\s*인사이드|정치\s*인싸|팩트\s*천국|악마의\s*대변인들|상암동\s*한약방|정치\s*배치기|TK\s*향우회|머라카노!?)\s*[\]\)】>]?)$",
     re.IGNORECASE,
 )
 STATION_INTRO_LINE_RE = re.compile(
@@ -851,7 +851,7 @@ def parse_description_full(title, desc, host="", channel_name="", api_tags=None)
             if not s or len(s) < 4:
                 continue
 
-        if re.match(r"^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*[월화수목금토일]요일)?", s) and len(s) < 48:
+        if re.match(r"^(?:\d{4}년?\s*)?\d{1,2}월\s*\d{1,2}일(?:\s*(?:\([월화수목금토일]\)|[월화수목금토일]요일))?", s) and len(s) < 52:
             continue
         if re.match(r"^\d{1,2}/\d{1,2}\s*\([월화수목금토일]\)", s) and len(s) < 40:
             continue
@@ -891,7 +891,7 @@ def parse_description_full(title, desc, host="", channel_name="", api_tags=None)
 
     if not topics and title:
         title_clean = re.sub(r"^\s*(?:🔴|🔵|🟢|LIVE|\[[^\]]{1,22}\])\s*", "", title, flags=re.IGNORECASE).strip()
-        parts = [p.strip() for p in re.split(r"\s*[/|ㅣ]\s*", title_clean) if len(p.strip()) >= 5]
+        parts = [p.strip() for p in re.split(r"\s+[/|ㅣ]\s+|\s*[|ㅣ]\s*", title_clean) if len(p.strip()) >= 5]
         topics = parts[:6] if len(parts) >= 2 else [title_clean[:200]]
 
     return panels, topics, hashtags, panel_roles
@@ -1037,14 +1037,33 @@ def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache, max_pag
 
 DEDICATED_CHANNEL_IDS = {"maebulshow", "bbs-morning", "cbs-hanpan"}
 
-# 같은 유튜브 채널에 평일/주말 프로그램이 공존할 때 상호 침범을 원천 차단하는 절대 제외 키워드
+# 같은 유튜브 채널에 평일/주말·아침/저녁 프로그램이 공존할 때 상호 침범을 원천 차단하는 절대 제외 키워드
 HARD_EXCLUDE_BY_CHANNEL = {
-    "cbs-newsshow": ("주말뉴스쇼", "주말 뉴스쇼"),
-    "cbs-weekend-newsshow": ("박성태", "김현정", "댓꿀쇼"),
-    "mbc-highkick": ("김치형", "주말김치형", "주말뉴스하이킥"),
-    "mbc-weekend-highkick": ("이정민", "시선집중", "바사삭", "헬마장", "정치인싸", "물음표"),
+    "cbs-newsshow": ("주말뉴스쇼", "주말 뉴스쇼", "손수호의주말뉴스쇼"),
+    "cbs-weekend-newsshow": ("박성태", "김현정", "댓꿀쇼", "박성태의뉴스쇼"),
+    "mbc-highkick": ("김치형", "주말김치형", "주말뉴스하이킥", "김치형의뉴스하이킥"),
+    "mbc-weekend-highkick": ("이정민", "이정민의뉴스하이킥", "시선집중", "바사삭", "헬마장", "정치인싸", "물음표"),
     "mbc-questionmark": ("시선집중", "하이킥", "바사삭", "헬마장", "정치인싸"),
+    "ytn-jeongmyeon": ("뉴스명당", "장성철", "🔵", "슬기로운", "이슈&피플", "김준우"),
+    "ytn-myungdang": ("정면승부", "이동형", "🟢"),
 }
+
+# 제목에 프로그램명이 생략돼도 설명글 앞부분(400자)에 공식 프로그램명이 명시되는 경우 보조 매칭
+DESC_MATCH_BY_CHANNEL = {
+    "ytn-jeongmyeon": ("이동형의뉴스정면승부", "뉴스정면승부"),
+    "ytn-myungdang": ("장성철의뉴스명당", "뉴스명당"),
+    "cbs-asklive": ("이정주의질문하는기자", "질문하는기자"),
+    "cbs-weekend-newsshow": ("손수호의주말뉴스쇼", "주말뉴스쇼"),
+    "kbs-sisabonbu": ("정관용의시사본부",),
+    "mbc-weekend-highkick": ("김치형의뉴스하이킥",),
+    "mbc-questionmark": ("김경일의물음표",),
+}
+
+# 토/일 전용 주말 방송(평일 (월)~(금) 방송 절대 차단) vs 평일 전용 공유채널 방송(주말 (토)/(일) 차단)
+PURE_WEEKEND_SHOW_IDS = {"cbs-weekend-newsshow", "kbs-sisabonbu", "mbc-weekend-highkick", "mbc-inssa"}
+PURE_WEEKDAY_SHARED_IDS = {"cbs-newsshow", "mbc-highkick", "ytn-myungdang", "ytn-jeongmyeon"}
+WEEKDAY_TITLE_MARK_RE = re.compile(r"(?:\(\s*[월화수목금]\s*\)|[월화수목금]요일)")
+WEEKEND_TITLE_MARK_RE = re.compile(r"(?:\(\s*[토일]\s*\)|[토일]요일)")
 
 # 같은 유튜브 스트림을 앞 프로그램이 끝내고 뒤 프로그램이 이어받는(Relay) 규칙
 # MBC 라디오(UCTTmtS2ljy1vyl_s-d_LEHQ): 평일 17:00~18:00 웰컴투 헬마장 -> 18:05~20:00 이정민의 뉴스하이킥
@@ -1106,11 +1125,13 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
     if snippet.get("liveBroadcastContent") == "upcoming":
         return False
     title = snippet.get("title") or ""
+    desc_head = (snippet.get("description") or "")[:400]
     title_norm = norm_match_text(title)
+    desc_norm = norm_match_text(desc_head)
     live = is_live_video(v, now_dt=now_dt)
 
     if for_clip:
-        if SHORTS_ONLY_RE.search(title):
+        if SHORTS_ONLY_RE.search(title) or re.search(r"실시간\s*스트리밍|24시간", title):
             return False
     else:
         if EXCLUDE_TITLE_RE.search(title):
@@ -1123,6 +1144,14 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
         for extra in ("질문하는기자", "질문하는 기자"):
             if extra not in match_kws:
                 match_kws.append(extra)
+    elif ch_id == "ytn-jeongmyeon":
+        for extra in ("정면승부", "이동형", "🟢"):
+            if extra not in match_kws:
+                match_kws.append(extra)
+    elif ch_id == "ytn-myungdang":
+        for extra in ("뉴스명당", "장성철", "🔵"):
+            if extra not in match_kws:
+                match_kws.append(extra)
     if for_clip and ch_id == "humble-factory":
         for extra in ("겸손", "김어준"):
             if extra not in match_kws:
@@ -1131,6 +1160,19 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
     exclude_kws = list(ch.get("excludeKeywords") or [])
     if for_clip:
         exclude_kws = [ek for ek in exclude_kws if ek not in CLIP_ONLY_EXCLUDE_WORDS]
+
+    # 평일/주말 자매 프로그램 절대 제외 (제목 + 설명글 앞부분 모두 검사)
+    hard_excludes = HARD_EXCLUDE_BY_CHANNEL.get(ch_id) or ()
+    if any(norm_match_text(he) in title_norm for he in hard_excludes):
+        return False
+    if any(len(norm_match_text(he)) >= 5 and norm_match_text(he) in desc_norm for he in hard_excludes):
+        return False
+
+    # 주말 전용 방송이 평일 (월)~(금) 영상을, 평일 공유채널 방송이 주말 (토)/(일) 영상을 가져오는 사고 원천 차단
+    if ch_id in PURE_WEEKEND_SHOW_IDS and WEEKDAY_TITLE_MARK_RE.search(title):
+        return False
+    if ch_id in PURE_WEEKDAY_SHARED_IDS and WEEKEND_TITLE_MARK_RE.search(title):
+        return False
 
     # MBC 라디오 저녁 스트림 이어받기(웰컴투 헬마장 -> 이정민의 뉴스하이킥) 규칙
     if live and yt_cid == MBC_RADIO_CHANNEL_ID:
@@ -1145,24 +1187,25 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
             if "헬마장" in title_norm and "하이킥" not in title_norm:
                 return False
 
-    # 공백·유니코드 특수공백 무시 매칭 ('질문하는 기자' == '질문하는기자')
-    has_match = any(norm_match_text(mk) and norm_match_text(mk) in title_norm for mk in match_kws)
-    # cbs-asklive 보조: 제목에 '이정주' 포함 + (LIVE 또는 25분 이상 장편)이면 질문하는 기자로 인정
-    if not has_match and ch_id == "cbs-asklive" and not for_clip and "이정주" in title_norm:
-        sec_chk = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
-        if live or sec_chk >= 1500:
-            has_match = True
-    hard_excludes = HARD_EXCLUDE_BY_CHANNEL.get(ch_id) or ()
-    if any(norm_match_text(he) in title_norm for he in hard_excludes):
-        return False
-
     if ch_id == "mbc-highkick" and (now_dt or datetime.now(KST)).weekday() >= 5 and live and "이정민" not in title_norm:
         return False
     if ch_id == "mbc-weekend-highkick" and (now_dt or datetime.now(KST)).weekday() < 5 and live and "김치형" not in title_norm:
         return False
 
-    has_exclude = any(norm_match_text(ek) and norm_match_text(ek) in title_norm for ek in exclude_kws)
+    # 공백·유니코드 특수공백 무시 매칭 ('질문하는 기자' == '질문하는기자')
+    has_match = any(norm_match_text(mk) and norm_match_text(mk) in title_norm for mk in match_kws)
+    # 제목에 프로그램명이 생략된 경우(예: YTN 이동형의 뉴스정면승부) 설명글 앞부분으로 보조 매칭
+    if not has_match:
+        desc_kws = DESC_MATCH_BY_CHANNEL.get(ch_id) or ()
+        if any(norm_match_text(dk) in desc_norm for dk in desc_kws):
+            has_match = True
+    # cbs-asklive 보조: 제목에 '이정주' 포함 + (LIVE 또는 25분 이상 장편)이면 질문하는 기자로 인정
+    if not has_match and ch_id == "cbs-asklive" and not for_clip and "이정주" in title_norm:
+        sec_chk = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        if live or sec_chk >= 1500:
+            has_match = True
 
+    has_exclude = any(norm_match_text(ek) and norm_match_text(ek) in title_norm for ek in exclude_kws)
     if has_exclude and not has_match:
         return False
 
@@ -1172,6 +1215,24 @@ def video_matches_channel(v, ch, tier, for_clip=False, now_dt=None):
         skip_kw = False
     if not skip_kw and not has_match:
         return False
+    return True
+
+
+def is_stored_channel_video_valid(ch, current_vmap, now_dt=None):
+    """현재 channels.json에 저장된 영상이 이 채널의 정상 영상인지 검증 (24시간 스트림·평일/주말 뒤바뀜 자동 복구용)"""
+    vid = ch.get("videoId") or ""
+    if not vid:
+        return False
+    title_saved = ch.get("title") or ""
+    if EXCLUDE_TITLE_RE.search(title_saved):
+        return False
+    v = current_vmap.get(vid)
+    if v:
+        if not video_matches_channel(v, ch, tier="uploads", for_clip=False, now_dt=now_dt):
+            return False
+        ch_id = ch.get("id") or ""
+        if ch_id in PURE_WEEKEND_SHOW_IDS and WEEKDAY_TITLE_MARK_RE.search((v.get("snippet") or {}).get("title") or ""):
+            return False
     return True
 
 
@@ -2135,16 +2196,22 @@ def main():
     with open(CHANNELS_PATH, "r", encoding="utf-8") as f:
         channels = json.load(f)
 
-    # 기본 채널 메타 자동 보정 (기존 channels.json의 재생목록·충돌 방지 규칙 보강)
+    # 기본 채널 메타 자동 보정 (기존 channels.json의 재생목록·키워드·충돌 방지 규칙 자동 강화)
     for ch in channels:
         cid_k = ch.get("id") or ""
         if cid_k == "kbs-sisabonbu":
-            if not ch.get("playlistId"):
-                ch["playlistId"] = "PLFnESzVU01TGQsMCK5G2_k15zezMjsuC8"
+            ch["playlistId"] = "PLFnESzVU01TGQsMCK5G2_k15zezMjsuC8"
             ch["syncMode"] = "playlist"
             ch["minDurationSec"] = 900
-            ch["strictKeywordMatch"] = False
+            ch["strictKeywordMatch"] = True
             ch["matchKeywords"] = ["시사본부"]
+        elif cid_k == "cbs-weekend-newsshow":
+            ch["playlistId"] = "PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6"
+            ch["syncMode"] = "playlist"
+            ch["strictKeywordMatch"] = True
+            ch["minDurationSec"] = 1200
+            ch["matchKeywords"] = ["주말뉴스쇼", "주말 뉴스쇼"]
+            ch["excludeKeywords"] = ["박성태", "김현정", "댓꿀쇼", "하이라이트", "클립", "쇼츠"]
         elif cid_k == "cbs-newsshow":
             exs = list(ch.get("excludeKeywords") or [])
             for kw in ("주말뉴스쇼", "주말 뉴스쇼"):
@@ -2157,6 +2224,12 @@ def main():
                 if kw not in exs:
                     exs.append(kw)
             ch["excludeKeywords"] = exs
+        elif cid_k == "ytn-jeongmyeon":
+            ch["matchKeywords"] = ["정면승부", "이동형", "🟢"]
+            ch["excludeKeywords"] = ["뉴스명당", "장성철", "🔵", "슬기로운", "이슈&피플", "김준우"]
+        elif cid_k == "ytn-myungdang":
+            ch["matchKeywords"] = ["뉴스명당", "장성철", "🔵"]
+            ch["excludeKeywords"] = ["정면승부", "이동형", "🟢"]
         elif cid_k == "kbs-jeongyeok":
             ch["minDurationSec"] = 900
 
@@ -2208,8 +2281,8 @@ def main():
                 "channelId": "UC4Aa3OPkMenwTANpf0oWVRQ",
                 "channelUrl": "https://www.youtube.com/playlist?list=PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6",
                 "playlistId": "PLX6LonQ-H-DtS-jWduYRRk1aHqLubqQx6",
-                "syncMode": "auto",
-                "strictKeywordMatch": False,
+                "syncMode": "playlist",
+                "strictKeywordMatch": True,
                 "minDurationSec": 1200,
                 "matchKeywords": ["주말뉴스쇼", "주말 뉴스쇼"],
                 "excludeKeywords": ["박성태", "김현정", "댓꿀쇼", "하이라이트", "클립", "쇼츠"],
@@ -2387,7 +2460,11 @@ def main():
         is_empty_channel = not bool(ch.get("videoId"))
 
         # (2-A) LIVE 최우선 탐색 (streams UULV)
-        if mode in ("auto", "streams") and cid.startswith("UC"):
+        allow_live_scan = (
+            (mode in ("auto", "streams") and cid.startswith("UC"))
+            or (ch.get("id") == "cbs-weekend-newsshow" and now_dt.weekday() == 5 and cid.startswith("UC"))
+        )
+        if allow_live_scan:
             stream_items = fetch_playlist_videos("UULV" + cid[2:], 50, pl_cache, vid_cache, max_pages=pages_per_tier)
             for item_v in stream_items:
                 if is_full_archive_video(item_v, ch, "streams", now_dt=now_dt):
@@ -2476,10 +2553,12 @@ def main():
                     curr_ts = 0
             cand_is_live = is_live_video(matched, now_dt=now_dt)
 
-            # 현재 videoId가 '이번 실행에서 실제로 LIVE로 재확인된' 경우에만 비라이브 VOD 교체를 보류!
+            # 현재 videoId가 오염된 오매칭 영상(24시간 실시간 스트리밍, 주말뉴스쇼에 평일 뉴스쇼 등)인지 검증!
             cur_vid = ch.get("videoId")
+            cur_is_valid = is_stored_channel_video_valid(ch, current_vmap, now_dt=now_dt)
             cur_confirmed_live = bool(
-                cur_vid
+                cur_is_valid
+                and cur_vid
                 and cur_vid in current_vmap
                 and is_live_video(current_vmap[cur_vid], now_dt=now_dt)
                 and not (ch.get("id") == "mbc-helma" and is_mbc_highkick_live_window(now_dt))
@@ -2489,9 +2568,10 @@ def main():
                 pass
             elif matched["id"] == cur_vid:
                 apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=False, comments_cache=comments_cache, now_dt=now_dt)
-            elif cand_is_live or is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
-                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not is_empty_channel, comments_cache=comments_cache, now_dt=now_dt)
-                if is_empty_channel:
+            elif (not cur_is_valid) or cand_is_live or is_empty_channel or cand_date > curr_date or (cand_date == curr_date and (curr_ts == 0 or cand_ts >= curr_ts)):
+                treat_as_reset = is_empty_channel or (not cur_is_valid)
+                apply_video_details_to_channel(ch, matched, source, today_kst, now_iso, is_new_episode=not treat_as_reset, comments_cache=comments_cache, now_dt=now_dt)
+                if treat_as_reset:
                     ch["videoId"] = matched["id"]
                     ch["broadcastDate"] = cand_date
                     ch["updatedAt"] = now_iso

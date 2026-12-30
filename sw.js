@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sisa-today-pwa-v4';
+const CACHE_NAME = 'sisa-today-pwa-v5';
 const APP_SHELL = [
   './',
   './index.html',
