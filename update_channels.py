@@ -10,7 +10,8 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
-PARSER_VERSION = 4
+PARSER_VERSION = 5
+BRIEFING_VERSION = 2
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7)", re.IGNORECASE)
 SHORTS_ONLY_RE = re.compile(r"(#shorts|쇼츠|숏츠)", re.IGNORECASE)
@@ -108,6 +109,66 @@ NON_NAME_SUFFIXES = (
 )
 
 KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카", "재재", "침착맨", "궤도"}
+DISAMBIGUATED_ALIASES = {"유승민(작가)"}
+POLITICIAN_YOO_ROLE_RE = re.compile(r"(?:전\s*의원|국회의원|전\s*대표|국민의힘|새누리|바른정당|바른미래|정치인|대선\s*후보)")
+
+
+def is_mbc_focus_context(channel_name="", ch_id=""):
+    return (ch_id == "mbc-focus") or ("시선집중" in str(channel_name or ""))
+
+
+def canonicalize_person_for_channel(name, role_txt="", channel_name="", ch_id=""):
+    nm = str(name or "").strip()
+    rl = str(role_txt or "").strip()
+    if nm in ("유승민", "유승민(작가)"):
+        if nm == "유승민(작가)" or "작가" in rl:
+            return "유승민(작가)", (rl if ("작가" in rl and len(rl) >= 4) else "MBC 시선집중 고정 작가")
+        if is_mbc_focus_context(channel_name, ch_id) and not POLITICIAN_YOO_ROLE_RE.search(rl):
+            return "유승민(작가)", "MBC 시선집중 고정 작가"
+    return nm, rl
+
+
+def is_yoo_writer_panel(name, ch_id="", channel_name=""):
+    raw = str(name or "").strip()
+    if raw == "유승민(작가)" or ("유승민" in raw and "작가" in raw):
+        return True
+    if raw == "유승민" and is_mbc_focus_context(channel_name, ch_id):
+        return True
+    return False
+
+
+def is_yoo_writer_content(text, ch_id="", channel_name=""):
+    s = str(text or "")
+    if not s:
+        return False
+    if "유승민(작가)" in s or re.search(r"유승민\s*작가", s):
+        return True
+    if is_mbc_focus_context(channel_name, ch_id) and "유승민" in s:
+        if re.search(r"유승민\s*(?:전\s*)?(?:의원|대표|후보)", s) and "작가" not in s:
+            return False
+        return True
+    return False
+
+
+def strip_yoo_writer_from_title(title, ch_id="", channel_name=""):
+    t = str(title or "").strip()
+    if not t or not is_yoo_writer_content(t, ch_id=ch_id, channel_name=channel_name):
+        return t
+    segs = re.split(r"\s*([/|ㅣ])\s*", t)
+    if len(segs) >= 3:
+        kept = []
+        i = 0
+        while i < len(segs):
+            part = segs[i]
+            if not is_yoo_writer_content(part, ch_id=ch_id, channel_name=channel_name):
+                if kept and i > 0:
+                    kept.append(f" {segs[i-1]} ")
+                kept.append(part)
+            i += 2
+        cleaned = "".join(kept).strip(" /|ㅣ")
+        if cleaned:
+            return cleaned
+    return re.sub(r"\([^)]*유승민[^)]*\)", "", t).strip()
 
 ROLE_PREFIX_MODS = r"(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|상근|비상근|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|역사|서양사|동양사|MZ)\s*){0,3}"
 
@@ -357,10 +418,12 @@ def merge_role(role_map, name, role_text):
 
 
 def normalize_person_name(token):
-    t = str(token or "").strip()
-    if not t:
+    raw = str(token or "").strip()
+    if not raw:
         return ""
-    t = re.sub(r"\([^)]*\)", "", t).strip()
+    if raw in DISAMBIGUATED_ALIASES or re.fullmatch(r"유승민\s*\(\s*[^)]*작가[^)]*\)", raw):
+        return "유승민(작가)"
+    t = re.sub(r"\([^)]*\)", "", raw).strip()
     t = re.sub(r"^[:：\-–|·•\s]+|[:：\-–|·•\s]+$", "", t).strip()
     if not t:
         return ""
@@ -378,7 +441,7 @@ def is_valid_person_name(token, host_names=None, allow_two_char=True):
         return False
     if host_names and t in host_names:
         return False
-    if t in KNOWN_NICKNAMES:
+    if t in KNOWN_NICKNAMES or t in DISAMBIGUATED_ALIASES:
         return True
     if not re.fullmatch(r"[가-힣]{2,4}", t):
         return False
@@ -674,12 +737,13 @@ def extract_panels_and_roles(title, desc, host="", channel_name=""):
 
     def add_name(n, role_txt=""):
         cn = normalize_person_name(n)
+        cn, role_adj = canonicalize_person_for_channel(cn, role_txt, channel_name=channel_name)
         if cn and is_valid_person_name(cn, host_names, allow_two_char=True):
             if cn not in seen:
                 seen.add(cn)
                 panels.append(cn)
-            if role_txt:
-                merge_role(panel_roles, cn, role_txt)
+            if role_adj:
+                merge_role(panel_roles, cn, role_adj)
 
     for raw_line in (desc or "").splitlines():
         if not raw_line.strip() or raw_line.strip().startswith("#") or NOISE_LINE_RE.search(raw_line) or WEEKDAY_SCHEDULE_LINE_RE.match(raw_line):
@@ -1667,45 +1731,170 @@ def clean_desc_for_briefing(raw_desc, channel_name=""):
     return "\n".join(out)[:750]
 
 
-def generate_server_ai_briefing(channels, now_dt):
+def format_views_kor(vc):
+    n = int(vc or 0)
+    if n <= 0:
+        return ""
+    if n >= 10000:
+        man = n / 10000.0
+        s = f"{int(round(man))}만" if man >= 100 else f"{man:.1f}".rstrip("0").rstrip(".") + "만"
+        return f"조회 {s}회"
+    return f"조회 {n:,}회"
+
+
+def build_briefing_digest(channels, archive_map=None):
+    """컷 클립 제목(패널 야마·조회수)을 1순위 근거로 하고, 클립이 부족한 채널만 풀영상 제목·설명글로 보완하는 하이브리드 브리핑 데이터 생성"""
+    digest = []
+    global_clips = []
+    total_clip_count = 0
+
+    for c in (channels or [])[:22]:
+        ch_id = c.get("id") or ""
+        ch_name = c.get("name") or ""
+        b_date = c.get("broadcastDate") or ""
+
+        roles_map = c.get("panelRoles") or {}
+        clean_panels = []
+        for p in (c.get("panels") or []):
+            if is_yoo_writer_panel(p, ch_id=ch_id, channel_name=ch_name):
+                continue
+            rl = roles_map.get(p) or ""
+            clean_panels.append(f"{p}({rl})" if rl else p)
+        clean_panels = clean_panels[:12]
+
+        clip_by_vid = {}
+        for cl in (c.get("dailyClips") or []):
+            vid = cl.get("videoId") or ""
+            ctitle = (cl.get("title") or "").strip()
+            if not ctitle or is_yoo_writer_content(ctitle, ch_id=ch_id, channel_name=ch_name):
+                continue
+            c_panels = [p for p in (cl.get("panels") or []) if not is_yoo_writer_panel(p, ch_id=ch_id, channel_name=ch_name)]
+            clip_by_vid[vid or ctitle] = {
+                "title": ctitle[:150],
+                "views": int(cl.get("viewCount") or 0),
+                "viewsLabel": format_views_kor(cl.get("viewCount") or 0),
+                "panels": c_panels[:5],
+            }
+        if isinstance(archive_map, dict) and b_date:
+            for rec in archive_map.values():
+                if rec.get("videoType") != "clip" or rec.get("channelKey") != ch_id:
+                    continue
+                if rec.get("broadcastDate") != b_date:
+                    continue
+                vid = rec.get("videoId") or ""
+                ctitle = (rec.get("title") or "").strip()
+                if not ctitle or is_yoo_writer_content(ctitle, ch_id=ch_id, channel_name=ch_name):
+                    continue
+                if (vid or ctitle) not in clip_by_vid:
+                    c_panels = [p for p in (rec.get("panels") or []) if not is_yoo_writer_panel(p, ch_id=ch_id, channel_name=ch_name)]
+                    clip_by_vid[vid or ctitle] = {
+                        "title": ctitle[:150],
+                        "views": int(rec.get("viewCount") or 0),
+                        "viewsLabel": format_views_kor(rec.get("viewCount") or 0),
+                        "panels": c_panels[:5],
+                    }
+
+        clips_sorted = sorted(clip_by_vid.values(), key=lambda x: x["views"], reverse=True)[:10]
+        total_clip_count += len(clips_sorted)
+        for cl in clips_sorted[:4]:
+            global_clips.append({
+                "program": ch_name,
+                "title": cl["title"],
+                "views": cl["views"],
+                "viewsLabel": cl["viewsLabel"],
+                "panels": cl["panels"],
+            })
+
+        viewer_highlights = []
+        if not c.get("isLiveNow"):
+            for cm in (c.get("topComments") or [])[:2]:
+                txt = (cm.get("text") or "").strip()
+                if txt and not is_yoo_writer_content(txt, ch_id=ch_id, channel_name=ch_name):
+                    viewer_highlights.append(txt)
+
+        clean_full_title = strip_yoo_writer_from_title(c.get("title") or "", ch_id=ch_id, channel_name=ch_name)
+        topics_clean = [
+            t for t in (c.get("topics") or [])
+            if t and not NOISE_LINE_RE.search(t) and not BARE_CORNER_LINE_RE.fullmatch(t)
+            and not is_yoo_writer_content(t, ch_id=ch_id, channel_name=ch_name)
+        ]
+        fallback_limit = 3 if len(clips_sorted) >= 3 else 8
+        fallback_lines = topics_clean[:fallback_limit]
+        desc_fallback = ""
+        if len(clips_sorted) < 2:
+            raw_clean_lines = [
+                ln for ln in clean_desc_for_briefing(c.get("rawDescription") or "", ch_name).splitlines()
+                if not is_yoo_writer_content(ln, ch_id=ch_id, channel_name=ch_name)
+            ]
+            desc_fallback = "\n".join(raw_clean_lines)[:480]
+
+        entry = {
+            "program": ch_name,
+            "date": b_date,
+            "status": "LIVE 방송중" if c.get("isLiveNow") else "방송 완료",
+            "panels": clean_panels,
+            "clips": [
+                {"title": x["title"], "views": x["viewsLabel"], **({"panels": x["panels"]} if x["panels"] else {})}
+                for x in clips_sorted
+            ],
+            "fullTitle": clean_full_title,
+        }
+        if viewer_highlights:
+            entry["viewerReactions"] = viewer_highlights
+        if fallback_lines:
+            entry["plannedAgendaFallback"] = fallback_lines
+        if desc_fallback:
+            entry["descriptionFallback"] = desc_fallback
+        digest.append(entry)
+
+    global_clips.sort(key=lambda x: x["views"], reverse=True)
+    top_viral_clips = [
+        {"program": x["program"], "title": x["title"], "views": x["viewsLabel"], **({"panels": x["panels"]} if x["panels"] else {})}
+        for x in global_clips[:15]
+    ]
+    return {
+        "topViralClips": top_viral_clips,
+        "programs": digest,
+        "totalClips": total_clip_count,
+    }
+
+
+def generate_server_ai_briefing(channels, now_dt, archive_map=None):
     if not GEMINI_API_KEY:
         return None
     weekday_kr = ["월", "화", "수", "목", "금", "토", "일"][now_dt.weekday()]
     now_stamp = f"{now_dt.strftime('%Y.%m.%d')}({weekday_kr}) {now_dt.strftime('%H:%M')} KST 기준"
 
-    digest = []
-    for c in channels[:20]:
-        desc_clean = clean_desc_for_briefing(c.get("rawDescription") or "", c.get("name") or "")
-        topics_clean = [t for t in (c.get("topics") or []) if t and not NOISE_LINE_RE.search(t) and not BARE_CORNER_LINE_RE.fullmatch(t)][:8]
-        digest.append({
-            "program": c.get("name") or "",
-            "date": c.get("broadcastDate") or "",
-            "status": "LIVE 방송중" if c.get("isLiveNow") else "방송 완료",
-            "title": c.get("title") or "",
-            "panels": (c.get("panels") or [])[:10],
-            "summaryLines": topics_clean,
-            "description": desc_clean,
-        })
+    bundle = build_briefing_digest(channels, archive_map=archive_map)
+    prog_count = len(bundle["programs"])
+    clip_count = bundle["totalClips"]
+    clip_stat_str = f" · 컷 클립 {clip_count}개 분석" if clip_count > 0 else " 분석"
 
     sys_prompt = (
-        f"당신은 한국 주요 시사 라디오·유튜브 방송을 매일 아침 정리하는 베테랑 뉴스룸 데스크 편집장입니다. "
-        f"제공된 방송 데이터를 종합해 읽기 편하고 핵심이 살아 있는 한국어 마크다운 브리핑을 작성하세요.\n\n"
+        f"당신은 한국 주요 시사 라디오·유튜브 방송을 매일 정리하는 베테랑 뉴스룸 데스크 편집장입니다. "
+        f"방송 전 작성되는 설명글보다 **방송 후 제작진이 패널의 핵심 발언(야마)을 뽑아 올린 컷 클립 제목(`clips`, `topViralClips`)과 조회수**를 최우선 근거로 삼아 한국어 마크다운 브리핑을 작성하세요.\n\n"
         f"[작성 원칙]\n"
-        f"1. 맨 첫 줄에만 기준 시각을 적으세요:\n> 🕒 {now_stamp} · {len(digest)}개 프로그램 분석\n"
-        f"2. 출처 표기([출처: ...], URL, 저작권 안내문)와 단순 코너명·부수(◎ 1부, 뉴스왔당 등)는 절대 넣지 마세요.\n"
-        f"3. 채널을 '진보/보수/중립/여권/야권' 같은 정치 성향 그룹으로 묶지 말고, 의제 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.\n"
-        f"4. 반드시 아래 3개 섹션으로 작성하세요:\n"
+        f"1. 맨 첫 줄에만 기준 시각을 적으세요:\n> 🕒 {now_stamp} · {prog_count}개 프로그램{clip_stat_str}\n"
+        f"2. **근거 우선순위:** 각 프로그램의 `clips`(컷 클립 제목·조회수) → `viewerReactions`(시청자 반응) → `fullTitle` → `plannedAgendaFallback`/`descriptionFallback`(클립이 아직 없는 프로그램만 보완용) 순으로 활용하세요. `clips`가 풍부한 프로그램은 반드시 실제 클립 야마(발언·쟁점)와 조회수 화제성을 중심으로 서술하세요.\n"
+        f"3. **동명이인·제외 인물 엄수:** MBC 〈김종배의 시선집중〉에 출연하는 '유승민'은 정치인(전 의원)이 아니라 프로그램 고정 출연 작가(유승민 작가)입니다. 절대 정치인 유승민과 혼동하지 말고, **유승민 작가의 발언·코너 내용은 브리핑 어디에도 포함하지 마세요.**\n"
+        f"4. 출처 표기([출처: ...], URL, 저작권 안내문)와 단순 코너명·부수(◎ 1부, 뉴스왔당 등)는 절대 넣지 마세요.\n"
+        f"5. 채널을 '진보/보수/중립/여권/야권' 같은 정치 성향 그룹으로 묶지 말고, 의제 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.\n"
+        f"6. 반드시 아래 3개 섹션으로 작성하세요:\n"
         f"## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름\n"
-        f"- 가장 비중 있게 다뤄진 핵심 이슈 3가지를 뽑아, 각 이슈가 왜 쟁점인지와 방송가 전반의 논조·시각 차이를 2~3문장으로 명쾌하게 정리하세요.\n"
-        f"## 2. 프로그램별 주요 내용 · 출연진 정리\n"
-        f"- 주요 프로그램별로 **누가 나와서 어떤 핵심 이야기를 했는지** 실질적인 논의 내용 중심으로 1~2문장씩 정리하세요.\n"
-        f"## 3. 주목할 패널 · 핵심 발언 포인트\n"
-        f"- 특정 패널이 어느 프로그램에서 어떤 주목할 주장·발언을 했는지 4~6개 구체적으로 뽑아 정리하세요. (형식: - **패널명 (프로그램명):** 핵심 발언·논지 요약)"
+        f"- 컷 클립이 집중되고 조회수 반응이 높은 핵심 이슈 3가지를 뽑아, 왜 쟁점인지와 방송가 전반의 시각 차이를 2~3문장으로 명쾌하게 정리하세요.\n"
+        f"## 2. 주목할 패널 · 핵심 발언 포인트 (클립 야마)\n"
+        f"- `topViralClips`와 각 프로그램 `clips`에서 제작진이 야마로 뽑은 실제 패널 발언·주장을 5~7개 구체적으로 정리하세요. 조회수가 높거나 논쟁적인 발언을 우선하세요. (형식: - **패널명 (프로그램명):** 실제 발언·논지 요약)\n"
+        f"## 3. 프로그램별 주요 내용 · 출연진 정리\n"
+        f"- 주요 프로그램별로 **누가 나와서 어떤 핵심 이야기를 했는지** 컷 클립 야마 위주(클립이 없으면 풀영상·예고 보완)로 1~2문장씩 정리하세요."
     )
 
+    payload_body = {
+        "topViralClips": bundle["topViralClips"],
+        "programs": bundle["programs"],
+    }
     payload = json.dumps({
         "systemInstruction": {"parts": [{"text": sys_prompt}]},
-        "contents": [{"parts": [{"text": json.dumps(digest, ensure_ascii=False)}]}],
+        "contents": [{"parts": [{"text": json.dumps(payload_body, ensure_ascii=False)}]}],
     }).encode("utf-8")
 
     for model in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-3-flash-preview"):
@@ -1717,10 +1906,12 @@ def generate_server_ai_briefing(channels, now_dt):
                 txt = ((((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0]).get("text") or ""
                 if txt.strip():
                     return {
+                        "briefingVersion": BRIEFING_VERSION,
                         "text": txt.strip(),
                         "generatedAt": now_dt.isoformat(),
                         "model": model,
-                        "channelCount": len(digest),
+                        "channelCount": prog_count,
+                        "clipCount": clip_count,
                     }
         except Exception:
             continue
@@ -2075,8 +2266,11 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             ep_roles = ep.get("panelRoles") or {}
             for raw_nm in dict.fromkeys(ep.get("panels") or []):
                 nm = normalize_person_name(raw_nm)
+                nm, forced_role = canonicalize_person_for_channel(nm, ep_roles.get(nm) or ep_roles.get(raw_nm) or "", channel_name=cname, ch_id=ck)
                 if not nm or not is_valid_person_name(nm):
                     continue
+                if forced_role and nm == "유승민(작가)":
+                    merge_role(role_directory, nm, forced_role)
                 b = buckets.get(nm)
                 if not b:
                     b = {
@@ -2232,6 +2426,17 @@ def main():
             ch["excludeKeywords"] = ["정면승부", "이동형", "🟢"]
         elif cid_k == "kbs-jeongyeok":
             ch["minDurationSec"] = 900
+        elif cid_k == "mbc-focus":
+            if ch.get("panels"):
+                ch["panels"] = [
+                    "유승민(작가)" if str(p).strip() in ("유승민", "유승민(작가)") else p
+                    for p in ch["panels"]
+                ]
+                pr = dict(ch.get("panelRoles") or {})
+                if "유승민(작가)" in ch["panels"]:
+                    pr["유승민(작가)"] = "MBC 시선집중 고정 작가"
+                    pr.pop("유승민", None)
+                ch["panelRoles"] = pr
 
     archive_map = {}
     prev_rising = []
@@ -2358,7 +2563,7 @@ def main():
     if not need_clip_scan and last_clip_scan_at:
         try:
             last_cs_dt = datetime.fromisoformat(last_clip_scan_at.replace("Z", "+00:00"))
-            if (now_dt - last_cs_dt).total_seconds() >= 45 * 60:
+            if (now_dt - last_cs_dt).total_seconds() >= 20 * 60:
                 need_clip_scan = True
         except Exception:
             need_clip_scan = True
@@ -2614,6 +2819,7 @@ def main():
                     "duration": rec.get("duration"),
                     "viewCount": int(rec.get("viewCount") or 0),
                     "broadcastDate": rec.get("broadcastDate"),
+                    "panels": (rec.get("panels") or [])[:6],
                 })
         day_clips.sort(key=lambda x: x["viewCount"], reverse=True)
         ch["dailyClips"] = day_clips[:15]
@@ -2682,10 +2888,14 @@ def main():
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(safe_channels, f, ensure_ascii=False, indent=2)
 
-    # 6단계: (선택) GitHub Secret에 GEMINI_API_KEY가 있으면 45분마다 서버측 AI 브리핑 자동 갱신
+    # 6단계: (선택) GitHub Secret에 GEMINI_API_KEY가 있으면 45분마다 (또는 브리핑 엔진 업그레이드 시 즉시) 클립 야마 중심 AI 브리핑 자동 갱신
     ai_briefing_obj = prev_ai_briefing
     if GEMINI_API_KEY:
-        need_brief = not isinstance(prev_ai_briefing, dict) or not prev_ai_briefing.get("text")
+        need_brief = (
+            not isinstance(prev_ai_briefing, dict)
+            or not prev_ai_briefing.get("text")
+            or int(prev_ai_briefing.get("briefingVersion") or 0) < BRIEFING_VERSION
+        )
         if not need_brief and prev_ai_briefing.get("generatedAt"):
             try:
                 last_b_dt = datetime.fromisoformat(prev_ai_briefing["generatedAt"].replace("Z", "+00:00"))
@@ -2694,7 +2904,7 @@ def main():
             except Exception:
                 need_brief = True
         if need_brief:
-            gen_b = generate_server_ai_briefing(channels, now_dt)
+            gen_b = generate_server_ai_briefing(channels, now_dt, archive_map=archive_map)
             if gen_b:
                 ai_briefing_obj = gen_b
 

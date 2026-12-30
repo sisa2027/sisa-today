@@ -755,14 +755,14 @@
       <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
         <div>
           <h2 class="text-sm font-bold">오늘의 시동 · 시사동향 AI 브리핑</h2>
-          <p class="text-[11px] text-slate-300">오늘의 핵심 의제·논조, 프로그램별 출연진 이야기, 주목할 패널 발언을 요약합니다.</p>
+          <p class="text-[11px] text-slate-300">방송 컷 클립 제목(야마)·조회수·시청자 반응을 최우선으로 분석해 핵심 의제와 패널 발언을 요약합니다.</p>
         </div>
         <button onclick="closeAiBriefingModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
       <div class="p-5">
         <div class="mb-3.5 px-3 py-2 rounded-lg bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 leading-snug">
           <span class="shrink-0">ℹ️</span>
-          <span>AI가 방송 설명글을 바탕으로 자동 요약한 내용으로, 실제 방송 내용과 다르거나 정확하지 않을 수 있습니다.</span>
+          <span>AI가 방송에서 따로 올린 컷 클립 제목(야마)과 방송 정보를 바탕으로 자동 요약한 내용으로, 실제 방송 내용과 다르거나 정확하지 않을 수 있습니다.</span>
         </div>
         <div id="aiLoading" class="py-10 text-center space-y-2">
           <div class="inline-block w-6 h-6 border-2 border-slate-800 dark:border-slate-200 border-t-transparent rounded-full animate-spin"></div>
@@ -2462,6 +2462,63 @@
     const KOREAN_SURNAME_SET = new Set('김이박최정강조윤장임한오서신권황안송전홍류유고문양손배백허남심노하곽성차주우구민진나지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육인맹제모탁국어은편용예경봉사부가복태목형계피두감음빈동온호범좌팽승간상시갈단견당화창'.split(''));
     const COMPOUND_SURNAMES_JS = ['남궁', '제갈', '선우', '사공', '황보', '독고', '서문', '동방', '어금'];
     const KNOWN_PANEL_NICKNAMES_JS = new Set(['거의없다', '라이너', '헬마우스', 'MC장원', '기추자', '슈카', '재재', '침착맨', '궤도']);
+    const DISAMBIGUATED_ALIASES_JS = new Set(['유승민(작가)']);
+    const POLITICIAN_YOO_ROLE_JS_RE = /(?:전\s*의원|국회의원|전\s*대표|국민의힘|새누리|바른정당|바른미래|정치인|대선\s*후보)/;
+
+    function isMbcFocusContextJs(channelName = '', chId = '') {
+      return chId === 'mbc-focus' || String(channelName || '').includes('시선집중');
+    }
+
+    function canonicalizePersonForChannelJs(name, roleTxt = '', channelName = '', chId = '') {
+      const nm = String(name || '').trim();
+      const rl = String(roleTxt || '').trim();
+      if (nm === '유승민' || nm === '유승민(작가)') {
+        if (nm === '유승민(작가)' || rl.includes('작가')) {
+          return { name: '유승민(작가)', role: (rl.includes('작가') && rl.length >= 4) ? rl : 'MBC 시선집중 고정 작가' };
+        }
+        if (isMbcFocusContextJs(channelName, chId) && !POLITICIAN_YOO_ROLE_JS_RE.test(rl)) {
+          return { name: '유승민(작가)', role: 'MBC 시선집중 고정 작가' };
+        }
+      }
+      return { name: nm, role: rl };
+    }
+
+    function isYooWriterPanelJs(name, chId = '', channelName = '') {
+      const raw = String(name || '').trim();
+      if (raw === '유승민(작가)' || (raw.includes('유승민') && raw.includes('작가'))) return true;
+      if (raw === '유승민' && isMbcFocusContextJs(channelName, chId)) return true;
+      return false;
+    }
+
+    function isYooWriterContentJs(text, chId = '', channelName = '') {
+      const s = String(text || '');
+      if (!s) return false;
+      if (s.includes('유승민(작가)') || /유승민\s*작가/.test(s)) return true;
+      if (isMbcFocusContextJs(channelName, chId) && s.includes('유승민')) {
+        if (/유승민\s*(?:전\s*)?(?:의원|대표|후보)/.test(s) && !s.includes('작가')) return false;
+        return true;
+      }
+      return false;
+    }
+
+    function stripYooWriterFromTitleJs(title, chId = '', channelName = '') {
+      const t = String(title || '').trim();
+      if (!t || !isYooWriterContentJs(t, chId, channelName)) return t;
+      const segs = t.split(/\s*([/|ㅣ])\s*/);
+      if (segs.length >= 3) {
+        const kept = [];
+        for (let i = 0; i < segs.length; i += 2) {
+          const part = segs[i];
+          if (!isYooWriterContentJs(part, chId, channelName)) {
+            if (kept.length && i > 0) kept.push(` ${segs[i - 1]} `);
+            kept.push(part);
+          }
+        }
+        const cleaned = kept.join('').replace(/^[\s/|ㅣ]+|[\s/|ㅣ]+$/g, '');
+        if (cleaned) return cleaned;
+      }
+      return t.replace(/\([^)]*유승민[^)]*\)/g, '').trim();
+    }
     const BAD_PANEL_WORDS_JS = new Set([
       '명예','명예교수','석좌','석좌교수','겸임','겸임교수','객원','객원교수','초빙','초빙교수','특임','특임교수',
       '전임','전임교수','부교수','조교수','주임','주임교수','주임연구원','수석','선임','책임','상임','공동','총괄',
@@ -2538,7 +2595,12 @@
     }
 
     function normalizePanelNameJs(raw) {
-      let t = stripRole(raw).replace(/^[:：\-–|·•\s]+|[:：\-–|·•\s]+$/g, '').trim();
+      const rawTrim = String(raw || '').trim();
+      if (!rawTrim) return '';
+      if (DISAMBIGUATED_ALIASES_JS.has(rawTrim) || /^유승민\s*\(\s*[^)]*작가[^)]*\)$/.test(rawTrim)) {
+        return '유승민(작가)';
+      }
+      let t = stripRole(rawTrim).replace(/^[:：\-–|·•\s]+|[:：\-–|·•\s]+$/g, '').trim();
       if (!t) return '';
       if (KNOWN_PANEL_NICKNAMES_JS.has(t)) return t;
       if (t.length === 4 && /^[가-힣]{4}$/.test(t) && /[의씨님]$/.test(t)) {
@@ -2553,7 +2615,7 @@
       const t = normalizePanelNameJs(raw);
       if (!t) return false;
       if (hostNames && hostNames.has(t)) return false;
-      if (KNOWN_PANEL_NICKNAMES_JS.has(t)) return true;
+      if (KNOWN_PANEL_NICKNAMES_JS.has(t) || DISAMBIGUATED_ALIASES_JS.has(t)) return true;
       if (!/^[가-힣]{2,4}$/.test(t)) return false;
       if (t.length === 4 && !COMPOUND_SURNAMES_JS.some(cs => t.startsWith(cs))) return false;
       if (BAD_PANEL_WORDS_JS.has(t)) return false;
@@ -2827,10 +2889,12 @@
       const roles = {};
       const seen = new Set();
       const addName = (n, roleTxt = '') => {
-        const cn = normalizePanelNameJs(n);
+        const normN = normalizePanelNameJs(n);
+        const canon = canonicalizePersonForChannelJs(normN, roleTxt, channelName);
+        const cn = canon.name;
         if (cn && isValidPanelNameJs(cn, hostNames)) {
           if (!seen.has(cn)) { seen.add(cn); panels.push(cn); }
-          if (roleTxt) mergeRoleJs(roles, cn, roleTxt);
+          if (canon.role) mergeRoleJs(roles, cn, canon.role);
         }
       };
 
@@ -2897,6 +2961,7 @@
 
     function buildGlobalRoleDirectoryJs() {
       const dir = {};
+      dir['유승민(작가)'] = 'MBC 시선집중 고정 작가';
       const serverDir = analyticsData?.panelists?.roleDirectory;
       if (serverDir && typeof serverDir === 'object') {
         Object.entries(serverDir).forEach(([k, v]) => mergeRoleJs(dir, k, v));
@@ -2924,8 +2989,11 @@
       const rawDesc = String(ch.rawDescription || '').trim();
       const out = [];
       const seen = new Set();
+      const chRoleMap = (ch.panelRoles && typeof ch.panelRoles === 'object') ? ch.panelRoles : {};
       const pushClean = (raw) => {
-        const name = normalizePanelNameJs(raw);
+        const normN = normalizePanelNameJs(raw);
+        const canon = canonicalizePersonForChannelJs(normN, chRoleMap[normN] || chRoleMap[raw] || '', ch.name || '', ch.id || '');
+        const name = canon.name;
         if (!name || seen.has(name)) return;
         if (!isValidPanelNameJs(name, hostSet)) return;
         seen.add(name);
@@ -6302,81 +6370,195 @@
       return `${g('year')}.${g('month')}.${g('day')}(${g('weekday')}) ${g('hour')}:${g('minute')} KST 기준`;
     }
 
+    function getBriefingClipsForChannel(c) {
+      const chId = c?.id || '';
+      const chName = c?.name || '';
+      const bDate = c?.broadcastDate || '';
+      const seen = new Map();
+      const pushClip = (cl) => {
+        if (!cl) return;
+        const t = String(cl.title || '').trim();
+        if (!t || isYooWriterContentJs(t, chId, chName)) return;
+        const key = cl.videoId || t;
+        if (seen.has(key)) return;
+        const cPanels = (cl.panels || []).filter(p => !isYooWriterPanelJs(p, chId, chName));
+        seen.set(key, {
+          videoId: cl.videoId || '',
+          title: t.slice(0, 150),
+          views: Number(cl.viewCount || 0),
+          viewsLabel: formatViewCount(cl.viewCount || 0),
+          panels: cPanels.slice(0, 5)
+        });
+      };
+      (c?.dailyClips || []).forEach(pushClip);
+      if (analyticsData?.archive && bDate) {
+        Object.values(analyticsData.archive).forEach(rec => {
+          if (rec && rec.videoType === 'clip' && rec.channelKey === chId && rec.broadcastDate === bDate) {
+            pushClip(rec);
+          }
+        });
+      }
+      return [...seen.values()].sort((a, b) => b.views - a.views).slice(0, 10);
+    }
+
+    function buildBriefingDigestJs(visible) {
+      const roleDir = buildGlobalRoleDirectoryJs();
+      const programs = [];
+      const globalClips = [];
+      let totalClips = 0;
+
+      visible.slice(0, 22).forEach(c => {
+        const chId = c.id || '';
+        const chName = c.name || '';
+        const chRoles = (c.panelRoles && typeof c.panelRoles === 'object') ? c.panelRoles : {};
+        const cleanPanels = getCleanPanels(c)
+          .filter(p => !isYooWriterPanelJs(p, chId, chName))
+          .slice(0, 12)
+          .map(p => {
+            const rl = chRoles[p] || roleDir[p] || '';
+            return rl ? `${p}(${rl})` : p;
+          });
+
+        const clips = getBriefingClipsForChannel(c);
+        totalClips += clips.length;
+        clips.slice(0, 4).forEach(cl => {
+          globalClips.push({ program: chName, title: cl.title, views: cl.views, viewsLabel: cl.viewsLabel, panels: cl.panels });
+        });
+
+        const viewerReactions = (!isChannelLive(c) && (c.topComments || []).length)
+          ? c.topComments.slice(0, 2).map(x => String(x.text || '').trim()).filter(t => t && !isYooWriterContentJs(t, chId, chName))
+          : [];
+
+        const cleanLines = extractCleanBriefingLines(c).filter(l => !isYooWriterContentJs(l, chId, chName));
+        const fallbackLimit = clips.length >= 3 ? 3 : 8;
+        const entry = {
+          program: chName,
+          date: formatShortDate(c.broadcastDate) || c.broadcastDate,
+          status: isChannelLive(c) ? 'LIVE 방송중' : '방송 완료',
+          panels: cleanPanels,
+          clips: clips.map(cl => ({
+            title: cl.title,
+            views: cl.viewsLabel || '',
+            ...(cl.panels.length ? { panels: cl.panels } : {})
+          })),
+          fullTitle: stripYooWriterFromTitleJs(c.title || '', chId, chName)
+        };
+        if (viewerReactions.length) entry.viewerReactions = viewerReactions;
+        if (cleanLines.length) entry.plannedAgendaFallback = cleanLines.slice(0, fallbackLimit);
+        programs.push(entry);
+      });
+
+      globalClips.sort((a, b) => b.views - a.views);
+      const topViralClips = globalClips.slice(0, 15).map(cl => ({
+        program: cl.program,
+        title: cl.title,
+        views: cl.viewsLabel || '',
+        ...(cl.panels.length ? { panels: cl.panels } : {})
+      }));
+      return { topViralClips, programs, totalClips };
+    }
+
     function buildSmartLocalBriefing(visible, nowStamp) {
       const issues = computeDynamicIssues();
+      const allClipCount = visible.reduce((acc, c) => acc + getBriefingClipsForChannel(c).length, 0);
 
-      // 1) 오늘의 핵심 의제 Top 3 (각 이슈와 실제로 연결된 실질 문장 추출)
+      // 1) 오늘의 핵심 의제 Top 3 (컷 클립 제목 우선 -> 없으면 설명글 폴백)
       const top3Lines = issues.slice(0, 3).map(issueObj => {
         const matched = visible.filter(c => channelMatchesIssue(c, issueObj));
         const kws = (issueObj.keywords || [issueObj.label]).map(k => k.toLowerCase());
         const snippetDetails = [];
         for (const c of matched) {
-          const lines = extractCleanBriefingLines(c);
-          const hit = lines.find(l => kws.some(kw => l.toLowerCase().includes(kw)));
-          if (hit) {
-            snippetDetails.push(`${c.name}에서는 “${hit.slice(0, 75)}${hit.length > 75 ? '…' : ''}”를 중심으로 다뤘습니다`);
+          const clips = getBriefingClipsForChannel(c);
+          const clipHit = clips.find(cl => kws.some(kw => cl.title.toLowerCase().includes(kw)));
+          if (clipHit) {
+            const vTag = clipHit.viewsLabel ? ` (${clipHit.viewsLabel})` : '';
+            snippetDetails.push(`${c.name} 클립 “${clipHit.title.slice(0, 75)}${clipHit.title.length > 75 ? '…' : ''}”${vTag}`);
+          } else {
+            const lines = extractCleanBriefingLines(c).filter(l => !isYooWriterContentJs(l, c.id, c.name));
+            const hit = lines.find(l => kws.some(kw => l.toLowerCase().includes(kw)));
+            if (hit) {
+              snippetDetails.push(`${c.name}에서는 “${hit.slice(0, 75)}${hit.length > 75 ? '…' : ''}”를 중심으로 다뤘습니다`);
+            }
           }
           if (snippetDetails.length >= 2) break;
         }
         const detail = snippetDetails.length
-          ? snippetDetails.join('. ') + '.'
+          ? snippetDetails.join(' / ')
           : `${matched.slice(0, 3).map(c => c.name).join(', ')} 등 ${matched.length}개 프로그램에서 집중 논의했습니다.`;
         return `- **${issueObj.label} (${matched.length}개 프로그램):** ${detail}`;
       });
 
-      // 2) 프로그램별 주요 내용 · 출연진 정리
+      // 2) 주목할 패널 · 핵심 발언 포인트 (조회수 높은 컷 클립 야마 최우선! 유승민 작가 제외)
+      const panelLines = [];
+      const usedKeys = new Set();
+      const viralPool = [];
+      visible.forEach(c => {
+        const cPanels = getCleanPanels(c).filter(p => !isYooWriterPanelJs(p, c.id, c.name));
+        getBriefingClipsForChannel(c).forEach(cl => {
+          const hitPanel = cl.panels.find(p => !isYooWriterPanelJs(p, c.id, c.name))
+            || cPanels.find(p => cl.title.includes(stripRole(p)))
+            || '';
+          viralPool.push({ program: c.name, panel: hitPanel, title: cl.title, views: cl.views, viewsLabel: cl.viewsLabel });
+        });
+      });
+      viralPool.sort((a, b) => b.views - a.views);
+      for (const item of viralPool) {
+        if (panelLines.length >= 6) break;
+        const pKey = item.panel ? `${item.panel}|${item.program}` : item.title.slice(0, 24);
+        if (usedKeys.has(pKey)) continue;
+        usedKeys.add(pKey);
+        const label = item.panel ? `**${item.panel} (${item.program}):**` : `**${item.program}:**`;
+        const vTag = item.viewsLabel ? ` (${item.viewsLabel})` : '';
+        panelLines.push(`- ${label} ${item.title}${vTag}`);
+      }
+      if (panelLines.length < 4) {
+        for (const c of visible) {
+          if (panelLines.length >= 6) break;
+          const cleanLines = extractCleanBriefingLines(c).filter(l => !isYooWriterContentJs(l, c.id, c.name));
+          const titleClean = cleanSingleLineForBriefing(stripYooWriterFromTitleJs(c.title || '', c.id, c.name));
+          const allLines = [...cleanLines, titleClean].filter(Boolean);
+          for (const rawPanel of getCleanPanels(c)) {
+            if (panelLines.length >= 6) break;
+            if (isYooWriterPanelJs(rawPanel, c.id, c.name)) continue;
+            const pName = stripRole(rawPanel);
+            const pKey = `${pName}|${c.name}`;
+            if (!pName || usedKeys.has(pKey)) continue;
+            const matchedLine = allLines.find(l => l.includes(pName) && l.length >= 10);
+            if (matchedLine) {
+              usedKeys.add(pKey);
+              panelLines.push(`- **${pName} (${c.name}):** ${matchedLine}`);
+              break;
+            }
+          }
+        }
+      }
+
+      // 3) 프로그램별 주요 내용 · 출연진 정리 (컷 클립 2개 우선 -> 없으면 설명글 폴백)
       const progLines = visible.slice(0, 14).map(c => {
-        const cleanLines = extractCleanBriefingLines(c);
-        const topContent = cleanLines.slice(0, 2).join(' / ') || c.title;
-        const pList = getCleanPanels(c).slice(0, 5).join('·');
+        const clips = getBriefingClipsForChannel(c);
+        const pList = getCleanPanels(c).filter(p => !isYooWriterPanelJs(p, c.id, c.name)).slice(0, 5).join('·');
         const castPrefix = pList ? `(${pList} 출연) ` : '';
+        let topContent = '';
+        if (clips.length) {
+          topContent = clips.slice(0, 2).map(cl => `${cl.title}${cl.viewsLabel ? ` [${cl.viewsLabel}]` : ''}`).join(' / ');
+        } else {
+          const cleanLines = extractCleanBriefingLines(c).filter(l => !isYooWriterContentJs(l, c.id, c.name));
+          topContent = cleanLines.slice(0, 2).join(' / ') || stripYooWriterFromTitleJs(c.title || '', c.id, c.name);
+        }
         return `- **${c.name}:** ${castPrefix}${topContent}`;
       });
 
-      // 3) 주목할 패널 · 핵심 발언 포인트 (패널 이름이 실제로 등장하는 문장 매칭!)
-      const panelLines = [];
-      const usedPanels = new Set();
-      for (const c of visible) {
-        if (panelLines.length >= 6) break;
-        const cleanLines = extractCleanBriefingLines(c);
-        const titleClean = cleanSingleLineForBriefing(c.title || '');
-        const allLines = [...cleanLines, titleClean].filter(Boolean);
-
-        for (const rawPanel of getCleanPanels(c)) {
-          if (panelLines.length >= 6) break;
-          const pName = stripRole(rawPanel);
-          if (!pName || usedPanels.has(pName)) continue;
-          const matchedLine = allLines.find(l => l.includes(pName) && l.length >= 10);
-          if (matchedLine) {
-            usedPanels.add(pName);
-            panelLines.push(`- **${pName} (${c.name}):** ${matchedLine}`);
-            break;
-          }
-        }
-      }
-      if (panelLines.length < 3) {
-        for (const c of visible) {
-          if (panelLines.length >= 5) break;
-          const pName = getCleanPanels(c)[0] || '';
-          if (!pName || usedPanels.has(pName)) continue;
-          const firstLine = extractCleanBriefingLines(c)[0];
-          if (firstLine) {
-            usedPanels.add(pName);
-            panelLines.push(`- **${pName} (${c.name}):** ${firstLine}`);
-          }
-        }
-      }
-
-      return `> 🕒 ${nowStamp} · ${visible.length}개 프로그램 요약
+      const clipSuffix = allClipCount > 0 ? ` · 컷 클립 ${allClipCount}개 분석` : ' 요약';
+      return `> 🕒 ${nowStamp} · ${visible.length}개 프로그램${clipSuffix}
 
 ## 1. 오늘의 핵심 의제 Top 3
 ${top3Lines.length ? top3Lines.join('\n') : '- 현재 표시된 방송에서 핵심 의제를 정리 중입니다.'}
 
-## 2. 프로그램별 주요 내용 · 출연진 정리
-${progLines.join('\n')}
+## 2. 주목할 패널 · 핵심 발언 포인트 (클립 야마)
+${panelLines.length ? panelLines.join('\n') : '- 아직 수집된 컷 클립이나 패널 발언 정보가 부족합니다.'}
 
-## 3. 주목할 패널 · 핵심 발언 포인트
-${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 정보가 아직 수집되지 않았습니다.'}`;
+## 3. 프로그램별 주요 내용 · 출연진 정리
+${progLines.join('\n')}`;
     }
 
     async function generateAiBriefing(forceLive = false) {
@@ -6397,7 +6579,7 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
         if (forceLive || !analyticsData?.aiBriefing?.text) {
           await loadRemoteAnalyticsJson();
         }
-        if (analyticsData?.aiBriefing?.text) {
+        if (analyticsData?.aiBriefing?.text && Number(analyticsData.aiBriefing.briefingVersion || 0) >= 2) {
           cachedBriefingText = analyticsData.aiBriefing.text;
           content.innerHTML = renderSimpleMd(cachedBriefingText);
           loading.classList.add('hidden');
@@ -6406,46 +6588,35 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
         }
       }
 
-      // Gemini에 보낼 풍부한 데이터 구성 (깨끗하게 정제된 설명글 원문 + 실질 주제 + 패널 + 제목)
-      const digest = visible.slice(0, 18).map(c => {
-        const cleanLines = extractCleanBriefingLines(c);
-        return {
-          program: c.name,
-          date: formatShortDate(c.broadcastDate) || c.broadcastDate,
-          status: isChannelLive(c) ? 'LIVE 방송중' : '방송 완료',
-          title: c.title,
-          panels: getCleanPanels(c).slice(0, 10),
-          contentLines: cleanLines.slice(0, 12),
-          viewerHighlights: (!isChannelLive(c) && (c.topComments || []).length)
-            ? c.topComments.slice(0, 2).map(x => x.text)
-            : []
-        };
-      });
+      // Gemini에 보낼 하이브리드 데이터 구성 (컷 클립 야마·조회수 최우선 + 시청자 반응 + 풀영상/설명글 보완 + 유승민 작가 제외)
+      const bundle = buildBriefingDigestJs(visible);
+      const clipStatStr = bundle.totalClips > 0 ? ` · 컷 클립 ${bundle.totalClips}개 분석` : ' 분석';
 
       try {
         const text = await callGemini({
           systemInstruction: {
             parts: [{
-              text: `당신은 한국 주요 시사 라디오·유튜브 방송을 매일 아침 정리하는 베테랑 뉴스룸 데스크 편집장입니다.
-제공된 JSON 데이터의 title, panels, contentLines를 꼼꼼히 읽고, 핵심 이슈의 논조와 "무슨 프로그램에 누가 나와서 어떤 이야기를 했는지"가 한눈에 들어오도록 한국어 마크다운 브리핑을 작성하세요.
+              text: `당신은 한국 주요 시사 라디오·유튜브 방송을 매일 정리하는 베테랑 뉴스룸 데스크 편집장입니다.
+방송 전 작성되는 설명글보다 **방송 후 제작진이 패널의 핵심 발언(야마)을 뽑아 올린 컷 클립 제목(clips, topViralClips)과 조회수**를 최우선 근거로 삼아 한국어 마크다운 브리핑을 작성하세요.
 
 [작성 규칙]
 1. 맨 첫 줄에만 기준 시각을 적으세요:
-> 🕒 ${nowStamp} · ${visible.length}개 프로그램 분석
-2. **출처 표기([출처: ...], URL, 영상 제목 복붙, 저작권 안내문)는 절대 넣지 마세요.**
-3. **'◎ 1부', '1-2부', '[뉴스 연구소]', '○ 뉴스왔당', '민티 Q' 같은 부수·코너명·방송 안내 문구는 절대 그대로 적지 말고, 반드시 실제 정치·사회·경제 현안 내용과 출연진의 발언으로만 쓰세요.**
-4. 채널을 '진보/보수/중립/야권/여권' 같은 정치 성향 그룹으로 분류하지 말고, 이슈별 논조 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.
-5. 반드시 아래 3개 섹션으로 작성하세요:
+> 🕒 ${nowStamp} · ${bundle.programs.length}개 프로그램${clipStatStr}
+2. **근거 우선순위:** 각 프로그램의 clips(컷 클립 제목·조회수) → viewerReactions(시청자 반응) → fullTitle → plannedAgendaFallback(클립이 아직 없는 방송 보완용) 순으로 활용하세요. clips가 풍부한 프로그램은 반드시 실제 클립 야마(발언·쟁점)와 조회수 화제성을 중심으로 서술하세요.
+3. **동명이인·제외 인물 엄수:** MBC 〈김종배의 시선집중〉에 출연하는 '유승민'은 정치인(전 의원)이 아니라 프로그램 고정 출연 작가(유승민 작가)입니다. 절대 정치인 유승민과 혼동하지 말고, **유승민 작가의 발언·코너 내용은 브리핑 어디에도 포함하지 마세요.**
+4. **출처 표기([출처: ...], URL, 저작권 안내문)와 '◎ 1부', '[뉴스 연구소]' 같은 단순 부수·코너명은 절대 넣지 마세요.**
+5. 채널을 '진보/보수/중립/야권/여권' 같은 정치 성향 그룹으로 분류하지 말고, 이슈별 논조 흐름과 개별 프로그램 이름으로 자연스럽게 서술하세요.
+6. 반드시 아래 3개 섹션으로 작성하세요:
 ## 1. 오늘의 핵심 의제 Top 3 및 논조 흐름
-- 가장 많이 다뤄진 핵심 의제 3가지를 선정해, 각 의제의 핵심 쟁점과 방송가 전반에서 어떤 논조·관점이 나오고 있는지 2~3문장으로 명쾌하게 정리하세요.
-## 2. 프로그램별 주요 내용 · 출연진 정리
-- 주요 프로그램마다 **누가 나와서 어떤 핵심 이야기를 했는지** 실질 내용 위주로 1~2문장씩 정리하세요. (내용이 빈약한 프로그램은 건너뛰어도 됩니다)
-## 3. 주목할 패널 · 핵심 발언 포인트
-- 특정 패널이 어느 프로그램에 출연해 어떤 주장·평가·발언을 했는지 4~6개 구체적으로 정리하세요.
-- 형식: - **패널명 (프로그램명):** 발언 및 논지 요약`
+- 컷 클립이 집중되고 조회수 반응이 높은 핵심 의제 3가지를 선정해, 각 의제의 핵심 쟁점과 방송가 전반의 논조·시각 차이를 2~3문장으로 명쾌하게 정리하세요.
+## 2. 주목할 패널 · 핵심 발언 포인트 (클립 야마)
+- topViralClips와 각 프로그램 clips에서 제작진이 야마로 뽑은 실제 패널 발언·주장을 5~7개 구체적으로 정리하세요. 조회수가 높거나 논쟁적인 발언을 우선하세요.
+- 형식: - **패널명 (프로그램명):** 실제 발언·논지 요약
+## 3. 프로그램별 주요 내용 · 출연진 정리
+- 주요 프로그램마다 **누가 나와서 어떤 핵심 이야기를 했는지** 컷 클립 야마 위주(클립이 없으면 풀영상·예고 보완)로 1~2문장씩 정리하세요.`
             }]
           },
-          contents: [{ parts: [{ text: JSON.stringify(digest) }] }]
+          contents: [{ parts: [{ text: JSON.stringify({ topViralClips: bundle.topViralClips, programs: bundle.programs }) }] }]
         });
 
         const cleaned = text
@@ -6457,7 +6628,7 @@ ${panelLines.length ? panelLines.join('\n') : '- 출연 패널의 상세 발언 
         content.innerHTML = renderSimpleMd(ensured);
       } catch (err) {
         // 서버 브리핑이 있으면 폴백으로 우선 활용 (단, 필터 없는 전체 보기일 때)
-        if (!isFilteredView && analyticsData?.aiBriefing?.text) {
+        if (!isFilteredView && analyticsData?.aiBriefing?.text && Number(analyticsData.aiBriefing.briefingVersion || 0) >= 2) {
           cachedBriefingText = analyticsData.aiBriefing.text;
           content.innerHTML = renderSimpleMd(cachedBriefingText);
         } else {
