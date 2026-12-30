@@ -10,6 +10,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
+PARSER_VERSION = 2
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트)", re.IGNORECASE)
 SHORTS_ONLY_RE = re.compile(r"(#shorts|쇼츠|숏츠)", re.IGNORECASE)
@@ -1895,6 +1896,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
     }
 
     return {
+        "parserVersion": PARSER_VERSION,
         "updatedAt": now_iso,
         "dailyScope": daily_scope,
         "lastDiscoveryAt": last_discovery_at,
@@ -1943,6 +1945,7 @@ def main():
     last_backfill_date = ""
     last_clip_scan_at = ""
     prev_ai_briefing = None
+    prev_parser_version = 0
     if os.path.exists(ANALYTICS_PATH):
         try:
             with open(ANALYTICS_PATH, "r", encoding="utf-8") as af:
@@ -1955,6 +1958,7 @@ def main():
                     last_backfill_date = prev_analytics.get("lastBackfillDate") or ""
                     last_clip_scan_at = prev_analytics.get("lastClipScanAt") or ""
                     prev_ai_briefing = prev_analytics.get("aiBriefing")
+                    prev_parser_version = int(prev_analytics.get("parserVersion") or 0)
         except Exception:
             archive_map = {}
 
@@ -1975,7 +1979,7 @@ def main():
     if not need_clip_scan and last_clip_scan_at:
         try:
             last_cs_dt = datetime.fromisoformat(last_clip_scan_at.replace("Z", "+00:00"))
-            if (now_dt - last_cs_dt).total_seconds() >= 40 * 60:
+            if (now_dt - last_cs_dt).total_seconds() >= 45 * 60:
                 need_clip_scan = True
         except Exception:
             need_clip_scan = True
@@ -2165,7 +2169,31 @@ def main():
         day_clips.sort(key=lambda x: x["viewCount"], reverse=True)
         ch["dailyClips"] = day_clips[:15]
 
-    # 4단계: 하루 1회 기존 30일 아카이브(클립+풀영상) 조회수 일괄 갱신 (50개당 1유닛)
+    # 4단계: (A) 파서 버전 업그레이드 시 1회성 30일 풀영상 아카이브 일괄 재파싱 (요일 고정 출연진 등 과거 오염 자동 정화)
+    need_parser_reparse = (prev_parser_version < PARSER_VERSION) and bool(archive_map)
+    if need_parser_reparse:
+        d_month_rp = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
+        ch_by_key = {c.get("id"): c for c in channels if c.get("id")}
+        reparse_ids = [
+            vid for vid, rec in archive_map.items()
+            if (rec.get("broadcastDate") or "") >= d_month_rp and rec.get("videoType") != "clip"
+        ][:400]
+        if reparse_ids:
+            refreshed_rp = fetch_videos_by_ids(reparse_ids, vid_cache)
+            for vid, v in refreshed_rp.items():
+                rec = archive_map.get(vid)
+                if not rec:
+                    continue
+                ch_obj = ch_by_key.get(rec.get("channelKey")) or {
+                    "id": rec.get("channelKey") or "",
+                    "name": rec.get("channelName") or "",
+                    "broadcaster": rec.get("broadcaster") or "",
+                    "slot": rec.get("slot") or "morning",
+                    "host": "",
+                }
+                record_video_in_archive(ch_obj, v, video_type=rec.get("videoType") or "full")
+
+    # 4단계: (B) 하루 1회 기존 30일 아카이브(클립+풀영상) 조회수 일괄 갱신 (50개당 1유닛)
     if need_deep_backfill and archive_map:
         d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
         stale_ids = [
