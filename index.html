@@ -106,51 +106,67 @@
     .live-pulse { animation: livePulse 1.15s ease-in-out infinite; }
     .card-dragging { opacity: 0.45; transform: scale(0.98); }
     .card-drag-over { box-shadow: 0 0 0 2px #3b82f6, 0 8px 20px -6px rgba(59, 130, 246, 0.35); border-color: #3b82f6 !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-perf { content-visibility: auto; contain-intrinsic-size: 380px; }
   </style>
 </head>
 <body class="bg-[#F8F9FB] text-[#0F172A] dark:bg-[#0B0F19] dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- ==================== HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0F1624]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Left: Title & KST Clock -->
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-slate-900 to-slate-700 dark:from-emerald-500 dark:to-teal-400 text-emerald-400 dark:text-slate-950 shadow-sm ring-2 ring-emerald-500/25 dark:ring-emerald-400/30 shrink-0" title="시동 ON">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 sm:py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
+        <!-- Row 1: Brand + Clock + Mobile Quick Actions -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="relative inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-slate-900 to-slate-700 dark:from-emerald-500 dark:to-teal-400 text-emerald-400 dark:text-slate-950 shadow-sm ring-2 ring-emerald-500/25 dark:ring-emerald-400/30 shrink-0" title="시동 ON">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                 <path d="M12 3v7" />
                 <path d="M17.66 6.34a8 8 0 1 1-11.32 0" />
               </svg>
               <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 dark:bg-white ring-2 ring-white dark:ring-[#0F1624]"></span>
             </span>
-            <div class="flex items-baseline gap-2.5">
-              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-baseline gap-1.5">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5 min-w-0">
+              <h1 class="text-base sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-baseline gap-1 truncate">
                 <span>오늘의 시동</span>
-                <span class="text-sm sm:text-base font-bold text-slate-400 dark:text-slate-500">· 시사동향</span>
+                <span class="text-xs sm:text-base font-bold text-slate-400 dark:text-slate-500">· 시사동향</span>
               </h1>
-              <span id="clockDisplay" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+              <span id="clockDisplay" class="text-[10px] sm:text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums leading-tight">
                 12/21(월) 10:09 KST
               </span>
             </div>
           </div>
 
-          <!-- Mobile Dark Mode -->
-          <button onclick="toggleTheme()" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="테마 전환">
-            <span class="theme-icon text-sm">🌙</span>
-          </button>
+          <!-- Mobile Ultra-Compact Quick Actions (always 1 clean row!) -->
+          <div class="flex lg:hidden items-center gap-1 shrink-0">
+            <button onclick="checkUpdates(true)" title="새로고침" class="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95 transition" aria-label="새로고침">
+              <svg id="checkSpinnerMobile" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+            <button onclick="openAiBriefingModal()" class="px-2.5 h-8 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-bold active:scale-95 transition whitespace-nowrap">
+              AI 브리핑
+            </button>
+            <button onclick="toggleTheme()" class="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition" aria-label="테마 전환">
+              <span class="theme-icon text-xs">🌙</span>
+            </button>
+            <button onclick="toggleAdminMode()" id="roleModeBtnMobile" title="관리자 모드" class="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs transition" aria-label="관리자 모드">
+              ⚙️
+            </button>
+          </div>
         </div>
 
-        <!-- Right: Compact Controls -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Desktop Full Controls + Mobile Admin Strip (hidden on mobile unless admin mode is active!) -->
+        <div id="headerControlsRow" class="hidden lg:flex flex-nowrap lg:flex-wrap overflow-x-auto no-scrollbar items-center gap-1.5 sm:gap-2 pt-1 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800/80">
           <!-- 수시 감지 토글 -->
-          <button id="autoDetectBtn" onclick="toggleAutoDetect()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">
+          <button id="autoDetectBtn" onclick="toggleAutoDetect()" class="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition">
             <span id="autoDetectDot" class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
             <span id="autoDetectLabel">수시 감지 중</span>
           </button>
 
           <!-- 지금 확인 -->
-          <button onclick="checkUpdates(true)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
+          <button onclick="checkUpdates(true)" class="hidden lg:flex shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
             <svg id="checkSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -158,32 +174,32 @@
           </button>
 
           <!-- + 채널 추가 -->
-          <button data-admin-only onclick="openAddChannelModal()" class="px-2.5 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          <button data-admin-only onclick="openAddChannelModal()" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             + 채널 추가
           </button>
 
           <!-- 채널 관리 -->
-          <button data-admin-only onclick="openManageModal()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
+          <button data-admin-only onclick="openManageModal()" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
             채널 관리
           </button>
 
           <!-- 팀 전체 반영 (GitHub channels.json 즉시 저장) -->
-          <button id="headerGithubPushBtn" data-admin-only onclick="pushChannelsToGitHub()" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition" title="현재 채널 목록을 GitHub channels.json에 저장해 팀 전체에 반영">
+          <button id="headerGithubPushBtn" data-admin-only onclick="pushChannelsToGitHub()" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition" title="현재 채널 목록을 GitHub channels.json에 저장해 팀 전체에 반영">
             ☁️ 팀 전체 반영
           </button>
 
           <!-- AI 브리핑 -->
-          <button onclick="openAiBriefingModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-xs font-semibold transition">
+          <button onclick="openAiBriefingModal()" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-xs font-semibold transition">
             AI 브리핑
           </button>
 
           <!-- API 설정 -->
-          <button data-admin-only onclick="openSettingsModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition">
+          <button data-admin-only onclick="openSettingsModal()" class="shrink-0 whitespace-nowrap flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition">
             <span>API 설정</span>
             <span id="apiDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           </button>
 
-          <button id="roleModeBtn" onclick="toggleAdminMode()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">관리자 모드</button>
+          <button id="roleModeBtn" onclick="toggleAdminMode()" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">관리자 모드</button>
           <!-- Desktop Dark Mode -->
           <button onclick="toggleTheme()" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="라이트/다크 모드 전환">
             <span class="theme-icon text-sm">🌙</span>
@@ -194,7 +210,7 @@
   </header>
 
   <!-- ==================== MAIN ==================== -->
-  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-4">
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
 
     <!-- (1) 오늘의 핵심 이슈 (접기/펼치기) -->
     <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -218,7 +234,7 @@
     <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-3">
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <!-- Time-slot & Favorites Tabs -->
-        <div id="filterTabs" class="flex flex-wrap items-center gap-1"></div>
+        <div id="filterTabs" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-1 pb-0.5 sm:pb-0"></div>
 
         <!-- Search + View Switcher -->
         <div class="flex flex-wrap items-center gap-2">
@@ -289,27 +305,37 @@
       </div>
     </section>
 
-    <!-- (2) 출연진 동향 (접기/펼치기 · 하단 배치: 누가 어디에 몇 군데 출연하는지) -->
+    <!-- (2) 출연진 동향 (접기/펼치기 · 하단 배치: 일간/주간/월간 · 단골/급상승 · 소속·직함) -->
     <section id="panelistsSection" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-      <div onclick="togglePanelCollapse('panelists')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
+      <div onclick="togglePanelCollapse('panelists')" class="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
           <span class="text-sm">👥</span>
           <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">출연진 동향</h2>
-          <div class="flex flex-wrap items-center bg-slate-200/70 dark:bg-slate-800 rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
-            <button type="button" id="btnPanelFilterAll" onclick="setPanelistTrendFilter('all')" class="px-2 py-0.5 rounded-md font-bold transition">전체</button>
-            <button type="button" id="btnPanelFilterMulti" onclick="setPanelistTrendFilter('multi')" class="px-2 py-0.5 rounded-md font-medium transition">2곳 이상</button>
-            <button type="button" id="btnPanelFilterMorning" onclick="setPanelistTrendFilter('morning')" class="px-2 py-0.5 rounded-md font-medium transition">☀️ 아침</button>
-            <button type="button" id="btnPanelFilterNoon" onclick="setPanelistTrendFilter('noon')" class="px-2 py-0.5 rounded-md font-medium transition">🌤️ 낮</button>
-            <button type="button" id="btnPanelFilterEvening" onclick="setPanelistTrendFilter('evening')" class="px-2 py-0.5 rounded-md font-medium transition">🌆 저녁</button>
-            <button type="button" id="btnPanelFilterWeekend" onclick="setPanelistTrendFilter('weekend')" class="px-2 py-0.5 rounded-md font-medium transition">📅 주말</button>
+          <!-- 기간 전환 (일간/주간/월간) -->
+          <div class="flex items-center bg-indigo-100/80 dark:bg-indigo-950/60 rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
+            <button type="button" id="btnPanelPeriodDaily" onclick="setPanelistTrendPeriod('daily')" class="px-2 py-0.5 rounded-md font-bold transition">일간</button>
+            <button type="button" id="btnPanelPeriodWeekly" onclick="setPanelistTrendPeriod('weekly')" class="px-2 py-0.5 rounded-md font-medium transition">주간 7일</button>
+            <button type="button" id="btnPanelPeriodMonthly" onclick="setPanelistTrendPeriod('monthly')" class="px-2 py-0.5 rounded-md font-medium transition">월간 30일</button>
           </div>
           <span id="panelistsScopeBadge" class="text-[10px] font-mono text-slate-400 tabular-nums"></span>
           <span id="panelistsPreview" class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium truncate max-w-md hidden lg:inline"></span>
         </div>
         <span id="panelistsChevron" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 select-none shrink-0">접기 ▲</span>
       </div>
-      <div id="panelistsBody" class="p-4 space-y-3">
-        <div id="panelistsSummaryBanner" class="px-3.5 py-2.5 rounded-lg bg-gradient-to-r from-indigo-50/80 via-blue-50/60 to-slate-50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900 border border-indigo-200/70 dark:border-indigo-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+      <div id="panelistsBody" class="p-3 sm:p-4 space-y-3">
+        <!-- 세부 필터 바 (모바일 가로 스크롤) -->
+        <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-1.5 text-[11px]">
+          <button type="button" id="btnPanelFilterAll" onclick="setPanelistTrendFilter('all')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-bold transition">전체</button>
+          <button type="button" id="btnPanelFilterMulti" onclick="setPanelistTrendFilter('multi')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">2곳 이상</button>
+          <button type="button" id="btnPanelFilterRising" onclick="setPanelistTrendFilter('rising')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">🔥 급상승</button>
+          <button type="button" id="btnPanelFilterRegular" onclick="setPanelistTrendFilter('regular')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border font-medium transition">⭐ 단골</button>
+          <span class="h-3.5 w-px bg-slate-200 dark:bg-slate-700 mx-0.5 shrink-0"></span>
+          <button type="button" id="btnPanelFilterMorning" onclick="setPanelistTrendFilter('morning')" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg border font-medium transition">☀️ 아침</button>
+          <button type="button" id="btnPanelFilterNoon" onclick="setPanelistTrendFilter('noon')" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg border font-medium transition">🌤️ 낮</button>
+          <button type="button" id="btnPanelFilterEvening" onclick="setPanelistTrendFilter('evening')" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg border font-medium transition">🌆 저녁</button>
+          <button type="button" id="btnPanelFilterWeekend" onclick="setPanelistTrendFilter('weekend')" class="shrink-0 whitespace-nowrap px-2 py-1 rounded-lg border font-medium transition">📅 주말</button>
+        </div>
+        <div id="panelistsSummaryBanner" class="px-3 py-2.5 rounded-lg bg-gradient-to-r from-indigo-50/80 via-blue-50/60 to-slate-50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900 border border-indigo-200/70 dark:border-indigo-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
         <div id="panelistsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         <div id="panelistsMoreWrap" class="hidden pt-1 text-center"></div>
       </div>
@@ -1463,8 +1489,13 @@
     let analyticsData = null;
     let top10Period = 'daily';
     let panelCollapsed = { heatbar: false, panelists: false, top10: false, trends: false };
+    let panelistTrendPeriod = 'daily';
     let panelistTrendFilter = 'all';
     let panelistTrendExpanded = false;
+    let expandedPanelIds = new Set();
+    let silentPollIntervalId = null;
+    let lastRemoteFetchMs = 0;
+    let lastDataSignature = '';
     let pinnedIds = new Set();
     let customOrderMap = {}; // { morning: [...], noon: [...], evening: [...], weekend: [...], latest: [...] }
     let draggedChannelId = null;
@@ -1621,6 +1652,18 @@
       document.querySelectorAll('[data-admin-only]').forEach(el => el.classList.toggle('hidden', !isAdminMode));
       const btn = document.getElementById('roleModeBtn');
       if (btn) btn.textContent = isAdminMode ? '관리자 모드 종료' : '관리자 모드';
+      const mBtn = document.getElementById('roleModeBtnMobile');
+      if (mBtn) {
+        mBtn.classList.toggle('bg-blue-50', isAdminMode);
+        mBtn.classList.toggle('dark:bg-blue-950/60', isAdminMode);
+        mBtn.classList.toggle('border-blue-400', isAdminMode);
+        mBtn.title = isAdminMode ? '관리자 모드 종료' : '관리자 모드';
+      }
+      const ctrlRow = document.getElementById('headerControlsRow');
+      if (ctrlRow) {
+        ctrlRow.classList.toggle('flex', isAdminMode);
+        ctrlRow.classList.toggle('hidden', !isAdminMode);
+      }
       document.body.dataset.role = isAdminMode ? 'admin' : 'viewer';
     }
     function toggleAdminMode() {
@@ -1920,19 +1963,36 @@
       '문화','외교','안보','토론','브리핑','연구소','위원회','총회','선언','공장','시점','인터뷰'
     ];
 
-    const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|상근|비상근|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|MZ)\\s*){0,3}';
-    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|대표변호사|변호사|변호인|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,4})위원장|부위원장|위원|상근부대변인|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|원장|부원장|이사장|상무이사|전무이사|이사|본부장|센터장|실장|처장|관장|회장|부회장|단장|부단장|의장|부의장|고문|지회장|교장|교감|교사|선생님|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|사무처장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|목사|신부|스님|개그맨|배우|가수|패널';
+    const ROLE_PREFIX_JS = '(?:(?:명예|석좌|겸임|객원|초빙|특임|전임|주임|책임|선임|수석|상임|비상임|상근|비상근|부|조|정|수습|인턴|막내|전|현|신임|前|現|영화|시사|정치|경제|사회|문화|문학|음악|스포츠|대중문화|브라질|미국|국제|법률|성평등|기후|환경|노조|역사|서양사|동양사|MZ)\\s*){0,3}';
+    const ROLE_WORDS_JS = '국회의원|성남시의원|서울시의원|시의원|도의원|구의원|군의원|의원|명예교수|석좌교수|겸임교수|객원교수|초빙교수|특임교수|부교수|조교수|주임교수|교수|대표변호사|변호사|변호인|(?:[가-힣]{0,4})기자|MZ브리퍼|브리퍼|진행자|(?:[가-힣]{0,4})평론가|(?:[가-힣]{0,4})전문가|(?:[가-힣]{0,4})학자|소장|부소장|(?:[가-힣]{0,5})위원장|부위원장|위원|상근부대변인|수석대변인|부대변인|대변인|당대표|원내대표|대표이사|대표|연구원장|부원장|원장|이사장|상무이사|전무이사|이사|본부장|센터장|정책실장|비서실장|실장|처장|관장|회장|부회장|단장|부단장|의장|부의장|고문|지회장|교장|교감|교사|선생님|박사|막내작가|작가|앵커|피디|PD|특파원|사무총장|사무국장|사무처장|장관|차관|지사|도지사|시장|구청장|군수|총장|논설위원|논설실장|편집위원|편집장|편집국장|보도국장|국장|부장|차장|팀장|선임연구원|책임연구원|주임연구원|객원연구원|연구원|연구위원|전문위원|칼럼니스트|유튜버|크리에이터|방송인|아나운서|영화감독|감독|강사|의사|약사|회계사|세무사|노무사|판사|검사|총리|국무총리|대사|사령관|장군|대령|예비역|최고위원|정책위의장|수석|비서관|보좌관|변리사|애널리스트|활동가|목사|신부|스님|개그맨|배우|가수|패널';
     const ROLE_ANY_JS_RE = new RegExp(`(?:${ROLE_WORDS_JS})`);
     const NICK_ALT_JS = '거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도';
-    const PLAIN_NAME_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,18}\\))?$`);
-    const CAST_ITEM_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,20}\\))?(?:\\s*,\\s*|\\s+)(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
-    const CAST_COMMA_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*,\\s*(?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
-    const CAST_DIRECT_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
-    const INLINE_TRAILING_CAST_JS_RE = new RegExp(`\\s+[-–—]\\s+([가-힣]{2,4})(?:\\s+(?:전|현|신임|前|現))?(?:\\s+[가-힣A-Za-z0-9·]+){0,4}?\\s+${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS})\\s*$`);
+    const PLAIN_NAME_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\(([^)]{1,18})\\))?$`);
+    const CAST_ITEM_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})(?:\\s*\\([^)]{1,20}\\))?(?:\\s*,\\s*|\\s+)((?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}[가-힣A-Za-z0-9]{0,12}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
+    const CAST_COMMA_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*,\\s*((?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ&()\\/\\-]*\\s+){0,5}[가-힣A-Za-z0-9]{0,12}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
+    const CAST_DIRECT_ROLE_JS_RE = new RegExp(`^([가-힣]{2,4}|[A-Za-z]{2}[가-힣]{2}|${NICK_ALT_JS})\\s*(${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
+    const INLINE_TRAILING_CAST_JS_RE = new RegExp(`\\s+[-–—]\\s+([가-힣]{2,4})\\s+((?:(?:전|현|신임|前|現)\\s+)?(?:[가-힣A-Za-z0-9·]+\\s+){0,4}[가-힣A-Za-z0-9]{0,10}${ROLE_PREFIX_JS}(?:${ROLE_WORDS_JS}))\\s*$`);
     const LEADING_DECOR_JS_RE = /^(?:[\ufe0e\ufe0f\u200b\ufeff☑✅✔■□▪▫▶▷►●○◎◉◈•◦◆◇★☆🔴🔵🟢🟡🟠🟣⚪⚫📌📍📢🎙️📻📺❤️🔥👉\-\*\s]+|[oO]\s+)+/;
-    const CAST_LABEL_JS_RE = /^(?:출연진?|패널|게스트|초대석|전화연결|대담)\s*[:：]\s*(.+)$/;
+    const CAST_LABEL_JS_RE = /^(?:출연진?|고정\s*패널|패널|게스트|초대석|전화\s*연결|화상\s*연결|스튜디오\s*출연?|대담)\s*[:：]\s*(.+)$/;
     const LEADING_BRACKET_TAG_JS_RE = /^[\[\(【<〈]([^\]\)】>〉]{1,28})[\]\)】>〉]\s*[:：\-–|]?\s*(.+)$/;
+    const PART_PREFIX_JS_RE = /^(?:[\[\(【<〈]?\s*(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?\s*[\]\)】>〉]?)\s*[:：\-–|]?\s*(.+)$/;
     const SENTENCE_PUNCT_JS_RE = /[?!"“”‘’…⋯]/;
+
+    function cleanRoleTextJs(raw) {
+      let r = String(raw || '').trim();
+      if (!r) return '';
+      r = r.replace(/\s*\((?:전화|화상|스튜디오|서면|음성)\s*연결?\)\s*$/, '').trim();
+      r = r.replace(/^[/,:：\-–|·•\s]+|[/,:：\-–|·•\s]+$/g, '').replace(/\s+/g, ' ').trim();
+      if (r.length > 34) r = r.slice(0, 33).trimEnd() + '…';
+      return r;
+    }
+
+    function mergeRoleJs(roleMap, name, roleRaw) {
+      const r = cleanRoleTextJs(roleRaw);
+      if (!name || !r) return;
+      const prev = roleMap[name] || '';
+      if (!prev || (r.length > prev.length && r.length <= 34)) roleMap[name] = r;
+    }
 
     function getHostNameSet(host = '', channelName = '') {
       const s = new Set();
@@ -1972,17 +2032,18 @@
 
     function matchSingleCastItemJs(seg, hostNames = null) {
       const s = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').replace(/\s*\([^)]{1,22}\)\s*$/, '').trim();
-      if (!s) return { matched: false, name: null };
-      if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { matched: true, name: null };
+      if (!s) return { matched: false, name: null, role: '' };
+      if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { matched: true, name: null, role: '' };
       for (const pat of [CAST_COMMA_ROLE_JS_RE, CAST_ITEM_ROLE_JS_RE, CAST_DIRECT_ROLE_JS_RE]) {
         const m = s.match(pat);
         if (m) {
           const cand = normalizePanelNameJs(m[1]);
-          if (isValidPanelNameJs(cand, hostNames)) return { matched: true, name: cand };
-          if (hostNames && hostNames.has(cand)) return { matched: true, name: null };
+          const role = cleanRoleTextJs(m[2] || '');
+          if (isValidPanelNameJs(cand, hostNames)) return { matched: true, name: cand, role };
+          if (hostNames && hostNames.has(cand)) return { matched: true, name: null, role: '' };
         }
       }
-      return { matched: false, name: null };
+      return { matched: false, name: null, role: '' };
     }
 
     function parsePlainNameListJs(chunk, hostNames = null) {
@@ -1990,8 +2051,9 @@
         .split(/[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])/)
         .map(p => p.trim())
         .filter(Boolean);
-      if (!parts.length) return { names: [], allValid: false };
+      if (!parts.length) return { names: [], allValid: false, roles: {} };
       const names = [];
+      const roles = {};
       let allValid = true;
       for (const rawPart of parts) {
         const p = rawPart.replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').trim();
@@ -1999,16 +2061,22 @@
         const m = p.match(PLAIN_NAME_JS_RE);
         if (m) {
           const cand = normalizePanelNameJs(m[1]);
-          if (isValidPanelNameJs(cand, hostNames)) { names.push(cand); continue; }
+          const parenRole = cleanRoleTextJs(m[2] || '');
+          if (isValidPanelNameJs(cand, hostNames)) {
+            names.push(cand);
+            if (parenRole && !/\d{1,2}:\d{2}/.test(parenRole)) mergeRoleJs(roles, cand, parenRole);
+            continue;
+          }
           if (hostNames && hostNames.has(cand)) continue;
         }
         allValid = false;
       }
-      return { names, allValid: allValid && names.length > 0 };
+      return { names, allValid: allValid && names.length > 0, roles };
     }
 
     function extractNamesFromBracketJs(chunk, hostNames = null) {
       const found = [];
+      const roles = {};
       const parts = String(chunk || '').split(/[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])/);
       for (const rawPart of parts) {
         const p = rawPart.replace(LEADING_DECOR_JS_RE, '').replace(/^[:：\-–|]+\s*/, '').trim();
@@ -2016,27 +2084,39 @@
         const mPlain = p.match(PLAIN_NAME_JS_RE);
         if (mPlain) {
           const cand = normalizePanelNameJs(mPlain[1]);
-          if (isValidPanelNameJs(cand, hostNames)) found.push(cand);
+          const parenRole = cleanRoleTextJs(mPlain[2] || '');
+          if (isValidPanelNameJs(cand, hostNames)) {
+            found.push(cand);
+            if (parenRole && !/\d{1,2}:\d{2}/.test(parenRole)) mergeRoleJs(roles, cand, parenRole);
+          }
           continue;
         }
         const single = matchSingleCastItemJs(p, hostNames);
-        if (single.matched && single.name) found.push(single.name);
+        if (single.matched && single.name) {
+          found.push(single.name);
+          mergeRoleJs(roles, single.name, single.role);
+        }
       }
-      return found;
+      return { names: found, roles };
     }
 
     function parseCastLineJs(rawLine, hostNames = null, depth = 0) {
       const raw = String(rawLine || '').trim();
-      if (!raw || depth > 2) return { isCast: false, names: [] };
+      if (!raw || depth > 2) return { isCast: false, names: [], roles: {} };
       const startedWithArrow = /^[▷▶►]/.test(raw);
       let s = raw.replace(LEADING_DECOR_JS_RE, '').trim();
       s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
       s = s.replace(/^[:：\-–|]+\s*/, '').trim();
-      if (!s) return { isCast: false, names: [] };
+      if (!s) return { isCast: false, names: [], roles: {} };
 
-      if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { isCast: true, names: [] };
+      if (/^(?:더\s*)?막내\s*작가$/.test(s)) return { isCast: true, names: [], roles: {} };
 
-      // 1) 선행 코너 대괄호('[뉴스 브리핑] 김유나, 국민일보 기자', '[당당 토론1] 이용우, ... vs 박충권, ...')
+      const mPart = s.match(PART_PREFIX_JS_RE);
+      if (mPart && mPart[1].trim()) {
+        const subP = parseCastLineJs(mPart[1].trim(), hostNames, depth + 1);
+        if (subP.isCast) return subP;
+      }
+
       const mBt = s.match(LEADING_BRACKET_TAG_JS_RE);
       if (mBt) {
         const restBt = mBt[2].trim();
@@ -2046,186 +2126,249 @@
         }
       }
 
-      // 2) 명시적 출연진 라벨
       const mLbl = s.match(CAST_LABEL_JS_RE);
       if (mLbl) {
         const after = mLbl[1].trim();
         const sub = parseCastLineJs(after, hostNames, depth + 1);
-        const names = sub.names.length ? sub.names : extractNamesFromBracketJs(after, hostNames);
-        return { isCast: true, names };
+        if (sub.names.length) return { isCast: true, names: sub.names, roles: sub.roles };
+        const fb = extractNamesFromBracketJs(after, hostNames);
+        return { isCast: true, names: fb.names, roles: fb.roles };
       }
 
-      // 3) '코너명 : 출연진 목록' (매불쇼, 장르만 여의도 등)
       const mColon = s.match(/^([^:：]{2,26})\s*[:：]\s*(.+)$/);
       if (mColon) {
         const leftC = mColon[1].trim();
         const rightC = mColon[2].trim();
-        if (/(광고|협찬|핫딜)/.test(leftC)) return { isCast: true, names: [] };
+        if (/(광고|협찬|핫딜)/.test(leftC)) return { isCast: true, names: [], roles: {} };
         if (rightC && leftC.length <= 22 && !SENTENCE_PUNCT_JS_RE.test(leftC)) {
           const subRc = parseCastLineJs(rightC, hostNames, depth + 1);
           if (subRc.isCast) return subRc;
           const rn = parsePlainNameListJs(rightC, hostNames);
-          if (rn.allValid) return { isCast: true, names: rn.names };
+          if (rn.allValid) return { isCast: true, names: rn.names, roles: rn.roles };
           if (!SENTENCE_PUNCT_JS_RE.test(rightC) && /^[가-힣A-Za-z0-9]{2,8}$/.test(rightC)) {
-            return { isCast: true, names: [] };
+            return { isCast: true, names: [], roles: {} };
           }
         }
       }
 
-      // 4) 뉴스공장 등 '▷ 이름 / 소속·직함'
       const slashIdx = s.indexOf('/');
       if (slashIdx !== -1) {
         const leftS = s.slice(0, slashIdx).trim();
         const rightS = s.slice(slashIdx + 1).trim();
         if (leftS && rightS && !/[?!…⋯]$/.test(rightS)) {
-          const { names: leftNames, allValid } = parsePlainNameListJs(leftS, hostNames);
+          const { names: leftNames, allValid, roles: leftRoles } = parsePlainNameListJs(leftS, hostNames);
           if (allValid && (startedWithArrow || ROLE_ANY_JS_RE.test(rightS))) {
-            return { isCast: true, names: leftNames };
+            if (leftNames.length === 1) mergeRoleJs(leftRoles, leftNames[0], rightS);
+            return { isCast: true, names: leftNames, roles: leftRoles };
           }
           if (startedWithArrow && hostNames && hostNames.has(normalizePanelNameJs(leftS))) {
-            return { isCast: true, names: [] };
+            return { isCast: true, names: [], roles: {} };
           }
         }
       }
 
-      if (SENTENCE_PUNCT_JS_RE.test(s) && !startedWithArrow) return { isCast: false, names: [] };
+      if (SENTENCE_PUNCT_JS_RE.test(s) && !startedWithArrow) return { isCast: false, names: [], roles: {} };
 
-      // 5) 'vs' 대결 토론 양식 (전격시사)
       if (/\s+(?:vs\.?|VS\.?|Vs\.?)\s+/.test(s)) {
         const vsParts = s.split(/\s+(?:vs\.?|VS\.?|Vs\.?)\s+/).map(x => x.trim()).filter(Boolean);
         const vsNames = [];
+        const vsRoles = {};
         let vsOk = 0;
         for (const vp of vsParts) {
           const resV = matchSingleCastItemJs(vp, hostNames);
           if (resV.matched) {
-            if (resV.name) vsNames.push(resV.name);
+            if (resV.name) { vsNames.push(resV.name); mergeRoleJs(vsRoles, resV.name, resV.role); }
             vsOk++;
           }
         }
-        if (vsOk === vsParts.length && vsOk >= 2) return { isCast: true, names: vsNames };
+        if (vsOk === vsParts.length && vsOk >= 2) return { isCast: true, names: vsNames, roles: vsRoles };
       }
 
-      // 6) '·'로 연결된 다수 출연진 양식 (장르만 여의도 등) - 단일 항목 매칭보다 먼저 검사!
       if (s.includes('·')) {
         const dotParts = s.split('·').map(dp => dp.trim()).filter(Boolean);
         if (dotParts.length >= 2) {
           const dotNames = [];
+          const dotRoles = {};
           let dotOk = 0;
           for (const dp of dotParts) {
             const resD = matchSingleCastItemJs(dp, hostNames);
             if (resD.matched) {
-              if (resD.name) dotNames.push(resD.name);
+              if (resD.name) { dotNames.push(resD.name); mergeRoleJs(dotRoles, resD.name, resD.role); }
               dotOk++;
             } else {
               const pn = parsePlainNameListJs(dp, hostNames);
-              if (pn.allValid) { dotNames.push(...pn.names); dotOk++; }
+              if (pn.allValid) {
+                dotNames.push(...pn.names);
+                Object.entries(pn.roles).forEach(([k, v]) => mergeRoleJs(dotRoles, k, v));
+                dotOk++;
+              }
             }
           }
-          if (dotOk === dotParts.length) return { isCast: true, names: dotNames };
+          if (dotOk === dotParts.length) return { isCast: true, names: dotNames, roles: dotRoles };
         }
       }
 
-      // 7) 단일 '이름, 소속 직함' 또는 '이름 소속 직함' (전격시사, 시선집중, 정치쇼)
       const resSingle = matchSingleCastItemJs(s, hostNames);
-      if (resSingle.matched) return { isCast: true, names: resSingle.name ? [resSingle.name] : [] };
-
-      // 8) X / × 연결 순수 이름 나열 (매불쇼)
-      if (/[Xx×]/.test(s)) {
-        const xn = parsePlainNameListJs(s, hostNames);
-        if (xn.allValid && xn.names.length >= 2) return { isCast: true, names: xn.names };
+      if (resSingle.matched) {
+        const rOut = {};
+        if (resSingle.name) mergeRoleJs(rOut, resSingle.name, resSingle.role);
+        return { isCast: true, names: resSingle.name ? [resSingle.name] : [], roles: rOut };
       }
 
-      // 9) 쉼표/&, '및'으로 나뉜 항목
+      if (/[Xx×]/.test(s)) {
+        const xn = parsePlainNameListJs(s, hostNames);
+        if (xn.allValid && xn.names.length >= 2) return { isCast: true, names: xn.names, roles: xn.roles };
+      }
+
       const segs = s.split(/[,&]|\s+및\s+/).map(x => x.trim()).filter(Boolean);
       if (segs.length) {
         const extracted = [];
+        const extRoles = {};
         let matchedSegs = 0;
         for (const seg of segs) {
           const resS = matchSingleCastItemJs(seg, hostNames);
           if (resS.matched) {
-            if (resS.name) extracted.push(resS.name);
+            if (resS.name) { extracted.push(resS.name); mergeRoleJs(extRoles, resS.name, resS.role); }
             matchedSegs++;
             continue;
           }
           const sub = parsePlainNameListJs(seg, hostNames);
           if (sub.allValid && (startedWithArrow || sub.names.length >= 2 || segs.length >= 2)) {
             extracted.push(...sub.names);
+            Object.entries(sub.roles).forEach(([k, v]) => mergeRoleJs(extRoles, k, v));
             matchedSegs++;
             continue;
           }
         }
         if (matchedSegs === segs.length && matchedSegs > 0) {
-          return { isCast: true, names: extracted };
+          return { isCast: true, names: extracted, roles: extRoles };
         }
         if (/^[-•▪▷▶]/.test(raw) && segs.length >= 3 && matchedSegs >= segs.length - 1) {
           const fallbackNames = [...extracted];
+          const fallbackRoles = { ...extRoles };
           let allSoftOk = true;
           for (const seg of segs) {
             if (matchSingleCastItemJs(seg, hostNames).matched) continue;
             const sc = String(seg || '').replace(LEADING_DECOR_JS_RE, '').replace(/\s*\([^)]{1,22}\)\s*$/, '').trim();
             const toks = sc.split(/\s+/);
             if (toks.length >= 2 && toks.length <= 5 && sc.length <= 30 && isValidPanelNameJs(toks[0], hostNames)) {
-              fallbackNames.push(normalizePanelNameJs(toks[0]));
+              const nm = normalizePanelNameJs(toks[0]);
+              fallbackNames.push(nm);
+              mergeRoleJs(fallbackRoles, nm, toks.slice(1).join(' '));
             } else {
               allSoftOk = false;
               break;
             }
           }
-          if (allSoftOk && fallbackNames.length) return { isCast: true, names: fallbackNames };
+          if (allSoftOk && fallbackNames.length) return { isCast: true, names: fallbackNames, roles: fallbackRoles };
         }
       }
 
       if (startedWithArrow) {
-        const firstTok = s.split(/\s+/)[0] || '';
-        const cand = normalizePanelNameJs(firstTok);
-        if (isValidPanelNameJs(cand, hostNames)) return { isCast: true, names: [cand] };
+        const toks = s.split(/\s+/);
+        const cand = normalizePanelNameJs(toks[0] || '');
+        if (isValidPanelNameJs(cand, hostNames)) {
+          const rf = {};
+          if (toks.length >= 2) mergeRoleJs(rf, cand, toks.slice(1).join(' '));
+          return { isCast: true, names: [cand], roles: rf };
+        }
       }
 
-      return { isCast: false, names: [] };
+      return { isCast: false, names: [], roles: {} };
     }
 
-    function extractPanelsStructuredJs(title, desc, host = '', channelName = '') {
+    function extractInlineSlashCastJs(rawLine, hostNames = null) {
+      const s = String(rawLine || '').trim();
+      const idx = s.lastIndexOf(' / ');
+      if (idx === -1) return { cleaned: s, names: [], roles: {} };
+      const left = s.slice(0, idx).trim();
+      const right = s.slice(idx + 3).trim();
+      if (!left || !right) return { cleaned: s, names: [], roles: {} };
+      const res = parseCastLineJs(right, hostNames);
+      if (res.isCast && res.names.length) return { cleaned: left, names: res.names, roles: res.roles };
+      return { cleaned: s, names: [], roles: {} };
+    }
+
+    function extractPanelsAndRolesJs(title, desc, host = '', channelName = '') {
       const hostNames = getHostNameSet(host, channelName);
       const panels = [];
+      const roles = {};
       const seen = new Set();
-      const addName = (n) => {
+      const addName = (n, roleTxt = '') => {
         const cn = normalizePanelNameJs(n);
-        if (cn && !seen.has(cn) && isValidPanelNameJs(cn, hostNames)) {
-          seen.add(cn);
-          panels.push(cn);
+        if (cn && isValidPanelNameJs(cn, hostNames)) {
+          if (!seen.has(cn)) { seen.add(cn); panels.push(cn); }
+          if (roleTxt) mergeRoleJs(roles, cn, roleTxt);
         }
       };
 
       for (const rawLine of String(desc || '').split('\n')) {
         const trimmed = rawLine.trim();
         if (!trimmed || trimmed.startsWith('#') || BRIEFING_NOISE_RE.test(trimmed)) continue;
-        const { isCast, names } = parseCastLineJs(trimmed, hostNames);
+        const { isCast, names, roles: lineRoles } = parseCastLineJs(trimmed, hostNames);
         if (isCast) {
-          names.forEach(addName);
+          names.forEach(n => addName(n, lineRoles[n] || ''));
           continue;
         }
+        const slashRes = extractInlineSlashCastJs(trimmed, hostNames);
+        if (slashRes.names.length) {
+          slashRes.names.forEach(n => addName(n, slashRes.roles[n] || ''));
+        }
         const mTail = trimmed.match(INLINE_TRAILING_CAST_JS_RE);
-        if (mTail) addName(mTail[1]);
+        if (mTail) addName(mTail[1], mTail[2] || '');
         for (const gm of trimmed.matchAll(/\(([^()]{2,60})\)/g)) {
           if (/\d{1,2}:\d{2}/.test(gm[1])) continue;
-          extractNamesFromBracketJs(gm[1], hostNames).forEach(addName);
+          const br = extractNamesFromBracketJs(gm[1], hostNames);
+          br.names.forEach(n => addName(n, br.roles[n] || ''));
         }
       }
 
       const titleStr = String(title || '');
       for (const gm of titleStr.matchAll(/[\(\[]([^()\[\]]{2,90})[\)\]]/g)) {
         if (/\d{1,2}:\d{2}/.test(gm[1]) || gm[1].length <= 2) continue;
-        extractNamesFromBracketJs(gm[1], hostNames).forEach(addName);
+        const br = extractNamesFromBracketJs(gm[1], hostNames);
+        br.names.forEach(n => addName(n, br.roles[n] || ''));
       }
       const xchainRe = new RegExp(`(?:[가-힣]{2,4}|${NICK_ALT_JS})(?:\\s*[Xx×]\\s*(?:[가-힣]{2,4}|${NICK_ALT_JS}))+`, 'g');
       for (const xm of titleStr.matchAll(xchainRe)) {
-        extractNamesFromBracketJs(xm[0], hostNames).forEach(addName);
+        const br = extractNamesFromBracketJs(xm[0], hostNames);
+        br.names.forEach(n => addName(n, br.roles[n] || ''));
       }
       for (const ivm of titleStr.matchAll(/(?<![가-힣])([가-힣]{2,4})\s+인터뷰(?![가-힣])/g)) {
         addName(ivm[1]);
       }
 
-      return panels.slice(0, 25);
+      const finalPanels = panels.slice(0, 25);
+      const finalRoles = {};
+      finalPanels.forEach(n => { if (roles[n]) finalRoles[n] = roles[n]; });
+      return { panels: finalPanels, roles: finalRoles };
+    }
+
+    function extractPanelsStructuredJs(title, desc, host = '', channelName = '') {
+      return extractPanelsAndRolesJs(title, desc, host, channelName).panels;
+    }
+
+    function buildGlobalRoleDirectoryJs() {
+      const dir = {};
+      const serverDir = analyticsData?.panelists?.roleDirectory;
+      if (serverDir && typeof serverDir === 'object') {
+        Object.entries(serverDir).forEach(([k, v]) => mergeRoleJs(dir, k, v));
+      }
+      channels.forEach(ch => {
+        if (!ch) return;
+        if (ch.panelRoles && typeof ch.panelRoles === 'object') {
+          Object.entries(ch.panelRoles).forEach(([k, v]) => mergeRoleJs(dir, k, v));
+        }
+        (ch.panels || []).forEach(raw => {
+          const m = String(raw || '').match(/^([가-힣]{2,4})\s*\(([^)]{1,20})\)$/);
+          if (m) mergeRoleJs(dir, m[1], m[2]);
+        });
+        if (ch.rawDescription && ch.rawDescription.trim().length >= 15) {
+          const { roles } = extractPanelsAndRolesJs(ch.title || '', ch.rawDescription, ch.host || '', ch.name || '');
+          Object.entries(roles).forEach(([k, v]) => mergeRoleJs(dir, k, v));
+        }
+      });
+      return dir;
     }
 
     function getCleanPanels(ch) {
@@ -2287,10 +2430,10 @@
     }
 
     // ---- 주제 핵심 내용 정제 (코너명·부수·출연진 소개 줄 완전 제거) ----
-    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
+    const BRIEFING_NOISE_RE = /(출처를\s*명시|잘\s*보이는\s*크기|자막으로|영상\s*사용\s*시|2차\s*가공|무단\s*전재|저작권|재배포|구독|좋아요|알림\s*설정|후원|멤버십|광고\s*문의|문자\s*참여|단문\s*\d+원|장문\s*\d+원|유료\s*문자|표준\s*FM\s*\d|러브\s*FM\s*\d|MHz|다시\s*듣기|시청해\s*주셔서|함께해\s*주셔서|http:\/\/|https:\/\/|www\.|[♬♪♫🎵🎶]|^[■□▪▫▶▷►●○◎◈•◦\-\*\s]*(?:방송|일시|시간|장소|제작|연출|작가|구성|기술|음향|촬영|편집|진행|진행자|MC)\s*[:：]|핫딜|특가|할인|공구|공동구매|원육|함박스테이크|구매\s*링크|앱\s*구매|\d{1,3},\d{3}\s*원|뉴퍼마켓|광고요정|쿠폰|배송비)/i;
     const BRIEFING_PART_ONLY_RE = /^[◎◈○●◉■□▪▫▶▷►◆◇★☆\-\*\s]*[\[\(【<〈]?(?:제\s*)?\d+(?:\s*[-~·]\s*\d+)?\s*부(?:\s*\([^)]*\))?[\]\)】>〉]?\s*[:：\-–|]?\s*(?:\(\d{1,2}:\d{2}[^)]*\))?\s*$/;
     const BRIEFING_BARE_BRACKET_RE = /^(?:\[[^\]]{1,42}\]|\([^)]{1,42}\)|【[^】]{1,42}】|<[^>]{1,42}>|〈[^〉]{1,42}〉)$/;
-    const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
+    const BRIEFING_BARE_CORNER_RE = /^(?:(?:[가-힣A-Za-z0-9:·\s]{1,20})(?:브리핑|인터뷰\d*|토론\d*|데이터랩|국회시점|시점|타임즈|TIMES|리포트|연구소|위원회|공장|뉴스왔당|이너:뷰|생각|외전|서재|어때|원샷|헤드라인|하이라이트|스페셜|픽|pick|뉴스|토크|클립|코너|집중|썰전|상담소|세계사|초대석|맞수|직감|본부|인사이드|인싸|Q|GO!?)|JB\s*TIMES|MZ\s*브리핑|뉴스\s*인사이드|정치\s*인사이드|시사\s*인사이드|유튜브\s*연장방송.*|세계로\s*뻗을레오|거침없는\s*세계사|배추\s*한판|맥\s*짚기|인트로|사전\s*토크|대기\s*시간|방송\s*시작|출연)$/i;
     const BRIEFING_STATION_INTRO_RE = /^(?:MBC|KBS|SBS|CBS|YTN|BBS|CPBC)\s*(?:표준\s*FM|러브\s*FM|1?\s*라디오)?\s*[〈<\[「]?[가-힣A-Za-z0-9#\s·]{2,25}[〉>\]」]?\s*(?:생방송|라이브|LIVE|풀영상|\d{4}년?\s*\d{1,2}월\s*\d{1,2}일.*방송)?$/i;
     const TOPIC_SIGNAL_JS_RE = /([?!"“”‘’…⋯]|외$|外$|통과|우려|지지율|탄핵|논란|의혹|공방|갈등|반발|확산|전망|분석|평가|파장|개혁|협상|회담|파병|시나리오|과제|발언|폭로|가결|기각|선고|심판|출범|예고|위협|여론|정책|예산|관세|증시|코스피|집회|행진|총회|징계|재심|가처분|특검|계엄|내란|사과|비판|규탄|충돌|압박|요구|추모|참사|갑질|방산|핵잠|철수|이전|파업|입당|탈당|공천|선거|투표|붕괴|균형발전|경제|부동산|물가|환율|금리|투입|요금|올려야|대전환|흥행|스크린|참여작|풍경|구금|사태|반란|정권교체|공습|알고리즘|위험성|반응은)/;
 
@@ -2321,6 +2464,7 @@
       s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s*[-–|/:]?\s*/, '').trim();
       s = s.replace(/^\[\d+(?:[-~·]\d+)?부\]\s*/, '').trim();
       s = s.replace(/^[\[\(【<〈][^\]\)】>〉]{1,24}[\]\)】>〉]\s*[:：\-–|]?\s*/, '').trim();
+      s = extractInlineSlashCastJs(s).cleaned;
       s = s.replace(INLINE_TRAILING_CAST_JS_RE, '').trim();
       s = s.replace(/^\d{1,2}(?:-\d{1,2})?\.\s*/, '').trim();
       s = s.replace(/\s*—\s*♬[^—]+/g, '').trim();
@@ -2358,10 +2502,18 @@
       return out.slice(0, 24);
     }
 
+    function toggleCardPanels(id) {
+      const sy = window.scrollY;
+      if (expandedPanelIds.has(id)) expandedPanelIds.delete(id);
+      else expandedPanelIds.add(id);
+      renderAll();
+      window.scrollTo(0, sy);
+    }
+
     function buildTopicsSectionHtml(ch, isTable = false) {
       const allTopics = extractCleanBriefingLines(ch);
       const isExpanded = expandedTopicIds.has(ch.id);
-      const limit = 4;
+      const limit = (!isTable && window.innerWidth < 640) ? 3 : 4;
       const visible = isExpanded ? allTopics : allTopics.slice(0, limit);
       const idArg = escapeJsSingle(ch.id);
 
@@ -2579,15 +2731,80 @@
       }
     }
 
+    function isAnyModalOpen() {
+      return ['detailModal', 'addChannelModal', 'manageModal', 'episodeModal', 'aiBriefingModal', 'settingsModal']
+        .some(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+    }
+
+    function computeDataSignature(chList, anData) {
+      const cSig = (chList || []).map(c => `${c.id}|${c.videoId}|${c.isLiveNow ? 1 : 0}|${c.concurrentViewers || 0}|${c.viewCount || 0}|${c.updatedAt || ''}`).join(';');
+      const aSig = anData?.updatedAt || '';
+      return `${cSig}#${aSig}`;
+    }
+
+    async function silentRefreshRemoteData() {
+      if (document.hidden || isAnyModalOpen()) return;
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
+
+      lastRemoteFetchMs = Date.now();
+      try {
+        const [chRes, anRes] = await Promise.all([
+          fetch(`./channels.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`./analytics.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+        ]);
+        let nextChannels = null;
+        let nextAnalytics = null;
+        if (chRes && chRes.ok) {
+          const parsed = await chRes.json();
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            nextChannels = parsed.map(c => (c && isChannelLive(c)) ? { ...c, isLiveNow: true, topComments: [], commentsVideoId: '' } : c);
+          }
+        }
+        if (anRes && anRes.ok) {
+          const parsedA = await anRes.json();
+          if (parsedA && typeof parsedA === 'object' && parsedA.top10) nextAnalytics = parsedA;
+        }
+        const nextSig = computeDataSignature(nextChannels || channels, nextAnalytics || analyticsData);
+        if (nextSig !== lastDataSignature) {
+          const sy = window.scrollY;
+          if (nextChannels) { channels = nextChannels; saveChannels(); cachedBriefingText = ''; }
+          if (nextAnalytics) analyticsData = nextAnalytics;
+          lastDataSignature = nextSig;
+          const latestTs = (channels || []).reduce((mx, c) => Math.max(mx, Date.parse(c.updatedAt || 0) || 0), 0);
+          if (latestTs > 0) {
+            const syncStr = new Date(latestTs).toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
+            const lc = document.getElementById('lastCheckedLabel');
+            if (lc) lc.textContent = `최근 동기화 ${syncStr} · 자동갱신`;
+          }
+          renderAll();
+          window.scrollTo(0, sy);
+        }
+      } catch {}
+    }
+
     function startBackgroundPoll() {
       if (backgroundIntervalId) clearInterval(backgroundIntervalId);
+      if (silentPollIntervalId) clearInterval(silentPollIntervalId);
       backgroundIntervalId = null;
+      silentPollIntervalId = null;
       if (autoDetectEnabled) {
-        // 방송 시작 시각 전후 5분 안에 채널별로 하루 한 번 확인
+        // 방송 시작 시각 전후 5분 안에 관리자 YouTube API 확인
         backgroundIntervalId = setInterval(runScheduleWindowCheck, 60 * 1000);
         runScheduleWindowCheck();
+        // 모든 팀원(뷰어 포함): 3분마다 정적 channels.json / analytics.json 자동 새로고침 (API 소모 0!)
+        silentPollIntervalId = setInterval(silentRefreshRemoteData, 3 * 60 * 1000);
       }
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && autoDetectEnabled && (Date.now() - lastRemoteFetchMs >= 90 * 1000)) {
+        silentRefreshRemoteData();
+      }
+    });
 
     function getKstDateTimeParts() {
       const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date());
@@ -2957,7 +3174,9 @@
 
     async function checkUpdates(isManual, targetIds = null) {
       const spinner = document.getElementById('checkSpinner');
-      spinner.classList.add('animate-spin');
+      const spinnerMob = document.getElementById('checkSpinnerMobile');
+      if (spinner) spinner.classList.add('animate-spin');
+      if (spinnerMob) spinnerMob.classList.add('animate-spin');
 
       const nowTime = new Date().toLocaleTimeString('ko-KR', {
         timeZone: 'Asia/Seoul',
@@ -2970,7 +3189,8 @@
       if (!ytKey) {
         if (isManual) showRefreshOverlay('최신 목록을 불러오는 중...', true);
         setTimeout(async () => {
-          spinner.classList.remove('animate-spin');
+          if (spinner) spinner.classList.remove('animate-spin');
+          if (spinnerMob) spinnerMob.classList.remove('animate-spin');
           document.getElementById('lastCheckedLabel').textContent = `최근 확인 ${nowTime}`;
           if (isManual) {
             const [ok] = await Promise.all([loadRemoteChannelsJson(false), loadRemoteAnalyticsJson()]);
@@ -3219,7 +3439,8 @@
           hideRefreshOverlay();
         }
       } finally {
-        spinner.classList.remove('animate-spin');
+        if (spinner) spinner.classList.remove('animate-spin');
+        if (spinnerMob) spinnerMob.classList.remove('animate-spin');
       }
     }
 
@@ -3385,9 +3606,12 @@
         const data = await res.json();
         if (data && typeof data === 'object' && data.top10) {
           analyticsData = data;
+          lastRemoteFetchMs = Date.now();
+          lastDataSignature = computeDataSignature(channels, analyticsData);
           renderIssueHeatbar();
           renderTop10();
           renderTrendAnalysis();
+          renderPanelistRadar();
           return true;
         }
       } catch {}
@@ -3873,9 +4097,26 @@
 
     }
 
+    function setPanelistTrendPeriod(period) {
+      panelistTrendPeriod = period;
+      panelistTrendExpanded = false;
+      if (period === 'daily' && (panelistTrendFilter === 'rising' || panelistTrendFilter === 'regular')) {
+        panelistTrendFilter = 'all';
+      }
+      if (panelCollapsed.panelists) {
+        panelCollapsed.panelists = false;
+        try { localStorage.setItem('sisa_radar_v7_panel_collapse', JSON.stringify(panelCollapsed)); } catch {}
+        applyPanelCollapseUi();
+      }
+      renderPanelistRadar();
+    }
+
     function setPanelistTrendFilter(mode) {
       panelistTrendFilter = mode;
       panelistTrendExpanded = false;
+      if ((mode === 'rising' || mode === 'regular') && panelistTrendPeriod === 'daily') {
+        panelistTrendPeriod = mode === 'rising' ? 'weekly' : 'monthly';
+      }
       if (panelCollapsed.panelists) {
         panelCollapsed.panelists = false;
         try { localStorage.setItem('sisa_radar_v7_panel_collapse', JSON.stringify(panelCollapsed)); } catch {}
@@ -3901,126 +4142,212 @@
       const gridEl = document.getElementById('panelistsGrid');
       if (!gridEl) return;
 
-      // 필터 버튼 활성 상태 갱신
-      const btnMap = {
+      // 기간 탭 활성 상태
+      const pBtnMap = { daily: 'btnPanelPeriodDaily', weekly: 'btnPanelPeriodWeekly', monthly: 'btnPanelPeriodMonthly' };
+      Object.entries(pBtnMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = panelistTrendPeriod === k
+          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md font-medium text-indigo-900/60 dark:text-indigo-200/70 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      // 세부 필터 버튼 활성 상태
+      const fBtnMap = {
         all: 'btnPanelFilterAll',
         multi: 'btnPanelFilterMulti',
+        rising: 'btnPanelFilterRising',
+        regular: 'btnPanelFilterRegular',
         morning: 'btnPanelFilterMorning',
         noon: 'btnPanelFilterNoon',
         evening: 'btnPanelFilterEvening',
         weekend: 'btnPanelFilterWeekend'
       };
-      Object.entries(btnMap).forEach(([k, id]) => {
+      Object.entries(fBtnMap).forEach(([k, id]) => {
         const b = document.getElementById(id);
         if (!b) return;
-        b.className = panelistTrendFilter === k
-          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        const active = panelistTrendFilter === k;
+        b.className = active
+          ? 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border border-slate-900 dark:border-slate-100 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold transition'
+          : 'shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition';
       });
 
       const slotMetaMap = Object.fromEntries(TIME_SLOTS.map(s => [s.id, s]));
       const slotOrder = { morning: 0, noon: 1, evening: 2, weekend: 3 };
+      const roleDir = buildGlobalRoleDirectoryJs();
+      const chById = Object.fromEntries(channels.map(c => [c.id, c]));
 
-      // 전체 채널에서 출연진별 출연 방송 집계
-      const allMap = new Map();
-      channels.forEach(ch => {
-        const ps = getCleanPanels(ch);
-        ps.forEach(name => {
-          if (!allMap.has(name)) {
-            allMap.set(name, { name, shows: [], showIds: new Set(), latestTs: 0 });
-          }
-          const rec = allMap.get(name);
-          if (!rec.showIds.has(ch.id)) {
-            rec.showIds.add(ch.id);
-            rec.shows.push(ch);
-            const ts = Date.parse(ch.videoPublishedAt || ch.updatedAt || ch.broadcastDate || 0) || 0;
-            if (ts > rec.latestTs) rec.latestTs = ts;
-          }
+      // 현재 채널 기준 일간(현재) 집계 생성
+      const buildDailyEntries = () => {
+        const allMap = new Map();
+        channels.forEach(ch => {
+          getCleanPanels(ch).forEach(name => {
+            if (!allMap.has(name)) {
+              allMap.set(name, {
+                name,
+                role: roleDir[name] || '',
+                shows: [],
+                showIds: new Set(),
+                episodeCount: 0,
+                showCount: 0,
+                isRising: false,
+                isRegular: false,
+                latestTs: 0
+              });
+            }
+            const rec = allMap.get(name);
+            if (!rec.showIds.has(ch.id)) {
+              rec.showIds.add(ch.id);
+              rec.shows.push({ id: ch.id, name: ch.name, slot: ch.slot, count: 1, latestDate: ch.broadcastDate || '' });
+              rec.episodeCount += 1;
+              rec.showCount = rec.shows.length;
+              const ts = Date.parse(ch.videoPublishedAt || ch.updatedAt || ch.broadcastDate || 0) || 0;
+              if (ts > rec.latestTs) rec.latestTs = ts;
+            }
+          });
         });
-      });
+        return [...allMap.values()].map(rec => {
+          rec.shows.sort((a, b) => (slotOrder[a.slot] ?? 9) - (slotOrder[b.slot] ?? 9));
+          return rec;
+        }).sort((a, b) => b.showCount - a.showCount || b.latestTs - a.latestTs || a.name.localeCompare(b.name, 'ko'));
+      };
 
-      const allEntries = [...allMap.values()].map(rec => {
-        rec.shows.sort((a, b) => (slotOrder[a.slot] ?? 9) - (slotOrder[b.slot] ?? 9));
-        return rec;
-      }).sort((a, b) => b.shows.length - a.shows.length || b.latestTs - a.latestTs || a.name.localeCompare(b.name, 'ko'));
+      const serverPanelists = analyticsData?.panelists;
+      let baseEntries = [];
+      let isArchivePeriod = false;
 
-      const multiAll = allEntries.filter(x => x.shows.length >= 2);
+      if (panelistTrendPeriod === 'weekly' && Array.isArray(serverPanelists?.weekly) && serverPanelists.weekly.length) {
+        isArchivePeriod = true;
+        baseEntries = serverPanelists.weekly.map(x => ({
+          ...x,
+          role: x.role || roleDir[x.name] || '',
+          shows: (x.shows || []).map(s => ({ ...s, slot: s.slot || chById[s.id]?.slot || 'morning' }))
+        }));
+      } else if (panelistTrendPeriod === 'monthly' && Array.isArray(serverPanelists?.monthly) && serverPanelists.monthly.length) {
+        isArchivePeriod = true;
+        baseEntries = serverPanelists.monthly.map(x => ({
+          ...x,
+          role: x.role || roleDir[x.name] || '',
+          shows: (x.shows || []).map(s => ({ ...s, slot: s.slot || chById[s.id]?.slot || 'morning' }))
+        }));
+      } else {
+        baseEntries = buildDailyEntries();
+      }
 
-      // 현재 탭 필터 적용
-      let filtered = allEntries;
+      const multiAll = baseEntries.filter(x => (x.showCount >= 2) || (isArchivePeriod && x.episodeCount >= 2));
+      const risingAll = baseEntries.filter(x => x.isRising);
+      const regularAll = baseEntries.filter(x => x.isRegular || x.episodeCount >= 3 || x.showCount >= 2);
+
+      // 세부 필터 적용
+      let filtered = baseEntries;
       if (panelistTrendFilter === 'multi') {
         filtered = multiAll;
+      } else if (panelistTrendFilter === 'rising') {
+        filtered = risingAll.length ? risingAll : multiAll;
+      } else if (panelistTrendFilter === 'regular') {
+        filtered = regularAll;
       } else if (['morning', 'noon', 'evening', 'weekend'].includes(panelistTrendFilter)) {
-        filtered = allEntries
-          .map(rec => ({
-            ...rec,
-            shows: rec.shows.filter(s => s.slot === panelistTrendFilter)
-          }))
+        filtered = baseEntries
+          .map(rec => {
+            const slotShows = (rec.shows || []).filter(s => s.slot === panelistTrendFilter);
+            const epSum = slotShows.reduce((acc, s) => acc + (s.count || 1), 0);
+            return { ...rec, shows: slotShows, showCount: slotShows.length, episodeCount: epSum };
+          })
           .filter(rec => rec.shows.length > 0)
-          .sort((a, b) => b.shows.length - a.shows.length || b.latestTs - a.latestTs || a.name.localeCompare(b.name, 'ko'));
+          .sort((a, b) => b.episodeCount - a.episodeCount || b.showCount - a.showCount || a.name.localeCompare(b.name, 'ko'));
       }
 
       // 헤더 배지 & 프리뷰 갱신
       const scopeEl = document.getElementById('panelistsScopeBadge');
       if (scopeEl) {
-        scopeEl.textContent = `총 ${allEntries.length}명 · 다회 출연 ${multiAll.length}명`;
+        const st = serverPanelists?.stats;
+        if (panelistTrendPeriod === 'weekly' && isArchivePeriod) {
+          scopeEl.textContent = `7일 ${baseEntries.length}명 · 급상승 ${risingAll.length}명${st?.episodes7d ? ` (${st.episodes7d}회차)` : ''}`;
+        } else if (panelistTrendPeriod === 'monthly' && isArchivePeriod) {
+          scopeEl.textContent = `30일 ${baseEntries.length}명 · 단골 ${regularAll.length}명${st?.episodes30d ? ` (${st.episodes30d}회차)` : ''}`;
+        } else {
+          scopeEl.textContent = `현재 ${baseEntries.length}명 · 다회 ${multiAll.length}명`;
+        }
       }
       const previewEl = document.getElementById('panelistsPreview');
       if (previewEl) {
-        if (multiAll.length) {
-          previewEl.textContent = `최다: ${multiAll.slice(0, 3).map(x => `${x.name}(${x.shows.length}곳)`).join(' · ')}`;
-        } else if (allEntries.length) {
-          previewEl.textContent = `출연: ${allEntries.slice(0, 4).map(x => x.name).join(' · ')}`;
-        } else {
-          previewEl.textContent = '';
-        }
+        const pList = (isArchivePeriod ? baseEntries : multiAll).slice(0, 3);
+        previewEl.textContent = pList.length
+          ? `최다: ${pList.map(x => `${x.name}(${isArchivePeriod ? `${x.episodeCount}회` : `${x.showCount}곳`})`).join(' · ')}`
+          : '';
       }
 
-      // 상단 요약 배너 (다회 출연자 하이라이트 칩)
+      // 상단 요약 배너 (기간별 급상승 / 단골 / 다회 칩)
       const bannerEl = document.getElementById('panelistsSummaryBanner');
       if (bannerEl) {
-        if (multiAll.length) {
-          const chipsHtml = multiAll.slice(0, 10).map(x => {
+        const highlightPool = (panelistTrendPeriod === 'weekly' && risingAll.length)
+          ? { label: '🔥 최근 7일 급상승:', list: risingAll }
+          : (panelistTrendPeriod === 'monthly' && regularAll.length)
+            ? { label: '⭐ 최근 30일 단골:', list: regularAll }
+            : { label: '🔥 다회 출연(겹치기):', list: multiAll };
+
+        if (!isArchivePeriod && panelistTrendPeriod !== 'daily') {
+          bannerEl.innerHTML = `⏳ <strong>${panelistTrendPeriod === 'weekly' ? '주간(7일)' : '월간(30일)'}</strong> 아카이브 데이터를 수집 중입니다. GitHub Actions 1회 실행 후 누적 집계되며, 현재 방송 기준으로 먼저 표시됩니다.`;
+        } else if (highlightPool.list.length) {
+          const chipsHtml = highlightPool.list.slice(0, 8).map(x => {
             const isAct = activePanelist === x.name;
-            return `<button type="button" onclick="focusPanelistFromTrend('${escapeJsSingle(x.name)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${
+            const cntLbl = isArchivePeriod ? `${x.episodeCount}회` : `${x.showCount}곳`;
+            return `<button type="button" onclick="focusPanelistFromTrend('${escapeJsSingle(x.name)}')" title="${escapeHtml(x.role ? `${x.name} · ${x.role}` : x.name)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${
               isAct
                 ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
                 : 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/60'
-            }"><span>${escapeHtml(x.name)}</span><span class="font-mono text-[10px] opacity-80">${x.shows.length}곳</span></button>`;
+            }"><span>${escapeHtml(x.name)}</span><span class="font-mono text-[10px] opacity-80">${cntLbl}</span></button>`;
           }).join(' ');
-          bannerEl.innerHTML = `<div class="flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900 dark:text-indigo-200 mr-1">🔥 다회 출연(겹치기):</span>${chipsHtml}<span class="text-[10px] text-slate-400 ml-auto hidden sm:inline">이름 클릭 시 해당 출연진 방송만 모아보기</span></div>`;
+          bannerEl.innerHTML = `<div class="flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900 dark:text-indigo-200 mr-0.5">${highlightPool.label}</span>${chipsHtml}</div>`;
         } else {
-          bannerEl.innerHTML = `💡 현재 <strong>${channels.length}개 프로그램</strong>에서 총 <strong>${allEntries.length}명</strong>의 출연진이 집계되었습니다. 이름 클릭 시 해당 출연진 방송만 필터링됩니다.`;
+          bannerEl.innerHTML = `💡 현재 <strong>${channels.length}개 프로그램</strong>에서 총 <strong>${baseEntries.length}명</strong>의 출연진이 집계되었습니다. 이름 클릭 시 해당 출연진 방송만 모아봅니다.`;
         }
       }
 
       // 카드 리스트 렌더링
       const moreWrap = document.getElementById('panelistsMoreWrap');
       if (!filtered.length) {
-        gridEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-3">${panelistTrendFilter === 'multi' ? '현재 2곳 이상 중복 출연한 패널이 없습니다.' : '해당 조건의 출연진 정보가 없습니다.'}</p>`;
+        gridEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-3">해당 조건의 출연진 데이터가 아직 없습니다.</p>`;
         if (moreWrap) moreWrap.classList.add('hidden');
         return;
       }
 
-      const limit = 18;
+      const limit = window.innerWidth < 640 ? 12 : 18;
       const visible = panelistTrendExpanded ? filtered : filtered.slice(0, limit);
 
       gridEl.innerHTML = visible.map((rec, idx) => {
-        const cnt = rec.shows.length;
+        const epCnt = rec.episodeCount || rec.showCount || 1;
+        const shCnt = rec.showCount || (rec.shows || []).length || 1;
         const isAct = activePanelist === rec.name;
-        const countBadgeCls = cnt >= 3
+        const metricText = isArchivePeriod
+          ? (shCnt >= 2 ? `${epCnt}회 · ${shCnt}곳` : `${epCnt}회`)
+          : `${shCnt}곳 출연`;
+        const countBadgeCls = (epCnt >= 3 || shCnt >= 3)
           ? 'bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
-          : cnt === 2
+          : (epCnt === 2 || shCnt === 2)
             ? 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-        const rankCls = idx < 3 && cnt >= 2
+        const rankCls = idx < 3 && (epCnt >= 2 || shCnt >= 2)
           ? 'bg-indigo-600 text-white'
           : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
 
-        const showsHtml = rec.shows.map(ch => {
-          const sm = slotMetaMap[ch.slot] || TIME_SLOTS[0];
-          const liveDot = isChannelLive(ch) ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>' : '';
-          return `<button type="button" onclick="event.stopPropagation(); openDetailModal('${escapeJsSingle(ch.id)}')" title="${escapeHtml(ch.title || ch.name)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 hover:border-blue-400 dark:hover:border-blue-500 text-[11px] text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition max-w-full"><span class="text-[10px] shrink-0">${sm.icon}</span>${liveDot}<span class="truncate">${escapeHtml(ch.name)}</span></button>`;
+        const trendTag = isArchivePeriod
+          ? (rec.isRising
+              ? '<span class="px-1.5 py-0.2 rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 text-[9px] font-extrabold shrink-0">🔥 급상승</span>'
+              : rec.isRegular
+                ? '<span class="px-1.5 py-0.2 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 text-[9px] font-extrabold shrink-0">⭐ 단골</span>'
+                : '')
+          : '';
+
+        const showsHtml = (rec.shows || []).slice(0, 6).map(sh => {
+          const sm = slotMetaMap[sh.slot] || TIME_SLOTS[0];
+          const liveCh = chById[sh.id];
+          const liveDot = (liveCh && isChannelLive(liveCh)) ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>' : '';
+          const clickAttr = liveCh
+            ? `onclick="event.stopPropagation(); openDetailModal('${escapeJsSingle(liveCh.id)}')"`
+            : `onclick="event.stopPropagation(); focusPanelistFromTrend('${escapeJsSingle(rec.name)}')"`;
+          const countTag = (isArchivePeriod && (sh.count || 1) >= 2) ? `<span class="font-mono text-[9px] text-indigo-600 dark:text-indigo-400 font-bold">×${sh.count}</span>` : '';
+          return `<button type="button" ${clickAttr} class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 hover:border-blue-400 dark:hover:border-blue-500 text-[11px] text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition max-w-full"><span class="text-[10px] shrink-0">${sm.icon}</span>${liveDot}<span class="truncate">${escapeHtml(sh.name)}</span>${countTag}</button>`;
         }).join('');
 
         return `
@@ -4029,12 +4356,16 @@
               ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-400 ring-1 ring-indigo-400/60'
               : 'bg-slate-50/60 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
           }">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-5 h-5 rounded-md font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0 ${rankCls}">${idx + 1}</span>
-                <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(rec.name)}</span>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-5 h-5 rounded-md font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0 ${rankCls}">${idx + 1}</span>
+                  <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(rec.name)}</span>
+                  ${trendTag}
+                </div>
+                ${rec.role ? `<p class="mt-0.5 pl-6 text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(rec.role)}</p>` : ''}
               </div>
-              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold tabular-nums shrink-0 ${countBadgeCls}">${cnt}곳 출연</span>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold tabular-nums shrink-0 ${countBadgeCls}">${metricText}</span>
             </div>
             <div class="flex flex-wrap gap-1.5">${showsHtml}</div>
           </div>
@@ -4067,7 +4398,7 @@
       document.getElementById('filterTabs').innerHTML = tabs.map(t => {
         const active = activeTab === t.id;
         return `
-          <button onclick="setTab('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+          <button onclick="setTab('${t.id}')" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
             active
               ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
               : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -4154,9 +4485,16 @@
       const thumbUrl = ch.videoId ? `https://i.ytimg.com/vi/${ch.videoId}/hqdefault.jpg` : '';
       const streamsUrl = getStreamsUrl(ch);
       const playlistUrl = getPlaylistUrl(ch);
+      const cleanPanels = getCleanPanels(ch);
+      const roleDir = buildGlobalRoleDirectoryJs();
+      const chRoleMap = (ch.panelRoles && typeof ch.panelRoles === 'object') ? ch.panelRoles : {};
+      const panelsExpanded = expandedPanelIds.has(ch.id);
+      const panelLimit = 8;
+      const visiblePanels = panelsExpanded ? cleanPanels : cleanPanels.slice(0, panelLimit);
+      const hiddenPanelCount = Math.max(0, cleanPanels.length - visiblePanels.length);
 
       return `
-        <article draggable="true" data-channel-id="${escapeHtml(ch.id)}" data-order-ctx="${escapeHtml(ctx)}" ondragstart="handleCardDragStart(event, '${idArg}', '${ctxArg}')" ondragover="handleCardDragOver(event, '${idArg}', '${ctxArg}')" ondragleave="handleCardDragLeave(event)" ondrop="handleCardDrop(event, '${idArg}', '${ctxArg}')" ondragend="handleCardDragEnd(event)" class="bg-white dark:bg-[#0F172A] rounded-xl border transition flex flex-col overflow-hidden ${
+        <article draggable="true" data-channel-id="${escapeHtml(ch.id)}" data-order-ctx="${escapeHtml(ctx)}" ondragstart="handleCardDragStart(event, '${idArg}', '${ctxArg}')" ondragover="handleCardDragOver(event, '${idArg}', '${ctxArg}')" ondragleave="handleCardDragLeave(event)" ondrop="handleCardDrop(event, '${idArg}', '${ctxArg}')" ondragend="handleCardDragEnd(event)" class="card-perf bg-white dark:bg-[#0F172A] rounded-xl border transition flex flex-col overflow-hidden ${
           isJustUpdated
             ? 'border-emerald-500 card-just-updated'
             : isPinned
@@ -4170,6 +4508,7 @@
                 src="${thumbUrl}"
                 alt="${escapeHtml(ch.name)}"
                 loading="lazy"
+                decoding="async"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                 class="w-full h-full object-cover group-hover:scale-[1.02] group-hover:brightness-90 transition duration-300"
               />
@@ -4210,7 +4549,7 @@
           </div>
 
           <!-- Card Body: Click Title/Body for Detail Briefing -->
-          <div class="p-4 flex-1 flex flex-col">
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
             <!-- Program Name, Broadcaster & View Count -->
             <div class="flex items-center justify-between gap-2 mb-1">
               <div class="flex items-center gap-1.5 min-w-0">
@@ -4235,14 +4574,15 @@
               ${highlightText(ch.title)}
             </h3>
 
-            <!-- Panelist Chips (출연진 이름만 정제 표시) -->
-            ${getCleanPanels(ch).length ? `
+            <!-- Panelist Chips (출연진 이름 + 호버 시 소속·직함, 8명 초과 시 컴팩트 접기) -->
+            ${cleanPanels.length ? `
               <div class="flex flex-wrap items-center gap-1 mb-2.5">
                 <span class="text-[10px] font-bold text-slate-400 mr-0.5">출연</span>
-                ${getCleanPanels(ch).map(name => {
+                ${visiblePanels.map(name => {
                   const active = activePanelist === name;
+                  const roleTip = chRoleMap[name] || roleDir[name] || '';
                   return `
-                    <button onclick="togglePanelist('${escapeJsSingle(name)}')" title="${escapeHtml(name)}" class="px-1.5 py-0.5 rounded text-[11px] font-medium transition ${
+                    <button onclick="togglePanelist('${escapeJsSingle(name)}')" title="${escapeHtml(roleTip ? `${name} · ${roleTip}` : name)}" class="px-1.5 py-0.5 rounded text-[11px] font-medium transition ${
                       active
                         ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -4251,6 +4591,7 @@
                     </button>
                   `;
                 }).join('')}
+                ${hiddenPanelCount > 0 ? `<button type="button" onclick="event.stopPropagation(); toggleCardPanels('${idArg}')" class="px-1.5 py-0.5 rounded text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 transition">+${hiddenPanelCount}명</button>` : (panelsExpanded && cleanPanels.length > panelLimit ? `<button type="button" onclick="event.stopPropagation(); toggleCardPanels('${idArg}')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-400 hover:text-slate-600 transition">접기</button>` : '')}
               </div>
             ` : ''}
 
@@ -4276,8 +4617,8 @@
               <div class="mt-2.5 p-2.5 rounded-lg bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-1.5">
                 <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">💬 시청자 반응 하이라이트</div>
                 <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-                  ${(ch.topComments || []).slice(0, 3).map(c => `
-                    <li class="flex items-start justify-between gap-2">
+                  ${(ch.topComments || []).slice(0, 3).map((c, cIdx) => `
+                    <li class="${cIdx === 2 ? 'hidden sm:flex' : 'flex'} items-start justify-between gap-2">
                       <span class="min-w-0 break-words">“${escapeHtml(c.text)}”</span>
                       ${c.likes ? `<span class="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">👍${c.likes >= 1000 ? (c.likes/1000).toFixed(1) + 'k' : c.likes}</span>` : ''}
                     </li>
@@ -4411,7 +4752,9 @@
         if (latestTs > 0) {
           const syncStr = new Date(latestTs).toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
           const lc = document.getElementById('lastCheckedLabel');
-          if (lc) lc.textContent = `최근 동기화 ${syncStr}`;
+          if (lc) lc.textContent = `최근 동기화 ${syncStr} · 자동갱신`;
+        lastRemoteFetchMs = Date.now();
+        lastDataSignature = computeDataSignature(channels, analyticsData);
         }
         renderAll();
         if (showFeedback) showToast(`channels.json에서 ${data.length}개 채널을 불러왔습니다.`);
@@ -4504,7 +4847,7 @@
 
     function parseDescriptionLocally(title, desc, host = '', channelName = '', apiTags = []) {
       const genericTags = new Set(['구독','좋아요','알림설정','풀영상','풀버전','라이브','생방송','다시보기','하이라이트','유튜브','라디오','시사','뉴스','정치','오늘의뉴스','실시간','본방','full','live','shorts','쇼츠']);
-      const panels = extractPanelsStructuredJs(title, desc, host, channelName);
+      const pr = extractPanelsAndRolesJs(title, desc, host, channelName);
       const topics = extractCleanBriefingLines({ title, rawDescription: desc, host, name: channelName, topics: [] });
 
       const chCompact = String(channelName || '').replace(/\s+/g, '').toLowerCase();
@@ -4529,7 +4872,8 @@
 
       return {
         title: (title || topics[0] || '오늘의 시사 방송').slice(0, 120),
-        panels,
+        panels: pr.panels,
+        panelRoles: pr.roles,
         topics: topics.length ? topics : [title || '주요 시사 현안 점검'],
         hashtags: hashtags.slice(0, 8)
       };
@@ -5169,7 +5513,12 @@
         const cleanPs = getCleanPanels(ch);
         if (cleanPs.length) {
           panelsWrap.classList.remove('hidden');
-          panelsEl.innerHTML = cleanPs.map(name => `<button onclick="togglePanelist('${escapeJsSingle(name)}'); closeDetailModal();" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">${escapeHtml(name)}</button>`).join('');
+          const dRoleDir = buildGlobalRoleDirectoryJs();
+          const dChRoles = (ch.panelRoles && typeof ch.panelRoles === 'object') ? ch.panelRoles : {};
+          panelsEl.innerHTML = cleanPs.map(name => {
+            const rl = dChRoles[name] || dRoleDir[name] || '';
+            return `<button onclick="togglePanelist('${escapeJsSingle(name)}'); closeDetailModal();" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"><span class="font-semibold">${escapeHtml(name)}</span>${rl ? `<span class="text-[10px] text-slate-500 dark:text-slate-400">· ${escapeHtml(rl)}</span>` : ''}</button>`;
+          }).join('');
         } else {
           panelsWrap.classList.add('hidden');
         }
