@@ -220,7 +220,7 @@
         </button>
         <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
         <button type="button" id="pageTabTop10" onclick="setPageTab('top10')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
-          <span>🏆</span><span>클립 탑텐</span>
+          <span>🏆</span><span>클립 TOP 10</span>
         </button>
         <span class="h-4 w-px bg-slate-200 dark:bg-slate-700/80 shrink-0"></span>
         <button type="button" id="pageTabIssues" onclick="setPageTab('issues')" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition border">
@@ -303,17 +303,21 @@
         <!-- 2. 최신순 전체 -->
         <div id="viewLatest" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
 
-        <!-- 3. 비교표 -->
+        <!-- 3. 비교표 (PC: 가로 5컬럼 표 / 모바일: 깨짐 없는 컴팩트 비교 리스트) -->
         <div id="viewTable" class="hidden bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+          <!-- Mobile Compact Comparison List -->
+          <div id="tableMobileList" class="md:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+          <!-- Desktop Comparison Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full min-w-[920px] text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <th class="py-3 px-4 w-52">시간대 · 프로그램</th>
-                  <th class="py-3 px-3 w-36">방송일</th>
-                  <th class="py-3 px-3 w-52">출연 패널</th>
-                  <th class="py-3 px-4">핵심 주제</th>
-                  <th class="py-3 px-3 w-28 text-center">풀영상</th>
+                  <th class="py-3 px-4 w-56 whitespace-nowrap">시간대 · 프로그램</th>
+                  <th class="py-3 px-3 w-40 whitespace-nowrap">방송일</th>
+                  <th class="py-3 px-3 w-52 whitespace-nowrap">출연 패널</th>
+                  <th class="py-3 px-4 whitespace-nowrap">핵심 주제</th>
+                  <th class="py-3 px-3 w-28 text-center whitespace-nowrap">풀영상</th>
                 </tr>
               </thead>
               <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs"></tbody>
@@ -396,7 +400,7 @@
         <div class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span class="text-sm">🏆</span>
-            <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">클립 탑텐</h2>
+            <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">클립 TOP 10</h2>
             <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 rounded-lg p-0.5 text-[11px]">
               <button type="button" id="btnTop10Daily" onclick="setTop10Period('daily')" class="px-2 py-0.5 rounded-md font-semibold transition">일간</button>
               <button type="button" id="btnTop10Weekly" onclick="setTop10Period('weekly')" class="px-2 py-0.5 rounded-md font-medium transition">주간</button>
@@ -464,6 +468,11 @@
               <button type="button" id="btnGrowthPeriod1m" onclick="setGrowthPeriod('1m')" class="px-2 py-0.5 rounded-md font-bold transition">1개월</button>
               <button type="button" id="btnGrowthPeriod3m" onclick="setGrowthPeriod('3m')" class="px-2 py-0.5 rounded-md font-medium transition">3개월</button>
             </div>
+            <!-- 지표 기준 토글 (대표값 중앙값 vs 평균) -->
+            <div class="flex items-center bg-amber-100/80 dark:bg-amber-950/60 rounded-lg p-0.5 text-[11px]" title="중앙값은 한 편 대박 영상의 왜곡을 줄인 대표 조회수입니다">
+              <button type="button" id="btnGrowthMetricMedian" onclick="setGrowthMetric('median')" class="px-2 py-0.5 rounded-md font-bold transition">중앙값</button>
+              <button type="button" id="btnGrowthMetricAvg" onclick="setGrowthMetric('avg')" class="px-2 py-0.5 rounded-md font-medium transition">평균</button>
+            </div>
           </div>
           <span id="growthScopeBadge" class="text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums"></span>
         </div>
@@ -510,14 +519,18 @@
   <!-- ==================== MODAL 1: 상세 보기 ==================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeDetailModal()">
     <div class="modal-in bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="detailAvatar" class="shrink-0"></span>
-          <span id="detailBadge"></span>
-          <h2 id="detailName" class="text-base font-bold text-slate-900 dark:text-white truncate"></h2>
-          <span id="detailDuration" class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0"></span>
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-2.5 px-4 sm:px-5 py-3 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+          <span id="detailAvatar" class="shrink-0 mt-0.5"></span>
+          <div class="min-w-0 flex-1">
+            <h2 id="detailName" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug break-words"></h2>
+            <div class="flex items-center flex-wrap gap-1.5 mt-1">
+              <span id="detailBadge" class="shrink-0"></span>
+              <span id="detailDuration" class="font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0"></span>
+            </div>
+          </div>
         </div>
-        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 shrink-0" aria-label="닫기">✕</button>
       </div>
 
       <div class="p-5 space-y-5">
@@ -870,6 +883,101 @@
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
           <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">닫기</button>
           <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 7: 채널 심층 분석 (클릭 시 열림) ==================== -->
+  <div id="channelAnalyticsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeChannelAnalyticsModal()">
+    <div class="modal-in bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-2.5 px-4 sm:px-5 py-3.5 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+          <span id="caAvatar" class="shrink-0 mt-0.5"></span>
+          <div class="min-w-0 flex-1">
+            <h2 id="caName" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug break-words"></h2>
+            <p id="caSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openLatestFromAnalyticsModal()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap transition">
+            📺 최신 방송
+          </button>
+          <button type="button" onclick="closeChannelAnalyticsModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="닫기">✕</button>
+        </div>
+      </div>
+
+      <div id="caBody" class="p-4 sm:p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: 채널 개편 · 정보 수정 (관리자) ==================== -->
+  <div id="editChannelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeEditChannelModal()">
+    <div class="modal-in bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">✏️ 채널 정보 수정 · 개편 대응</h2>
+          <p class="text-[11px] text-slate-400">진행자 교체·프로그램명 개편 시 기존 ID와 3개월 분석 데이터를 유지합니다.</p>
+        </div>
+        <button type="button" onclick="closeEditChannelModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="editChId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">프로그램명 <span class="text-rose-500">*</span></label>
+            <input type="text" id="editChName" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">진행자</label>
+            <input type="text" id="editChHost" placeholder="예: 박성태" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">방송사 / 매체</label>
+            <input type="text" id="editChBroadcaster" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">시간대</label>
+            <select id="editChSlot" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none">
+              <option value="morning">☀️ 아침</option>
+              <option value="noon">🌤️ 정오 · 낮</option>
+              <option value="evening">🌆 저녁</option>
+              <option value="weekend">📅 주말</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">편성 시간</label>
+            <input type="text" id="editChSchedule" placeholder="평일 07:00~09:00" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">제목 매칭 키워드 (쉼표로 구분)</label>
+          <input type="text" id="editChMatchKws" placeholder="예: 뉴스쇼, 박성태" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+          <p class="text-[10px] text-slate-400 mt-1">진행자 교체 시 프로그램 고유명(예: 뉴스쇼, 하이킥)과 새 진행자 이름을 넣어두면 끊김 없이 수집됩니다.</p>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">제외 키워드 (쉼표로 구분)</label>
+          <input type="text" id="editChExcludeKws" placeholder="예: 주말뉴스쇼, 하이라이트" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none" />
+        </div>
+        <div class="p-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900/60 space-y-2">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" id="editChRecordReorg" class="mt-0.5 rounded border-slate-300" />
+            <span>
+              <strong class="text-indigo-900 dark:text-indigo-200 block">🔄 진행자 교체 · 개편 이력으로 기록 (개편 전/후 조회수 자동 비교)</strong>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">체크하면 이전 진행자가 출연 패널로 오인식되지 않게 자동 보호하고, 채널 분석 모달에 개편 전·후 변화율을 표시합니다.</span>
+            </span>
+          </label>
+          <div class="flex items-center gap-2 pl-5">
+            <span class="text-[11px] text-slate-500 shrink-0">개편 기준일:</span>
+            <input type="date" id="editChReorgDate" class="px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
+          </div>
+        </div>
+        <div id="editChHistoryWrap" class="hidden text-[11px] text-slate-500 dark:text-slate-400 space-y-1"></div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="closeEditChannelModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold">취소</button>
+          <button type="button" onclick="saveEditChannel()" class="px-4 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold">저장</button>
         </div>
       </div>
     </div>
@@ -1683,6 +1791,9 @@
     let growthPeriod = '1m'; // '2w' | '1m' | '3m'
     let growthFilter = 'all'; // 'all' | 'up' | 'flat' | 'down' | 'morning' | 'noon' | 'evening' | 'weekend'
     let growthSort = 'desc'; // 'desc' | 'asc' | 'views'
+    let growthMetric = 'median'; // 'median' (대표 조회수, 한방 왜곡 방지) | 'avg' (산술 평균)
+    let currentAnalyticsChannelId = null;
+    let analyticsModalMode = 'live'; // 'live' | 'clip'
     let manualSlotOverrides = {}; // { morning: true/false, ... }
     let lastSmartSlotKey = '';
     let isDraggingCard = false;
@@ -2229,6 +2340,8 @@
       if (!document.getElementById('episodeModal').classList.contains('hidden')) closeEpisodeModal();
       if (!document.getElementById('aiBriefingModal').classList.contains('hidden')) closeAiBriefingModal();
       if (!document.getElementById('settingsModal').classList.contains('hidden')) closeSettingsModal();
+      if (!document.getElementById('channelAnalyticsModal').classList.contains('hidden')) closeChannelAnalyticsModal();
+      if (!document.getElementById('editChannelModal').classList.contains('hidden')) closeEditChannelModal();
     }
 
     document.addEventListener('DOMContentLoaded', init);
@@ -2380,11 +2493,11 @@
     }
 
     function broadcastBadgeHtml(ch) {
-      if (isChannelLive(ch)) { const cv = formatConcurrentViewers(ch.concurrentViewers); return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg live-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE${cv ? ` · ${escapeHtml(cv)}` : ' 방송중'}</span>`; }
+      if (isChannelLive(ch)) { const cv = formatConcurrentViewers(ch.concurrentViewers); return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white text-[11px] font-extrabold tracking-wider shadow-lg live-pulse whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>LIVE${cv ? ` · ${escapeHtml(cv)}` : ' 방송중'}</span>`; }
       const isToday = ch.broadcastDate === getTodayKstDate();
-      if (isToday) return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shadow-sm tabular-nums"><span>✓</span><span>오늘 방송 완료</span></span>`;
+      if (isToday) return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shadow-sm tabular-nums whitespace-nowrap shrink-0"><span>✓</span><span>오늘 방송 완료</span></span>`;
       const shortDate = formatShortDate(ch.broadcastDate);
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800/85 dark:bg-slate-700/90 text-slate-100 text-[11px] font-semibold backdrop-blur-sm tabular-nums"><span>이전 방송</span>${shortDate ? `<span class="opacity-80">· ${escapeHtml(shortDate)}</span>` : ''}</span>`;
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800/85 dark:bg-slate-700/90 text-slate-100 text-[11px] font-semibold backdrop-blur-sm tabular-nums whitespace-nowrap shrink-0"><span>이전 방송</span>${shortDate ? `<span class="opacity-80">· ${escapeHtml(shortDate)}</span>` : ''}</span>`;
     }
 
     function getSyncHintLabel(ch) {
@@ -2587,11 +2700,17 @@
       if (!prev || (r.length > prev.length && r.length <= 34)) roleMap[name] = r;
     }
 
-    function getHostNameSet(host = '', channelName = '') {
+    function getHostNameSet(host = '', channelName = '', pastHosts = null) {
       const s = new Set();
       if (host) {
         const h = stripRole(host);
         if (h) s.add(h);
+      }
+      if (Array.isArray(pastHosts)) {
+        pastHosts.forEach(ph => {
+          const h = stripRole(ph);
+          if (h) s.add(h);
+        });
       }
       const mCh = String(channelName || '').match(/^([가-힣]{2,4})의\s+/);
       if (mCh) s.add(mCh[1]);
@@ -3009,7 +3128,7 @@
 
     function getCleanPanels(ch) {
       if (!ch) return [];
-      const hostSet = getHostNameSet(ch.host || '', ch.name || '');
+      const hostSet = getHostNameSet(ch.host || '', ch.name || '', ch.pastHosts);
       const rawDesc = String(ch.rawDescription || '').trim();
       const out = [];
       const seen = new Set();
@@ -3396,7 +3515,7 @@
     }
 
     function isAnyModalOpen() {
-      return ['detailModal', 'addChannelModal', 'manageModal', 'episodeModal', 'aiBriefingModal', 'settingsModal']
+      return ['detailModal', 'addChannelModal', 'manageModal', 'episodeModal', 'aiBriefingModal', 'settingsModal', 'channelAnalyticsModal', 'editChannelModal']
         .some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
@@ -4935,7 +5054,7 @@
 
     }
 
-    // ---- TAB 6: 📊 채널 분석 (라이브·풀영상 vs 클립 / 2주·1개월·3개월 증감률) ----
+    // ---- TAB 6: 📊 채널 분석 (라이브·풀영상 vs 클립 / 2주·1개월·3개월 / 중앙값·평균 / 표본신뢰도 / 심층분석 모달) ----
     function setGrowthMode(mode) {
       if (mode !== 'live' && mode !== 'clip') return;
       growthMode = mode;
@@ -4948,6 +5067,12 @@
       renderChannelGrowth();
     }
 
+    function setGrowthMetric(metric) {
+      if (metric !== 'median' && metric !== 'avg') return;
+      growthMetric = metric;
+      renderChannelGrowth();
+    }
+
     function setGrowthFilter(filter) {
       growthFilter = filter;
       renderChannelGrowth();
@@ -4956,6 +5081,31 @@
     function setGrowthSort(sortKey) {
       growthSort = sortKey;
       renderChannelGrowth();
+    }
+
+    function calcMedianJs(vals) {
+      if (!Array.isArray(vals) || !vals.length) return 0;
+      const s = [...vals].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return s.length % 2 === 1 ? Math.round(s[mid]) : Math.round((s[mid - 1] + s[mid]) / 2);
+    }
+
+    function classifyGrowthReliabilityJs(period, slot, rcnt, pcnt) {
+      const isWeekend = slot === 'weekend';
+      let minR = 2, minP = 2;
+      if (period === '2w') { minR = isWeekend ? 1 : 2; minP = isWeekend ? 1 : 2; }
+      else if (period === '1m') { minR = isWeekend ? 2 : 3; minP = isWeekend ? 2 : 3; }
+      else { minR = isWeekend ? 2 : 4; minP = isWeekend ? 3 : 5; }
+
+      if (rcnt === 0 || pcnt === 0) return { rel: 'collecting', note: pcnt === 0 ? '이전 구간 데이터 없음' : '최근 구간 데이터 없음' };
+      if (rcnt < minR || pcnt < minP) {
+        if (pcnt < minP && rcnt < minR) return { rel: 'low', note: `양쪽 표본 부족 (이전 ${pcnt}편 · 최근 ${rcnt}편)` };
+        if (pcnt < minP) return { rel: 'low', note: `이전 구간 ${pcnt}편뿐 (최소 ${minP}편 필요)` };
+        return { rel: 'low', note: `최근 구간 ${rcnt}편뿐 (최소 ${minR}편 필요)` };
+      }
+      if (!isWeekend && pcnt <= 2 && rcnt >= pcnt * 4) return { rel: 'low', note: `편수 불균형 (이전 ${pcnt}편 vs 최근 ${rcnt}편)` };
+      if (rcnt >= minR * 2 && pcnt >= minP * 2) return { rel: 'high', note: '' };
+      return { rel: 'mid', note: '' };
     }
 
     function computeLocalChannelGrowthFallback(mode, period) {
@@ -4977,8 +5127,7 @@
         if (!r || r.isLiveNow) return false;
         const vc = Number(r.viewCount || 0);
         if (vc <= 0) return false;
-        const isClip = r.videoType === 'clip';
-        return (mode === 'clip') === isClip && Boolean(r.broadcastDate);
+        return (mode === 'clip') === (r.videoType === 'clip') && Boolean(r.broadcastDate);
       });
       const completed = modeRecs.filter(r => r.broadcastDate < todayStr);
       const pool = completed.length >= 5 ? completed : modeRecs;
@@ -5025,36 +5174,33 @@
         const pTot = b.prevViews.reduce((s, x) => s + x, 0);
         const rAvg = rcnt ? Math.round(rTot / rcnt) : 0;
         const pAvg = pcnt ? Math.round(pTot / pcnt) : 0;
-        let changePct = null;
+        const rMed = calcMedianJs(b.recentViews);
+        const pMed = calcMedianJs(b.prevViews);
+        const { rel, note } = classifyGrowthReliabilityJs(period, b.slot, rcnt, pcnt);
+        const changePct = (rcnt >= 1 && pcnt >= 1 && pAvg > 0) ? Math.round(((rAvg - pAvg) / pAvg) * 1000) / 10 : null;
+        const medianChangePct = (rcnt >= 1 && pcnt >= 1 && pMed > 0) ? Math.round(((rMed - pMed) / pMed) * 1000) / 10 : null;
+        const volRatio = (rMed > 0 && rcnt >= 3) ? Math.round((rAvg / rMed) * 100) / 100 : 1.0;
+        const volType = volRatio >= 1.35 ? 'hit' : (volRatio <= 1.12 ? 'steady' : 'balanced');
         let status = 'collecting';
-        if (rcnt >= 1 && pcnt >= 1 && pAvg > 0) {
-          changePct = Math.round(((rAvg - pAvg) / pAvg) * 1000) / 10;
-          status = changePct >= 5 ? 'up' : (changePct <= -5 ? 'down' : 'flat');
+        if (rel === 'low') status = 'low_sample';
+        else if (rel !== 'collecting' && medianChangePct !== null) {
+          status = medianChangePct >= 5 ? 'up' : (medianChangePct <= -5 ? 'down' : 'flat');
         }
         rows.push({
           id: b.id, name: b.name, broadcaster: b.broadcaster, slot: b.slot, channelAvatar: b.channelAvatar,
-          recentAvg: rAvg, prevAvg: pAvg, recentCount: rcnt, prevCount: pcnt,
-          recentTotal: rTot, prevTotal: pTot, changePct, status
+          recentAvg: rAvg, prevAvg: pAvg, recentMedian: rMed, prevMedian: pMed,
+          recentCount: rcnt, prevCount: pcnt, recentTotal: rTot, prevTotal: pTot,
+          changePct, medianChangePct, reliability: rel, reliabilityNote: note,
+          volatilityRatio: volRatio, volatilityType: volType, status
         });
       });
-
-      const valid = rows.filter(x => x.changePct !== null).sort((a, b) => b.changePct - a.changePct || b.recentAvg - a.recentAvg);
-      const collecting = rows.filter(x => x.changePct === null).sort((a, b) => b.recentAvg - a.recentAvg || b.prevAvg - a.prevAvg);
-      const avgChangePct = valid.length ? Math.round((valid.reduce((s, x) => s + x.changePct, 0) / valid.length) * 10) / 10 : null;
-      const topRiser = valid.length && valid[0].changePct > 0 ? valid[0] : null;
-      const topFaller = valid.length && valid[valid.length - 1].changePct < 0 ? valid[valid.length - 1] : null;
 
       return {
         meta: {
           periodLabel: cfg.periodLabel, recentLabel: cfg.recentLabel, prevLabel: cfg.prevLabel,
-          oldestDate, newestDate, spanDays, totalVideos: pool.length,
-          upCount: valid.filter(x => x.status === 'up').length,
-          flatCount: valid.filter(x => x.status === 'flat').length,
-          downCount: valid.filter(x => x.status === 'down').length,
-          collectingCount: collecting.length,
-          avgChangePct, topRiser, topFaller
+          oldestDate, newestDate, spanDays, totalVideos: pool.length
         },
-        channels: [...valid, ...collecting]
+        channels: rows
       };
     }
 
@@ -5062,6 +5208,45 @@
       if (val === null || val === undefined || Number.isNaN(Number(val))) return '-';
       const n = Number(val);
       return `${n > 0 ? '+' : ''}${n.toFixed(1)}%`;
+    }
+
+    function normalizeGrowthRow(row, period) {
+      // 구버전 analytics.json(reliability/recentMedian 미포함)이 와도 클라이언트에서 즉시 표본 신뢰도 재검증!
+      const rcnt = Number(row.recentCount || 0);
+      const pcnt = Number(row.prevCount || 0);
+      const rAvg = Number(row.recentAvg || 0);
+      const pAvg = Number(row.prevAvg || 0);
+      const rMed = Number(row.recentMedian || rAvg);
+      const pMed = Number(row.prevMedian || pAvg);
+      const avgPct = (row.changePct !== null && row.changePct !== undefined) ? Number(row.changePct) : null;
+      const medPct = (row.medianChangePct !== null && row.medianChangePct !== undefined) ? Number(row.medianChangePct) : avgPct;
+
+      let rel = row.reliability;
+      let note = row.reliabilityNote || '';
+      if (!rel) {
+        const chk = classifyGrowthReliabilityJs(period, row.slot || 'morning', rcnt, pcnt);
+        rel = chk.rel;
+        note = chk.note;
+      }
+      const activePct = growthMetric === 'median' ? medPct : avgPct;
+      const activeRecent = growthMetric === 'median' ? rMed : rAvg;
+      const activePrev = growthMetric === 'median' ? pMed : pAvg;
+
+      let displayStatus = 'collecting';
+      if (rel === 'low') displayStatus = 'low_sample';
+      else if (rel !== 'collecting' && activePct !== null) {
+        displayStatus = activePct >= 5 ? 'up' : (activePct <= -5 ? 'down' : 'flat');
+      }
+
+      return {
+        ...row,
+        recentAvg: rAvg, prevAvg: pAvg,
+        recentMedian: rMed, prevMedian: pMed,
+        changePct: avgPct, medianChangePct: medPct,
+        reliability: rel, reliabilityNote: note,
+        activePct, activeRecent, activePrev,
+        displayStatus
+      };
     }
 
     function renderChannelGrowth() {
@@ -5087,6 +5272,15 @@
           : 'px-2 py-0.5 rounded-md font-medium text-emerald-900/60 dark:text-emerald-200/70 hover:text-slate-900 dark:hover:text-white transition';
       });
 
+      const metricMap = { median: 'btnGrowthMetricMedian', avg: 'btnGrowthMetricAvg' };
+      Object.entries(metricMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = growthMetric === k
+          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md font-medium text-amber-900/60 dark:text-amber-200/70 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
       const filterMap = {
         all: 'btnGrowthFilterAll', up: 'btnGrowthFilterUp', flat: 'btnGrowthFilterFlat', down: 'btnGrowthFilterDown',
         morning: 'btnGrowthFilterMorning', noon: 'btnGrowthFilterNoon', evening: 'btnGrowthFilterEvening', weekend: 'btnGrowthFilterWeekend'
@@ -5108,16 +5302,32 @@
           : 'px-2 py-0.5 rounded-md font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
       });
 
-      // 2) 서버 데이터 우선, 없으면 archive 기반 로컬 계산
+      // 2) 서버 데이터 우선 + 클라이언트 표본 신뢰도 정규화
       const serverBlock = analyticsData?.channelGrowth?.[growthMode]?.[growthPeriod];
-      const block = (serverBlock && Array.isArray(serverBlock.channels))
+      const rawBlock = (serverBlock && Array.isArray(serverBlock.channels))
         ? serverBlock
         : computeLocalChannelGrowthFallback(growthMode, growthPeriod);
 
-      const meta = block.meta || {};
+      const meta = rawBlock.meta || {};
       const chById = Object.fromEntries(channels.map(c => [c.id, c]));
       const slotMetaMap = Object.fromEntries(TIME_SLOTS.map(s => [s.id, s]));
       const modeName = growthMode === 'clip' ? '클립 영상' : '라이브·풀영상';
+      const metricName = growthMetric === 'median' ? '대표 조회수(중앙값)' : '편당 평균 조회수';
+
+      const allNorm = (rawBlock.channels || []).map(r => normalizeGrowthRow(r, growthPeriod));
+      const reliableAll = allNorm.filter(r => (r.reliability === 'high' || r.reliability === 'mid') && r.activePct !== null);
+      const lowSampleAll = allNorm.filter(r => r.reliability === 'low');
+      const collectingAll = allNorm.filter(r => r.reliability === 'collecting');
+
+      const sortedRelForKpi = [...reliableAll].sort((a, b) => b.activePct - a.activePct || b.activeRecent - a.activeRecent);
+      const topRiser = sortedRelForKpi.length && sortedRelForKpi[0].activePct > 0 ? sortedRelForKpi[0] : null;
+      const topFaller = sortedRelForKpi.length && sortedRelForKpi[sortedRelForKpi.length - 1].activePct < 0 ? sortedRelForKpi[sortedRelForKpi.length - 1] : null;
+      const upCnt = reliableAll.filter(r => r.displayStatus === 'up').length;
+      const flatCnt = reliableAll.filter(r => r.displayStatus === 'flat').length;
+      const downCnt = reliableAll.filter(r => r.displayStatus === 'down').length;
+      const avgPct = reliableAll.length
+        ? Math.round((reliableAll.reduce((s, x) => s + x.activePct, 0) / reliableAll.length) * 10) / 10
+        : null;
 
       // 헤더 범위 배지
       const scopeEl = document.getElementById('growthScopeBadge');
@@ -5132,124 +5342,148 @@
       // 기준 안내 배너
       const infoEl = document.getElementById('growthInfoBanner');
       if (infoEl) {
-        const minNeed = growthPeriod === '3m' ? 40 : (growthPeriod === '1m' ? 18 : 10);
-        const partialNote = (meta.spanDays > 0 && meta.spanDays < minNeed)
-          ? ` <span class="text-amber-600 dark:text-amber-400 font-semibold">(현재 ${meta.spanDays}일치 누적 중 · Actions 90일 백필 완료 후 자동 확장)</span>`
+        const lowNote = lowSampleAll.length
+          ? ` · <span class="text-amber-700 dark:text-amber-300 font-semibold">표본 부족 ${lowSampleAll.length}개 채널은 순위 왜곡 방지를 위해 별도 표시</span>`
           : '';
-        infoEl.innerHTML = `📌 <strong>${escapeHtml(modeName)}</strong> · <strong>${escapeHtml(meta.periodLabel || '')}</strong> · 어제까지 완료된 영상의 <strong>편당 평균 조회수</strong> 변화율 기준 (±5% 이내 보합)${partialNote}`;
+        infoEl.innerHTML = `📌 <strong>${escapeHtml(modeName)}</strong> · <strong>${escapeHtml(meta.periodLabel || '')}</strong> · <strong>${metricName}</strong> 기준 (±5% 보합) · 채널 클릭 시 <strong>심층 분석</strong> 열림${lowNote}`;
       }
 
-      // KPI 요약 카드 3종
+      // KPI 요약 카드 3종 (표본 검증 완료 채널만 반영!)
       const kpiEl = document.getElementById('growthSummaryCards');
       if (kpiEl) {
-        const riser = meta.topRiser;
-        const faller = meta.topFaller;
-        const avgPct = meta.avgChangePct;
-        const avgColor = avgPct === null || avgPct === undefined
+        const avgColor = avgPct === null
           ? 'text-slate-500'
           : (avgPct >= 5 ? 'text-rose-600 dark:text-rose-400' : (avgPct <= -5 ? 'text-blue-600 dark:text-blue-400' : 'text-slate-700 dark:text-slate-200'));
 
         kpiEl.innerHTML = `
-          <div class="p-3 rounded-xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
-            <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400 mb-1">🔺 최대 상승 채널</div>
-            ${riser ? `
+          <div ${topRiser ? `onclick="openChannelAnalyticsModal('${escapeJsSingle(topRiser.id)}')"` : ''} class="p-3 rounded-xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 ${topRiser ? 'cursor-pointer hover:border-rose-400 transition' : ''}">
+            <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400 mb-1">🔺 최대 상승 채널 (검증 표본)</div>
+            ${topRiser ? `
               <div class="flex items-baseline justify-between gap-2">
-                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(riser.name)}</span>
-                <span class="font-mono text-sm font-extrabold text-rose-600 dark:text-rose-400 tabular-nums shrink-0">▲ ${formatPctSigned(riser.changePct)}</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(topRiser.name)}</span>
+                <span class="font-mono text-sm font-extrabold text-rose-600 dark:text-rose-400 tabular-nums shrink-0">▲ ${formatPctSigned(topRiser.activePct)}</span>
               </div>
-              <div class="mt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">평균 ${formatCompactNum(riser.prevAvg) || '0'} → ${formatCompactNum(riser.recentAvg) || '0'}회</div>
-            ` : '<p class="text-[11px] text-slate-400">상승 비교 데이터 수집 중</p>'}
+              <div class="mt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">${growthMetric === 'median' ? '대표' : '평균'} ${formatCompactNum(topRiser.activePrev) || '0'} → ${formatCompactNum(topRiser.activeRecent) || '0'}회 (${topRiser.prevCount}편 → ${topRiser.recentCount}편)</div>
+            ` : '<p class="text-[11px] text-slate-400">검증된 상승 채널 집계 중</p>'}
           </div>
 
-          <div class="p-3 rounded-xl border border-blue-200/80 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20">
-            <div class="text-[10px] font-bold text-blue-600 dark:text-blue-400 mb-1">🔻 최대 하락 채널</div>
-            ${faller ? `
+          <div ${topFaller ? `onclick="openChannelAnalyticsModal('${escapeJsSingle(topFaller.id)}')"` : ''} class="p-3 rounded-xl border border-blue-200/80 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20 ${topFaller ? 'cursor-pointer hover:border-blue-400 transition' : ''}">
+            <div class="text-[10px] font-bold text-blue-600 dark:text-blue-400 mb-1">🔻 최대 하락 채널 (검증 표본)</div>
+            ${topFaller ? `
               <div class="flex items-baseline justify-between gap-2">
-                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(faller.name)}</span>
-                <span class="font-mono text-sm font-extrabold text-blue-600 dark:text-blue-400 tabular-nums shrink-0">▼ ${formatPctSigned(faller.changePct)}</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(topFaller.name)}</span>
+                <span class="font-mono text-sm font-extrabold text-blue-600 dark:text-blue-400 tabular-nums shrink-0">▼ ${formatPctSigned(topFaller.activePct)}</span>
               </div>
-              <div class="mt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">평균 ${formatCompactNum(faller.prevAvg) || '0'} → ${formatCompactNum(faller.recentAvg) || '0'}회</div>
-            ` : '<p class="text-[11px] text-slate-400">하락 비교 데이터 없음</p>'}
+              <div class="mt-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">${growthMetric === 'median' ? '대표' : '평균'} ${formatCompactNum(topFaller.activePrev) || '0'} → ${formatCompactNum(topFaller.activeRecent) || '0'}회 (${topFaller.prevCount}편 → ${topFaller.recentCount}편)</div>
+            ` : '<p class="text-[11px] text-slate-400">검증된 하락 채널 없음</p>'}
           </div>
 
           <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
-            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">📊 전체 채널 평균 흐름</div>
+            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">📊 검증 채널 전체 흐름</div>
             <div class="flex items-baseline justify-between gap-2">
-              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">상승 ${meta.upCount || 0} · 보합 ${meta.flatCount || 0} · 하락 ${meta.downCount || 0}</span>
-              <span class="font-mono text-sm font-extrabold tabular-nums ${avgColor}">${avgPct !== null && avgPct !== undefined ? formatPctSigned(avgPct) : '대기'}</span>
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">상승 ${upCnt} · 보합 ${flatCnt} · 하락 ${downCnt}</span>
+              <span class="font-mono text-sm font-extrabold tabular-nums ${avgColor}">${avgPct !== null ? formatPctSigned(avgPct) : '대기'}</span>
             </div>
-            <div class="mt-1 text-[10px] text-slate-400 tabular-nums">비교 완료 ${(meta.upCount || 0) + (meta.flatCount || 0) + (meta.downCount || 0)}개${meta.collectingCount ? ` · 누적중 ${meta.collectingCount}개` : ''}</div>
+            <div class="mt-1 text-[10px] text-slate-400 tabular-nums">검증 완료 ${reliableAll.length}개${lowSampleAll.length ? ` · 표본 부족 ${lowSampleAll.length}개` : ''}${collectingAll.length ? ` · 수집중 ${collectingAll.length}개` : ''}</div>
           </div>
         `;
       }
 
-      // 필터링 & 정렬
-      let rows = [...(block.channels || [])];
+      // 필터링 & 정렬 (검증 표본 우선, 표본 부족/수집중은 아래에 명확히 분리)
+      let rows = [...allNorm];
       if (['up', 'flat', 'down'].includes(growthFilter)) {
-        rows = rows.filter(x => x.status === growthFilter);
+        rows = rows.filter(x => x.displayStatus === growthFilter);
       } else if (['morning', 'noon', 'evening', 'weekend'].includes(growthFilter)) {
         rows = rows.filter(x => x.slot === growthFilter);
       }
 
+      const relRows = rows.filter(x => (x.reliability === 'high' || x.reliability === 'mid') && x.activePct !== null);
+      const lowRows = rows.filter(x => x.reliability === 'low');
+      const colRows = rows.filter(x => x.reliability === 'collecting' || x.activePct === null && x.reliability !== 'low');
+
       if (growthSort === 'asc') {
-        const valid = rows.filter(x => x.changePct !== null).sort((a, b) => a.changePct - b.changePct);
-        const col = rows.filter(x => x.changePct === null).sort((a, b) => b.recentAvg - a.recentAvg);
-        rows = [...valid, ...col];
+        relRows.sort((a, b) => a.activePct - b.activePct || b.activeRecent - a.activeRecent);
       } else if (growthSort === 'views') {
-        rows.sort((a, b) => (b.recentAvg || b.prevAvg) - (a.recentAvg || a.prevAvg));
+        relRows.sort((a, b) => (b.activeRecent || b.activePrev) - (a.activeRecent || a.activePrev));
       } else {
-        const valid = rows.filter(x => x.changePct !== null).sort((a, b) => b.changePct - a.changePct || b.recentAvg - a.recentAvg);
-        const col = rows.filter(x => x.changePct === null).sort((a, b) => b.recentAvg - a.recentAvg);
-        rows = [...valid, ...col];
+        relRows.sort((a, b) => b.activePct - a.activePct || b.activeRecent - a.activeRecent);
       }
+      lowRows.sort((a, b) => (b.activeRecent || b.activePrev) - (a.activeRecent || a.activePrev));
+      colRows.sort((a, b) => (b.activeRecent || b.activePrev) - (a.activeRecent || a.activePrev));
+      rows = [...relRows, ...lowRows, ...colRows];
 
       if (!rows.length) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-6 text-center">해당 조건의 ${escapeHtml(modeName)} 데이터가 아직 없습니다. GitHub Actions 동기화 후 자동 누적됩니다.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-6 text-center">해당 조건의 ${escapeHtml(modeName)} 데이터가 아직 없습니다.</p>`;
         return;
       }
 
-      listEl.innerHTML = rows.map((row, idx) => {
+      let verifiedRank = 0;
+      listEl.innerHTML = rows.map(row => {
         const chObj = chById[row.id] || row;
         const sm = slotMetaMap[row.slot] || TIME_SLOTS[0];
-        const isUp = row.status === 'up';
-        const isDown = row.status === 'down';
-        const isCollecting = row.status === 'collecting';
+        const isUp = row.displayStatus === 'up';
+        const isDown = row.displayStatus === 'down';
+        const isLow = row.displayStatus === 'low_sample';
+        const isCollecting = row.displayStatus === 'collecting';
+        if (!isLow && !isCollecting) verifiedRank += 1;
 
         const badgeCls = isUp
           ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
           : isDown
             ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
-            : isCollecting
-              ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+            : isLow
+              ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-300/80 dark:border-amber-800'
+              : isCollecting
+                ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
 
         const badgeText = isCollecting
           ? '수집중'
-          : (isUp ? `▲ ${formatPctSigned(row.changePct)}` : isDown ? `▼ ${formatPctSigned(row.changePct)}` : `• ${formatPctSigned(row.changePct)}`);
+          : isLow
+            ? `⚠️ 표본 부족`
+            : (isUp ? `▲ ${formatPctSigned(row.activePct)}` : isDown ? `▼ ${formatPctSigned(row.activePct)}` : `• ${formatPctSigned(row.activePct)}`);
 
         const recentBarCls = isUp
           ? 'bg-gradient-to-r from-rose-500 to-orange-400'
           : isDown
             ? 'bg-gradient-to-r from-blue-500 to-sky-400'
-            : 'bg-emerald-500';
+            : isLow
+              ? 'bg-amber-400/80'
+              : 'bg-emerald-500';
 
-        const localMax = Math.max(row.recentAvg || 0, row.prevAvg || 0, 1);
-        const prevW = row.prevAvg > 0 ? Math.max(8, Math.round((row.prevAvg / localMax) * 100)) : 0;
-        const recW = row.recentAvg > 0 ? Math.max(8, Math.round((row.recentAvg / localMax) * 100)) : 0;
-        const clickAttr = chById[row.id] ? `onclick="openDetailModal('${escapeJsSingle(row.id)}')"` : '';
+        const localMax = Math.max(row.activeRecent || 0, row.activePrev || 0, 1);
+        const prevW = row.activePrev > 0 ? Math.max(8, Math.round((row.activePrev / localMax) * 100)) : 0;
+        const recW = row.activeRecent > 0 ? Math.max(8, Math.round((row.activeRecent / localMax) * 100)) : 0;
+
+        const volTag = row.volatilityType === 'hit'
+          ? '<span class="px-1.5 py-0.2 rounded bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 text-[9px] font-bold">🔥 한방형</span>'
+          : row.volatilityType === 'steady'
+            ? '<span class="px-1.5 py-0.2 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold">🛡️ 안정형</span>'
+            : '';
+
+        const altMetricTxt = growthMetric === 'median'
+          ? (row.recentAvg > 0 ? `평균 ${formatCompactNum(row.recentAvg)}회` : '')
+          : (row.recentMedian > 0 ? `중앙값 ${formatCompactNum(row.recentMedian)}회` : '');
 
         return `
-          <div ${clickAttr} class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 transition ${chById[row.id] ? 'cursor-pointer' : ''} space-y-2.5">
+          <div onclick="openChannelAnalyticsModal('${escapeJsSingle(row.id)}')" class="p-3.5 rounded-xl border ${
+            isLow || isCollecting
+              ? 'border-dashed border-slate-300/90 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-950/30 opacity-90'
+              : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
+          } hover:bg-white dark:hover:bg-slate-900 hover:border-blue-400 dark:hover:border-blue-600 transition cursor-pointer space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-extrabold text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="w-5 h-5 rounded-md ${isLow || isCollecting ? 'bg-amber-100/80 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300'} font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0">${isLow || isCollecting ? '-' : verifiedRank}</span>
                 ${buildChannelAvatarHtml(chObj, 'w-6 h-6')}
                 <div class="min-w-0">
-                  <div class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(row.name)}</div>
-                  <div class="text-[10px] text-slate-400 truncate">${sm.icon} ${escapeHtml(row.broadcaster || sm.label)}</div>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(row.name)}</span>
+                    ${volTag}
+                  </div>
+                  <div class="text-[10px] text-slate-400 truncate">${sm.icon} ${escapeHtml(row.broadcaster || sm.label)}${altMetricTxt ? ` · ${altMetricTxt}` : ''}</div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold tabular-nums shrink-0 ${badgeCls}">${badgeText}</span>
+              <span class="px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0 ${badgeCls}">${badgeText}</span>
             </div>
 
             <div class="space-y-1.5 text-[11px] font-mono tabular-nums">
@@ -5258,19 +5492,366 @@
                 <div class="flex-1 h-2 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full rounded-full bg-slate-400 dark:bg-slate-500 transition-all duration-300" style="width: ${prevW}%"></div>
                 </div>
-                <span class="w-24 text-right text-slate-500 dark:text-slate-400 shrink-0">${row.prevAvg > 0 ? `${formatCompactNum(row.prevAvg)}회` : '-'} <span class="text-[9px] opacity-75">(${row.prevCount}편)</span></span>
+                <span class="w-24 text-right text-slate-500 dark:text-slate-400 shrink-0">${row.activePrev > 0 ? `${formatCompactNum(row.activePrev)}회` : '-'} <span class="text-[9px] opacity-75">(${row.prevCount}편)</span></span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="w-16 text-[10px] font-bold text-slate-700 dark:text-slate-200 shrink-0">${escapeHtml(meta.recentLabel || '최근')}</span>
                 <div class="flex-1 h-2 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full rounded-full ${recentBarCls} transition-all duration-300" style="width: ${recW}%"></div>
                 </div>
-                <span class="w-24 text-right font-bold text-slate-900 dark:text-white shrink-0">${row.recentAvg > 0 ? `${formatCompactNum(row.recentAvg)}회` : '-'} <span class="text-[9px] font-normal text-slate-400">(${row.recentCount}편)</span></span>
+                <span class="w-24 text-right font-bold text-slate-900 dark:text-white shrink-0">${row.activeRecent > 0 ? `${formatCompactNum(row.activeRecent)}회` : '-'} <span class="text-[9px] font-normal text-slate-400">(${row.recentCount}편)</span></span>
               </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-800/70 text-[10px]">
+              <span class="${isLow ? 'text-amber-700 dark:text-amber-300 font-semibold' : 'text-slate-400'} truncate">${isLow ? `⚠️ ${escapeHtml(row.reliabilityNote)}${row.activePct !== null ? ` · 단순 참고 ${formatPctSigned(row.activePct)}` : ''}` : '주차별 추이 · 요일 강세 · 흥행 영상 보기'}</span>
+              <span class="font-bold text-blue-600 dark:text-blue-400 shrink-0">심층 분석 ›</span>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    // ---- 채널 심층 분석 모달 (채널 분석 탭에서 채널 클릭 시 표시) ----
+    function buildLocalChannelProfileFallback(chId) {
+      const ch = channels.find(c => c.id === chId) || { id: chId, name: chId, broadcaster: '', slot: 'morning', host: '' };
+      const allRecs = analyticsData?.archive ? Object.values(analyticsData.archive).filter(r => r && r.channelKey === chId && !r.isLiveNow && Number(r.viewCount || 0) > 0) : [];
+      const liveRecs = allRecs.filter(r => r.videoType !== 'clip');
+      const clipRecs = allRecs.filter(r => r.videoType === 'clip');
+      const todayMs = Date.now();
+      const d30 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date(todayMs - 30 * 86400 * 1000));
+      const live30 = liveRecs.filter(r => (r.broadcastDate || '') >= d30);
+      const clip30 = clipRecs.filter(r => (r.broadcastDate || '') >= d30);
+      const lTot = live30.reduce((s, r) => s + Number(r.viewCount || 0), 0);
+      const cTot = clip30.reduce((s, r) => s + Number(r.viewCount || 0), 0);
+      const tot = lTot + cTot;
+      const clipSharePct = tot > 0 ? Math.round((cTot / tot) * 1000) / 10 : 0;
+      const contentStyle = tot <= 0 ? 'collecting' : (clipSharePct >= 60 ? 'clip_driven' : (clipSharePct <= 30 ? 'live_driven' : 'hybrid'));
+
+      const l30Vs = live30.map(r => Number(r.viewCount || 0));
+      const l30Med = calcMedianJs(l30Vs);
+      const l30Avg = l30Vs.length ? Math.round(lTot / l30Vs.length) : 0;
+      const volRatio = (l30Med > 0 && l30Vs.length >= 3) ? Math.round((l30Avg / l30Med) * 100) / 100 : 1.0;
+      const volType = volRatio >= 1.35 ? 'hit' : (volRatio <= 1.12 ? 'steady' : 'balanced');
+
+      const buildWeekly = (rlist) => {
+        const nowD = new Date(Date.now() + 9 * 3600 * 1000);
+        const dayOfWeek = (nowD.getUTCDay() + 6) % 7; // Mon=0
+        const monMs = Date.UTC(nowD.getUTCFullYear(), nowD.getUTCMonth(), nowD.getUTCDate() - dayOfWeek);
+        const bks = [];
+        const map = new Map();
+        for (let i = 11; i >= 0; i--) {
+          const dt = new Date(monMs - i * 7 * 86400000);
+          const k = dt.toISOString().slice(0, 10);
+          map.set(k, bks.length);
+          bks.push({ weekStart: k, label: `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`, views: [] });
+        }
+        rlist.forEach(r => {
+          if (!r.broadcastDate) return;
+          const p = r.broadcastDate.split('-').map(Number);
+          if (p.length !== 3) return;
+          const d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+          const dow = (d.getUTCDay() + 6) % 7;
+          const mKey = new Date(Date.UTC(p[0], p[1] - 1, p[2] - dow)).toISOString().slice(0, 10);
+          const idx = map.get(mKey);
+          if (idx !== undefined) bks[idx].views.push(Number(r.viewCount || 0));
+        });
+        const out = bks.map(b => ({
+          weekStart: b.weekStart, label: b.label, count: b.views.length,
+          avg: b.views.length ? Math.round(b.views.reduce((s, x) => s + x, 0) / b.views.length) : 0,
+          median: calcMedianJs(b.views), total: b.views.reduce((s, x) => s + x, 0)
+        }));
+        const firstIdx = out.findIndex(x => x.count > 0);
+        return (firstIdx > 0 && out.length - firstIdx >= 6) ? out.slice(firstIdx) : out;
+      };
+
+      const buildWeekday = (rlist) => {
+        const names = ['월', '화', '수', '목', '금', '토', '일'];
+        const bks = [[], [], [], [], [], [], []];
+        rlist.forEach(r => {
+          const p = String(r.broadcastDate || '').split('-').map(Number);
+          if (p.length !== 3) return;
+          const dow = (new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay() + 6) % 7;
+          bks[dow].push(Number(r.viewCount || 0));
+        });
+        return names.map((day, i) => ({
+          day, count: bks[i].length,
+          avg: bks[i].length ? Math.round(bks[i].reduce((s, x) => s + x, 0) / bks[i].length) : 0,
+          median: calcMedianJs(bks[i])
+        }));
+      };
+
+      const topVids = (rlist) => [...rlist].sort((a, b) => Number(b.viewCount || 0) - Number(a.viewCount || 0)).slice(0, 5).map(r => ({
+        videoId: r.videoId, title: r.title || `${r.broadcastDate} 방송`, broadcastDate: r.broadcastDate || '', duration: r.duration || '', viewCount: Number(r.viewCount || 0)
+      }));
+
+      const pCounts = new Map();
+      const roleDir = buildGlobalRoleDirectoryJs();
+      live30.forEach(r => {
+        [...new Set(r.panels || [])].forEach(nm => {
+          const cn = normalizePanelNameJs(nm);
+          if (cn && isValidPanelNameJs(cn)) pCounts.set(cn, (pCounts.get(cn) || 0) + 1);
+        });
+      });
+      const topPanelists = [...pCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, count]) => ({ name, count, role: roleDir[name] || '' }));
+
+      const dates = allRecs.map(r => r.broadcastDate).filter(Boolean).sort();
+      return {
+        id: chId, name: ch.name, broadcaster: ch.broadcaster || '', slot: ch.slot || 'morning', host: ch.host || '',
+        oldestDate: dates[0] || '', newestDate: dates[dates.length - 1] || '',
+        liveCount90d: liveRecs.length, clipCount90d: clipRecs.length,
+        live30dTotal: lTot, clip30dTotal: cTot, clipSharePct, contentStyle,
+        volatilityRatio: volRatio, volatilityType: volType,
+        weeklyLive: buildWeekly(liveRecs), weeklyClip: buildWeekly(clipRecs),
+        weekdayLive: buildWeekday(liveRecs), weekdayClip: buildWeekday(clipRecs),
+        topLiveVideos: topVids(liveRecs), topClipVideos: topVids(clipRecs),
+        topPanelists, reorgCompare: null
+      };
+    }
+
+    function openChannelAnalyticsModal(chId) {
+      currentAnalyticsChannelId = chId;
+      analyticsModalMode = growthMode || 'live';
+      renderChannelAnalyticsModal();
+      document.getElementById('channelAnalyticsModal').classList.remove('hidden');
+    }
+
+    function closeChannelAnalyticsModal() {
+      document.getElementById('channelAnalyticsModal').classList.add('hidden');
+      currentAnalyticsChannelId = null;
+    }
+
+    function setAnalyticsModalMode(mode) {
+      if (mode !== 'live' && mode !== 'clip') return;
+      analyticsModalMode = mode;
+      renderChannelAnalyticsModal();
+    }
+
+    function openLatestFromAnalyticsModal() {
+      const id = currentAnalyticsChannelId;
+      closeChannelAnalyticsModal();
+      if (id && channels.some(c => c.id === id)) openDetailModal(id);
+    }
+
+    function renderChannelAnalyticsModal() {
+      const id = currentAnalyticsChannelId;
+      if (!id) return;
+      const ch = channels.find(c => c.id === id) || { id, name: id, broadcaster: '', slot: 'morning', host: '' };
+      const sm = TIME_SLOTS.find(s => s.id === ch.slot) || TIME_SLOTS[0];
+      const profile = analyticsData?.channelProfiles?.[id] || buildLocalChannelProfileFallback(id);
+
+      document.getElementById('caAvatar').innerHTML = buildChannelAvatarHtml(ch, 'w-8 h-8');
+      document.getElementById('caName').textContent = ch.name || profile.name;
+      document.getElementById('caSubtitle').textContent = `${sm.icon} ${sm.label} · ${ch.broadcaster || profile.broadcaster || ''}${ch.host ? ` · 진행 ${ch.host}` : ''}${profile.oldestDate ? ` · 분석기간 ${formatShortDate(profile.oldestDate).replace(/\([^)]*\)/, '')}~${formatShortDate(profile.newestDate).replace(/\([^)]*\)/, '')}` : ''}`;
+
+      const getGrowthRow = (mode, period) => {
+        const blk = analyticsData?.channelGrowth?.[mode]?.[period] || computeLocalChannelGrowthFallback(mode, period);
+        const found = (blk?.channels || []).find(x => x.id === id);
+        return found ? normalizeGrowthRow(found, period) : null;
+      };
+
+      const gLive = getGrowthRow('live', growthPeriod);
+      const gClip = getGrowthRow('clip', growthPeriod);
+      const gCur = analyticsModalMode === 'clip' ? gClip : gLive;
+      const periodLbl = growthPeriod === '2w' ? '2주' : (growthPeriod === '1m' ? '1개월' : '3개월');
+
+      // 진단 태그
+      const styleBadge = profile.contentStyle === 'clip_driven'
+        ? `<span class="px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-[11px] font-bold">✂️ 클립 확산형 (클립 비중 ${profile.clipSharePct}%)</span>`
+        : profile.contentStyle === 'live_driven'
+          ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-[11px] font-bold">📺 본방 집중형 (본방 비중 ${(100 - (profile.clipSharePct || 0)).toFixed(0)}%)</span>`
+          : profile.contentStyle === 'hybrid'
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">🔀 본방·클립 균형형 (클립 ${profile.clipSharePct}%)</span>`
+            : '';
+
+      const volBadge = profile.volatilityType === 'hit'
+        ? `<span class="px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 text-[11px] font-bold">🔥 이슈 한방형 (평균/중앙값 ${profile.volatilityRatio}배)</span>`
+        : profile.volatilityType === 'steady'
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">🛡️ 고정 팬덤형 (안정적 추이)</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">⚖️ 표준 변동성</span>`;
+
+      const buildSideCard = (title, icon, row, modeKey) => {
+        const isSel = analyticsModalMode === modeKey;
+        const pct = row ? (growthMetric === 'median' ? row.medianChangePct : row.changePct) : null;
+        const recVal = row ? (growthMetric === 'median' ? row.recentMedian : row.recentAvg) : 0;
+        const prevVal = row ? (growthMetric === 'median' ? row.prevMedian : row.prevAvg) : 0;
+        const isLow = row && row.reliability === 'low';
+        const badgeHtml = !row || row.reliability === 'collecting'
+          ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-bold">수집중</span>`
+          : isLow
+            ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[11px] font-bold">⚠️ 표본 부족</span>`
+            : `<span class="px-2 py-0.5 rounded-md font-mono text-xs font-extrabold ${pct >= 5 ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300' : (pct <= -5 ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300')}">${pct >= 5 ? '▲ ' : (pct <= -5 ? '▼ ' : '• ')}${formatPctSigned(pct)}</span>`;
+
+        return `
+          <div onclick="setAnalyticsModalMode('${modeKey}')" class="p-3.5 rounded-xl border transition cursor-pointer ${
+            isSel
+              ? 'border-slate-900 dark:border-slate-200 bg-white dark:bg-slate-900 ring-1 ring-slate-900/20 dark:ring-slate-200/20'
+              : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 hover:border-slate-300 dark:hover:border-slate-700'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white">${icon} ${title} <span class="font-normal text-slate-400">(${periodLbl})</span></span>
+              ${badgeHtml}
+            </div>
+            ${row ? `
+              <div class="grid grid-cols-2 gap-2 text-[11px] font-mono tabular-nums">
+                <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                  <div class="text-[10px] text-slate-400">이전 구간 (${row.prevCount}편)</div>
+                  <div class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-0.5">${prevVal > 0 ? `${formatCompactNum(prevVal)}회` : '-'}</div>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                  <div class="text-[10px] text-slate-400">최근 구간 (${row.recentCount}편)</div>
+                  <div class="text-xs font-extrabold text-slate-900 dark:text-white mt-0.5">${recVal > 0 ? `${formatCompactNum(recVal)}회` : '-'}</div>
+                </div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                <span>중앙값 ${row.recentMedian > 0 ? formatCompactNum(row.recentMedian) + '회' : '-'} · 평균 ${row.recentAvg > 0 ? formatCompactNum(row.recentAvg) + '회' : '-'}</span>
+                ${isLow ? `<span class="text-amber-600 dark:text-amber-400 font-sans font-semibold">${escapeHtml(row.reliabilityNote)}</span>` : ''}
+              </div>
+            ` : '<p class="text-[11px] text-slate-400 py-2">수집된 데이터가 아직 없습니다.</p>'}
+          </div>
+        `;
+      };
+
+      // 주차별 추이 차트 (최근 12주)
+      const weeklySeries = analyticsModalMode === 'clip' ? (profile.weeklyClip || []) : (profile.weeklyLive || []);
+      const maxWeekVal = Math.max(...weeklySeries.map(w => (growthMetric === 'median' ? w.median : w.avg) || 0), 1);
+      const weeklyChartHtml = weeklySeries.some(w => w.count > 0) ? `
+        <div class="flex items-end gap-1.5 sm:gap-2 h-36 pt-5 pb-1 px-1">
+          ${weeklySeries.map((w, idx) => {
+            const v = (growthMetric === 'median' ? w.median : w.avg) || 0;
+            const hPct = v > 0 ? Math.max(10, Math.round((v / maxWeekVal) * 100)) : 3;
+            const isRecent = idx >= weeklySeries.length - 2;
+            const barCls = v <= 0
+              ? 'bg-slate-200 dark:bg-slate-800'
+              : (isRecent ? 'bg-gradient-to-t from-emerald-600 to-teal-400' : 'bg-slate-400/80 dark:bg-slate-600');
+            return `
+              <div class="flex-1 min-w-0 flex flex-col items-center justify-end h-full group" title="${escapeHtml(w.weekStart)}주 · ${w.count}편 · 중앙값 ${formatCompactNum(w.median) || 0}회 · 평균 ${formatCompactNum(w.avg) || 0}회">
+                <span class="text-[9px] font-mono font-bold text-slate-600 dark:text-slate-300 mb-1 tabular-nums truncate max-w-full">${v > 0 ? formatCompactNum(v) : ''}</span>
+                <div class="w-full max-w-[34px] rounded-t-md transition-all ${barCls}" style="height: ${hPct}%"></div>
+                <span class="mt-1.5 text-[9px] font-mono text-slate-400 tabular-nums whitespace-nowrap">${escapeHtml(w.label)}</span>
+                <span class="text-[8px] font-mono text-slate-400/80 tabular-nums">${w.count}편</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '<p class="text-xs text-slate-400 py-4 text-center">주차별 추이 데이터가 아직 충분하지 않습니다.</p>';
+
+      // 요일별 강세 미니 차트
+      const weekdaySeries = analyticsModalMode === 'clip' ? (profile.weekdayClip || []) : (profile.weekdayLive || []);
+      const maxWdVal = Math.max(...weekdaySeries.map(d => (growthMetric === 'median' ? d.median : d.avg) || 0), 1);
+      const weekdayHtml = weekdaySeries.some(d => d.count > 0) ? `
+        <div class="grid grid-cols-7 gap-1.5">
+          ${weekdaySeries.map(d => {
+            const v = (growthMetric === 'median' ? d.median : d.avg) || 0;
+            const isBest = v > 0 && v === maxWdVal;
+            return `
+              <div class="p-2 rounded-lg text-center border ${isBest ? 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30' : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50'}">
+                <div class="text-[11px] font-bold ${isBest ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'}">${escapeHtml(d.day)}</div>
+                <div class="mt-1 text-[10px] font-mono font-extrabold text-slate-900 dark:text-white tabular-nums">${v > 0 ? formatCompactNum(v) : '-'}</div>
+                <div class="text-[9px] font-mono text-slate-400 tabular-nums">${d.count}편</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '<p class="text-xs text-slate-400 py-2">요일별 데이터가 아직 없습니다.</p>';
+
+      // 개편 전·후 성과 비교 카드
+      const rc = profile.reorgCompare;
+      const reorgHtml = rc ? `
+        <div class="p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">🔄 개편 전 · 후 성과 비교 (${escapeHtml(rc.date)} 개편)</span>
+            ${rc.changePct !== null ? `<span class="px-2 py-0.5 rounded-md font-mono text-xs font-extrabold ${rc.changePct >= 5 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300' : (rc.changePct <= -5 ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300' : 'bg-slate-100 text-slate-600')}">${formatPctSigned(rc.changePct)}</span>` : '<span class="text-[11px] text-slate-400">개편 후 데이터 누적중</span>'}
+          </div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-300">
+            <strong>${escapeHtml(rc.prevName)}</strong>(${escapeHtml(rc.prevHost || '-')}) → <strong>${escapeHtml(rc.newName)}</strong>(${escapeHtml(rc.newHost || '-')})
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-mono tabular-nums">
+            <div class="p-2 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-indigo-200/60 dark:border-indigo-900/50">
+              <div class="text-[10px] text-slate-400">개편 전 (${rc.beforeCount}편)</div>
+              <div class="font-bold text-slate-800 dark:text-slate-100 mt-0.5">중앙값 ${rc.beforeMedian > 0 ? formatCompactNum(rc.beforeMedian) + '회' : '-'}</div>
+            </div>
+            <div class="p-2 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-indigo-200/60 dark:border-indigo-900/50">
+              <div class="text-[10px] text-slate-400">개편 후 (${rc.afterCount}편)</div>
+              <div class="font-extrabold text-slate-900 dark:text-white mt-0.5">중앙값 ${rc.afterMedian > 0 ? formatCompactNum(rc.afterMedian) + '회' : '-'}</div>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      // 흥행 영상 TOP 5
+      const topVids = analyticsModalMode === 'clip' ? (profile.topClipVideos || []) : (profile.topLiveVideos || []);
+      const topVidsHtml = topVids.length ? `
+        <div class="space-y-2">
+          ${topVids.map((v, i) => `
+            <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId || '')}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-2.5 p-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 hover:bg-white dark:hover:bg-slate-900 hover:border-blue-400 transition">
+              <span class="w-5 h-5 rounded-md font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0 ${i === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${i + 1}</span>
+              ${v.videoId ? `<img src="https://i.ytimg.com/vi/${escapeHtml(v.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-20 aspect-video rounded object-cover shrink-0 bg-slate-800" />` : ''}
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2 leading-snug">${escapeHtml(v.title)}</p>
+                <div class="mt-0.5 flex items-center gap-2 text-[10px] font-mono tabular-nums">
+                  <span class="font-bold text-rose-600 dark:text-rose-400">${escapeHtml(formatViewCount(v.viewCount) || '집계중')}</span>
+                  <span class="text-slate-400">${escapeHtml(formatShortDate(v.broadcastDate))}${v.duration ? ` · ${escapeHtml(v.duration)}` : ''}</span>
+                </div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      ` : '<p class="text-xs text-slate-400 py-2">집계된 영상이 아직 없습니다.</p>';
+
+      // 단골 출연진 TOP 6
+      const topPanels = profile.topPanelists || [];
+      const topPanelsHtml = topPanels.length ? `
+        <div class="flex flex-wrap gap-1.5">
+          ${topPanels.map(p => `
+            <button type="button" onclick="closeChannelAnalyticsModal(); togglePanelist('${escapeJsSingle(p.name)}');" title="${escapeHtml(p.role ? `${p.name} · ${p.role}` : p.name)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-xs text-slate-800 dark:text-slate-200 transition">
+              <span class="font-bold">${escapeHtml(p.name)}</span>
+              <span class="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 font-bold">${p.count}회</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : '<p class="text-xs text-slate-400">최근 30일 출연진 집계 중입니다.</p>';
+
+      document.getElementById('caBody').innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${styleBadge}
+          ${volBadge}
+          <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-mono tabular-nums">90일 누적: 라이브 ${profile.liveCount90d || 0}편 · 클립 ${profile.clipCount90d || 0}편</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${buildSideCard('라이브·풀영상', '📺', gLive, 'live')}
+          ${buildSideCard('클립 영상', '✂️', gClip, 'clip')}
+        </div>
+
+        ${reorgHtml}
+
+        <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">📈 주차별 ${analyticsModalMode === 'clip' ? '클립' : '라이브·풀영상'} 추이 (${growthMetric === 'median' ? '중앙값' : '평균'})</h3>
+            <div class="flex items-center bg-slate-200/80 dark:bg-slate-800 rounded-lg p-0.5 text-[10px]">
+              <button type="button" onclick="setAnalyticsModalMode('live')" class="px-2 py-0.5 rounded font-bold transition ${analyticsModalMode === 'live' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500'}">라이브</button>
+              <button type="button" onclick="setAnalyticsModalMode('clip')" class="px-2 py-0.5 rounded font-bold transition ${analyticsModalMode === 'clip' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500'}">클립</button>
+            </div>
+          </div>
+          ${weeklyChartHtml}
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">📅 요일별 ${analyticsModalMode === 'clip' ? '클립' : '라이브·풀영상'} 강세 (${growthMetric === 'median' ? '중앙값' : '평균'})</h3>
+          ${weekdayHtml}
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">🏆 최근 ${analyticsModalMode === 'clip' ? '클립' : '라이브·풀영상'} 흥행 TOP 5</h3>
+          ${topVidsHtml}
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">👥 이 채널 단골 출연진 (최근 30일)</h3>
+          ${topPanelsHtml}
+        </div>
+      `;
     }
 
     function setPanelistTrendPeriod(period) {
@@ -5812,39 +6393,91 @@
     }
 
     function renderTableView(list) {
+      // 1) Desktop Table
       document.getElementById('tableBody').innerHTML = list.map(ch => {
         const slot = TIME_SLOTS.find(s => s.id === ch.slot) || TIME_SLOTS[0];
+        const cleanPs = getCleanPanels(ch);
+        const metricTxt = formatAudienceMetric(ch);
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
             <td class="py-3 px-4 align-top">
-              <div class="text-[11px] font-semibold text-slate-400 mb-0.5">${slot.icon} ${slot.label}</div>
-              <div onclick="openDetailModal('${ch.id}')" class="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white cursor-pointer hover:underline">${buildChannelAvatarHtml(ch, 'w-5 h-5')}<span class="truncate">${escapeHtml(ch.name)}</span></div>
+              <div class="text-[11px] font-semibold text-slate-400 mb-0.5 whitespace-nowrap">${slot.icon} ${slot.label}</div>
+              <div onclick="openDetailModal('${escapeJsSingle(ch.id)}')" class="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white cursor-pointer hover:underline">${buildChannelAvatarHtml(ch, 'w-5 h-5')}<span class="truncate">${escapeHtml(ch.name)}</span></div>
               <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(ch.broadcaster)} · ${escapeHtml(ch.schedule)}</div>
             </td>
-            <td class="py-3 px-3 align-top">
-              ${broadcastBadgeHtml(ch)}
+            <td class="py-3 px-3 align-top whitespace-nowrap">
+              <div>${broadcastBadgeHtml(ch)}</div>
+              ${metricTxt ? `<div class="mt-1 font-mono text-[10px] ${isChannelLive(ch) ? 'text-red-600 dark:text-red-400 font-bold' : 'text-slate-500 dark:text-slate-400'} tabular-nums">${escapeHtml(metricTxt)}</div>` : ''}
             </td>
             <td class="py-3 px-3 align-top">
               <div class="flex flex-wrap gap-1">
-                ${getCleanPanels(ch).map(name => `<button onclick="togglePanelist('${escapeJsSingle(name)}')" title="${escapeHtml(name)}" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">${escapeHtml(name)}</button>`).join('')}
+                ${cleanPs.slice(0, 10).map(name => `<button onclick="togglePanelist('${escapeJsSingle(name)}')" title="${escapeHtml(name)}" class="whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">${escapeHtml(name)}</button>`).join('')}
+                ${cleanPs.length > 10 ? `<span class="text-[10px] text-slate-400 px-1 py-0.5">+${cleanPs.length - 10}</span>` : ''}
               </div>
             </td>
             <td class="py-3 px-4 align-top">
-              <div onclick="openDetailModal('${ch.id}')" class="font-bold text-slate-900 dark:text-white mb-1 cursor-pointer hover:underline">${highlightText(ch.title)}</div>
+              <div onclick="openDetailModal('${escapeJsSingle(ch.id)}')" class="font-bold text-slate-900 dark:text-white mb-1 cursor-pointer hover:underline leading-snug">${highlightText(ch.title)}</div>
               ${buildTopicsSectionHtml(ch, true)}
               ${(ch.hashtags || []).length ? `
                 <div class="mt-1.5 flex flex-wrap gap-1">
-                  ${(ch.hashtags || []).slice(0, 6).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}')" class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-[10px] font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100">#${escapeHtml(tag)}</button>`).join('')}
+                  ${(ch.hashtags || []).slice(0, 6).map(tag => `<button onclick="toggleHashtag('${escapeJsSingle(tag)}')" class="whitespace-nowrap px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-[10px] font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100">#${escapeHtml(tag)}</button>`).join('')}
                 </div>
               ` : ''}
             </td>
-            <td class="py-3 px-3 align-top text-center">
-              <div class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1.5">FULL · ${escapeHtml(ch.duration)}</div>
-              <button onclick="openDetailModal('${ch.id}')" class="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">상세</button>
+            <td class="py-3 px-3 align-top text-center whitespace-nowrap">
+              <div class="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1.5">FULL · ${escapeHtml(isChannelLive(ch) ? 'LIVE' : (ch.duration || '집계중'))}</div>
+              <button onclick="openDetailModal('${escapeJsSingle(ch.id)}')" class="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">상세</button>
             </td>
           </tr>
         `;
       }).join('');
+
+      // 2) Mobile Compact Comparison List
+      const mobEl = document.getElementById('tableMobileList');
+      if (mobEl) {
+        mobEl.innerHTML = list.map(ch => {
+          const slot = TIME_SLOTS.find(s => s.id === ch.slot) || TIME_SLOTS[0];
+          const cleanPs = getCleanPanels(ch);
+          const metricTxt = formatAudienceMetric(ch);
+          return `
+            <div class="p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${buildChannelAvatarHtml(ch, 'w-6 h-6')}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[10px] font-semibold text-slate-400 shrink-0">${slot.icon} ${slot.label}</span>
+                      <span onclick="openDetailModal('${escapeJsSingle(ch.id)}')" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate cursor-pointer hover:underline">${escapeHtml(ch.name)}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(ch.broadcaster || '')}${ch.schedule ? ` · ${escapeHtml(ch.schedule)}` : ''}</div>
+                  </div>
+                </div>
+                <div class="shrink-0">${broadcastBadgeHtml(ch)}</div>
+              </div>
+
+              <div onclick="openDetailModal('${escapeJsSingle(ch.id)}')" class="text-xs font-bold text-slate-800 dark:text-slate-100 leading-snug cursor-pointer hover:underline">${highlightText(ch.title)}</div>
+
+              ${cleanPs.length ? `
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[10px] font-bold text-slate-400 mr-0.5 shrink-0">출연</span>
+                  ${cleanPs.slice(0, 8).map(name => `<button onclick="togglePanelist('${escapeJsSingle(name)}')" class="whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-200">${escapeHtml(name)}</button>`).join('')}
+                  ${cleanPs.length > 8 ? `<span class="text-[10px] text-slate-400">+${cleanPs.length - 8}</span>` : ''}
+                </div>
+              ` : ''}
+
+              ${buildTopicsSectionHtml(ch, true)}
+
+              <div class="pt-1.5 flex items-center justify-between gap-2 text-[11px] border-t border-slate-100 dark:border-slate-800/80">
+                <span class="font-mono text-slate-500 dark:text-slate-400 tabular-nums">FULL · ${escapeHtml(isChannelLive(ch) ? 'LIVE' : (ch.duration || '집계중'))}${metricTxt ? ` · ${escapeHtml(metricTxt)}` : ''}</span>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <button onclick="openYoutubeNewTab('${escapeJsSingle(ch.videoId)}')" class="font-semibold text-rose-600 dark:text-rose-400 hover:underline">▶ 유튜브</button>
+                  <button onclick="openDetailModal('${escapeJsSingle(ch.id)}')" class="font-bold text-slate-900 dark:text-white hover:underline">상세 보기</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     // =========================================================================
@@ -6396,8 +7029,9 @@
                         <select onchange="moveChannelSlot('${ch.id}', this.value)" class="px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-700 dark:text-slate-200">
                           ${TIME_SLOTS.map(s => `<option value="${s.id}" ${s.id === ch.slot ? 'selected' : ''}>${s.icon} ${s.label}</option>`).join('')}
                         </select>
-                        <button onclick="closeManageModal(); openEpisodeModal('${ch.id}');" class="px-2 py-1 rounded border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 font-semibold">회차 갱신</button>
-                        <button onclick="removeChannel('${ch.id}')" class="px-2 py-1 rounded border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold">제거</button>
+                        <button onclick="openEditChannelModal('${escapeJsSingle(ch.id)}')" class="px-2 py-1 rounded border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 font-semibold">✏️ 개편/수정</button>
+                        <button onclick="closeManageModal(); openEpisodeModal('${escapeJsSingle(ch.id)}');" class="px-2 py-1 rounded border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 font-semibold">회차 갱신</button>
+                        <button onclick="removeChannel('${escapeJsSingle(ch.id)}')" class="px-2 py-1 rounded border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold">제거</button>
                       </div>
                     </div>
 
@@ -6468,6 +7102,86 @@
       renderAll();
       const slotObj = TIME_SLOTS.find(s => s.id === newSlot);
       showToast(`'${ch.name}' 채널을 ${slotObj.label} 틀로 이동했습니다.`);
+    }
+
+    function openEditChannelModal(id) {
+      if (!requireAdmin()) return;
+      const ch = channels.find(c => c.id === id);
+      if (!ch) return;
+      document.getElementById('editChId').value = ch.id;
+      document.getElementById('editChName').value = ch.name || '';
+      document.getElementById('editChHost').value = ch.host || '';
+      document.getElementById('editChBroadcaster').value = ch.broadcaster || '';
+      document.getElementById('editChSlot').value = ch.slot || 'morning';
+      document.getElementById('editChSchedule').value = ch.schedule || '';
+      document.getElementById('editChMatchKws').value = (ch.matchKeywords || []).join(', ');
+      document.getElementById('editChExcludeKws').value = (ch.excludeKeywords || []).join(', ');
+      document.getElementById('editChRecordReorg').checked = false;
+      document.getElementById('editChReorgDate').value = getTodayKstDate();
+
+      const histWrap = document.getElementById('editChHistoryWrap');
+      if (histWrap) {
+        const hist = Array.isArray(ch.reorgHistory) ? ch.reorgHistory : [];
+        if (hist.length) {
+          histWrap.classList.remove('hidden');
+          histWrap.innerHTML = `<div class="font-bold text-slate-600 dark:text-slate-300">기록된 개편 이력</div>` +
+            hist.map(h => `<div>• ${escapeHtml(h.date || '')}: ${escapeHtml(h.prevName || '')}(${escapeHtml(h.prevHost || '-')}) → ${escapeHtml(h.newName || '')}(${escapeHtml(h.newHost || '-')})</div>`).join('');
+        } else {
+          histWrap.classList.add('hidden');
+        }
+      }
+      document.getElementById('editChannelModal').classList.remove('hidden');
+    }
+
+    function closeEditChannelModal() {
+      document.getElementById('editChannelModal').classList.add('hidden');
+    }
+
+    function saveEditChannel() {
+      if (!requireAdmin()) return;
+      const id = document.getElementById('editChId').value;
+      const ch = channels.find(c => c.id === id);
+      if (!ch) return;
+
+      const nextName = document.getElementById('editChName').value.trim();
+      if (!nextName) {
+        showToast('프로그램명을 입력해 주세요.');
+        return;
+      }
+      const prevName = ch.name || '';
+      const prevHost = ch.host || '';
+      const nextHost = document.getElementById('editChHost').value.trim();
+      const nextBroadcaster = document.getElementById('editChBroadcaster').value.trim() || ch.broadcaster || '';
+      const nextSlot = document.getElementById('editChSlot').value || ch.slot || 'morning';
+      const nextSchedule = document.getElementById('editChSchedule').value.trim() || ch.schedule || '';
+      const nextMatchKws = document.getElementById('editChMatchKws').value.split(',').map(s => s.trim()).filter(Boolean);
+      const nextExcludeKws = document.getElementById('editChExcludeKws').value.split(',').map(s => s.trim()).filter(Boolean);
+      const recordReorg = Boolean(document.getElementById('editChRecordReorg').checked);
+      const reorgDate = document.getElementById('editChReorgDate').value || getTodayKstDate();
+
+      if (recordReorg && (prevName !== nextName || prevHost !== nextHost)) {
+        if (!Array.isArray(ch.reorgHistory)) ch.reorgHistory = [];
+        ch.reorgHistory.push({ date: reorgDate, prevName, prevHost, newName: nextName, newHost: nextHost });
+        if (!Array.isArray(ch.pastHosts)) ch.pastHosts = [];
+        if (prevHost && !ch.pastHosts.includes(prevHost)) ch.pastHosts.push(prevHost);
+      }
+
+      ch.name = nextName;
+      ch.host = nextHost;
+      ch.broadcaster = nextBroadcaster;
+      ch.slot = nextSlot;
+      ch.schedule = nextSchedule;
+      if (nextMatchKws.length) ch.matchKeywords = nextMatchKws;
+      ch.excludeKeywords = nextExcludeKws;
+      ch.customizedMeta = true;
+
+      saveChannels();
+      closeEditChannelModal();
+      if (!document.getElementById('manageModal').classList.contains('hidden')) renderManageList();
+      renderAll();
+      showToast(recordReorg
+        ? `'${nextName}' 개편 정보를 저장했습니다. 팀 전체 반영을 눌러 서버에도 적용하세요.`
+        : `'${nextName}' 채널 정보를 수정했습니다.`);
     }
 
     function restoreDefaultChannels() {
