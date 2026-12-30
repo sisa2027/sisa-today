@@ -2,11 +2,17 @@
 <html lang="ko" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>오늘의 시동 · 시사동향</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F172A' stroke='%2310B981' stroke-width='3'/%3E%3Cpath d='M32 14v17' stroke='%2334D399' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M44.7 21.3a18 18 0 1 1-25.4 0' fill='none' stroke='%2334D399' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5.5' fill='%2334D399' stroke='%230F172A' stroke-width='2.5'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F172A' stroke='%2310B981' stroke-width='3'/%3E%3Cpath d='M32 14v17' stroke='%2334D399' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M44.7 21.3a18 18 0 1 1-25.4 0' fill='none' stroke='%2334D399' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5.5' fill='%2334D399' stroke='%230F172A' stroke-width='2.5'/%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#0F172A" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="오늘의 시동" />
   <meta property="og:title" content="오늘의 시동 · 시사동향" />
   <meta property="og:description" content="주요 시사 라디오·유튜브 방송 실시간 동향 대시보드" />
 
@@ -108,13 +114,17 @@
     .card-drag-over { box-shadow: 0 0 0 2px #3b82f6, 0 8px 20px -6px rgba(59, 130, 246, 0.35); border-color: #3b82f6 !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .card-perf { content-visibility: auto; contain-intrinsic-size: 380px; }
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem); }
+    @media (display-mode: standalone) {
+      body { overscroll-behavior-y: contain; }
+    }
   </style>
 </head>
 <body class="bg-[#F8F9FB] text-[#0F172A] dark:bg-[#0B0F19] dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0F1624]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <header class="sticky top-0 z-40 safe-top bg-white/95 dark:bg-[#0F1624]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 sm:py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
         <!-- Row 1: Brand + Clock + Mobile Quick Actions -->
@@ -140,6 +150,9 @@
 
           <!-- Mobile Ultra-Compact Quick Actions (always 1 clean row!) -->
           <div class="flex lg:hidden items-center gap-1 shrink-0">
+            <button id="pwaMobileHeaderBtn" onclick="triggerPwaInstall()" title="앱으로 설치" class="flex items-center justify-center h-8 px-2 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold active:scale-95 transition whitespace-nowrap" aria-label="앱 설치">
+              📲 앱
+            </button>
             <button onclick="checkUpdates(true)" title="새로고침" class="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95 transition" aria-label="새로고침">
               <svg id="checkSpinnerMobile" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -191,6 +204,11 @@
           <!-- AI 브리핑 -->
           <button onclick="openAiBriefingModal()" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-xs font-semibold transition">
             AI 브리핑
+          </button>
+
+          <!-- PWA 앱 설치 (설치 완료/앱 모드에서는 자동 숨김) -->
+          <button id="pwaHeaderInstallBtn" onclick="triggerPwaInstall()" class="hidden shrink-0 whitespace-nowrap items-center gap-1 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition">
+            <span>📲 앱 설치</span>
           </button>
 
           <!-- API 설정 -->
@@ -408,8 +426,11 @@
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center text-center text-[11px] text-slate-400">
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-2 text-center text-[11px] text-slate-400 safe-bottom">
     <p class="tabular-nums text-[11px] text-slate-400/80 dark:text-slate-500">오류·개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
+    <button id="pwaFooterInstallBtn" type="button" onclick="triggerPwaInstall()" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition">
+      <span>📲</span><span>홈 화면에 앱으로 설치하기</span>
+    </button>
   </footer>
 
   <!-- ==================== MODAL 1: 상세 보기 ==================== -->
@@ -783,6 +804,38 @@
           <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">닫기</button>
           <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold">저장</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PWA FLOATING INSTALL BANNER ==================== -->
+  <div id="pwaInstallBanner" class="hidden fixed left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-[45]" style="bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);">
+    <div class="bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-emerald-500/30 flex items-center gap-3">
+      <img src="./icon-192.png" alt="오늘의 시동" class="w-11 h-11 rounded-xl shrink-0 ring-1 ring-white/15" />
+      <div class="min-w-0 flex-1">
+        <div class="text-xs font-extrabold tracking-tight">오늘의 시동 앱으로 설치</div>
+        <p id="pwaBannerSub" class="text-[11px] text-slate-300 leading-snug mt-0.5">홈 화면에서 주소창 없이 빠르게 열어보세요</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">설치</button>
+        <button type="button" onclick="dismissPwaBanner()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 text-xs transition" aria-label="닫기">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 7: PWA 앱 설치 안내 (아이폰 · 인앱 브라우저) ==================== -->
+  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closePwaInstallModal()">
+    <div class="modal-in bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white">
+        <div class="flex items-center gap-2.5">
+          <img src="./icon-192.png" alt="" class="w-7 h-7 rounded-lg" />
+          <h2 class="text-sm font-bold">오늘의 시동 앱 설치 안내</h2>
+        </div>
+        <button onclick="closePwaInstallModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
+      </div>
+      <div id="pwaInstallModalBody" class="p-5 space-y-3.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button onclick="closePwaInstallModal()" class="px-4 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold">확인</button>
       </div>
     </div>
   </div>
@@ -1646,6 +1699,195 @@
       loadRemoteChannelsJson(false).then((loaded) => {
         if (!loaded && getYtApiKey()) checkUpdates(false);
       });
+      initPwaSupport();
+    }
+
+    // =========================================================================
+    // PWA (설치형 웹앱) 등록 · 설치 배너 · 아이폰/카카오톡 인앱 안내 · 바로가기
+    // =========================================================================
+    let deferredPwaPrompt = null;
+    const PWA_DISMISS_KEY = 'sisa_today_pwa_dismiss_ts';
+
+    function isPwaStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function detectMobileEnv() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isInApp = /KAKAOTALK|NAVER|Line|Instagram|FBAN|FBAV|DaumApps/i.test(ua);
+      const isKakao = /KAKAOTALK/i.test(ua);
+      const isCoarseTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const isMobile = isIOS || isAndroid || isCoarseTouch || window.innerWidth <= 900;
+      return { isIOS, isAndroid, isInApp, isKakao, isMobile };
+    }
+
+    function isPwaBannerDismissed() {
+      try {
+        const ts = Number(localStorage.getItem(PWA_DISMISS_KEY) || 0);
+        return ts > 0 && (Date.now() - ts) < 7 * 86400 * 1000;
+      } catch { return false; }
+    }
+
+    function updatePwaInstallButtons() {
+      const standalone = isPwaStandalone();
+      const hdrBtn = document.getElementById('pwaHeaderInstallBtn');
+      const mobBtn = document.getElementById('pwaMobileHeaderBtn');
+      const ftrBtn = document.getElementById('pwaFooterInstallBtn');
+      const banner = document.getElementById('pwaInstallBanner');
+
+      if (standalone) {
+        if (hdrBtn) hdrBtn.classList.add('hidden');
+        if (mobBtn) mobBtn.classList.add('hidden');
+        if (ftrBtn) ftrBtn.classList.add('hidden');
+        if (banner) banner.classList.add('hidden');
+        return;
+      }
+
+      const env = detectMobileEnv();
+      if (ftrBtn) ftrBtn.classList.remove('hidden');
+      if (mobBtn) mobBtn.classList.remove('hidden');
+      if (hdrBtn && (deferredPwaPrompt || !env.isMobile)) {
+        hdrBtn.classList.remove('hidden');
+        hdrBtn.classList.add('lg:inline-flex');
+      }
+
+      // 모바일 방문자(또는 설치 프롬프트가 준비된 브라우저)에게 하단 설치 배너 노출
+      if (banner && !isPwaBannerDismissed() && (deferredPwaPrompt || env.isMobile)) {
+        const sub = document.getElementById('pwaBannerSub');
+        if (sub) {
+          sub.textContent = env.isInApp
+            ? '외부 브라우저로 열어 홈 화면에 앱으로 추가하세요'
+            : (env.isIOS ? 'Safari 공유 버튼(□↑) → 홈 화면에 추가' : '홈 화면에서 주소창 없이 앱처럼 바로 실행');
+        }
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function dismissPwaBanner() {
+      try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now())); } catch {}
+      const banner = document.getElementById('pwaInstallBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function closePwaInstallModal() {
+      const m = document.getElementById('pwaInstallModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function openPwaInstallGuideModal() {
+      const body = document.getElementById('pwaInstallModalBody');
+      const modal = document.getElementById('pwaInstallModal');
+      if (!body || !modal) return;
+      const env = detectMobileEnv();
+
+      let htmlGuide = '';
+      if (env.isInApp) {
+        htmlGuide += `
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 space-y-1">
+            <div class="font-bold">⚠️ ${env.isKakao ? '카카오톡' : '인앱'} 브라우저에서는 바로 설치가 제한됩니다</div>
+            <p class="text-[11px]">화면 우측 하단(또는 상단 ⋮) 메뉴에서 <strong>‘${env.isIOS ? 'Safari로 열기' : '다른 브라우저로 열기 (Chrome)'}’</strong>를 누른 뒤 아래 방법으로 설치해 주세요.</p>
+          </div>`;
+      }
+
+      if (env.isIOS) {
+        htmlGuide += `
+          <div class="space-y-2.5">
+            <div class="font-bold text-slate-900 dark:text-white text-[13px]">🍎 아이폰 · 아이패드 (Safari)</div>
+            <ol class="space-y-2">
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center shrink-0">1</span><span>Safari 하단(또는 상단)의 <strong>공유 버튼 (□↑)</strong>을 누릅니다.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center shrink-0">2</span><span>메뉴를 살짝 올려 <strong>‘홈 화면에 추가’</strong>를 선택합니다.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center shrink-0">3</span><span>오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 앱 아이콘이 생성됩니다.</span></li>
+            </ol>
+          </div>`;
+      } else if (env.isAndroid) {
+        htmlGuide += `
+          <div class="space-y-2.5">
+            <div class="font-bold text-slate-900 dark:text-white text-[13px]">🤖 안드로이드 (Chrome · 삼성 인터넷)</div>
+            <ol class="space-y-2">
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center shrink-0">1</span><span>브라우저 우측 상단(또는 하단) <strong>메뉴 (⋮ 또는 ≡)</strong>를 누릅니다.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center shrink-0">2</span><span><strong>‘앱 설치’</strong> 또는 <strong>‘홈 화면에 추가’</strong>를 선택합니다.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center shrink-0">3</span><span><strong>‘설치’</strong>를 누르면 주소창 없는 단독 앱으로 설치됩니다.</span></li>
+            </ol>
+          </div>`;
+      } else {
+        htmlGuide += `
+          <div class="space-y-2.5">
+            <div class="font-bold text-slate-900 dark:text-white text-[13px]">💻 PC / 맥 (Chrome · Edge · Safari)</div>
+            <ul class="space-y-1.5 list-disc ml-4">
+              <li><strong>Chrome / Edge:</strong> 주소창 오른쪽 끝의 <strong>설치 아이콘(⊕ 또는 ⬇)</strong>을 눌러 앱으로 설치할 수 있습니다.</li>
+              <li><strong>Mac Safari:</strong> 상단 메뉴 <strong>파일 → Dock에 추가</strong>를 누르면 단독 앱처럼 실행됩니다.</li>
+            </ul>
+          </div>`;
+      }
+
+      htmlGuide += `
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+          ✓ 설치 후에도 별도 업데이트 없이 항상 최신 방송 데이터와 기능이 자동 반영됩니다.
+        </div>`;
+
+      body.innerHTML = htmlGuide;
+      modal.classList.remove('hidden');
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        try {
+          deferredPwaPrompt.prompt();
+          const choice = await deferredPwaPrompt.userChoice;
+          deferredPwaPrompt = null;
+          if (choice && choice.outcome === 'accepted') {
+            const banner = document.getElementById('pwaInstallBanner');
+            if (banner) banner.classList.add('hidden');
+            showToast('‘오늘의 시동’ 앱 설치를 시작합니다!');
+            return;
+          }
+        } catch {}
+      }
+      openPwaInstallGuideModal();
+    }
+
+    function initPwaSupport() {
+      // 1) Service Worker 등록 (GitHub Pages HTTPS 환경)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
+
+      // 2) Android / Chrome 원터치 설치 프롬프트 감지
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        updatePwaInstallButtons();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPwaPrompt = null;
+        const banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.classList.add('hidden');
+        updatePwaInstallButtons();
+        showToast('‘오늘의 시동’ 앱이 홈 화면에 설치되었습니다!');
+      });
+
+      updatePwaInstallButtons();
+
+      // 3) 앱 아이콘 길게 누르기 바로가기(?action=briefing / ?action=panelists) 처리
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const action = params.get('action');
+        if (action === 'briefing') {
+          setTimeout(() => openAiBriefingModal(), 450);
+        } else if (action === 'panelists') {
+          setTimeout(() => {
+            if (panelCollapsed.panelists) {
+              panelCollapsed.panelists = false;
+              applyPanelCollapseUi();
+            }
+            const sec = document.getElementById('panelistsSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 450);
+        }
+      } catch {}
     }
 
     function applyRoleMode() {
@@ -1742,6 +1984,7 @@
       if (!document.getElementById('episodeModal').classList.contains('hidden')) closeEpisodeModal();
       if (!document.getElementById('aiBriefingModal').classList.contains('hidden')) closeAiBriefingModal();
       if (!document.getElementById('settingsModal').classList.contains('hidden')) closeSettingsModal();
+      if (!document.getElementById('pwaInstallModal').classList.contains('hidden')) closePwaInstallModal();
     }
 
     document.addEventListener('DOMContentLoaded', init);
@@ -4494,7 +4737,7 @@
       const hiddenPanelCount = Math.max(0, cleanPanels.length - visiblePanels.length);
 
       return `
-        <article draggable="true" data-channel-id="${escapeHtml(ch.id)}" data-order-ctx="${escapeHtml(ctx)}" ondragstart="handleCardDragStart(event, '${idArg}', '${ctxArg}')" ondragover="handleCardDragOver(event, '${idArg}', '${ctxArg}')" ondragleave="handleCardDragLeave(event)" ondrop="handleCardDrop(event, '${idArg}', '${ctxArg}')" ondragend="handleCardDragEnd(event)" class="card-perf bg-white dark:bg-[#0F172A] rounded-xl border transition flex flex-col overflow-hidden ${
+        <article draggable="true" data-channel-id="${escapeHtml(ch.id)}" data-order-ctx="${escapeHtml(ctx)}" ondragstart="handleCardDragStart(event, '${idArg}', '${ctxArg}')" ondragover="handleCardDragOver(event, '${idArg}', '${ctxArg}')" ondragleave="handleCardDragLeave(event)" ondrop="handleCardDrop(event, '${idArg}', '${ctxArg}')" ondragend="handleCardDragEnd(event)" class="bg-white dark:bg-[#0F172A] rounded-xl border transition flex flex-col overflow-hidden ${
           isJustUpdated
             ? 'border-emerald-500 card-just-updated'
             : isPinned
@@ -4773,6 +5016,8 @@
     }
     function updateThemeIcons(isDark) {
       document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+      const tc = document.getElementById('themeColorMeta');
+      if (tc) tc.setAttribute('content', isDark ? '#0F1624' : '#FFFFFF');
     }
 
     // =========================================================================
