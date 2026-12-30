@@ -10,7 +10,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
-PARSER_VERSION = 8
+PARSER_VERSION = 9
 BRIEFING_VERSION = 3
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7)", re.IGNORECASE)
@@ -109,7 +109,7 @@ NON_NAME_SUFFIXES = (
     "시사", "정치", "경제", "사회", "문화", "외교", "안보", "토론", "브리핑", "연구소", "위원회", "총회", "선언", "공장", "시점", "인터뷰"
 )
 
-KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카", "재재", "침착맨", "궤도"}
+KNOWN_NICKNAMES = {"거의없다", "라이너", "헬마우스", "MC장원", "기추자", "슈카", "재재", "침착맨", "궤도", "알파고", "호사카유지", "호사카", "타일러", "알베르토", "다니엘", "줄리안", "럭키", "사유리", "곽튜브", "빠니보틀"}
 DISAMBIGUATED_ALIASES = {"유승민(작가)"}
 POLITICIAN_YOO_ROLE_RE = re.compile(r"(?:전\s*의원|국회의원|전\s*대표|국민의힘|새누리|바른정당|바른미래|정치인|대선\s*후보)")
 
@@ -427,7 +427,7 @@ ROLE_END_RE = re.compile(rf"{ROLE_PREFIX_MODS}(?:{ROLE_WORDS})\s*$")
 ROLE_ANY_RE = re.compile(rf"(?:{ROLE_WORDS})")
 CAST_START_SYMBOL_RE = re.compile(r"^[▷▶►]")
 CAST_LABEL_LINE_RE = re.compile(r"^(?:출연진?|고정\s*패널|패널|게스트|초대석|전화\s*연결|화상\s*연결|스튜디오\s*출연?|대담)\s*[:：]\s*(.+)$")
-NICK_ALT_PY = r"거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도"
+NICK_ALT_PY = r"거의없다|라이너|헬마우스|MC장원|기추자|슈카|재재|침착맨|궤도|알파고|호사카유지|호사카|타일러|알베르토|다니엘|줄리안|럭키|사유리|곽튜브|빠니보틀"
 CAST_ITEM_ROLE_RE = re.compile(
     rf"^([가-힣]{{2,4}}|[A-Za-z]{{2}}[가-힣]{{2}}|{NICK_ALT_PY})"
     rf"(?:\s*\([^)]{{1,20}}\))?"
@@ -549,12 +549,16 @@ def match_single_cast_item(seg, host_names=None):
 
 
 def parse_plain_name_list(chunk, host_names=None):
-    parts = [p.strip() for p in re.split(r"[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])", chunk or "") if p.strip()]
+    cleaned_chunk = re.sub(r"\s*[Xx×,·•ㆍ&+]\s*$", "", (chunk or "").strip())
+    has_x_sep = bool(re.search(r"(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])", cleaned_chunk))
+    parts = [p.strip() for p in re.split(r"[,·•ㆍ&+]|(?<=[가-힣A-Za-z0-9])\s*[Xx×]\s*(?=[가-힣A-Za-z0-9])", cleaned_chunk) if p.strip()]
     if not parts:
         return [], False, {}
     names = []
     roles = {}
     all_valid = True
+    unmatched_short = 0
+    has_long_unmatched = False
     for part in parts:
         p = LEADING_DECOR_RE.sub("", part).strip()
         p = re.sub(r"^[:：\-–|]+\s*", "", p).strip()
@@ -571,8 +575,26 @@ def parse_plain_name_list(chunk, host_names=None):
                 continue
             elif host_names and cand in host_names:
                 continue
+        ok_m, cand_m, role_m = match_single_cast_item(p, host_names)
+        if ok_m:
+            if cand_m:
+                names.append(cand_m)
+                merge_role(roles, cand_m, role_m)
+            continue
         all_valid = False
-    return names, (all_valid and len(names) > 0), roles
+        if len(p) <= 8 and not SENTENCE_PUNCT_RE.search(p):
+            unmatched_short += 1
+        else:
+            has_long_unmatched = True
+    # X 체인이나 다수 나열에서 모르는 활동명·외국인 이름 1~2개 때문에 전체 출연진이 통째로 탈락하는 현상 방지
+    mostly_valid = (
+        len(names) >= 2
+        and not has_long_unmatched
+        and (has_x_sep or len(parts) >= 3)
+        and len(names) >= (len(parts) - unmatched_short)
+        and (len(names) / len(parts)) >= 0.5
+    )
+    return names, ((all_valid or mostly_valid) and len(names) > 0), roles
 
 
 def parse_cast_line(raw_line, host_names=None, depth=0):
@@ -2047,13 +2069,16 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
     d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
     d_rich_keep = (now_dt - timedelta(days=35)).strftime("%Y-%m-%d")
-    d_keep = (now_dt - timedelta(days=105)).strftime("%Y-%m-%d")
+    d_keep = (now_dt - timedelta(days=195)).strftime("%Y-%m-%d")
     d_recent = (now_dt - timedelta(days=3)).strftime("%Y-%m-%d")
+    active_channel_ids = {c.get("id") for c in (channels or []) if c.get("id")}
 
     kept = {}
     for vid, rec in archive_map.items():
         bdate = rec.get("broadcastDate") or ""
         if bdate < d_keep:
+            continue
+        if active_channel_ids and (rec.get("channelKey") or "") not in active_channel_ids:
             continue
         if is_shorts_archive_rec(rec):
             continue
@@ -2506,12 +2531,12 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
 
     def classify_growth_reliability(pkey, slot, rcnt, pcnt):
         is_weekend = (slot == "weekend")
-        if pkey == "2w":
-            min_r, min_p = (1, 1) if is_weekend else (2, 2)
-        elif pkey == "1m":
+        if pkey == "1m":
             min_r, min_p = (2, 2) if is_weekend else (3, 3)
-        else:  # 3m (30d vs 60d)
+        elif pkey == "3m":
             min_r, min_p = (2, 3) if is_weekend else (4, 5)
+        else:  # 6m (90d vs 90d)
+            min_r, min_p = (3, 3) if is_weekend else (6, 6)
 
         if rcnt == 0 or pcnt == 0:
             return "collecting", ("이전 구간 데이터 없음" if pcnt == 0 else "최근 구간 데이터 없음")
@@ -2559,9 +2584,9 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
                 span_days = 0
 
         period_specs = [
-            ("2w", 7, 14, "최근 7일 vs 직전 7일", "최근 7일", "직전 7일"),
             ("1m", 14, 30, "최근 2주 vs 이전 2주 (1개월)", "최근 14일", "이전 16일"),
             ("3m", 30, 90, "최근 1개월 vs 이전 2개월 (3개월)", "최근 30일", "이전 60일"),
+            ("6m", 90, 180, "최근 3개월 vs 이전 3개월 (6개월)", "최근 90일", "이전 90일"),
         ]
 
         periods_out = {}
@@ -2757,6 +2782,38 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             out = out[first_non_empty:]
         return out
 
+    def build_monthly_series(recs_list, num_months=6):
+        cur_y, cur_m = today_date_obj.year, today_date_obj.month
+        buckets = []
+        idx_by_ym = {}
+        for i in range(num_months - 1, -1, -1):
+            total_m = (cur_y * 12 + (cur_m - 1)) - i
+            yy, mm = divmod(total_m, 12)
+            mm += 1
+            key = f"{yy:04d}-{mm:02d}"
+            idx_by_ym[key] = len(buckets)
+            buckets.append({
+                "monthKey": key,
+                "label": f"{mm}월",
+                "views": [],
+            })
+        for r in recs_list:
+            bdate = r.get("broadcastDate") or ""
+            vc = int(r.get("viewCount") or 0)
+            if len(bdate) < 7 or vc <= 0:
+                continue
+            bi = idx_by_ym.get(bdate[:7])
+            if bi is not None:
+                buckets[bi]["views"].append(vc)
+        return [{
+            "monthKey": b["monthKey"],
+            "label": b["label"],
+            "count": len(b["views"]),
+            "avg": int(round(sum(b["views"]) / len(b["views"]))) if b["views"] else 0,
+            "median": calc_median(b["views"]),
+            "total": sum(b["views"]),
+        } for b in buckets]
+
     def build_weekday_series(recs_list):
         day_names = ["월", "화", "수", "목", "금", "토", "일"]
         buckets = [[] for _ in range(7)]
@@ -2885,6 +2942,8 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
             "volatilityType": vol_type,
             "weeklyLive": build_weekly_series(live_recs, 12),
             "weeklyClip": build_weekly_series(clip_recs, 12),
+            "monthlyLive": build_monthly_series(live_recs, 6),
+            "monthlyClip": build_monthly_series(clip_recs, 6),
             "weekdayLive": build_weekday_series(live_recs),
             "weekdayClip": build_weekday_series(clip_recs),
             "topLiveVideos": top_vids(live_recs, 5),
@@ -3021,9 +3080,14 @@ def main():
         except Exception:
             archive_map = {}
 
-    # 기존 아카이브에 섞여 있던 쇼츠(<=3분 또는 #shorts/쇼츠/숏츠) 즉시 제거
+    # 기존 아카이브에서 삭제된 채널(예: 장르만 여의도) 기록 및 쇼츠(<=3분 또는 #shorts/쇼츠/숏츠) 즉시 제거
+    active_channel_ids_main = {c.get("id") for c in channels if c.get("id")}
     if archive_map:
-        archive_map = {vid: rec for vid, rec in archive_map.items() if not is_shorts_archive_rec(rec)}
+        archive_map = {
+            vid: rec for vid, rec in archive_map.items()
+            if (not active_channel_ids_main or (rec.get("channelKey") or "") in active_channel_ids_main)
+            and not is_shorts_archive_rec(rec)
+        }
 
     # 신규 주말 시사 라디오 3종 1회 자동 추가 (parserVersion < 3 최초 실행 시에만, 이미 있으면 건너뜀)
     if prev_parser_version < 3:
@@ -3110,9 +3174,9 @@ def main():
     today_kst = now_dt.strftime("%Y-%m-%d")
     now_iso = now_dt.isoformat()
 
-    # 하루 1회 2페이지(100개), 주 1회(또는 파서 업그레이드·최초 90일 백필 미실행 시) 최대 6페이지(300개 · 95일 컷오프)까지 훑어
-    # 신용산객잔·다작 채널도 이전 60일 표본이 부족하지 않도록 3개월치 아카이브 정밀 확보
-    d_95d_cutoff = (now_dt - timedelta(days=95)).strftime("%Y-%m-%d")
+    # 하루 1회 2페이지(100개), 주 1회(또는 파서 업그레이드 시) 최대 10페이지(500개 · 190일 컷오프)까지 훑어
+    # 1개월·3개월·6개월 채널 흐름 분석에 필요한 표본 확보 (190일 도달 시 조기 중단해 할당량 절약)
+    d_95d_cutoff = (now_dt - timedelta(days=190)).strftime("%Y-%m-%d")
     d_30d_chk = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
     clip_count_prev = sum(1 for r in archive_map.values() if r.get("videoType") == "clip")
     need_90d_backfill = (not bool(last_90d_backfill_date)) or (prev_parser_version < PARSER_VERSION)
@@ -3124,10 +3188,10 @@ def main():
         except Exception:
             need_90d_backfill = True
     need_deep_backfill = need_90d_backfill or (last_backfill_date != today_kst) or (len(archive_map) < 100) or (clip_count_prev < 30)
-    pages_per_tier = 6 if need_90d_backfill else (2 if need_deep_backfill else 1)
+    pages_per_tier = 10 if need_90d_backfill else (2 if need_deep_backfill else 1)
     cutoff_for_backfill = d_95d_cutoff if need_90d_backfill else ""
 
-    # 채널별 이전 60일 풀영상 표본 수 점검 (특정 채널만 30일 이전 데이터가 3편 미만이면 개별 추가 탐색)
+    # 채널별 과거 구간 풀영상 표본 수 점검 (30일 이전 데이터가 5편 미만이면 개별 추가 탐색)
     prev60_full_counts = {}
     for rec in archive_map.values():
         if rec.get("videoType") != "clip" and d_95d_cutoff <= (rec.get("broadcastDate") or "") < d_30d_chk:
@@ -3252,7 +3316,7 @@ def main():
         )
         if allow_live_scan:
             ch_need_hist = need_90d_backfill or (need_deep_backfill and prev60_full_counts.get(ch.get("id") or "", 0) < 3)
-            stream_pages = 6 if ch_need_hist else pages_per_tier
+            stream_pages = 10 if ch_need_hist else pages_per_tier
             stream_items = fetch_playlist_videos("UULV" + cid[2:], 50, pl_cache, vid_cache, max_pages=stream_pages, stop_before_date=(d_95d_cutoff if ch_need_hist else ""))
             for item_v in stream_items:
                 if is_full_archive_video(item_v, ch, "streams", now_dt=now_dt):
@@ -3279,7 +3343,7 @@ def main():
                 if tier == "uploads" and best_score is not None and best_score[1] >= today_kst and best_score[2] >= 2 and not is_empty_channel:
                     continue
                 ch_need_hist_b = need_90d_backfill or (need_deep_backfill and prev60_full_counts.get(ch.get("id") or "", 0) < 3)
-                tier_pages = (6 if ch_need_hist_b else pages_per_tier) if (need_deep_backfill or (tier == "uploads" and (best_score is None or best_score[1] < today_kst))) else 1
+                tier_pages = (10 if ch_need_hist_b else pages_per_tier) if (need_deep_backfill or (tier == "uploads" and (best_score is None or best_score[1] < today_kst))) else 1
                 items = fetch_playlist_videos(pid, max_r, pl_cache, vid_cache, max_pages=tier_pages, stop_before_date=(d_95d_cutoff if tier_pages >= 3 else ""))
                 for item_v in items:
                     if is_full_archive_video(item_v, ch, tier, now_dt=now_dt):
@@ -3371,11 +3435,11 @@ def main():
             cid = ch.get("channelId") or ""
             clip_pools = []
             if cid.startswith("UC"):
-                clip_pages = 5 if need_90d_backfill else pages_per_tier
+                clip_pages = 8 if need_90d_backfill else pages_per_tier
                 uu_items = fetch_playlist_videos("UU" + cid[2:], 50, pl_cache, vid_cache, max_pages=clip_pages, stop_before_date=cutoff_for_backfill)
                 clip_pools.append(("uploads", uu_items))
             if ch.get("playlistId"):
-                pl_clip_pages = 4 if need_90d_backfill else 1
+                pl_clip_pages = 6 if need_90d_backfill else 1
                 pl_items = fetch_playlist_videos(ch["playlistId"], 50, pl_cache, vid_cache, max_pages=pl_clip_pages, stop_before_date=cutoff_for_backfill)
                 clip_pools.append(("playlist", pl_items))
 
