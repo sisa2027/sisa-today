@@ -2,7 +2,7 @@ name: Sync YouTube Channels
 
 on:
   schedule:
-    # KST 07:00 ~ 09:57 (아침 라이브 집중): 5분마다 실행 (정각 병목 회피 오프셋 -> 36회)
+    # KST 07:00 ~ 09:57 (아침 라이브 집중): 5분마다 실행 (36회)
     - cron: '2,7,12,17,22,27,32,37,42,47,52,57 22-23,0 * * *'
     # KST 10:00 ~ 11:52 (오전): 15분마다 실행 (8회)
     - cron: '2,17,32,47 1-2 * * *'
@@ -31,25 +31,49 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Update channels.json & analytics.json
+      - name: Sync & push safely (auto-recover on conflict)
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python update_channels.py
-
-      - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n "$(git status --porcelain channels.json analytics.json)" ]]; then
+
+          for attempt in 1 2; do
+            echo "=== Sync attempt ${attempt} ==="
+            python update_channels.py
+
+            if [[ -z "$(git status --porcelain channels.json analytics.json)" ]]; then
+              echo "No changes to commit."
+              exit 0
+            fi
+
             git add channels.json analytics.json
             git commit -m "chore: auto sync channels & analytics"
-            git pull --rebase origin main || true
-            git push
-          fi
+
+            if git pull --rebase origin main; then
+              if git push origin main; then
+                echo "Push succeeded on attempt ${attempt}."
+                exit 0
+              fi
+            else
+              echo "Rebase conflict detected on attempt ${attempt}. Resetting to origin/main and retrying..."
+              git rebase --abort || true
+            fi
+
+            git fetch origin main
+            git checkout -B main origin/main
+            git reset --hard origin/main
+          done
+
+          echo "Failed to push after 2 attempts."
+          exit 1
