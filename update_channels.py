@@ -10,7 +10,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 KST = timezone(timedelta(hours=9))
-PARSER_VERSION = 9
+PARSER_VERSION = 10
 BRIEFING_VERSION = 3
 
 EXCLUDE_TITLE_RE = re.compile(r"(#shorts|쇼츠|숏츠|하이라이트|실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7)", re.IGNORECASE)
@@ -1238,6 +1238,125 @@ def fetch_playlist_videos(playlist_id, max_results, pl_cache, vid_cache, max_pag
     return items
 
 
+def playlist_item_maybe_matches_any(title, desc, ch_list, tier="uploads"):
+    """videos.list 호출 전에 playlistItems 제목/설명글만으로 쇼츠·타 프로그램 사전 필터링 (API 할당량 대폭 절약)"""
+    if tier == "playlist":
+        return True
+    if not ch_list:
+        return False
+    # UULV(실시간 탭)은 쇼츠가 없고 항목 수도 적으므로 모두 통과, UU(전체 업로드)는 쇼츠 즉시 제외
+    if tier == "uploads" and is_shorts_text(title, desc):
+        return False
+    title_norm = norm_match_text(title)
+    desc_norm = norm_match_text((desc or "")[:400])
+    if re.search(r"실시간\s*스트리밍|24시간\s*(?:실시간|라이브|스트리밍)|24/7", title or "", re.IGNORECASE):
+        return False
+
+    for ch in ch_list:
+        ch_id = ch.get("id") or ""
+        if ch_id in DEDICATED_CHANNEL_IDS or ch.get("strictKeywordMatch") is False:
+            return True
+        hard_excludes = HARD_EXCLUDE_BY_CHANNEL.get(ch_id) or ()
+        if any(norm_match_text(he) in title_norm for he in hard_excludes):
+            continue
+        match_kws = list(ch.get("matchKeywords") or [ch.get("name", "").split()[-1]])
+        if ch_id == "cbs-asklive":
+            match_kws.extend(["질문하는기자", "질문하는 기자", "이정주"])
+        elif ch_id == "ytn-jeongmyeon":
+            match_kws.extend(["정면승부", "이동형", "🟢"])
+        elif ch_id == "ytn-myungdang":
+            match_kws.extend(["뉴스명당", "장성철", "🔵"])
+        elif ch_id == "humble-factory":
+            match_kws.extend(["겸손", "김어준"])
+        if any(norm_match_text(mk) and norm_match_text(mk) in title_norm for mk in match_kws):
+            return True
+        desc_kws = DESC_MATCH_BY_CHANNEL.get(ch_id) or ()
+        if any(norm_match_text(dk) in desc_norm for dk in desc_kws):
+            return True
+    return False
+
+
+def fetch_playlist_videos_deep(
+    playlist_id,
+    ch_list,
+    vid_cache,
+    max_pages=160,
+    stop_before_date="",
+    existing_old_vids=None,
+    d_rich_keep="",
+    tier="uploads",
+):
+    """6개월(180일) 과거 데이터 1회 깊은 백필 전용: 사전 필터링 + 기수집 영상 스킵으로 API 유닛 최소화"""
+    if not playlist_id:
+        return [], True, 0
+
+    existing_old = existing_old_vids or set()
+    candidate_vids = []
+    seen_vids = set()
+    page_token = ""
+    pages_used = 0
+    reached_end_or_cutoff = False
+
+    for _ in range(max_pages):
+        params = {
+            "part": "snippet,contentDetails",
+            "maxResults": 50,
+            "playlistId": playlist_id,
+            "key": API_KEY,
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        q = urllib.parse.urlencode(params)
+        try:
+            pl_data = api_get(f"https://www.googleapis.com/youtube/v3/playlistItems?{q}")
+        except Exception:
+            break
+        pages_used += 1
+        page_items = pl_data.get("items") or []
+        if not page_items:
+            reached_end_or_cutoff = True
+            break
+
+        oldest_pub_date = ""
+        for it in page_items:
+            cd = it.get("contentDetails") or {}
+            sn = it.get("snippet") or {}
+            vid = cd.get("videoId") or (sn.get("resourceId") or {}).get("videoId")
+            pub_iso = cd.get("videoPublishedAt") or sn.get("publishedAt") or ""
+            pdate = pub_iso[:10] if pub_iso else ""
+            if pdate and (not oldest_pub_date or pdate < oldest_pub_date):
+                oldest_pub_date = pdate
+            if not vid or vid in seen_vids:
+                continue
+            seen_vids.add(vid)
+            if stop_before_date and pdate and pdate < stop_before_date:
+                continue
+            # 35일 이전 기록 중 이미 아카이브에 정상 저장된 영상은 videos.list 재조회 생략
+            if vid in existing_old and d_rich_keep and pdate and pdate < d_rich_keep:
+                continue
+            if not playlist_item_maybe_matches_any(sn.get("title") or "", sn.get("description") or "", ch_list, tier=tier):
+                continue
+            candidate_vids.append(vid)
+
+        page_token = pl_data.get("nextPageToken") or ""
+        if not page_token:
+            reached_end_or_cutoff = True
+            break
+        if stop_before_date and oldest_pub_date and oldest_pub_date < stop_before_date:
+            reached_end_or_cutoff = True
+            break
+    else:
+        # max_pages 상한(예: 160페이지=8,000개)까지 정상 탐색 완료
+        reached_end_or_cutoff = True
+
+    if not candidate_vids:
+        return [], reached_end_or_cutoff, pages_used
+
+    vmap = fetch_videos_by_ids(candidate_vids, vid_cache)
+    items = sorted(vmap.values(), key=get_video_ts, reverse=True)
+    return items, reached_end_or_cutoff, pages_used
+
+
 DEDICATED_CHANNEL_IDS = {"maebulshow", "bbs-morning", "cbs-hanpan"}
 
 # 같은 유튜브 채널에 평일/주말·아침/저녁 프로그램이 공존할 때 상호 침범을 원천 차단하는 절대 제외 키워드
@@ -2063,7 +2182,7 @@ def generate_server_ai_briefing(channels, now_dt, archive_map=None):
     return None
 
 
-def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", last_90d_backfill_date="", ai_briefing=None, search_fallback_meta=None):
+def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=None, last_discovery_at="", last_backfill_date="", last_clip_scan_at="", last_90d_backfill_date="", ai_briefing=None, search_fallback_meta=None, deep_backfill_180d=None):
     now_dt = datetime.now(KST)
     d_today = today_kst
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -2959,6 +3078,7 @@ def build_analytics(archive_map, channels, today_kst, now_iso, rising_channels=N
         "lastDiscoveryAt": last_discovery_at,
         "lastBackfillDate": last_backfill_date,
         "last90dBackfillDate": last_90d_backfill_date,
+        "deepBackfill180d": deep_backfill_180d or {},
         "lastClipScanAt": last_clip_scan_at,
         "searchFallbackMeta": search_fallback_meta or {},
         "archiveStats": archive_stats,
@@ -3056,6 +3176,7 @@ def main():
     last_clip_scan_at = ""
     prev_ai_briefing = None
     prev_parser_version = 0
+    deep_backfill_180d = {}
     search_fallback_meta = {"date": "", "count": 0, "at": {}}
     if os.path.exists(ANALYTICS_PATH):
         try:
@@ -3071,6 +3192,8 @@ def main():
                     last_clip_scan_at = prev_analytics.get("lastClipScanAt") or ""
                     prev_ai_briefing = prev_analytics.get("aiBriefing")
                     prev_parser_version = int(prev_analytics.get("parserVersion") or 0)
+                    if isinstance(prev_analytics.get("deepBackfill180d"), dict):
+                        deep_backfill_180d = dict(prev_analytics["deepBackfill180d"])
                     if isinstance(prev_analytics.get("searchFallbackMeta"), dict):
                         search_fallback_meta = {
                             "date": prev_analytics["searchFallbackMeta"].get("date") or "",
@@ -3209,6 +3332,8 @@ def main():
         except Exception:
             need_clip_scan = True
 
+    d_rich_keep_main = (now_dt - timedelta(days=35)).strftime("%Y-%m-%d")
+
     def record_video_in_archive(ch, v, video_type="full"):
         vid_id = v.get("id")
         if not vid_id:
@@ -3219,11 +3344,6 @@ def main():
         v_title = sn.get("title") or ""
         v_desc = sn.get("description") or ""
         v_api_tags = sn.get("tags") or []
-        v_panels, v_topics, v_hashes, v_panel_roles = parse_description_full(
-            v_title, v_desc, host=ch.get("host") or "", channel_name=ch.get("name") or "", api_tags=v_api_tags, past_hosts=ch.get("pastHosts")
-        )
-        v_yt_tags = extract_yt_tags(v_api_tags, channel_name=ch.get("name") or "")
-        v_kws = extract_yama_keywords(v_title, v_topics, v_hashes, v_yt_tags, panel_names=v_panels, channel_name=ch.get("name") or "")
         v_live = is_live_video(v, now_dt=now_dt)
         v_sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
         if video_type == "clip" and (v_sec < MIN_CLIP_DURATION_SEC or is_shorts_text(v_title, v_desc, v_api_tags)):
@@ -3238,6 +3358,27 @@ def main():
             cv = int(ld.get("concurrentViewers") or 0) if v_live else 0
         except Exception:
             cv = 0
+        if v_date < d_rich_keep_main and not v_live:
+            # 35일 이전 과거 기록은 채널 분석용 경량 필드만 고속 저장
+            archive_map[vid_id] = {
+                "videoId": vid_id,
+                "channelKey": ch.get("id") or "",
+                "channelName": ch.get("name") or "",
+                "broadcaster": ch.get("broadcaster") or "",
+                "slot": ch.get("slot") or "morning",
+                "videoType": video_type,
+                "broadcastDate": v_date,
+                "duration": format_duration(v_sec, False),
+                "durationSec": v_sec,
+                "isLiveNow": False,
+                "viewCount": vc,
+            }
+            return
+        v_panels, v_topics, v_hashes, v_panel_roles = parse_description_full(
+            v_title, v_desc, host=ch.get("host") or "", channel_name=ch.get("name") or "", api_tags=v_api_tags, past_hosts=ch.get("pastHosts")
+        )
+        v_yt_tags = extract_yt_tags(v_api_tags, channel_name=ch.get("name") or "")
+        v_kws = extract_yama_keywords(v_title, v_topics, v_hashes, v_yt_tags, panel_names=v_panels, channel_name=ch.get("name") or "")
         archive_map[vid_id] = {
             "videoId": vid_id,
             "channelKey": ch.get("id") or "",
@@ -3449,6 +3590,136 @@ def main():
                         record_video_in_archive(ch, item_v, video_type="clip")
         last_clip_scan_at = now_iso
 
+    # 3.5단계: 6개월(180일) 과거 클립·풀영상 1회 깊은 백필 (공유 방송국 채널도 이전 90일 구간까지 완전 수집)
+    #          고유 유튜브 channelId별로 묶어 1회만 페이지네이션하고, 1회 실행당 최대 450페이지 예산으로 할당량 보호
+    #          (미완료 채널은 5분 뒤 다음 자동 실행에서 이어서 완료, 완료된 채널은 30일간 재탐색 생략)
+    def ch_needs_180d_backfill(ch_obj):
+        ck_id = ch_obj.get("id") or ""
+        if not ck_id:
+            return False
+        last_d = deep_backfill_180d.get(ck_id) or ""
+        if not last_d:
+            return True
+        try:
+            dt_prev = datetime.strptime(last_d, "%Y-%m-%d").replace(tzinfo=KST)
+            return (now_dt - dt_prev).days >= 30
+        except Exception:
+            return True
+
+    pending_180d_channels = [c for c in channels if ch_needs_180d_backfill(c)]
+    if pending_180d_channels:
+        existing_old_vids = {
+            vid for vid, rec in archive_map.items()
+            if (rec.get("broadcastDate") or "") < d_rich_keep_main and int(rec.get("viewCount") or 0) > 0
+        }
+        deep_page_budget = 450
+        deep_groups_done = 0
+
+        # 공유 channelId별로 묶어 중복 API 호출 원천 제거
+        cid_groups = {}
+        pl_only_channels = []
+        for ch_p in pending_180d_channels:
+            cid_p = ch_p.get("channelId") or ""
+            if cid_p.startswith("UC"):
+                cid_groups.setdefault(cid_p, []).append(ch_p)
+            elif ch_p.get("playlistId"):
+                pl_only_channels.append(ch_p)
+            else:
+                deep_backfill_180d[ch_p.get("id") or ""] = today_kst
+
+        for cid_p, grp_chs in cid_groups.items():
+            if deep_groups_done > 0 and deep_page_budget <= 0:
+                break
+            all_chs_on_cid = [c for c in channels if (c.get("channelId") or "") == cid_p]
+            # (a) 전체 업로드(UU) 최대 160페이지(8,000편, 190일 도달 시 조기 중단) -> 6개월 일반 클립 + 풀영상
+            uu_deep_items, uu_done, uu_pages = fetch_playlist_videos_deep(
+                "UU" + cid_p[2:],
+                all_chs_on_cid,
+                vid_cache,
+                max_pages=160,
+                stop_before_date=d_95d_cutoff,
+                existing_old_vids=existing_old_vids,
+                d_rich_keep=d_rich_keep_main,
+                tier="uploads",
+            )
+            deep_page_budget -= uu_pages
+
+            # (b) 실시간 탭(UULV) 최대 30페이지(1,500편, 190일 도달 시 조기 중단) -> 6개월 라이브·풀영상
+            uulv_deep_items, uulv_done, uulv_pages = fetch_playlist_videos_deep(
+                "UULV" + cid_p[2:],
+                all_chs_on_cid,
+                vid_cache,
+                max_pages=30,
+                stop_before_date=d_95d_cutoff,
+                existing_old_vids=existing_old_vids,
+                d_rich_keep=d_rich_keep_main,
+                tier="streams",
+            )
+            deep_page_budget -= uulv_pages
+
+            # (c) 해당 채널군 중 재생목록(PL)이 지정된 프로그램도 30페이지(1,500편) 깊은 탐색
+            pl_items_by_ch = {}
+            for ch_item in all_chs_on_cid:
+                pl_id_item = ch_item.get("playlistId") or ""
+                if pl_id_item:
+                    pl_deep_items, _, pl_pages = fetch_playlist_videos_deep(
+                        pl_id_item,
+                        [ch_item],
+                        vid_cache,
+                        max_pages=30,
+                        stop_before_date=d_95d_cutoff,
+                        existing_old_vids=existing_old_vids,
+                        d_rich_keep=d_rich_keep_main,
+                        tier="playlist",
+                    )
+                    deep_page_budget -= pl_pages
+                    pl_items_by_ch[ch_item.get("id") or ""] = pl_deep_items
+
+            # 수집된 영상들을 같은 channelId 소속 모든 프로그램에 매칭해 아카이브 반영
+            for ch_item in all_chs_on_cid:
+                for item_v in uulv_deep_items:
+                    if is_full_archive_video(item_v, ch_item, "streams", now_dt=now_dt):
+                        record_video_in_archive(ch_item, item_v, video_type="full")
+                for item_v in uu_deep_items:
+                    if is_cut_clip_video(item_v, ch_item, tier="uploads", now_dt=now_dt):
+                        record_video_in_archive(ch_item, item_v, video_type="clip")
+                    elif is_full_archive_video(item_v, ch_item, "uploads", now_dt=now_dt):
+                        record_video_in_archive(ch_item, item_v, video_type="full")
+                for item_v in (pl_items_by_ch.get(ch_item.get("id") or "") or []):
+                    if is_cut_clip_video(item_v, ch_item, tier="playlist", now_dt=now_dt):
+                        record_video_in_archive(ch_item, item_v, video_type="clip")
+                    elif is_full_archive_video(item_v, ch_item, "playlist", now_dt=now_dt):
+                        record_video_in_archive(ch_item, item_v, video_type="full")
+
+            if uu_done and uulv_done:
+                for ch_item in grp_chs:
+                    if ch_item.get("id"):
+                        deep_backfill_180d[ch_item["id"]] = today_kst
+            deep_groups_done += 1
+
+        for ch_item in pl_only_channels:
+            if deep_groups_done > 0 and deep_page_budget <= 0:
+                break
+            pl_deep_items, pl_done, pl_pages = fetch_playlist_videos_deep(
+                ch_item.get("playlistId") or "",
+                [ch_item],
+                vid_cache,
+                max_pages=30,
+                stop_before_date=d_95d_cutoff,
+                existing_old_vids=existing_old_vids,
+                d_rich_keep=d_rich_keep_main,
+                tier="playlist",
+            )
+            deep_page_budget -= pl_pages
+            for item_v in pl_deep_items:
+                if is_cut_clip_video(item_v, ch_item, tier="playlist", now_dt=now_dt):
+                    record_video_in_archive(ch_item, item_v, video_type="clip")
+                elif is_full_archive_video(item_v, ch_item, "playlist", now_dt=now_dt):
+                    record_video_in_archive(ch_item, item_v, video_type="full")
+            if pl_done and ch_item.get("id"):
+                deep_backfill_180d[ch_item["id"]] = today_kst
+            deep_groups_done += 1
+
     # 각 채널의 방송일(broadcastDate)에 따로 잘라 올린 당일 클립 목록(dailyClips)을 조회수 순으로 첨부
     for ch in channels:
         ch_key = ch.get("id") or ""
@@ -3590,6 +3861,7 @@ def main():
             last_clip_scan_at=last_clip_scan_at,
             ai_briefing=ai_briefing_obj,
             search_fallback_meta=search_fallback_meta,
+            deep_backfill_180d=deep_backfill_180d,
         )
     )
     with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:
